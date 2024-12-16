@@ -1,0 +1,145 @@
+﻿using Aliyun.OSS;
+using Newtonsoft.Json;
+using WMS.Model.BaseData;
+
+namespace WMS.Util
+{
+    /// <summary>
+    /// 访问U9接口的帮助类
+    /// </summary>
+    public class U9ApiHelper
+    {
+        /// <summary>
+        /// U9地址
+        /// </summary>
+        public string U9Url { get; set; }
+
+        /// <summary>
+        /// U9账套
+        /// </summary>
+        public string EntCode { get; set; }
+
+        /// <summary>
+        /// 组织
+        /// </summary>
+        public string OrgCode { get; set; }
+
+        /// <summary>
+        /// 构造函数
+        /// </summary>
+        /// <param name="u9Url">U9地址</param>
+        /// <param name="entCode">账套</param>
+        /// <param name="orgCode">组织</param>
+        public U9ApiHelper(string u9Url, string entCode, string orgCode)
+        {
+            U9Url = u9Url;
+            EntCode = entCode;
+            OrgCode = orgCode;
+        }
+
+        /// <summary>
+        /// 构造函数
+        /// </summary>
+        /// <param name="u9Url">U9地址</param>
+        /// <param name="entCode">账套</param>
+        public U9ApiHelper(string u9Url, string entCode)
+        {
+            U9Url = u9Url;
+            EntCode = entCode;
+            OrgCode = "0300";
+        }
+
+        /// <summary>
+        /// 通用获取ERP数据方法
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="url"></param>
+        /// <param name="paras"></param>
+        /// <returns></returns>
+        private U9Return<T> GetData<T>(string url, string paras)
+        {
+            U9Return<T>? u9Return;
+            try
+            {
+                ReturnResult<U9ApiBaseReturn> rr = NetHelper.Post<U9ApiBaseReturn>(url, paras, new List<KeyValuePair<string, string>>());
+                if (rr.Success)
+                {
+                    if (rr.Entity != null)
+                    {
+                        string str = rr.Entity.d;
+                        u9Return = JsonConvert.DeserializeObject<U9Return<T>>(value: str);
+                        if(u9Return == null)
+                        {
+                           u9Return = new U9Return<T>
+                            {
+                                Success = false,
+                                Msg = "U9返回数据格式转换错误"
+                            };
+                        }
+                    }
+                    else
+                    {
+                        u9Return = new U9Return<T>()
+                        {
+                            Success = false,
+                            Msg = "U9正确返回，但数据为空"
+                        };
+                    }
+                }
+                else
+                {
+                    u9Return = new U9Return<T>()
+                    {
+                        //Entity = null,
+                        Success = false,
+                        Msg = rr.Msg
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                u9Return = new U9Return<T>
+                {
+                    Success = false,
+                    Msg = $"调用U9接口失败。{ex.Message}"
+                };
+            }
+            return u9Return;
+        }
+
+        /// <summary>
+        /// 根据U9地址和SVC地址构建URL地址
+        /// </summary>
+        /// <param name="u9url"></param>
+        /// <param name="svcStr"></param>
+        /// <returns></returns>
+        private string GenerateUrl(string u9url, string svcStr)
+        {
+            if(!u9url.EndsWith("/"))
+            {
+                u9url += "/";
+            }
+            return u9url + "RestServices/" + svcStr + "/do";
+        }
+
+        /// <summary>
+        /// 获取组织信息
+        /// </summary>
+        /// <param name="u9url"></param>
+        /// <param name="entCode"></param>
+        /// <param name="orgCode"></param>
+        /// <param name="code">要获取的组织编码</param>
+        /// <returns></returns>
+        public U9Return<List<BaseOrganization>> GetOrganizations(string code)
+        {
+            GetOrganizationsPara para = new GetOrganizationsPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+
+            string paras = JsonConvert.SerializeObject(para);
+            //string url = u9url + "/RestServices/UFIDA.U9.Cust.API.MesSV.MOSV.IGetOperationTaskTime.svc/do";
+            return GetData<List<BaseOrganization>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncOrg.svc"), paras);
+        }
+    }
+}

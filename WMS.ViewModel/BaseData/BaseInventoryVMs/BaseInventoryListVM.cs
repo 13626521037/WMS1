@@ -1,0 +1,100 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using WalkingTec.Mvvm.Core;
+using WalkingTec.Mvvm.Core.Extensions;
+using WMS.Model.BaseData;
+using WMS.Model;
+
+namespace WMS.ViewModel.BaseData.BaseInventoryVMs
+{
+    public partial class BaseInventoryListVM : BasePagedListVM<BaseInventory_View, BaseInventorySearcher>
+    {
+        
+        protected override List<GridAction> InitGridAction()
+        {
+            return new List<GridAction>
+            {
+                this.MakeAction("BaseInventory","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                this.MakeAction("BaseInventory","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("BaseInventory","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeStandardAction("BaseInventory", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeStandardAction("BaseInventory", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeAction("BaseInventory","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                this.MakeAction("BaseInventory","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                this.MakeAction("BaseInventory","BaseInventoryExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+            };
+        }
+ 
+
+        protected override IEnumerable<IGridColumn<BaseInventory_View>> InitGridHeader()
+        {
+            return new List<GridColumn<BaseInventory_View>>{
+                
+                this.MakeGridHeader(x => x.BaseInventory_ItemMaster).SetTitle(@Localizer["Page.料品"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_WhLocation).SetTitle(@Localizer["Page.库位"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_BatchNumber).SetTitle(@Localizer["Page.批号"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_SerialNumber).SetTitle(@Localizer["Page.序列号"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_Seiban).SetTitle(@Localizer["Page.番号"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_Qty).SetTitle(@Localizer["Page.数量"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_IsAbandoned).SetTitle(@Localizer["Page.作废标记"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_ItemSourceType).SetTitle(@Localizer["Page.料品来源类型"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_FrozenStatus).SetTitle(@Localizer["Page.冻结状态"].Value),
+
+                this.MakeGridHeaderAction(width: 200)
+            };
+        }
+
+        
+
+        public override IOrderedQueryable<BaseInventory_View> GetSearchQuery()
+        {
+            var query = DC.Set<BaseInventory>()
+                
+                .CheckEqual(Searcher.ItemMasterId, x=>x.ItemMasterId)
+                .CheckEqual(Searcher.WhLocationId, x=>x.WhLocationId)
+                .CheckContain(Searcher.BatchNumber, x=>x.BatchNumber)
+                .CheckContain(Searcher.SerialNumber, x=>x.SerialNumber)
+                .CheckContain(Searcher.Seiban, x=>x.Seiban)
+                .CheckEqual(Searcher.Qty, x=>x.Qty)
+                .CheckEqual(Searcher.IsAbandoned, x=>x.IsAbandoned)
+                .CheckEqual(Searcher.ItemSourceType, x=>x.ItemSourceType)
+                .CheckEqual(Searcher.FrozenStatus, x=>x.FrozenStatus)
+                .Select(x => new BaseInventory_View
+                {
+				    ID = x.ID,
+                    
+                    BaseInventory_ItemMaster = x.ItemMaster.SourceSystemId,
+                    BaseInventory_WhLocation = x.WhLocation.Code,
+                    BaseInventory_BatchNumber = x.BatchNumber,
+                    BaseInventory_SerialNumber = x.SerialNumber,
+                    BaseInventory_Seiban = x.Seiban,
+                    BaseInventory_Qty = x.Qty,
+                    BaseInventory_IsAbandoned = x.IsAbandoned,
+                    BaseInventory_ItemSourceType = x.ItemSourceType,
+                    BaseInventory_FrozenStatus = x.FrozenStatus,
+                })
+                .OrderBy(x => x.ID);
+            return query;
+        }
+
+        
+    }
+    public class BaseInventory_View: BaseInventory
+    {
+        
+        public string BaseInventory_ItemMaster { get; set; }
+        public string BaseInventory_WhLocation { get; set; }
+        public string BaseInventory_BatchNumber { get; set; }
+        public string BaseInventory_SerialNumber { get; set; }
+        public string BaseInventory_Seiban { get; set; }
+        public decimal? BaseInventory_Qty { get; set; }
+        public bool? BaseInventory_IsAbandoned { get; set; }
+        public int? BaseInventory_ItemSourceType { get; set; }
+        public FrozenStatusEnum? BaseInventory_FrozenStatus { get; set; }
+
+    }
+
+}

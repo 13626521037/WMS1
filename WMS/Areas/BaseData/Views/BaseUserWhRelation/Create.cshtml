@@ -1,0 +1,26 @@
+﻿
+@model WMS.ViewModel.BaseData.BaseUserWhRelationVMs.BaseUserWhRelationVM
+@using WalkingTec.Mvvm.Core.Extensions;
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:container>
+  <wt:form vm="@Model" url="/BaseData/BaseUserWhRelation/Create" >
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:combobox field="Entity.UserId"  item-url="/BaseData/BaseUserWhRelation/GetFrameworkUsers" label-text="@Localizer["_Admin.User"].Value" empty-text="@Localizer["Sys.PleaseSelect"]" id="g8599350134b848228dcda1ce89d2942e" multi-select="false"/>
+      <wt:combobox field="Entity.WhId"  item-url="/BaseData/BaseUserWhRelation/GetBaseWareHouses" label-text="@Localizer["Page.存储地点"].Value" empty-text="@Localizer["Sys.PleaseSelect"]" id="g4886de1865e441cdb5cd6a82993161e8" multi-select="false"/>
+    </wt:row>
+
+    <wt:row  items-per-row="ItemsPerRowEnum.One">
+      <wt:textarea field="Entity.Memo"/>
+    </wt:row>
+
+    <wt:container align="AlignEnum.Right">
+      <wt:submitbutton  text="@Localizer["Sys.Submit"].Value"/>
+      <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>
+    </wt:container>
+
+  </wt:form>
+
+</wt:container>
+
+

@@ -1,0 +1,67 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using WalkingTec.Mvvm.Core;
+using System.Text.Json.Serialization;
+using WMS.Model;
+using WMS.Model.BaseData;
+
+namespace WMS.Model.BaseData
+{
+    /// <summary>
+    /// 库存信息
+    /// </summary>
+	[Table("BaseInventory")]
+
+    [Display(Name = "_Model.BaseInventory")]
+    public class BaseInventory : BasePoco
+    {
+        [Display(Name = "_Model._BaseInventory._ItemMaster")]
+        [Comment("料品")]
+        public BaseItemMaster ItemMaster { get; set; }
+        [Display(Name = "_Model._BaseInventory._ItemMaster")]
+        [Comment("料品")]
+        public Guid? ItemMasterId { get; set; }
+        [Display(Name = "_Model._BaseInventory._WhLocation")]
+        [Comment("库位")]
+        public BaseWhLocation WhLocation { get; set; }
+        [Display(Name = "_Model._BaseInventory._WhLocation")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        [Comment("库位")]
+        public Guid? WhLocationId { get; set; }
+        [Display(Name = "_Model._BaseInventory._BatchNumber")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("批号")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public string BatchNumber { get; set; }
+        [Display(Name = "_Model._BaseInventory._SerialNumber")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("序列号")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public string SerialNumber { get; set; }
+        [Display(Name = "_Model._BaseInventory._Seiban")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("番号")]
+        public string Seiban { get; set; }
+        [Display(Name = "_Model._BaseInventory._Qty")]
+        [Comment("数量")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public decimal? Qty { get; set; }
+        [Display(Name = "_Model._BaseInventory._IsAbandoned")]
+        [Comment("作废标记")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public bool? IsAbandoned { get; set; }
+        [Display(Name = "_Model._BaseInventory._ItemSourceType")]
+        [Comment("料品来源类型")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public int? ItemSourceType { get; set; }
+        [Display(Name = "_Model._BaseInventory._FrozenStatus")]
+        [Comment("冻结状态")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public FrozenStatusEnum? FrozenStatus { get; set; }
+
+	}
+
+}

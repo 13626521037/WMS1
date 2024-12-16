@@ -1,0 +1,66 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using WalkingTec.Mvvm.Core;
+using System.Text.Json.Serialization;
+using WMS.Model;
+using WMS.Model._Admin;
+using WMS.Model.BaseData;
+
+namespace WMS.Model.BaseData
+{
+    /// <summary>
+    /// 组织
+    /// </summary>
+	[Table("BaseOrganization")]
+
+    [Display(Name = "_Model.BaseOrganization")]
+    public class BaseOrganization : BaseExternal
+    {
+        [Display(Name = "_Model._BaseOrganization._Code")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("组织编码")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public string Code { get; set; }
+        [Display(Name = "_Model._BaseOrganization._Name")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("组织名称")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public string Name { get; set; }
+        [Display(Name = "_Model._BaseOrganization._IsProduction")]
+        [Comment("是否生产组织")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public bool? IsProduction { get; set; }
+        [Display(Name = "_Model._BaseOrganization._IsSale")]
+        [Comment("是否销售组织")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public bool? IsSale { get; set; }
+        [Display(Name = "_Model._BaseOrganization._IsEffective")]
+        [Comment("是否生效")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public EffectiveEnum? IsEffective { get; set; }
+        [Display(Name = "_Model._BaseOrganization._Memo")]
+        [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("备注")]
+        public string Memo { get; set; }
+        [Display(Name = "_Model._BaseDepartment._Organization")]
+        [InverseProperty("Organization")]
+        public List<BaseDepartment> BaseDepartment_Organization { get; set; }
+        [Display(Name = "_Model._BaseWareHouse._Organization")]
+        [InverseProperty("Organization")]
+        public List<BaseWareHouse> BaseWareHouse_Organization { get; set; }
+        [Display(Name = "_Model._BaseItemCategory._Organization")]
+        [InverseProperty("Organization")]
+        public List<BaseItemCategory> BaseItemCategory_Organization { get; set; }
+        [Display(Name = "_Model._BaseItemMaster._Organization")]
+        [InverseProperty("Organization")]
+        public List<BaseItemMaster> BaseItemMaster_Organization { get; set; }
+        [Display(Name = "_Model._BaseItemMaster._ProductionOrg")]
+        [InverseProperty("ProductionOrg")]
+        public List<BaseItemMaster> BaseItemMaster_ProductionOrg { get; set; }
+
+	}
+
+}

@@ -1,0 +1,45 @@
+﻿
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using WalkingTec.Mvvm.Core;
+using WalkingTec.Mvvm.Core.Extensions;
+using WMS.Model.BaseData;
+using WMS.Model;
+namespace WMS.ViewModel.BaseData.BaseInventoryVMs
+{
+    public partial class BaseInventorySearcher : BaseSearcher
+    {
+        
+        public List<string> BaseDataBaseInventorySTempSelected { get; set; }
+        [Display(Name = "_Model._BaseInventory._ItemMaster")]
+        public Guid? ItemMasterId { get; set; }
+        public List<ComboSelectListItem> AllItemMasters { get; set; }
+        [Display(Name = "_Model._BaseInventory._WhLocation")]
+        public Guid? WhLocationId { get; set; }
+        public List<ComboSelectListItem> AllWhLocations { get; set; }
+        [Display(Name = "_Model._BaseInventory._BatchNumber")]
+        public string BatchNumber { get; set; }
+        [Display(Name = "_Model._BaseInventory._SerialNumber")]
+        public string SerialNumber { get; set; }
+        [Display(Name = "_Model._BaseInventory._Seiban")]
+        public string Seiban { get; set; }
+        [Display(Name = "_Model._BaseInventory._Qty")]
+        public decimal? Qty { get; set; }
+        [Display(Name = "_Model._BaseInventory._IsAbandoned")]
+        public bool? IsAbandoned { get; set; }
+        [Display(Name = "_Model._BaseInventory._ItemSourceType")]
+        public int? ItemSourceType { get; set; }
+        [Display(Name = "_Model._BaseInventory._FrozenStatus")]
+        public FrozenStatusEnum? FrozenStatus { get; set; }
+
+        protected override void InitVM()
+        {
+            
+
+        }
+    }
+
+}
