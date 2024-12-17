@@ -15,13 +15,13 @@ namespace WMS.BaseData.Controllers
     public partial class BaseDepartmentController : BaseController
     {
         
-        [ActionDescription("_Page.BaseData.BaseDepartment.Create")]
-        public ActionResult Create()
-        {
+        //[ActionDescription("_Page.BaseData.BaseDepartment.Create")]
+        //public ActionResult Create()
+        //{
 
-            var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseDepartmentVMs.BaseDepartmentVM>();
-            return PartialView(vm);
-        }
+        //    var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseDepartmentVMs.BaseDepartmentVM>();
+        //    return PartialView(vm);
+        //}
 
         
         [ActionDescription("_Page.BaseData.BaseDepartment.Edit")]
@@ -63,13 +63,21 @@ namespace WMS.BaseData.Controllers
         }
 
         
-        [ActionDescription("_Page.BaseData.BaseDepartment.BatchEdit")]
-        [HttpPost]
-        public ActionResult BatchEdit(string[] IDs)
+        //[ActionDescription("_Page.BaseData.BaseDepartment.BatchEdit")]
+        //[HttpPost]
+        //public ActionResult BatchEdit(string[] IDs)
+        //{
+
+        //    var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseDepartmentVMs.BaseDepartmentBatchVM>(Ids: IDs);
+        //    return PartialView(vm);
+        //}
+
+        [ActionDescription("同步数据")]
+        public ActionResult SyncData()
         {
 
-            var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseDepartmentVMs.BaseDepartmentBatchVM>(Ids: IDs);
-            return PartialView(vm);
+            //var vm = Wtm.CreateVM<BaseOrganizationVM>();
+            return PartialView();
         }
 
 

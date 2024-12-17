@@ -19,8 +19,8 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
         [Display(Name = "_Model._BaseDepartment._Name")]
         public string Name { get; set; }
         [Display(Name = "_Model._BaseDepartment._Organization")]
-        public Guid? OrganizationId { get; set; }
-        public List<ComboSelectListItem> AllOrganizations { get; set; }
+        public string Organization { get; set; }
+        // public List<ComboSelectListItem> AllOrganizations { get; set; }
         [Display(Name = "_Model._BaseDepartment._IsEffective")]
         public EffectiveEnum? IsEffective { get; set; }
         [Display(Name = "_Model._BaseDepartment._SourceSystemId")]

@@ -141,5 +141,25 @@ namespace WMS.Util
             //string url = u9url + "/RestServices/UFIDA.U9.Cust.API.MesSV.MOSV.IGetOperationTaskTime.svc/do";
             return GetData<List<BaseOrganization>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncOrg.svc"), paras);
         }
+
+        /// <summary>
+        /// 获取部门信息
+        /// </summary>
+        /// <param name="u9url"></param>
+        /// <param name="entCode"></param>
+        /// <param name="orgCode"></param>
+        /// <param name="code">要获取的部门编码</param>
+        /// <returns></returns>
+        public U9Return<List<BaseDepartment>> GetDepartments(string code)
+        {
+            GetDepartmentsPara para = new GetDepartmentsPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+
+            string paras = JsonConvert.SerializeObject(para);
+            //string url = u9url + "/RestServices/UFIDA.U9.Cust.API.MesSV.MOSV.IGetOperationTaskTime.svc/do";
+            return GetData<List<BaseDepartment>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncDept.svc"), paras);
+        }
     }
 }

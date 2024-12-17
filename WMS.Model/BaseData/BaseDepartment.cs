@@ -51,6 +51,15 @@ namespace WMS.Model.BaseData
         [InverseProperty("ProductionDept")]
         public List<BaseItemMaster> BaseItemMaster_ProductionDept { get; set; }
 
-	}
+        #region 非数据库字段
+
+        /// <summary>
+        /// U9同步时传递的组织ID
+        /// </summary>
+        [NotMapped]
+        public string Org { get; set; }
+
+        #endregion
+    }
 
 }

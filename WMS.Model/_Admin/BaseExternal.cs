@@ -15,7 +15,7 @@ namespace WMS.Model._Admin
 	[Table("BaseExternals")]
 
     [Display(Name = "_Model.BaseExternal")]
-    public abstract class BaseExternal : BasePoco,IPersistPoco
+    public class BaseExternal : BasePoco,IPersistPoco
     {
         [Display(Name = "_Model._BaseExternal._SourceSystemId")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]

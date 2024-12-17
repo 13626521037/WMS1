@@ -19,31 +19,31 @@ namespace WMS.BaseData.Controllers
     public partial class BaseDepartmentController : BaseController
     {
         #region Create
-        [HttpPost]
-        [ActionDescription("Sys.Create")]
-        public async Task<ActionResult> Create(BaseDepartmentVM vm)
-        {
-            if (!ModelState.IsValid)
-            {
+        //[HttpPost]
+        //[ActionDescription("Sys.Create")]
+        //public async Task<ActionResult> Create(BaseDepartmentVM vm)
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
                 
-                return PartialView(vm.FromView, vm);
-            }
-            else
-            {
-                await vm.DoAddAsync();
+        //        return PartialView(vm.FromView, vm);
+        //    }
+        //    else
+        //    {
+        //        await vm.DoAddAsync();
                 
-                if (!ModelState.IsValid)
-                {
+        //        if (!ModelState.IsValid)
+        //        {
                     
-                    vm.DoReInit();
-                    return PartialView("../BaseDepartment/Create", vm);
-                }
-                else
-                {
-                    return FFResult().CloseDialog().RefreshGrid();
-                }
-            }
-        }
+        //            vm.DoReInit();
+        //            return PartialView("../BaseDepartment/Create", vm);
+        //        }
+        //        else
+        //        {
+        //            return FFResult().CloseDialog().RefreshGrid();
+        //        }
+        //    }
+        //}
         #endregion
 
         #region Edit
@@ -74,50 +74,65 @@ namespace WMS.BaseData.Controllers
             }
         }
         #endregion
-      
-                
+
+        [ActionDescription("同步数据")]
+        [HttpPost]
+        public ActionResult SyncData(string Code)
+        {
+            BaseDepartmentVM vm = Wtm.CreateVM<BaseDepartmentVM>();
+            vm.SyncData(Code);
+            if (ModelState.IsValid)
+            {
+                return FFResult().CloseDialog().RefreshGrid()
+                    .Alert($"同步成功。新增：{vm.InsertQty}条，修改：{vm.UpdateQty}条，删除（失效）：{vm.DeleteQty}条");
+            }
+            else
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
 
 
         #region BatchEdit
 
-        [HttpPost]
-        [ActionDescription("Sys.BatchEdit")]
-        public ActionResult DoBatchEdit(BaseDepartmentBatchVM vm, IFormCollection nouse)
-        {
-            if (!ModelState.IsValid || !vm.DoBatchEdit())
-            {
-                return PartialView(vm.FromView, vm);
-            }
-            else
-            {
-                return FFResult().CloseDialog().RefreshGrid().Alert(Localizer["Sys.BatchEditSuccess", vm.Ids.Length]);
-            }
-        }
+        //[HttpPost]
+        //[ActionDescription("Sys.BatchEdit")]
+        //public ActionResult DoBatchEdit(BaseDepartmentBatchVM vm, IFormCollection nouse)
+        //{
+        //    if (!ModelState.IsValid || !vm.DoBatchEdit())
+        //    {
+        //        return PartialView(vm.FromView, vm);
+        //    }
+        //    else
+        //    {
+        //        return FFResult().CloseDialog().RefreshGrid().Alert(Localizer["Sys.BatchEditSuccess", vm.Ids.Length]);
+        //    }
+        //}
         #endregion
 
         #region BatchDelete
         [HttpPost]
-        [ActionDescription("Sys.BatchDelete")]
-        public ActionResult BatchDelete(string[] ids)
-        {
-            var vm = Wtm.CreateVM<BaseDepartmentBatchVM>();
-            if (ids != null && ids.Length > 0)
-            {
-                vm.Ids = ids;
-            }
-            else
-            {
-                return Ok();
-            }
-            if (!ModelState.IsValid || !vm.DoBatchDelete())
-            {
-                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
-            }
-            else
-            {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
-            }
-        }
+        //[ActionDescription("Sys.BatchDelete")]
+        //public ActionResult BatchDelete(string[] ids)
+        //{
+        //    var vm = Wtm.CreateVM<BaseDepartmentBatchVM>();
+        //    if (ids != null && ids.Length > 0)
+        //    {
+        //        vm.Ids = ids;
+        //    }
+        //    else
+        //    {
+        //        return Ok();
+        //    }
+        //    if (!ModelState.IsValid || !vm.DoBatchDelete())
+        //    {
+        //        return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+        //    }
+        //    else
+        //    {
+        //        return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+        //    }
+        //}
         #endregion
       
         #region Import
