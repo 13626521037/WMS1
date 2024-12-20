@@ -87,7 +87,7 @@ namespace WMS.ViewModel.BaseData.BaseOrganizationVMs
                 // 同步成功。将数据同步到WMS数据库
                 if (u9Return.Entity != null && u9Return.Entity.Count > 0)
                 {
-                    List<BaseOrganization> originalOrgs = DC.Set<BaseOrganization>().Where(x => string.IsNullOrEmpty(code) || x.Code.Equals(code)).AsNoTracking().ToList();
+                    List<BaseOrganization> originalOrgs = DC.Set<BaseOrganization>().Where(x => string.IsNullOrEmpty(code) || x.Code.Equals(code) || x.SourceSystemId.Equals(code)).AsNoTracking().ToList();
                     using (var trans = DC.BeginTransaction())
                     {
                         // 遍历U9返回的数据，将数据同步到WMS数据库（新增、修改）
@@ -105,9 +105,9 @@ namespace WMS.ViewModel.BaseData.BaseOrganizationVMs
                             if (matchOrg == null)   // 原来不存在，新增
                             {
                                 Entity = syncOrg;
-                                Entity.IsEffective = EffectiveEnum.Effective;
                                 Entity.IsProduction = false;
                                 Entity.IsSale = false;
+                                Entity.IsValid = true;
                                 DoAdd();
                                 InsertQty++;
                             }
@@ -119,15 +119,15 @@ namespace WMS.ViewModel.BaseData.BaseOrganizationVMs
                                     Entity.Code = syncOrg.Code;
                                     Entity.Name = syncOrg.Name;
                                     Entity.LastUpdateTime = syncOrg.LastUpdateTime;
-                                    Entity.IsValid = syncOrg.IsValid;
-                                    Entity.IsEffective = EffectiveEnum.Effective;
+                                    Entity.IsValid = true;
+                                    Entity.IsEffective = syncOrg.IsEffective;
 
                                     FC.Clear();
                                     FC.Add("Entity.Code", syncOrg.Code);
                                     FC.Add("Entity.Name", syncOrg.Name);
                                     FC.Add("Entity.LastUpdateTime", syncOrg.LastUpdateTime);
-                                    FC.Add("Entity.IsValid", syncOrg.IsValid);
-                                    FC.Add("Entity.IsEffective", EffectiveEnum.Effective);
+                                    FC.Add("Entity.IsValid", Entity.IsValid);
+                                    FC.Add("Entity.IsEffective", syncOrg.IsEffective);
                                     DoEdit();
                                     UpdateQty++;
                                 }
@@ -148,9 +148,9 @@ namespace WMS.ViewModel.BaseData.BaseOrganizationVMs
                             if (matchOrg == null)
                             {
                                 Entity = originalOrg;
-                                Entity.IsEffective = EffectiveEnum.Ineffective;
+                                Entity.IsValid = false;
                                 FC.Clear();
-                                FC.Add("Entity.IsEffective", EffectiveEnum.Ineffective);
+                                FC.Add("Entity.IsValid", Entity.IsValid);
                                 DoEdit();
                                 DeleteQty++;
                             }

@@ -74,8 +74,23 @@ namespace WMS.BaseData.Controllers
             }
         }
         #endregion
-      
-                
+
+        [ActionDescription("同步数据")]
+        [HttpPost]
+        public ActionResult SyncData(string Code)
+        {
+            BaseAnalysisTypeVM vm = Wtm.CreateVM<BaseAnalysisTypeVM>();
+            vm.SyncData(Code);
+            if (ModelState.IsValid)
+            {
+                return FFResult().CloseDialog().RefreshGrid()
+                    .Alert($"同步成功。新增：{vm.InsertQty}条，修改：{vm.UpdateQty}条，删除（失效）：{vm.DeleteQty}条");
+            }
+            else
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
 
 
         #region BatchEdit

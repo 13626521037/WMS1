@@ -90,7 +90,7 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
                 // 同步成功。将数据同步到WMS数据库
                 if (u9Return.Entity != null && u9Return.Entity.Count > 0)
                 {
-                    List<BaseDepartment> originalOrgs = DC.Set<BaseDepartment>().Where(x => string.IsNullOrEmpty(code) || x.Code.Equals(code)).AsNoTracking().ToList();
+                    List<BaseDepartment> originalDepts = DC.Set<BaseDepartment>().Where(x => string.IsNullOrEmpty(code) || x.Code.Equals(code) || x.SourceSystemId.Equals(code)).AsNoTracking().ToList();
                     using (var trans = DC.BeginTransaction())
                     {
                         // 遍历U9返回的数据，将数据同步到WMS数据库（新增、修改）
@@ -101,15 +101,16 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
                                 break;
                             }
                             BaseDepartment matchDept = null;
-                            if (originalOrgs != null && originalOrgs.Count > 0)
+                            if (originalDepts != null && originalDepts.Count > 0)
                             {
-                                matchDept = originalOrgs.Find(x => x.SourceSystemId == syncDept.SourceSystemId);
+                                matchDept = originalDepts.Find(x => x.SourceSystemId == syncDept.SourceSystemId);
                             }
                             if (matchDept == null)   // 原来不存在，新增
                             {
                                 Entity = syncDept;
-                                Entity.IsEffective = EffectiveEnum.Effective;
-                                Entity.OrganizationId = orgVM.GetIdBySourceSystemId(syncDept.Org);
+                                Entity.IsValid = true;
+                                Entity.OrganizationId = orgVM.GetIdBySourceSystemIdFromCache(syncDept.Org);
+                                //Entity.OrganizationId = orgVM.GetIdBySourceSystemId(syncDept.Org);
                                 if(Entity.OrganizationId == null)
                                 {
                                     MSD.AddModelError("SyncResult", $"同步失败。部门【{syncDept.Code}】所在组织不存在。请先尝试同步组织数据");
@@ -127,22 +128,22 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
                                     Entity.Code = syncDept.Code;
                                     Entity.Name = syncDept.Name;
                                     Entity.LastUpdateTime = syncDept.LastUpdateTime;
-                                    Entity.IsValid = syncDept.IsValid;
-                                    Entity.IsEffective = EffectiveEnum.Effective;
+                                    Entity.IsValid = true;
+                                    Entity.IsEffective = syncDept.IsEffective;
 
                                     FC.Clear();
                                     FC.Add("Entity.Code", syncDept.Code);
                                     FC.Add("Entity.Name", syncDept.Name);
                                     FC.Add("Entity.LastUpdateTime", syncDept.LastUpdateTime);
-                                    FC.Add("Entity.IsValid", syncDept.IsValid);
-                                    FC.Add("Entity.IsEffective", EffectiveEnum.Effective);
+                                    FC.Add("Entity.IsValid", Entity.IsValid);
+                                    FC.Add("Entity.IsEffective", syncDept.IsEffective);
                                     DoEdit();
                                     UpdateQty++;
                                 }
                             }
                         }
                         // 遍历原来的数据，如果U9返回的数据中不存在，则设置为无效（不能真删除）
-                        foreach (var originalOrg in originalOrgs)
+                        foreach (var originalDept in originalDepts)
                         {
                             if (!MSD.IsValid)
                             {
@@ -151,14 +152,14 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
                             BaseDepartment matchDept = null;
                             if (u9Return.Entity != null && u9Return.Entity.Count > 0)
                             {
-                                matchDept = u9Return.Entity.Find(x => x.SourceSystemId == originalOrg.SourceSystemId);
+                                matchDept = u9Return.Entity.Find(x => x.SourceSystemId == originalDept.SourceSystemId);
                             }
                             if (matchDept == null)
                             {
-                                Entity = originalOrg;
-                                Entity.IsEffective = EffectiveEnum.Ineffective;
+                                Entity = originalDept;
+                                Entity.IsValid = false;
                                 FC.Clear();
-                                FC.Add("Entity.IsEffective", EffectiveEnum.Ineffective);
+                                FC.Add("Entity.IsValid", Entity.IsValid);
                                 DoEdit();
                                 DeleteQty++;
                             }

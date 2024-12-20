@@ -1395,13 +1395,13 @@
   <data name="_Model.FrameworkRole" xml:space="preserve">
     <value>角色</value>
   </data>
-   <data name="_Model.FrameworkGroup" xml:space="preserve">
+  <data name="_Model.FrameworkGroup" xml:space="preserve">
     <value>用户组</value>
   </data>
-     <data name="_Model.FrameworkUser" xml:space="preserve">
+  <data name="_Model.FrameworkUser" xml:space="preserve">
     <value>用户</value>
   </data>
-    <data name="MenuKey.Workflow" xml:space="preserve">
+  <data name="MenuKey.Workflow" xml:space="preserve">
     <value>流程管理</value>
   </data>
   <data name="Sys.NoWorkflow" xml:space="preserve">
@@ -1419,1168 +1419,1165 @@
   <data name="_Workflow.Processing" xml:space="preserve">
     <value>进行中</value>
   </data>
-    <data name="Sys.Aggree" xml:space="preserve">
+  <data name="Sys.Aggree" xml:space="preserve">
     <value>同意</value>
   </data>
-    <data name="Sys.Approve" xml:space="preserve">
+  <data name="Sys.Approve" xml:space="preserve">
     <value>审批</value>
   </data>
-    <data name="Sys.Refuse" xml:space="preserve">
+  <data name="Sys.Refuse" xml:space="preserve">
     <value>拒绝</value>
   </data>
-    <data name="_Admin.WorkflowApi" xml:space="preserve">
+  <data name="_Admin.WorkflowApi" xml:space="preserve">
     <value>工作流Api</value>
   </data>
-  <data name="_Model.FrameworkUser" xml:space="preserve">
-<value>用户</value>
-</data>
-<data name="_Model._FrameworkUser._Email" xml:space="preserve">
-<value>邮箱</value>
-</data>
-<data name="_Model._FrameworkUser._Gender" xml:space="preserve">
-<value>性别</value>
-</data>
-<data name="_Model._FrameworkUser._CellPhone" xml:space="preserve">
-<value>手机</value>
-</data>
-<data name="_Model._FrameworkUser._HomePhone" xml:space="preserve">
-<value>座机</value>
-</data>
-<data name="_Model._FrameworkUser._Address" xml:space="preserve">
-<value>地址</value>
-</data>
-<data name="_Model._FrameworkUser._ZipCode" xml:space="preserve">
-<value>邮编</value>
-</data>
-<data name="_Model._FrameworkUser._Role" xml:space="preserve">
-<value>角色</value>
-</data>
-<data name="_Model._FrameworkUser._Group" xml:space="preserve">
-<value>用户组</value>
-</data>
-<data name="_Model._FrameworkUser._ITCode" xml:space="preserve">
-<value>账号</value>
-</data>
-<data name="_Model._FrameworkUser._Password" xml:space="preserve">
-<value>密码</value>
-</data>
-<data name="_Model._FrameworkUser._Name" xml:space="preserve">
-<value>姓名</value>
-</data>
-<data name="_Model._FrameworkUser._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model._FrameworkUser._Photo" xml:space="preserve">
-<value>照片</value>
-</data>
-<data name="_Model._FrameworkUser._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._FrameworkUser._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._FrameworkUser._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._FrameworkUser._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._FrameworkUser._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._FrameworkUser._BaseUserWhRelation_User" xml:space="preserve">
-<value>用户存储地点对照关系</value>
-</data>
-<data name="_Model.BaseExternal" xml:space="preserve">
-<value>外部数据基类</value>
-</data>
-<data name="_Model._BaseExternal._SourceSystemId" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="_Model._BaseExternal._LastUpdateTime" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="_Model._BaseExternal._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseExternal._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseExternal._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseExternal._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseExternal._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseExternal._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model.BaseDepartment" xml:space="preserve">
-<value>部门</value>
-</data>
-<data name="_Model._BaseDepartment._Code" xml:space="preserve">
-<value>部门编码</value>
-</data>
-<data name="_Model._BaseDepartment._Name" xml:space="preserve">
-<value>部门名称</value>
-</data>
-<data name="_Model._BaseDepartment._Organization" xml:space="preserve">
-<value>组织</value>
-</data>
-<data name="_Model._BaseDepartment._IsEffective" xml:space="preserve">
-<value>是否生效</value>
-</data>
-<data name="_Model._BaseDepartment._Memo" xml:space="preserve">
-<value>备注</value>
-</data>
-<data name="_Model._BaseDepartment._SourceSystemId" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="_Model._BaseDepartment._LastUpdateTime" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="_Model._BaseDepartment._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseDepartment._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseDepartment._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseDepartment._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseDepartment._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseDepartment._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model._BaseDepartment._BaseItemCategory_Department" xml:space="preserve">
-<value>料品分类</value>
-</data>
-<data name="_Model._BaseDepartment._BaseItemMaster_ProductionDept" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model.BaseOrganization" xml:space="preserve">
-<value>组织</value>
-</data>
-<data name="_Model._BaseOrganization._Code" xml:space="preserve">
-<value>组织编码</value>
-</data>
-<data name="_Model._BaseOrganization._Name" xml:space="preserve">
-<value>组织名称</value>
-</data>
-<data name="_Model._BaseOrganization._IsProduction" xml:space="preserve">
-<value>是否生产组织</value>
-</data>
-<data name="_Model._BaseOrganization._IsSale" xml:space="preserve">
-<value>是否销售组织</value>
-</data>
-<data name="_Model._BaseOrganization._IsEffective" xml:space="preserve">
-<value>是否生效</value>
-</data>
-<data name="_Model._BaseOrganization._Memo" xml:space="preserve">
-<value>备注</value>
-</data>
-<data name="_Model._BaseOrganization._SourceSystemId" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="_Model._BaseOrganization._LastUpdateTime" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="_Model._BaseOrganization._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseOrganization._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseOrganization._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseOrganization._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseOrganization._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseOrganization._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model._BaseOrganization._BaseDepartment_Organization" xml:space="preserve">
-<value>部门</value>
-</data>
-<data name="_Model._BaseOrganization._BaseWareHouse_Organization" xml:space="preserve">
-<value>存储地点</value>
-</data>
-<data name="_Model._BaseOrganization._BaseItemCategory_Organization" xml:space="preserve">
-<value>料品分类</value>
-</data>
-<data name="_Model._BaseOrganization._BaseItemMaster_Organization" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model._BaseOrganization._BaseItemMaster_ProductionOrg" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model.BaseUnit" xml:space="preserve">
-<value>单位</value>
-</data>
-<data name="_Model._BaseUnit._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseUnit._Name" xml:space="preserve">
-<value>名称</value>
-</data>
-<data name="_Model._BaseUnit._IsEffective" xml:space="preserve">
-<value>是否生效</value>
-</data>
-<data name="_Model._BaseUnit._Memo" xml:space="preserve">
-<value>备注</value>
-</data>
-<data name="_Model._BaseUnit._SourceSystemId" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="_Model._BaseUnit._LastUpdateTime" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="_Model._BaseUnit._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseUnit._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseUnit._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseUnit._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseUnit._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseUnit._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model._BaseUnit._BaseItemMaster_StockUnit" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model.BaseWareHouse" xml:space="preserve">
-<value>存储地点</value>
-</data>
-<data name="_Model._BaseWareHouse._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseWareHouse._Name" xml:space="preserve">
-<value>名称</value>
-</data>
-<data name="_Model._BaseWareHouse._Organization" xml:space="preserve">
-<value>组织</value>
-</data>
-<data name="_Model._BaseWareHouse._IsProduct" xml:space="preserve">
-<value>是否成品仓库</value>
-</data>
-<data name="_Model._BaseWareHouse._ShipType" xml:space="preserve">
-<value>发货属性</value>
-</data>
-<data name="_Model._BaseWareHouse._IsStacking" xml:space="preserve">
-<value>是否上架</value>
-</data>
-<data name="_Model._BaseWareHouse._IsEffective" xml:space="preserve">
-<value>是否生效</value>
-</data>
-<data name="_Model._BaseWareHouse._Memo" xml:space="preserve">
-<value>备注</value>
-</data>
-<data name="_Model._BaseWareHouse._SourceSystemId" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="_Model._BaseWareHouse._LastUpdateTime" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="_Model._BaseWareHouse._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseWareHouse._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseWareHouse._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseWareHouse._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseWareHouse._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseWareHouse._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model._BaseWareHouse._BaseWhArea_WareHouse" xml:space="preserve">
-<value>库区</value>
-</data>
-<data name="_Model._BaseWareHouse._BaseItemMaster_Wh" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model._BaseWareHouse._BaseUserWhRelation_Wh" xml:space="preserve">
-<value>用户存储地点对照关系</value>
-</data>
-<data name="_Model.BaseWhArea" xml:space="preserve">
-<value>库区</value>
-</data>
-<data name="_Model._BaseWhArea._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseWhArea._Name" xml:space="preserve">
-<value>名称</value>
-</data>
-<data name="_Model._BaseWhArea._WareHouse" xml:space="preserve">
-<value>存储地点</value>
-</data>
-<data name="_Model._BaseWhArea._AreaType" xml:space="preserve">
-<value>库区类型</value>
-</data>
-<data name="_Model._BaseWhArea._IsEffective" xml:space="preserve">
-<value>是否生效</value>
-</data>
-<data name="_Model._BaseWhArea._Memo" xml:space="preserve">
-<value>备注</value>
-</data>
-<data name="_Model._BaseWhArea._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseWhArea._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseWhArea._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseWhArea._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseWhArea._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseWhArea._BaseWhLocation_WhArea" xml:space="preserve">
-<value>库位</value>
-</data>
-<data name="_Model.BaseWhLocation" xml:space="preserve">
-<value>库位</value>
-</data>
-<data name="_Model._BaseWhLocation._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseWhLocation._Name" xml:space="preserve">
-<value>名称</value>
-</data>
-<data name="_Model._BaseWhLocation._WhArea" xml:space="preserve">
-<value>库区</value>
-</data>
-<data name="_Model._BaseWhLocation._AreaType" xml:space="preserve">
-<value>库位类型</value>
-</data>
-<data name="_Model._BaseWhLocation._Locked" xml:space="preserve">
-<value>盘点锁定</value>
-</data>
-<data name="_Model._BaseWhLocation._IsEffective" xml:space="preserve">
-<value>是否生效</value>
-</data>
-<data name="_Model._BaseWhLocation._Memo" xml:space="preserve">
-<value>描述</value>
-</data>
-<data name="_Model._BaseWhLocation._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseWhLocation._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseWhLocation._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseWhLocation._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseWhLocation._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseWhLocation._BaseInventory_WhLocation" xml:space="preserve">
-<value>库存信息</value>
-</data>
-<data name="_Model.BaseItemCategory" xml:space="preserve">
-<value>料品分类</value>
-</data>
-<data name="_Model._BaseItemCategory._Organization" xml:space="preserve">
-<value>组织</value>
-</data>
-<data name="_Model._BaseItemCategory._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseItemCategory._Name" xml:space="preserve">
-<value>分类名称</value>
-</data>
-<data name="_Model._BaseItemCategory._AnalysisType" xml:space="preserve">
-<value>分析类别</value>
-</data>
-<data name="_Model._BaseItemCategory._Department" xml:space="preserve">
-<value>生产部门</value>
-</data>
-<data name="_Model._BaseItemCategory._SourceSystemId" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="_Model._BaseItemCategory._LastUpdateTime" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="_Model._BaseItemCategory._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseItemCategory._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseItemCategory._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseItemCategory._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseItemCategory._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseItemCategory._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model._BaseItemCategory._BaseItemMaster_ItemCategory" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model.BaseAnalysisType" xml:space="preserve">
-<value>料品分析类别</value>
-</data>
-<data name="_Model._BaseAnalysisType._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseAnalysisType._Name" xml:space="preserve">
-<value>名称</value>
-</data>
-<data name="_Model._BaseAnalysisType._SourceSystemId" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="_Model._BaseAnalysisType._LastUpdateTime" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="_Model._BaseAnalysisType._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseAnalysisType._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseAnalysisType._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseAnalysisType._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseAnalysisType._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseAnalysisType._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model._BaseAnalysisType._BaseItemCategory_AnalysisType" xml:space="preserve">
-<value>料品分类</value>
-</data>
-<data name="_Model._BaseAnalysisType._BaseItemMaster_AnalysisType" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model.BaseItemMaster" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model._BaseItemMaster._Organization" xml:space="preserve">
-<value>组织</value>
-</data>
-<data name="_Model._BaseItemMaster._ItemCategory" xml:space="preserve">
-<value>分类</value>
-</data>
-<data name="_Model._BaseItemMaster._Code" xml:space="preserve">
-<value>物料编码</value>
-</data>
-<data name="_Model._BaseItemMaster._Name" xml:space="preserve">
-<value>物料名称</value>
-</data>
-<data name="_Model._BaseItemMaster._SPECS" xml:space="preserve">
-<value>规格</value>
-</data>
-<data name="_Model._BaseItemMaster._MateriaModel" xml:space="preserve">
-<value>型号</value>
-</data>
-<data name="_Model._BaseItemMaster._Description" xml:space="preserve">
-<value>描述</value>
-</data>
-<data name="_Model._BaseItemMaster._StockUnit" xml:space="preserve">
-<value>库存单位</value>
-</data>
-<data name="_Model._BaseItemMaster._ProductionOrg" xml:space="preserve">
-<value>默认生产组织</value>
-</data>
-<data name="_Model._BaseItemMaster._ProductionDept" xml:space="preserve">
-<value>默认生产部门</value>
-</data>
-<data name="_Model._BaseItemMaster._Wh" xml:space="preserve">
-<value>默认存储地点</value>
-</data>
-<data name="_Model._BaseItemMaster._FormAttribute" xml:space="preserve">
-<value>形态属性</value>
-</data>
-<data name="_Model._BaseItemMaster._MateriaAttribute" xml:space="preserve">
-<value>属性</value>
-</data>
-<data name="_Model._BaseItemMaster._GearRatio" xml:space="preserve">
-<value>速比</value>
-</data>
-<data name="_Model._BaseItemMaster._Power" xml:space="preserve">
-<value>功率</value>
-</data>
-<data name="_Model._BaseItemMaster._SafetyStockQty" xml:space="preserve">
-<value>安全库存</value>
-</data>
-<data name="_Model._BaseItemMaster._FixedLT" xml:space="preserve">
-<value>生产周期(天)</value>
-</data>
-<data name="_Model._BaseItemMaster._BuildBatch" xml:space="preserve">
-<value>生产批量</value>
-</data>
-<data name="_Model._BaseItemMaster._NotAnalysisQty" xml:space="preserve">
-<value>自动判定散单数量</value>
-</data>
-<data name="_Model._BaseItemMaster._AnalysisType" xml:space="preserve">
-<value>分析类别</value>
-</data>
-<data name="_Model._BaseItemMaster._IsEffective" xml:space="preserve">
-<value>是否生效</value>
-</data>
-<data name="_Model._BaseItemMaster._SourceSystemId" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="_Model._BaseItemMaster._LastUpdateTime" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="_Model._BaseItemMaster._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseItemMaster._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseItemMaster._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseItemMaster._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseItemMaster._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model._BaseItemMaster._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
-<data name="_Model._BaseItemMaster._BaseInventory_ItemMaster" xml:space="preserve">
-<value>库存信息</value>
-</data>
-<data name="_Model.BaseInventory" xml:space="preserve">
-<value>库存信息</value>
-</data>
-<data name="_Model._BaseInventory._ItemMaster" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="_Model._BaseInventory._WhLocation" xml:space="preserve">
-<value>库位</value>
-</data>
-<data name="_Model._BaseInventory._BatchNumber" xml:space="preserve">
-<value>批号</value>
-</data>
-<data name="_Model._BaseInventory._SerialNumber" xml:space="preserve">
-<value>序列号</value>
-</data>
-<data name="_Model._BaseInventory._Seiban" xml:space="preserve">
-<value>番号</value>
-</data>
-<data name="_Model._BaseInventory._Qty" xml:space="preserve">
-<value>数量</value>
-</data>
-<data name="_Model._BaseInventory._IsAbandoned" xml:space="preserve">
-<value>作废标记</value>
-</data>
-<data name="_Model._BaseInventory._ItemSourceType" xml:space="preserve">
-<value>料品来源类型</value>
-</data>
-<data name="_Model._BaseInventory._FrozenStatus" xml:space="preserve">
-<value>冻结状态</value>
-</data>
-<data name="_Model._BaseInventory._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseInventory._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseInventory._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseInventory._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseInventory._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Model.BaseUserWhRelation" xml:space="preserve">
-<value>用户存储地点对照关系</value>
-</data>
-<data name="_Model._BaseUserWhRelation._User" xml:space="preserve">
-<value>用户</value>
-</data>
-<data name="_Model._BaseUserWhRelation._Wh" xml:space="preserve">
-<value>存储地点</value>
-</data>
-<data name="_Model._BaseUserWhRelation._Memo" xml:space="preserve">
-<value>备注</value>
-</data>
-<data name="_Model._BaseUserWhRelation._ID" xml:space="preserve">
-<value>ID</value>
-</data>
-<data name="_Model._BaseUserWhRelation._CreateTime" xml:space="preserve">
-<value>创建时间</value>
-</data>
-<data name="_Model._BaseUserWhRelation._UpdateTime" xml:space="preserve">
-<value>修改时间</value>
-</data>
-<data name="_Model._BaseUserWhRelation._CreateBy" xml:space="preserve">
-<value>创建人</value>
-</data>
-<data name="_Model._BaseUserWhRelation._UpdateBy" xml:space="preserve">
-<value>修改人</value>
-</data>
-<data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
-<value>普通</value>
-</data>
-<data name="_Enum._ActionLogTypesEnum._Exception" xml:space="preserve">
-<value>异常</value>
-</data>
-<data name="_Enum._ActionLogTypesEnum._Debug" xml:space="preserve">
-<value>调试</value>
-</data>
-<data name="_Enum._GenderEnum._Male" xml:space="preserve">
-<value>男</value>
-</data>
-<data name="_Enum._GenderEnum._Female" xml:space="preserve">
-<value>女</value>
-</data>
-<data name="_Enum._EffectiveEnum._Effective" xml:space="preserve">
-<value>有效</value>
-</data>
-<data name="_Enum._EffectiveEnum._Ineffective" xml:space="preserve">
-<value>失效</value>
-</data>
-<data name="_Enum._WhShipTypeEnum._ToCustomer" xml:space="preserve">
-<value>直发客户</value>
-</data>
-<data name="_Enum._WhShipTypeEnum._ToSaleCompany" xml:space="preserve">
-<value>调拨销售公司</value>
-</data>
-<data name="_Enum._WhShipTypeEnum._WaitToShip" xml:space="preserve">
-<value>库存备货/等通知发货</value>
-</data>
-<data name="_Enum._WhShipTypeEnum._SpotGoods" xml:space="preserve">
-<value>现货</value>
-</data>
-<data name="_Enum._WhAreaEnum._Normal" xml:space="preserve">
-<value>正常</value>
-</data>
-<data name="_Enum._WhAreaEnum._WaitForInspect" xml:space="preserve">
-<value>待检</value>
-</data>
-<data name="_Enum._WhAreaEnum._WaitForReceive" xml:space="preserve">
-<value>待收</value>
-</data>
-<data name="_Enum._WhAreaEnum._WaitForDeliver" xml:space="preserve">
-<value>待发</value>
-</data>
-<data name="_Enum._WhAreaEnum._UnQualified" xml:space="preserve">
-<value>不合格</value>
-</data>
-<data name="_Enum._WhAreaEnum._Rejected" xml:space="preserve">
-<value>退货</value>
-</data>
-<data name="_Enum._WhAreaEnum._Reinspect" xml:space="preserve">
-<value>重检</value>
-</data>
-<data name="_Enum._WhAreaEnum._LineEdge" xml:space="preserve">
-<value>线边</value>
-</data>
-<data name="_Enum._WhAreaEnum._Inspected" xml:space="preserve">
-<value>已检</value>
-</data>
-<data name="_Enum._WhLocationEnum._Normal" xml:space="preserve">
-<value>正常</value>
-</data>
-<data name="_Enum._WhLocationEnum._WaitForInspect" xml:space="preserve">
-<value>待检</value>
-</data>
-<data name="_Enum._WhLocationEnum._WaitForReceive" xml:space="preserve">
-<value>待收</value>
-</data>
-<data name="_Enum._WhLocationEnum._WaitForDeliver" xml:space="preserve">
-<value>待发</value>
-</data>
-<data name="_Enum._WhLocationEnum._UnQualified" xml:space="preserve">
-<value>不合理</value>
-</data>
-<data name="_Enum._WhLocationEnum._Rejected" xml:space="preserve">
-<value>退货</value>
-</data>
-<data name="_Enum._WhLocationEnum._Reinspect" xml:space="preserve">
-<value>重检</value>
-</data>
-<data name="_Enum._WhLocationEnum._LineEdge" xml:space="preserve">
-<value>线边</value>
-</data>
-<data name="_Enum._WhLocationEnum._Inspected" xml:space="preserve">
-<value>已检</value>
-</data>
-<data name="_Enum._ItemFormAttributeEnum._MakePart" xml:space="preserve">
-<value>制造件</value>
-</data>
-<data name="_Enum._ItemFormAttributeEnum._PurchasePart" xml:space="preserve">
-<value>采购件</value>
-</data>
-<data name="_Enum._ItemFormAttributeEnum._SubcontractPart" xml:space="preserve">
-<value>委外件</value>
-</data>
-<data name="_Enum._FrozenStatusEnum._Normal" xml:space="preserve">
-<value>正常</value>
-</data>
-<data name="_Enum._FrozenStatusEnum._Freezed" xml:space="preserve">
-<value>冻结</value>
-</data>
-<data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page._Admin.FrameworkUser.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page._Admin.FrameworkUser.Index" xml:space="preserve">
-<value>用户管理</value>
-</data>
-<data name="_Page._Admin.FrameworkUser.Password" xml:space="preserve">
-<value>修改密码</value>
-</data>
-<data name="_Page._Admin.FrameworkUser.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page._Admin.FrameworkUser.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page._Admin.FrameworkUser.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseOrganization.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseOrganization.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseOrganization.Index" xml:space="preserve">
-<value>组织列表</value>
-</data>
-<data name="_Page.BaseData.BaseOrganization.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseOrganization.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseOrganization.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseDepartment.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseDepartment.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseDepartment.Index" xml:space="preserve">
-<value>部门列表</value>
-</data>
-<data name="_Page.BaseData.BaseDepartment.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseDepartment.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseDepartment.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseUnit.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseUnit.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseUnit.Index" xml:space="preserve">
-<value>单位列表</value>
-</data>
-<data name="_Page.BaseData.BaseUnit.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseUnit.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseUnit.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseWareHouse.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseWareHouse.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseWareHouse.Index" xml:space="preserve">
-<value>存储地点列表</value>
-</data>
-<data name="_Page.BaseData.BaseWareHouse.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseWareHouse.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseWareHouse.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseWhArea.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseWhArea.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseWhArea.Index" xml:space="preserve">
-<value>库区列表</value>
-</data>
-<data name="_Page.BaseData.BaseWhArea.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseWhArea.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseWhArea.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseWhLocation.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseWhLocation.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseWhLocation.Index" xml:space="preserve">
-<value>库位列表</value>
-</data>
-<data name="_Page.BaseData.BaseWhLocation.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseWhLocation.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseWhLocation.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseAnalysisType.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseAnalysisType.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseAnalysisType.Index" xml:space="preserve">
-<value>料品分析类别列表</value>
-</data>
-<data name="_Page.BaseData.BaseAnalysisType.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseAnalysisType.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseAnalysisType.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseItemCategory.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseItemCategory.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseItemCategory.Index" xml:space="preserve">
-<value>料品分类列表</value>
-</data>
-<data name="_Page.BaseData.BaseItemCategory.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseItemCategory.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseItemCategory.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseUserWhRelation.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseUserWhRelation.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseUserWhRelation.Index" xml:space="preserve">
-<value>用户存储地点对照关系列表</value>
-</data>
-<data name="_Page.BaseData.BaseUserWhRelation.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseUserWhRelation.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseUserWhRelation.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseInventory.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseInventory.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseInventory.Index" xml:space="preserve">
-<value>库存信息列表</value>
-</data>
-<data name="_Page.BaseData.BaseInventory.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseInventory.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseInventory.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseItemMaster.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseItemMaster.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseItemMaster.Index" xml:space="preserve">
-<value>料品列表</value>
-</data>
-<data name="_Page.BaseData.BaseItemMaster.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseItemMaster.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseItemMaster.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
-<data name="_Page.BaseData.BaseOrganization.SyncData" xml:space="preserve">
-<value>同步ERP数据</value>
-</data>
-<data name="Page.详情" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="Page.组织编码" xml:space="preserve">
-<value>组织编码</value>
-</data>
-<data name="Page.组织名称" xml:space="preserve">
-<value>组织名称</value>
-</data>
-<data name="Page.是否生产组织" xml:space="preserve">
-<value>是否生产组织</value>
-</data>
-<data name="Page.是否销售组织" xml:space="preserve">
-<value>是否销售组织</value>
-</data>
-<data name="Page.是否生效" xml:space="preserve">
-<value>是否生效</value>
-</data>
-<data name="Page.来源系统主键" xml:space="preserve">
-<value>来源系统主键</value>
-</data>
-<data name="Page.最后修改时间" xml:space="preserve">
-<value>最后修改时间</value>
-</data>
-<data name="Page.同步数据" xml:space="preserve">
-<value>同步数据</value>
-</data>
-<data name="Page.部门编码" xml:space="preserve">
-<value>部门编码</value>
-</data>
-<data name="Page.部门名称" xml:space="preserve">
-<value>部门名称</value>
-</data>
-<data name="Page.组织" xml:space="preserve">
-<value>组织</value>
-</data>
-<data name="Page.编码" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="Page.名称" xml:space="preserve">
-<value>名称</value>
-</data>
-<data name="Page.是否成品仓库" xml:space="preserve">
-<value>是否成品仓库</value>
-</data>
-<data name="Page.发货属性" xml:space="preserve">
-<value>发货属性</value>
-</data>
-<data name="Page.是否上架" xml:space="preserve">
-<value>是否上架</value>
-</data>
-<data name="Page.存储地点" xml:space="preserve">
-<value>存储地点</value>
-</data>
-<data name="Page.库区类型" xml:space="preserve">
-<value>库区类型</value>
-</data>
-<data name="Page.库区" xml:space="preserve">
-<value>库区</value>
-</data>
-<data name="Page.库位类型" xml:space="preserve">
-<value>库位类型</value>
-</data>
-<data name="Page.盘点锁定" xml:space="preserve">
-<value>盘点锁定</value>
-</data>
-<data name="Page.描述" xml:space="preserve">
-<value>描述</value>
-</data>
-<data name="Page.分类名称" xml:space="preserve">
-<value>分类名称</value>
-</data>
-<data name="Page.分析类别" xml:space="preserve">
-<value>分析类别</value>
-</data>
-<data name="Page.生产部门" xml:space="preserve">
-<value>生产部门</value>
-</data>
-<data name="Page.料品" xml:space="preserve">
-<value>料品</value>
-</data>
-<data name="Page.库位" xml:space="preserve">
-<value>库位</value>
-</data>
-<data name="Page.批号" xml:space="preserve">
-<value>批号</value>
-</data>
-<data name="Page.序列号" xml:space="preserve">
-<value>序列号</value>
-</data>
-<data name="Page.番号" xml:space="preserve">
-<value>番号</value>
-</data>
-<data name="Page.数量" xml:space="preserve">
-<value>数量</value>
-</data>
-<data name="Page.作废标记" xml:space="preserve">
-<value>作废标记</value>
-</data>
-<data name="Page.料品来源类型" xml:space="preserve">
-<value>料品来源类型</value>
-</data>
-<data name="Page.冻结状态" xml:space="preserve">
-<value>冻结状态</value>
-</data>
-<data name="Page.分类" xml:space="preserve">
-<value>分类</value>
-</data>
-<data name="Page.物料编码" xml:space="preserve">
-<value>物料编码</value>
-</data>
-<data name="Page.物料名称" xml:space="preserve">
-<value>物料名称</value>
-</data>
-<data name="Page.规格" xml:space="preserve">
-<value>规格</value>
-</data>
-<data name="Page.型号" xml:space="preserve">
-<value>型号</value>
-</data>
-<data name="Page.库存单位" xml:space="preserve">
-<value>库存单位</value>
-</data>
-<data name="Page.默认生产组织" xml:space="preserve">
-<value>默认生产组织</value>
-</data>
-<data name="Page.默认生产部门" xml:space="preserve">
-<value>默认生产部门</value>
-</data>
-<data name="Page.默认存储地点" xml:space="preserve">
-<value>默认存储地点</value>
-</data>
-<data name="Page.形态属性" xml:space="preserve">
-<value>形态属性</value>
-</data>
-<data name="Page.属性" xml:space="preserve">
-<value>属性</value>
-</data>
-<data name="Page.速比" xml:space="preserve">
-<value>速比</value>
-</data>
-<data name="Page.功率" xml:space="preserve">
-<value>功率</value>
-</data>
-<data name="Page.安全库存" xml:space="preserve">
-<value>安全库存</value>
-</data>
-<data name="Page.生产周期" xml:space="preserve">
-<value>生产周期(天)</value>
-</data>
-<data name="Page.生产批量" xml:space="preserve">
-<value>生产批量</value>
-</data>
-<data name="Page.自动判定散单数量" xml:space="preserve">
-<value>自动判定散单数量</value>
-</data>
-<data name="Page.同步" xml:space="preserve">
-<value>同步</value>
-</data>
-<data name="Page.将从ERP同步组织数据" xml:space="preserve">
-<value>将从ERP同步组织数据，同步过程耗时可能较长，请勿关闭当前页面</value>
-</data>
-<data name="Page.输入组织编码时" xml:space="preserve">
-<value>输入组织编码时，只同步此编码的数据</value>
-</data>
-<data name="_Group.FrameworkUser" xml:space="preserve">
-<value>框架用户</value>
-</data>
-<data name="_Group.BaseOrganization" xml:space="preserve">
-<value>基地组织</value>
-</data>
-<data name="_Group.BaseDepartment" xml:space="preserve">
-<value>基地部</value>
-</data>
-<data name="_Group.BaseUnit" xml:space="preserve">
-<value>基本单位</value>
-</data>
-<data name="_Group.BaseWareHouse" xml:space="preserve">
-<value>基地仓库</value>
-</data>
-<data name="_Group.BaseWhArea" xml:space="preserve">
-<value>巴塞尔</value>
-</data>
-<data name="_Group.BaseWhLocation" xml:space="preserve">
-<value>基地位置</value>
-</data>
-<data name="_Group.BaseAnalysisType" xml:space="preserve">
-<value>基分析器类型</value>
-</data>
-<data name="_Group.BaseItemCategory" xml:space="preserve">
-<value>基本项类别</value>
-</data>
-<data name="_Group.BaseUserWhRelation" xml:space="preserve">
-<value>基本用户关系</value>
-</data>
-<data name="_Group.BaseInventory" xml:space="preserve">
-<value>基本库存</value>
-</data>
-<data name="_Group.BaseItemMaster" xml:space="preserve">
-<value>基本项主控</value>
-</data>
+  <data name="_Model._FrameworkUser._Email" xml:space="preserve">
+    <value>邮箱</value>
+  </data>
+  <data name="_Model._FrameworkUser._Gender" xml:space="preserve">
+    <value>性别</value>
+  </data>
+  <data name="_Model._FrameworkUser._CellPhone" xml:space="preserve">
+    <value>手机</value>
+  </data>
+  <data name="_Model._FrameworkUser._HomePhone" xml:space="preserve">
+    <value>座机</value>
+  </data>
+  <data name="_Model._FrameworkUser._Address" xml:space="preserve">
+    <value>地址</value>
+  </data>
+  <data name="_Model._FrameworkUser._ZipCode" xml:space="preserve">
+    <value>邮编</value>
+  </data>
+  <data name="_Model._FrameworkUser._Role" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="_Model._FrameworkUser._Group" xml:space="preserve">
+    <value>用户组</value>
+  </data>
+  <data name="_Model._FrameworkUser._ITCode" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="_Model._FrameworkUser._Password" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="_Model._FrameworkUser._Name" xml:space="preserve">
+    <value>姓名</value>
+  </data>
+  <data name="_Model._FrameworkUser._IsValid" xml:space="preserve">
+    <value>是否有效</value>
+  </data>
+  <data name="_Model._FrameworkUser._Photo" xml:space="preserve">
+    <value>照片</value>
+  </data>
+  <data name="_Model._FrameworkUser._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._FrameworkUser._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._FrameworkUser._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._FrameworkUser._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._FrameworkUser._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._FrameworkUser._BaseUserWhRelation_User" xml:space="preserve">
+    <value>用户存储地点对照关系</value>
+  </data>
+  <data name="_Model.BaseExternal" xml:space="preserve">
+    <value>外部数据基类</value>
+  </data>
+  <data name="_Model._BaseExternal._SourceSystemId" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="_Model._BaseExternal._LastUpdateTime" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="_Model._BaseExternal._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseExternal._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseExternal._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseExternal._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseExternal._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseExternal._IsValid" xml:space="preserve">
+    <value>来源系统可用</value>
+  </data>
+  <data name="_Model.BaseDepartment" xml:space="preserve">
+    <value>部门</value>
+  </data>
+  <data name="_Model._BaseDepartment._Code" xml:space="preserve">
+    <value>部门编码</value>
+  </data>
+  <data name="_Model._BaseDepartment._Name" xml:space="preserve">
+    <value>部门名称</value>
+  </data>
+  <data name="_Model._BaseDepartment._Organization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="_Model._BaseDepartment._IsEffective" xml:space="preserve">
+    <value>生效状态</value>
+  </data>
+  <data name="_Model._BaseDepartment._Memo" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="_Model._BaseDepartment._SourceSystemId" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="_Model._BaseDepartment._LastUpdateTime" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="_Model._BaseDepartment._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseDepartment._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseDepartment._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseDepartment._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseDepartment._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseDepartment._IsValid" xml:space="preserve">
+    <value>来源系统可用</value>
+  </data>
+  <data name="_Model._BaseDepartment._BaseItemCategory_Department" xml:space="preserve">
+    <value>料品分类</value>
+  </data>
+  <data name="_Model._BaseDepartment._BaseItemMaster_ProductionDept" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model.BaseOrganization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="_Model._BaseOrganization._Code" xml:space="preserve">
+    <value>组织编码</value>
+  </data>
+  <data name="_Model._BaseOrganization._Name" xml:space="preserve">
+    <value>组织名称</value>
+  </data>
+  <data name="_Model._BaseOrganization._IsProduction" xml:space="preserve">
+    <value>是否生产组织</value>
+  </data>
+  <data name="_Model._BaseOrganization._IsSale" xml:space="preserve">
+    <value>是否销售组织</value>
+  </data>
+  <data name="_Model._BaseOrganization._IsEffective" xml:space="preserve">
+    <value>生效状态</value>
+  </data>
+  <data name="_Model._BaseOrganization._Memo" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="_Model._BaseOrganization._SourceSystemId" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="_Model._BaseOrganization._LastUpdateTime" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="_Model._BaseOrganization._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseOrganization._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseOrganization._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseOrganization._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseOrganization._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseOrganization._IsValid" xml:space="preserve">
+    <value>来源系统可用</value>
+  </data>
+  <data name="_Model._BaseOrganization._BaseDepartment_Organization" xml:space="preserve">
+    <value>部门</value>
+  </data>
+  <data name="_Model._BaseOrganization._BaseWareHouse_Organization" xml:space="preserve">
+    <value>存储地点</value>
+  </data>
+  <data name="_Model._BaseOrganization._BaseItemCategory_Organization" xml:space="preserve">
+    <value>料品分类</value>
+  </data>
+  <data name="_Model._BaseOrganization._BaseItemMaster_Organization" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model._BaseOrganization._BaseItemMaster_ProductionOrg" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model.BaseUnit" xml:space="preserve">
+    <value>单位</value>
+  </data>
+  <data name="_Model._BaseUnit._Code" xml:space="preserve">
+    <value>编码</value>
+  </data>
+  <data name="_Model._BaseUnit._Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="_Model._BaseUnit._IsEffective" xml:space="preserve">
+    <value>生效状态</value>
+  </data>
+  <data name="_Model._BaseUnit._Memo" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="_Model._BaseUnit._SourceSystemId" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="_Model._BaseUnit._LastUpdateTime" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="_Model._BaseUnit._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseUnit._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseUnit._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseUnit._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseUnit._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseUnit._IsValid" xml:space="preserve">
+    <value>来源系统可用</value>
+  </data>
+  <data name="_Model._BaseUnit._BaseItemMaster_StockUnit" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model.BaseWareHouse" xml:space="preserve">
+    <value>存储地点</value>
+  </data>
+  <data name="_Model._BaseWareHouse._Code" xml:space="preserve">
+    <value>编码</value>
+  </data>
+  <data name="_Model._BaseWareHouse._Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="_Model._BaseWareHouse._Organization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="_Model._BaseWareHouse._IsProduct" xml:space="preserve">
+    <value>是否成品仓库</value>
+  </data>
+  <data name="_Model._BaseWareHouse._ShipType" xml:space="preserve">
+    <value>发货属性</value>
+  </data>
+  <data name="_Model._BaseWareHouse._IsStacking" xml:space="preserve">
+    <value>是否上架</value>
+  </data>
+  <data name="_Model._BaseWareHouse._IsEffective" xml:space="preserve">
+    <value>生效状态</value>
+  </data>
+  <data name="_Model._BaseWareHouse._Memo" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="_Model._BaseWareHouse._SourceSystemId" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="_Model._BaseWareHouse._LastUpdateTime" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="_Model._BaseWareHouse._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseWareHouse._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseWareHouse._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseWareHouse._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseWareHouse._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseWareHouse._IsValid" xml:space="preserve">
+    <value>来源系统可用</value>
+  </data>
+  <data name="_Model._BaseWareHouse._BaseWhArea_WareHouse" xml:space="preserve">
+    <value>库区</value>
+  </data>
+  <data name="_Model._BaseWareHouse._BaseItemMaster_Wh" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model._BaseWareHouse._BaseUserWhRelation_Wh" xml:space="preserve">
+    <value>用户存储地点对照关系</value>
+  </data>
+  <data name="_Model.BaseWhArea" xml:space="preserve">
+    <value>库区</value>
+  </data>
+  <data name="_Model._BaseWhArea._Code" xml:space="preserve">
+    <value>编码</value>
+  </data>
+  <data name="_Model._BaseWhArea._Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="_Model._BaseWhArea._WareHouse" xml:space="preserve">
+    <value>存储地点</value>
+  </data>
+  <data name="_Model._BaseWhArea._AreaType" xml:space="preserve">
+    <value>库区类型</value>
+  </data>
+  <data name="_Model._BaseWhArea._IsEffective" xml:space="preserve">
+    <value>生效状态</value>
+  </data>
+  <data name="_Model._BaseWhArea._Memo" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="_Model._BaseWhArea._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseWhArea._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseWhArea._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseWhArea._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseWhArea._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseWhArea._BaseWhLocation_WhArea" xml:space="preserve">
+    <value>库位</value>
+  </data>
+  <data name="_Model.BaseWhLocation" xml:space="preserve">
+    <value>库位</value>
+  </data>
+  <data name="_Model._BaseWhLocation._Code" xml:space="preserve">
+    <value>编码</value>
+  </data>
+  <data name="_Model._BaseWhLocation._Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="_Model._BaseWhLocation._WhArea" xml:space="preserve">
+    <value>库区</value>
+  </data>
+  <data name="_Model._BaseWhLocation._AreaType" xml:space="preserve">
+    <value>库位类型</value>
+  </data>
+  <data name="_Model._BaseWhLocation._Locked" xml:space="preserve">
+    <value>盘点锁定</value>
+  </data>
+  <data name="_Model._BaseWhLocation._IsEffective" xml:space="preserve">
+    <value>生效状态</value>
+  </data>
+  <data name="_Model._BaseWhLocation._Memo" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="_Model._BaseWhLocation._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseWhLocation._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseWhLocation._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseWhLocation._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseWhLocation._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseWhLocation._BaseInventory_WhLocation" xml:space="preserve">
+    <value>库存信息</value>
+  </data>
+  <data name="_Model.BaseItemCategory" xml:space="preserve">
+    <value>料品分类</value>
+  </data>
+  <data name="_Model._BaseItemCategory._Organization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="_Model._BaseItemCategory._Code" xml:space="preserve">
+    <value>编码</value>
+  </data>
+  <data name="_Model._BaseItemCategory._Name" xml:space="preserve">
+    <value>分类名称</value>
+  </data>
+  <data name="_Model._BaseItemCategory._AnalysisType" xml:space="preserve">
+    <value>分析类别</value>
+  </data>
+  <data name="_Model._BaseItemCategory._Department" xml:space="preserve">
+    <value>生产部门</value>
+  </data>
+  <data name="_Model._BaseItemCategory._SourceSystemId" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="_Model._BaseItemCategory._LastUpdateTime" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="_Model._BaseItemCategory._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseItemCategory._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseItemCategory._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseItemCategory._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseItemCategory._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseItemCategory._IsValid" xml:space="preserve">
+    <value>来源系统可用</value>
+  </data>
+  <data name="_Model._BaseItemCategory._BaseItemMaster_ItemCategory" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model.BaseAnalysisType" xml:space="preserve">
+    <value>料品分析类别</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._Code" xml:space="preserve">
+    <value>编码</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._SourceSystemId" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._LastUpdateTime" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._IsValid" xml:space="preserve">
+    <value>来源系统可用</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._BaseItemCategory_AnalysisType" xml:space="preserve">
+    <value>料品分类</value>
+  </data>
+  <data name="_Model._BaseAnalysisType._BaseItemMaster_AnalysisType" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model.BaseItemMaster" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model._BaseItemMaster._Organization" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="_Model._BaseItemMaster._ItemCategory" xml:space="preserve">
+    <value>分类</value>
+  </data>
+  <data name="_Model._BaseItemMaster._Code" xml:space="preserve">
+    <value>物料编码</value>
+  </data>
+  <data name="_Model._BaseItemMaster._Name" xml:space="preserve">
+    <value>物料名称</value>
+  </data>
+  <data name="_Model._BaseItemMaster._SPECS" xml:space="preserve">
+    <value>规格</value>
+  </data>
+  <data name="_Model._BaseItemMaster._MateriaModel" xml:space="preserve">
+    <value>型号</value>
+  </data>
+  <data name="_Model._BaseItemMaster._Description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="_Model._BaseItemMaster._StockUnit" xml:space="preserve">
+    <value>库存单位</value>
+  </data>
+  <data name="_Model._BaseItemMaster._ProductionOrg" xml:space="preserve">
+    <value>默认生产组织</value>
+  </data>
+  <data name="_Model._BaseItemMaster._ProductionDept" xml:space="preserve">
+    <value>默认生产部门</value>
+  </data>
+  <data name="_Model._BaseItemMaster._Wh" xml:space="preserve">
+    <value>默认存储地点</value>
+  </data>
+  <data name="_Model._BaseItemMaster._FormAttribute" xml:space="preserve">
+    <value>形态属性</value>
+  </data>
+  <data name="_Model._BaseItemMaster._MateriaAttribute" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="_Model._BaseItemMaster._GearRatio" xml:space="preserve">
+    <value>速比</value>
+  </data>
+  <data name="_Model._BaseItemMaster._Power" xml:space="preserve">
+    <value>功率</value>
+  </data>
+  <data name="_Model._BaseItemMaster._SafetyStockQty" xml:space="preserve">
+    <value>安全库存</value>
+  </data>
+  <data name="_Model._BaseItemMaster._FixedLT" xml:space="preserve">
+    <value>生产周期(天)</value>
+  </data>
+  <data name="_Model._BaseItemMaster._BuildBatch" xml:space="preserve">
+    <value>生产批量</value>
+  </data>
+  <data name="_Model._BaseItemMaster._NotAnalysisQty" xml:space="preserve">
+    <value>自动判定散单数量</value>
+  </data>
+  <data name="_Model._BaseItemMaster._AnalysisType" xml:space="preserve">
+    <value>分析类别</value>
+  </data>
+  <data name="_Model._BaseItemMaster._IsEffective" xml:space="preserve">
+    <value>生效状态</value>
+  </data>
+  <data name="_Model._BaseItemMaster._SourceSystemId" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="_Model._BaseItemMaster._LastUpdateTime" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="_Model._BaseItemMaster._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseItemMaster._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseItemMaster._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseItemMaster._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseItemMaster._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model._BaseItemMaster._IsValid" xml:space="preserve">
+    <value>来源系统可用</value>
+  </data>
+  <data name="_Model._BaseItemMaster._BaseInventory_ItemMaster" xml:space="preserve">
+    <value>库存信息</value>
+  </data>
+  <data name="_Model.BaseInventory" xml:space="preserve">
+    <value>库存信息</value>
+  </data>
+  <data name="_Model._BaseInventory._ItemMaster" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="_Model._BaseInventory._WhLocation" xml:space="preserve">
+    <value>库位</value>
+  </data>
+  <data name="_Model._BaseInventory._BatchNumber" xml:space="preserve">
+    <value>批号</value>
+  </data>
+  <data name="_Model._BaseInventory._SerialNumber" xml:space="preserve">
+    <value>序列号</value>
+  </data>
+  <data name="_Model._BaseInventory._Seiban" xml:space="preserve">
+    <value>番号</value>
+  </data>
+  <data name="_Model._BaseInventory._Qty" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="_Model._BaseInventory._IsAbandoned" xml:space="preserve">
+    <value>作废标记</value>
+  </data>
+  <data name="_Model._BaseInventory._ItemSourceType" xml:space="preserve">
+    <value>料品来源类型</value>
+  </data>
+  <data name="_Model._BaseInventory._FrozenStatus" xml:space="preserve">
+    <value>冻结状态</value>
+  </data>
+  <data name="_Model._BaseInventory._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseInventory._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseInventory._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseInventory._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseInventory._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Model.BaseUserWhRelation" xml:space="preserve">
+    <value>用户存储地点对照关系</value>
+  </data>
+  <data name="_Model._BaseUserWhRelation._User" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="_Model._BaseUserWhRelation._Wh" xml:space="preserve">
+    <value>存储地点</value>
+  </data>
+  <data name="_Model._BaseUserWhRelation._Memo" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="_Model._BaseUserWhRelation._ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="_Model._BaseUserWhRelation._CreateTime" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="_Model._BaseUserWhRelation._UpdateTime" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="_Model._BaseUserWhRelation._CreateBy" xml:space="preserve">
+    <value>创建人</value>
+  </data>
+  <data name="_Model._BaseUserWhRelation._UpdateBy" xml:space="preserve">
+    <value>修改人</value>
+  </data>
+  <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
+    <value>普通</value>
+  </data>
+  <data name="_Enum._ActionLogTypesEnum._Exception" xml:space="preserve">
+    <value>异常</value>
+  </data>
+  <data name="_Enum._ActionLogTypesEnum._Debug" xml:space="preserve">
+    <value>调试</value>
+  </data>
+  <data name="_Enum._GenderEnum._Male" xml:space="preserve">
+    <value>男</value>
+  </data>
+  <data name="_Enum._GenderEnum._Female" xml:space="preserve">
+    <value>女</value>
+  </data>
+  <data name="_Enum._EffectiveEnum._Effective" xml:space="preserve">
+    <value>有效</value>
+  </data>
+  <data name="_Enum._EffectiveEnum._Ineffective" xml:space="preserve">
+    <value>失效</value>
+  </data>
+  <data name="_Enum._WhShipTypeEnum._ToCustomer" xml:space="preserve">
+    <value>直发客户</value>
+  </data>
+  <data name="_Enum._WhShipTypeEnum._ToSaleCompany" xml:space="preserve">
+    <value>调拨销售公司</value>
+  </data>
+  <data name="_Enum._WhShipTypeEnum._WaitToShip" xml:space="preserve">
+    <value>库存备货/等通知发货</value>
+  </data>
+  <data name="_Enum._WhShipTypeEnum._SpotGoods" xml:space="preserve">
+    <value>现货</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._WaitForInspect" xml:space="preserve">
+    <value>待检</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._WaitForReceive" xml:space="preserve">
+    <value>待收</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._WaitForDeliver" xml:space="preserve">
+    <value>待发</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._UnQualified" xml:space="preserve">
+    <value>不合格</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._Rejected" xml:space="preserve">
+    <value>退货</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._Reinspect" xml:space="preserve">
+    <value>重检</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._LineEdge" xml:space="preserve">
+    <value>线边</value>
+  </data>
+  <data name="_Enum._WhAreaEnum._Inspected" xml:space="preserve">
+    <value>已检</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._WaitForInspect" xml:space="preserve">
+    <value>待检</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._WaitForReceive" xml:space="preserve">
+    <value>待收</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._WaitForDeliver" xml:space="preserve">
+    <value>待发</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._UnQualified" xml:space="preserve">
+    <value>不合理</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._Rejected" xml:space="preserve">
+    <value>退货</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._Reinspect" xml:space="preserve">
+    <value>重检</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._LineEdge" xml:space="preserve">
+    <value>线边</value>
+  </data>
+  <data name="_Enum._WhLocationEnum._Inspected" xml:space="preserve">
+    <value>已检</value>
+  </data>
+  <data name="_Enum._ItemFormAttributeEnum._MakePart" xml:space="preserve">
+    <value>制造件</value>
+  </data>
+  <data name="_Enum._ItemFormAttributeEnum._PurchasePart" xml:space="preserve">
+    <value>采购件</value>
+  </data>
+  <data name="_Enum._ItemFormAttributeEnum._SubcontractPart" xml:space="preserve">
+    <value>委外件</value>
+  </data>
+  <data name="_Enum._FrozenStatusEnum._Normal" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="_Enum._FrozenStatusEnum._Freezed" xml:space="preserve">
+    <value>冻结</value>
+  </data>
+  <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page._Admin.FrameworkUser.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page._Admin.FrameworkUser.Index" xml:space="preserve">
+    <value>用户管理</value>
+  </data>
+  <data name="_Page._Admin.FrameworkUser.Password" xml:space="preserve">
+    <value>修改密码</value>
+  </data>
+  <data name="_Page._Admin.FrameworkUser.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page._Admin.FrameworkUser.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page._Admin.FrameworkUser.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseOrganization.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseOrganization.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseOrganization.Index" xml:space="preserve">
+    <value>组织列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseOrganization.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseOrganization.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseOrganization.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseDepartment.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseDepartment.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseDepartment.Index" xml:space="preserve">
+    <value>部门列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseDepartment.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseDepartment.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseDepartment.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseUnit.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseUnit.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseUnit.Index" xml:space="preserve">
+    <value>单位列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseUnit.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseUnit.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseUnit.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseWareHouse.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseWareHouse.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseWareHouse.Index" xml:space="preserve">
+    <value>存储地点列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseWareHouse.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseWareHouse.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseWareHouse.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhArea.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhArea.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhArea.Index" xml:space="preserve">
+    <value>库区列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhArea.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhArea.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhArea.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhLocation.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhLocation.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhLocation.Index" xml:space="preserve">
+    <value>库位列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhLocation.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhLocation.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseWhLocation.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseAnalysisType.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseAnalysisType.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseAnalysisType.Index" xml:space="preserve">
+    <value>料品分析类别列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseAnalysisType.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseAnalysisType.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseAnalysisType.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemCategory.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemCategory.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemCategory.Index" xml:space="preserve">
+    <value>料品分类列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemCategory.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemCategory.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemCategory.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseUserWhRelation.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseUserWhRelation.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseUserWhRelation.Index" xml:space="preserve">
+    <value>用户存储地点对照关系列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseUserWhRelation.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseUserWhRelation.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseUserWhRelation.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseInventory.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseInventory.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseInventory.Index" xml:space="preserve">
+    <value>库存信息列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseInventory.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseInventory.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseInventory.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemMaster.Create" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemMaster.Edit" xml:space="preserve">
+    <value>修改</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemMaster.Index" xml:space="preserve">
+    <value>料品列表</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemMaster.Details" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemMaster.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="_Page.BaseData.BaseItemMaster.BatchEdit" xml:space="preserve">
+    <value>批量操作</value>
+  </data>
+  <data name="_Page.BaseData.BaseOrganization.SyncData" xml:space="preserve">
+    <value>同步ERP数据</value>
+  </data>
+  <data name="Page.详情" xml:space="preserve">
+    <value>详情</value>
+  </data>
+  <data name="Page.组织编码" xml:space="preserve">
+    <value>组织编码</value>
+  </data>
+  <data name="Page.组织名称" xml:space="preserve">
+    <value>组织名称</value>
+  </data>
+  <data name="Page.是否生产组织" xml:space="preserve">
+    <value>是否生产组织</value>
+  </data>
+  <data name="Page.是否销售组织" xml:space="preserve">
+    <value>是否销售组织</value>
+  </data>
+  <data name="Page.是否生效" xml:space="preserve">
+    <value>是否生效</value>
+  </data>
+  <data name="Page.来源系统主键" xml:space="preserve">
+    <value>来源系统主键</value>
+  </data>
+  <data name="Page.最后修改时间" xml:space="preserve">
+    <value>最后修改时间</value>
+  </data>
+  <data name="Page.同步数据" xml:space="preserve">
+    <value>同步数据</value>
+  </data>
+  <data name="Page.部门编码" xml:space="preserve">
+    <value>部门编码</value>
+  </data>
+  <data name="Page.部门名称" xml:space="preserve">
+    <value>部门名称</value>
+  </data>
+  <data name="Page.组织" xml:space="preserve">
+    <value>组织</value>
+  </data>
+  <data name="Page.编码" xml:space="preserve">
+    <value>编码</value>
+  </data>
+  <data name="Page.名称" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Page.是否成品仓库" xml:space="preserve">
+    <value>是否成品仓库</value>
+  </data>
+  <data name="Page.发货属性" xml:space="preserve">
+    <value>发货属性</value>
+  </data>
+  <data name="Page.是否上架" xml:space="preserve">
+    <value>是否上架</value>
+  </data>
+  <data name="Page.存储地点" xml:space="preserve">
+    <value>存储地点</value>
+  </data>
+  <data name="Page.库区类型" xml:space="preserve">
+    <value>库区类型</value>
+  </data>
+  <data name="Page.库区" xml:space="preserve">
+    <value>库区</value>
+  </data>
+  <data name="Page.库位类型" xml:space="preserve">
+    <value>库位类型</value>
+  </data>
+  <data name="Page.盘点锁定" xml:space="preserve">
+    <value>盘点锁定</value>
+  </data>
+  <data name="Page.描述" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="Page.分类名称" xml:space="preserve">
+    <value>分类名称</value>
+  </data>
+  <data name="Page.分析类别" xml:space="preserve">
+    <value>分析类别</value>
+  </data>
+  <data name="Page.生产部门" xml:space="preserve">
+    <value>生产部门</value>
+  </data>
+  <data name="Page.料品" xml:space="preserve">
+    <value>料品</value>
+  </data>
+  <data name="Page.库位" xml:space="preserve">
+    <value>库位</value>
+  </data>
+  <data name="Page.批号" xml:space="preserve">
+    <value>批号</value>
+  </data>
+  <data name="Page.序列号" xml:space="preserve">
+    <value>序列号</value>
+  </data>
+  <data name="Page.番号" xml:space="preserve">
+    <value>番号</value>
+  </data>
+  <data name="Page.数量" xml:space="preserve">
+    <value>数量</value>
+  </data>
+  <data name="Page.作废标记" xml:space="preserve">
+    <value>作废标记</value>
+  </data>
+  <data name="Page.料品来源类型" xml:space="preserve">
+    <value>料品来源类型</value>
+  </data>
+  <data name="Page.冻结状态" xml:space="preserve">
+    <value>冻结状态</value>
+  </data>
+  <data name="Page.分类" xml:space="preserve">
+    <value>分类</value>
+  </data>
+  <data name="Page.物料编码" xml:space="preserve">
+    <value>物料编码</value>
+  </data>
+  <data name="Page.物料名称" xml:space="preserve">
+    <value>物料名称</value>
+  </data>
+  <data name="Page.规格" xml:space="preserve">
+    <value>规格</value>
+  </data>
+  <data name="Page.型号" xml:space="preserve">
+    <value>型号</value>
+  </data>
+  <data name="Page.库存单位" xml:space="preserve">
+    <value>库存单位</value>
+  </data>
+  <data name="Page.默认生产组织" xml:space="preserve">
+    <value>默认生产组织</value>
+  </data>
+  <data name="Page.默认生产部门" xml:space="preserve">
+    <value>默认生产部门</value>
+  </data>
+  <data name="Page.默认存储地点" xml:space="preserve">
+    <value>默认存储地点</value>
+  </data>
+  <data name="Page.形态属性" xml:space="preserve">
+    <value>形态属性</value>
+  </data>
+  <data name="Page.属性" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="Page.速比" xml:space="preserve">
+    <value>速比</value>
+  </data>
+  <data name="Page.功率" xml:space="preserve">
+    <value>功率</value>
+  </data>
+  <data name="Page.安全库存" xml:space="preserve">
+    <value>安全库存</value>
+  </data>
+  <data name="Page.生产周期" xml:space="preserve">
+    <value>生产周期(天)</value>
+  </data>
+  <data name="Page.生产批量" xml:space="preserve">
+    <value>生产批量</value>
+  </data>
+  <data name="Page.自动判定散单数量" xml:space="preserve">
+    <value>自动判定散单数量</value>
+  </data>
+  <data name="Page.同步" xml:space="preserve">
+    <value>同步</value>
+  </data>
+  <data name="Page.将从ERP同步组织数据" xml:space="preserve">
+    <value>将从ERP同步组织数据，同步过程耗时可能较长，请勿关闭当前页面</value>
+  </data>
+  <data name="Page.输入组织编码时" xml:space="preserve">
+    <value>输入组织编码时，只同步此编码的数据</value>
+  </data>
+  <data name="_Group.FrameworkUser" xml:space="preserve">
+    <value>框架用户</value>
+  </data>
+  <data name="_Group.BaseOrganization" xml:space="preserve">
+    <value>基地组织</value>
+  </data>
+  <data name="_Group.BaseDepartment" xml:space="preserve">
+    <value>基地部</value>
+  </data>
+  <data name="_Group.BaseUnit" xml:space="preserve">
+    <value>基本单位</value>
+  </data>
+  <data name="_Group.BaseWareHouse" xml:space="preserve">
+    <value>基地仓库</value>
+  </data>
+  <data name="_Group.BaseWhArea" xml:space="preserve">
+    <value>巴塞尔</value>
+  </data>
+  <data name="_Group.BaseWhLocation" xml:space="preserve">
+    <value>基地位置</value>
+  </data>
+  <data name="_Group.BaseAnalysisType" xml:space="preserve">
+    <value>基分析器类型</value>
+  </data>
+  <data name="_Group.BaseItemCategory" xml:space="preserve">
+    <value>基本项类别</value>
+  </data>
+  <data name="_Group.BaseUserWhRelation" xml:space="preserve">
+    <value>基本用户关系</value>
+  </data>
+  <data name="_Group.BaseInventory" xml:space="preserve">
+    <value>基本库存</value>
+  </data>
+  <data name="_Group.BaseItemMaster" xml:space="preserve">
+    <value>基本项主控</value>
+  </data>
 </root>

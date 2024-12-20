@@ -19,16 +19,16 @@ namespace WMS.Model.BaseData
     [Display(Name = "_Model.BaseUnit")]
     public class BaseUnit : BaseExternal
     {
-        [Display(Name = "_Model._BaseUnit._Code")]
-        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        [Comment("编码")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public string Code { get; set; }
-        [Display(Name = "_Model._BaseUnit._Name")]
-        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        [Comment("名称")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public string Name { get; set; }
+        //[Display(Name = "_Model._BaseUnit._Code")]
+        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        //[Comment("编码")]
+        //[Required(ErrorMessage = "Validate.{0}required")]
+        //public string Code { get; set; }
+        //[Display(Name = "_Model._BaseUnit._Name")]
+        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        //[Comment("名称")]
+        //[Required(ErrorMessage = "Validate.{0}required")]
+        //public string Name { get; set; }
         [Display(Name = "_Model._BaseUnit._IsEffective")]
         [Comment("是否生效")]
         [Required(ErrorMessage = "Validate.{0}required")]

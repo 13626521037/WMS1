@@ -1,40 +1,39 @@
-﻿
-@model WMS.ViewModel.BaseData.BaseItemCategoryVMs.BaseItemCategoryVM
+﻿@model WMS.ViewModel.BaseData.BaseItemCategoryVMs.BaseItemCategoryVM
 @using WalkingTec.Mvvm.Core.Extensions;
 @inject IStringLocalizer<Program> Localizer;
 
 <wt:container>
-  <wt:form vm="@Model"  >
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:display field="Entity.Organization.SourceSystemId" disabled="true" label-text="@Localizer["Page.组织"].Value"/>
-      <wt:display field="Entity.Code" disabled="true"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:display field="Entity.Name" disabled="true"/>
-      <wt:display field="Entity.AnalysisType.SourceSystemId" disabled="true" label-text="@Localizer["Page.分析类别"].Value"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:display field="Entity.Department.SourceSystemId" disabled="true" label-text="@Localizer["Page.生产部门"].Value"/>
-      <wt:display field="Entity.SourceSystemId" disabled="true"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:display field="Entity.LastUpdateTime" disabled="true"/>
-      <wt:display field="Entity.CreateTime" disabled="true"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:display field="Entity.UpdateTime" disabled="true"/>
-      <wt:display field="Entity.CreateBy" disabled="true"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:display field="Entity.UpdateBy" disabled="true"/>
-      <wt:display field="Entity.IsValid" disabled="true"/>
-    </wt:row>
+    <wt:form vm="@Model">
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:display field="Entity.Organization.Name" disabled="true" label-text="@Localizer["Page.组织"].Value" />
+            <wt:display field="Entity.Code" disabled="true" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:display field="Entity.Name" disabled="true" />
+            <wt:display field="Entity.AnalysisType.Name" disabled="true" label-text="@Localizer["Page.分析类别"].Value" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:display field="Entity.Department.Name" disabled="true" label-text="@Localizer["Page.生产部门"].Value" />
+            <wt:display field="Entity.SourceSystemId" disabled="true" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:display field="Entity.LastUpdateTime" disabled="true" />
+            <wt:display field="Entity.CreateTime" disabled="true" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:display field="Entity.UpdateTime" disabled="true" />
+            <wt:display field="Entity.CreateBy" disabled="true" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:display field="Entity.UpdateBy" disabled="true" />
+            <wt:display field="Entity.IsValid" disabled="true" />
+        </wt:row>
 
-    <wt:container align="AlignEnum.Right">
-      <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>
-    </wt:container>
+        <wt:container align="AlignEnum.Right">
+            <wt:closebutton text="@Localizer["Sys.Close"].Value" />
+        </wt:container>
 
-  </wt:form>
+    </wt:form>
 
 </wt:container>
 

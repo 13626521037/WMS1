@@ -19,16 +19,16 @@ namespace WMS.Model.BaseData
     [Display(Name = "_Model.BaseOrganization")]
     public class BaseOrganization : BaseExternal
     {
-        [Display(Name = "_Model._BaseOrganization._Code")]
-        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        [Comment("组织编码")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public string Code { get; set; }
-        [Display(Name = "_Model._BaseOrganization._Name")]
-        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        [Comment("组织名称")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public string Name { get; set; }
+        //[Display(Name = "_Model._BaseOrganization._Code")]
+        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        //[Comment("组织编码")]
+        //[Required(ErrorMessage = "Validate.{0}required")]
+        //public string Code { get; set; }
+        //[Display(Name = "_Model._BaseOrganization._Name")]
+        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        //[Comment("组织名称")]
+        //[Required(ErrorMessage = "Validate.{0}required")]
+        //public string Name { get; set; }
         [Display(Name = "_Model._BaseOrganization._IsProduction")]
         [Comment("是否生产组织")]
         [Required(ErrorMessage = "Validate.{0}required")]

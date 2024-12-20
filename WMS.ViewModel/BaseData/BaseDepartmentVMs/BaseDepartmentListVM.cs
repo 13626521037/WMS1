@@ -65,7 +65,7 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
 
                     BaseDepartment_Code = x.Code,
                     BaseDepartment_Name = x.Name,
-                    BaseDepartment_Organization = $"【{x.Organization.Code}】 {x.Organization.Name}",
+                    BaseDepartment_Organization = x.Organization.Code.CodeCombinName(x.Organization.Name),
                     BaseDepartment_IsEffective = x.IsEffective,
                     BaseDepartment_Memo = x.Memo,
                     BaseDepartment_SourceSystemId = x.SourceSystemId,

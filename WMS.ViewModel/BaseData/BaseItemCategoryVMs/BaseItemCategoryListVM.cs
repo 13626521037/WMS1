@@ -17,13 +17,14 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("BaseItemCategory","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                this.MakeAction("BaseItemCategory","SyncData",@Localizer["Page.同步数据"].Value,@Localizer["Page.同步数据"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",900,500).SetShowInRow(false).SetHideOnToolBar(false),
+                //this.MakeAction("BaseItemCategory","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 this.MakeAction("BaseItemCategory","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
                 this.MakeAction("BaseItemCategory","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("BaseItemCategory", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("BaseItemCategory", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("BaseItemCategory","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                this.MakeAction("BaseItemCategory","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                //this.MakeStandardAction("BaseItemCategory", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeStandardAction("BaseItemCategory", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("BaseItemCategory","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("BaseItemCategory","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("BaseItemCategory","BaseItemCategoryExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
@@ -34,15 +35,14 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
             return new List<GridColumn<BaseItemCategory_View>>{
                 
                 this.MakeGridHeader(x => x.BaseItemCategory_Organization).SetTitle(@Localizer["Page.组织"].Value),
-                this.MakeGridHeader(x => x.BaseItemCategory_Code).SetTitle(@Localizer["Page.编码"].Value),
+                this.MakeGridHeader(x => x.BaseItemCategory_Code).SetTitle(@Localizer["Page.编码"].Value).SetWidth(160),
                 this.MakeGridHeader(x => x.BaseItemCategory_Name).SetTitle(@Localizer["Page.分类名称"].Value),
                 this.MakeGridHeader(x => x.BaseItemCategory_AnalysisType).SetTitle(@Localizer["Page.分析类别"].Value),
                 this.MakeGridHeader(x => x.BaseItemCategory_Department).SetTitle(@Localizer["Page.生产部门"].Value),
-                this.MakeGridHeader(x => x.BaseItemCategory_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
-                this.MakeGridHeader(x => x.BaseItemCategory_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
-                this.MakeGridHeader(x => x.BaseItemCategory_IsValid).SetTitle(@Localizer["_Admin.IsValid"].Value),
-
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeader(x => x.BaseItemCategory_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value).SetWidth(152),
+                this.MakeGridHeader(x => x.BaseItemCategory_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value).SetWidth(160),
+                this.MakeGridHeader(x => x.BaseItemCategory_IsValid).SetTitle(@Localizer["_Admin.IsValid"].Value).SetWidth(90),
+                this.MakeGridHeaderAction(width: 120)
             };
         }
 
@@ -63,11 +63,11 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
                 {
 				    ID = x.ID,
                     
-                    BaseItemCategory_Organization = x.Organization.SourceSystemId,
+                    BaseItemCategory_Organization = x.Organization.Code.CodeCombinName(x.Organization.Name).SetFontSmallSize(),
                     BaseItemCategory_Code = x.Code,
                     BaseItemCategory_Name = x.Name,
-                    BaseItemCategory_AnalysisType = x.AnalysisType.SourceSystemId,
-                    BaseItemCategory_Department = x.Department.SourceSystemId,
+                    BaseItemCategory_AnalysisType = x.AnalysisType.Code.CodeCombinName(x.AnalysisType.Name).SetFontSmallSize(),
+                    BaseItemCategory_Department = x.Department.Code.CodeCombinName(x.Department.Name).SetFontSmallSize(),
                     BaseItemCategory_SourceSystemId = x.SourceSystemId,
                     BaseItemCategory_LastUpdateTime = x.LastUpdateTime,
                     BaseItemCategory_IsValid = x.IsValid,

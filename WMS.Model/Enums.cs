@@ -6,9 +6,9 @@ namespace WMS.Model
     public enum EffectiveEnum
     {
         [Display(Name = "_Enum._EffectiveEnum._Effective")]
-        Effective,
+        Effective = 1,
         [Display(Name = "_Enum._EffectiveEnum._Ineffective")]
-        Ineffective
+        Ineffective = 0
     }
     public enum WhShipTypeEnum
     {

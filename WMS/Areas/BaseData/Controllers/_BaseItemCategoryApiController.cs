@@ -11,6 +11,7 @@ using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseItemCategoryVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.BaseData.Controllers
 {
@@ -74,8 +75,25 @@ namespace WMS.BaseData.Controllers
             }
         }
         #endregion
-      
-                
+
+        [ActionDescription("同步数据")]
+        [HttpPost]
+        public ActionResult SyncData(string Code)
+        {
+            BaseItemCategoryVM vm = Wtm.CreateVM<BaseItemCategoryVM>();
+            DateTime start = DateTime.Now;
+            vm.SyncData(Code);
+            if (ModelState.IsValid)
+            {
+                DateTime end = DateTime.Now;
+                return FFResult().CloseDialog().RefreshGrid()
+                    .Alert($"同步成功。新增：{vm.InsertQty}条，修改：{vm.UpdateQty}条，删除（失效）：{vm.DeleteQty}条。耗时：{(end-start).TotalSeconds}秒");
+            }
+            else
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
 
 
         #region BatchEdit
@@ -141,7 +159,7 @@ namespace WMS.BaseData.Controllers
         
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
@@ -158,7 +176,7 @@ namespace WMS.BaseData.Controllers
 
         public ActionResult GetBaseAnalysisTypes()
         {
-            return JsonMore(DC.Set<BaseAnalysisType>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseAnalysisType>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseAnalysisTypeByBaseAnalysisTypeId(List<string> id)
         {
@@ -175,7 +193,7 @@ namespace WMS.BaseData.Controllers
 
         public ActionResult GetBaseDepartments()
         {
-            return JsonMore(DC.Set<BaseDepartment>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseDepartment>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseDepartmentByBaseDepartmentId(List<string> id)
         {

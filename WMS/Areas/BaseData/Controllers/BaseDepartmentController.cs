@@ -75,8 +75,6 @@ namespace WMS.BaseData.Controllers
         [ActionDescription("同步数据")]
         public ActionResult SyncData()
         {
-
-            //var vm = Wtm.CreateVM<BaseOrganizationVM>();
             return PartialView();
         }
 

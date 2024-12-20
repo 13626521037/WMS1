@@ -62,7 +62,12 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+        [ActionDescription("同步数据")]
+        public ActionResult SyncData()
+        {
+            return PartialView();
+        }
+
         [ActionDescription("_Page.BaseData.BaseItemCategory.BatchEdit")]
         [HttpPost]
         public ActionResult BatchEdit(string[] IDs)

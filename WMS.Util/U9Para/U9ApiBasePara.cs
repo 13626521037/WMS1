@@ -11,8 +11,16 @@ namespace WMS.Util
     /// </summary>
     public class U9ApiBasePara
     {
+        /// <summary>
+        /// U9基础上下文对象
+        /// </summary>
         public U9ApiContext context = new U9ApiContext();
-        
+
+        /// <summary>
+        /// 最后更新时间
+        /// </summary>
+        public string lastUpdateTime { get; set; }
+
         public U9ApiBasePara()
         {
         }

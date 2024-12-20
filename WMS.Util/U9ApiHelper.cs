@@ -138,7 +138,6 @@ namespace WMS.Util
             para.code = code;
 
             string paras = JsonConvert.SerializeObject(para);
-            //string url = u9url + "/RestServices/UFIDA.U9.Cust.API.MesSV.MOSV.IGetOperationTaskTime.svc/do";
             return GetData<List<BaseOrganization>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncOrg.svc"), paras);
         }
 
@@ -158,8 +157,46 @@ namespace WMS.Util
             para.code = code;
 
             string paras = JsonConvert.SerializeObject(para);
-            //string url = u9url + "/RestServices/UFIDA.U9.Cust.API.MesSV.MOSV.IGetOperationTaskTime.svc/do";
             return GetData<List<BaseDepartment>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncDept.svc"), paras);
+        }
+
+        /// <summary>
+        /// 获取料品分析类别
+        /// </summary>
+        /// <param name="u9url"></param>
+        /// <param name="entCode"></param>
+        /// <param name="orgCode"></param>
+        /// <param name="code">要获取的分析类别编码</param>
+        /// <returns></returns>
+        public U9Return<List<BaseAnalysisType>> GetAnalysisTypes(string code)
+        {
+            GetAnalysisTypesPara para = new GetAnalysisTypesPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseAnalysisType>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncAnalysisType.svc"), paras);
+        }
+
+        /// <summary>
+        /// 获取料品分类
+        /// </summary>
+        /// <param name="u9url"></param>
+        /// <param name="entCode"></param>
+        /// <param name="orgCode"></param>
+        /// <param name="code">要获取的料品分类编码</param>
+        /// <returns></returns>
+        public U9Return<List<BaseItemCategory>> GetItemCategorys(string code, DateTime? lastUpdateTime)
+        {
+            GetItemCategorysPara para = new GetItemCategorysPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss");
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseItemCategory>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncItemCategory.svc"), paras);
         }
     }
 }

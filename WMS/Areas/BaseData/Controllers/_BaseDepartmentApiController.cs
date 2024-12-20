@@ -11,6 +11,7 @@ using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseDepartmentVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.BaseData.Controllers
 {
@@ -156,7 +157,7 @@ namespace WMS.BaseData.Controllers
         
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
