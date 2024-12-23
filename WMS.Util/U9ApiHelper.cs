@@ -122,6 +122,8 @@ namespace WMS.Util
             return u9url + "RestServices/" + svcStr + "/do";
         }
 
+        #region 基础资料
+
         /// <summary>
         /// 获取组织信息
         /// </summary>
@@ -198,5 +200,43 @@ namespace WMS.Util
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<BaseItemCategory>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncItemCategory.svc"), paras);
         }
+
+        /// <summary>
+        /// 获取计量单位
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="lastUpdateTime"></param>
+        /// <returns></returns>
+        public U9Return<List<BaseUnit>> GetUnits(string code, DateTime? lastUpdateTime)
+        {
+            GetUnitsPara para = new GetUnitsPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss");
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseUnit>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncUOM.svc"), paras);
+        }
+
+        /// <summary>
+        /// 获取存储地点
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="lastUpdateTime"></param>
+        /// <returns></returns>
+        public U9Return<List<BaseWareHouse>> GetWareHouses(string code, DateTime? lastUpdateTime)
+        {
+            GetWareHousesPara para = new GetWareHousesPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss");
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseWareHouse>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncWh.svc"), paras);
+        }
+
+        #endregion
     }
 }

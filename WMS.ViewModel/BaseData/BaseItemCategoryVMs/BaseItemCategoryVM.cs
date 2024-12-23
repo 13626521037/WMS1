@@ -131,12 +131,12 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
                             {
                                 break;
                             }
-                            BaseItemCategory matchDept = null;
+                            BaseItemCategory matchItemCategory = null;
                             if (originalCates != null && originalCates.Count > 0)
                             {
-                                matchDept = originalCates.Find(x => x.SourceSystemId == syncCate.SourceSystemId);
+                                matchItemCategory = originalCates.Find(x => x.SourceSystemId == syncCate.SourceSystemId);
                             }
-                            if (matchDept == null)   // 原来不存在，新增
+                            if (matchItemCategory == null)   // 原来不存在，新增
                             {
                                 Entity = syncCate;
                                 syncCate.IsValid = true;
@@ -173,10 +173,10 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
                             }
                             else    // 原来存在。如果最后更新时间更新，则更新
                             {
-                                if (matchDept.LastUpdateTime != syncCate.LastUpdateTime)
+                                if (matchItemCategory.LastUpdateTime != syncCate.LastUpdateTime)
                                 {
                                     // 部门的归属组织不可能发生变化，所以不需要更新OrganizationId
-                                    Entity = matchDept;
+                                    Entity = matchItemCategory;
                                     Entity.Code = syncCate.Code;
                                     Entity.Name = syncCate.Name;
                                     Entity.LastUpdateTime = syncCate.LastUpdateTime;

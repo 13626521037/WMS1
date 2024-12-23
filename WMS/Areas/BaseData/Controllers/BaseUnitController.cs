@@ -14,7 +14,7 @@ namespace WMS.BaseData.Controllers
 {
     public partial class BaseUnitController : BaseController
     {
-        
+
         [ActionDescription("_Page.BaseData.BaseUnit.Create")]
         public ActionResult Create()
         {
@@ -23,7 +23,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseUnit.Edit")]
         public ActionResult Edit(string id)
         {
@@ -32,7 +32,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseUnit.Index", IsPage = true)]
         public ActionResult Index(string id)
         {
@@ -44,7 +44,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseUnit.Details")]
         public ActionResult Details(string id)
         {
@@ -53,7 +53,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseUnit.Import")]
         public ActionResult Import()
         {
@@ -62,7 +62,12 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+        [ActionDescription("同步数据")]
+        public ActionResult SyncData()
+        {
+            return PartialView();
+        }
+
         [ActionDescription("_Page.BaseData.BaseUnit.BatchEdit")]
         [HttpPost]
         public ActionResult BatchEdit(string[] IDs)
@@ -97,7 +102,7 @@ namespace WMS.BaseData.Controllers
         {
             return vm.GetExportData();
         }
-        
+
     }
 }
 

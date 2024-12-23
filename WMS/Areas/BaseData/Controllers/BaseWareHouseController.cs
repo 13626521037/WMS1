@@ -97,7 +97,13 @@ namespace WMS.BaseData.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+        [ActionDescription("同步数据")]
+        public ActionResult SyncData()
+        {
+            return PartialView();
+        }
+
     }
 }
 

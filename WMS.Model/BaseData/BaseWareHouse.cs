@@ -42,7 +42,6 @@ namespace WMS.Model.BaseData
         public bool? IsProduct { get; set; }
         [Display(Name = "_Model._BaseWareHouse._ShipType")]
         [Comment("发货属性")]
-        [Required(ErrorMessage = "Validate.{0}required")]
         public WhShipTypeEnum? ShipType { get; set; }
         [Display(Name = "_Model._BaseWareHouse._IsStacking")]
         [Comment("是否上架")]
@@ -66,6 +65,11 @@ namespace WMS.Model.BaseData
         [InverseProperty("Wh")]
         public List<BaseUserWhRelation> BaseUserWhRelation_Wh { get; set; }
 
-	}
+        /// <summary>
+        /// U9同步时传递的组织ID
+        /// </summary>
+        [NotMapped]
+        public string Org { get; set; }
+    }
 
 }

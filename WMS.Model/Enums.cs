@@ -10,16 +10,19 @@ namespace WMS.Model
         [Display(Name = "_Enum._EffectiveEnum._Ineffective")]
         Ineffective = 0
     }
+    /// <summary>
+    /// 存储地点发货属性。注意：发货属性在ERP中增加时，在此处也需要增加。响应的接口也需要增加。（否则新值无法正确同步）
+    /// </summary>
     public enum WhShipTypeEnum
     {
         [Display(Name = "_Enum._WhShipTypeEnum._ToCustomer")]
-        ToCustomer,
+        ToCustomer = 1,
         [Display(Name = "_Enum._WhShipTypeEnum._ToSaleCompany")]
-        ToSaleCompany,
+        ToSaleCompany = 6,
         [Display(Name = "_Enum._WhShipTypeEnum._WaitToShip")]
-        WaitToShip,
+        WaitToShip = 8,
         [Display(Name = "_Enum._WhShipTypeEnum._SpotGoods")]
-        SpotGoods
+        SpotGoods = 9
     }
     public enum WhAreaEnum
     {

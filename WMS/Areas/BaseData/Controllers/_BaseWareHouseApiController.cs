@@ -11,6 +11,7 @@ using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseWareHouseVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.BaseData.Controllers
 {
@@ -74,8 +75,25 @@ namespace WMS.BaseData.Controllers
             }
         }
         #endregion
-      
-                
+
+        [ActionDescription("同步数据")]
+        [HttpPost]
+        public ActionResult SyncData(string Code)
+        {
+            BaseWareHouseVM vm = Wtm.CreateVM<BaseWareHouseVM>();
+            DateTime start = DateTime.Now;
+            vm.SyncData(Code);
+            if (ModelState.IsValid)
+            {
+                DateTime end = DateTime.Now;
+                return FFResult().CloseDialog().RefreshGrid()
+                    .Alert($"同步成功<br/>新增：{vm.InsertQty}条<br/>修改：{vm.UpdateQty}条<br/>删除（失效）：{vm.DeleteQty}条<br/>耗时：{(int)((end - start).TotalSeconds)}秒");
+            }
+            else
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
 
 
         #region BatchEdit
@@ -141,7 +159,7 @@ namespace WMS.BaseData.Controllers
         
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
