@@ -16,6 +16,7 @@ using WMS.Util;
 using WMS.DataAccess;
 using EFCore.BulkExtensions;
 using System.Linq.Expressions;
+using WMS.ViewModel.BaseData.BaseSysParaVMs;
 namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
 {
     public partial class BaseItemCategoryVM : BaseCRUDVM<BaseItemCategory>
@@ -87,8 +88,24 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
             UpdateQty = 0;
             InsertQty = 0;
             DeleteQty = 0;
-            Expression<Func<BaseItemCategory, bool>> predicate = x => string.IsNullOrEmpty(code) || x.Code.Equals(code) || x.SourceSystemId.Equals(code);
-            DateTime? lastUpdateTime = DC.Set<BaseItemCategory>().Where(predicate).Max(x => x.LastUpdateTime);
+            DateTime? lastUpdateTime = null;
+            BaseSysParaVM baseSysParaVM = Wtm.CreateVM<BaseSysParaVM>();
+            if (string.IsNullOrEmpty(code))
+            {
+                // 全量同步时，以系统参数中的最后更新时间为准进行同步
+                lastUpdateTime = baseSysParaVM.GetParaDateTimeValue("BaseItemCategoryLastUpdateTime");
+                if (lastUpdateTime == null)
+                {
+                    MSD.AddModelError("SysParaError", "获取系统参数BaseItemCategoryLastUpdateTime失败，请联系系统管理员");
+                    return;
+                }
+            }
+            else
+            {
+                lastUpdateTime = new DateTime(2000, 1, 1);  // 单条数据同步时，将最后更新时间设置为2000-01-01，保证此条数据被同步
+            }
+            Expression<Func<BaseItemCategory, bool>> predicate = x => (string.IsNullOrEmpty(code) || x.Code.Equals(code) || x.SourceSystemId.Equals(code)) && x.LastUpdateTime > lastUpdateTime;
+            //DateTime? lastUpdateTime = DC.Set<BaseItemCategory>().Where(predicate).Max(x => x.LastUpdateTime);
             string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
             string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
             U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode);
@@ -236,6 +253,11 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
                         {
                             // 批量失效（假删除）数据
                             ((DataContext)DC).BulkUpdate(deleteDatas);
+                        }
+                        // 更新系统参数，记录最后同步时间。仅在code为空时更新（即：仅全量同步时更新。单个编码更新时不更新）
+                        if (MSD.IsValid && string.IsNullOrEmpty(code))
+                        {
+                            baseSysParaVM.SetParaValue("BaseItemCategoryLastUpdateTime", u9Return.Entity.Max(x => x.LastUpdateTime).ToString());
                         }
                         if (MSD.IsValid)
                         {

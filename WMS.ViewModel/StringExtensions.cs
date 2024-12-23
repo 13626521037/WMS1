@@ -24,9 +24,56 @@ namespace WMS.ViewModel
                 return $"【{code}】 {name}";
         }
 
+        /// <summary>
+        /// 将字符串添加HTML格式的11像素的字体大小样式标签
+        /// </summary>
+        /// <param name="str"></param>
+        /// <returns></returns>
         public static string SetFontSmallSize(this string str)
         {
             return $"<span style='font-size:11px'>{str}</span>";
+        }
+
+        /// <summary>
+        /// 将字符串转换为日期时间
+        /// </summary>
+        /// <param name="str"></param>
+        /// <returns></returns>
+        public static DateTime? ToDateTime(this string str)
+        {
+            if (DateTime.TryParse(str, out DateTime dt))
+            {
+                return dt;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 将字符串转换为整数
+        /// </summary>
+        /// <param name="str"></param>
+        /// <returns></returns>
+        public static int? ToInt(this string str)
+        {
+            if (int.TryParse(str, out int i))
+            {
+                return i;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 将字符串转换为十进制浮点数
+        /// </summary>
+        /// <param name="str"></param>
+        /// <returns></returns>
+        public static decimal? ToDecimal(this string str)
+        {
+            if (decimal.TryParse(str, out decimal i))
+            {
+                return i;
+            }
+            return null;
         }
     }
 }

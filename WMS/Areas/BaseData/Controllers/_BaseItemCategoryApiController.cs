@@ -87,7 +87,7 @@ namespace WMS.BaseData.Controllers
             {
                 DateTime end = DateTime.Now;
                 return FFResult().CloseDialog().RefreshGrid()
-                    .Alert($"同步成功。新增：{vm.InsertQty}条，修改：{vm.UpdateQty}条，删除（失效）：{vm.DeleteQty}条。耗时：{(end-start).TotalSeconds}秒");
+                    .Alert($"同步成功<br/>新增：{vm.InsertQty}条<br/>修改：{vm.UpdateQty}条<br/>删除（失效）：{vm.DeleteQty}条<br/>耗时：{(int)((end-start).TotalSeconds)}秒");
             }
             else
             {
