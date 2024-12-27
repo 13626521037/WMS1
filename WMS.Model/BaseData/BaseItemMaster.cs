@@ -51,7 +51,6 @@ namespace WMS.Model.BaseData
         [Comment("型号")]
         public string MateriaModel { get; set; }
         [Display(Name = "_Model._BaseItemMaster._Description")]
-        [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("描述")]
         public string Description { get; set; }
         [Display(Name = "_Model._BaseItemMaster._StockUnit")]
@@ -118,6 +117,47 @@ namespace WMS.Model.BaseData
         [InverseProperty("ItemMaster")]
         public List<BaseInventory> BaseInventory_ItemMaster { get; set; }
 
-	}
+        /// <summary>
+        /// 组织ID
+        /// </summary>
+        [NotMapped]
+        public string SyncOrg { get; set; }
+
+        /// <summary>
+        /// 分类
+        /// </summary>
+        [NotMapped]
+        public string SyncCategory { get; set; }
+
+        /// <summary>
+        /// 单位
+        /// </summary>
+        [NotMapped]
+        public string SyncUnit { get; set; }
+
+        /// <summary>
+        /// 生产组织
+        /// </summary>
+        [NotMapped]
+        public string SyncPOrg { get; set; }
+
+        /// <summary>
+        /// 生产部门
+        /// </summary>
+        [NotMapped]
+        public string SyncPDept { get; set; }
+
+        /// <summary>
+        /// 默认存储地点
+        /// </summary>
+        [NotMapped]
+        public string SyncWh { get; set; }
+
+        /// <summary>
+        /// 分析类别编码
+        /// </summary>
+        [NotMapped]
+        public string SyncAnalysisType { get; set; }
+    }
 
 }

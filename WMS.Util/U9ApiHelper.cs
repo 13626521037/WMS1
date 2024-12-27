@@ -237,6 +237,24 @@ namespace WMS.Util
             return GetData<List<BaseWareHouse>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncWh.svc"), paras);
         }
 
+        /// <summary>
+        /// 获取料品
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="lastUpdateTime"></param>
+        /// <returns></returns>
+        public U9Return<List<BaseItemMaster>> GetItems(string code, DateTime? lastUpdateTime)
+        {
+            GetItemsPara para = new GetItemsPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss");
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseItemMaster>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncItem.svc"), paras);
+        }
+
         #endregion
     }
 }

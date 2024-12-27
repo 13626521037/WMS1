@@ -69,11 +69,11 @@ namespace WMS.Model
     public enum ItemFormAttributeEnum
     {
         [Display(Name = "_Enum._ItemFormAttributeEnum._MakePart")]
-        MakePart,
+        MakePart = 10,
         [Display(Name = "_Enum._ItemFormAttributeEnum._PurchasePart")]
-        PurchasePart,
+        PurchasePart = 9,
         [Display(Name = "_Enum._ItemFormAttributeEnum._SubcontractPart")]
-        SubcontractPart
+        SubcontractPart = 4
     }
     public enum FrozenStatusEnum
     {
