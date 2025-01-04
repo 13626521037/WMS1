@@ -1,33 +1,27 @@
-﻿
-@model WMS.ViewModel.BaseData.BaseWhAreaVMs.BaseWhAreaVM
+﻿@model WMS.ViewModel.BaseData.BaseWhAreaVMs.BaseWhAreaVM
 @using WalkingTec.Mvvm.Core.Extensions;
 @inject IStringLocalizer<Program> Localizer;
 
 <wt:container>
-  <wt:form vm="@Model" url="/BaseData/BaseWhArea/Edit" >
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:textbox field="Entity.Code"/>
-      <wt:textbox field="Entity.Name"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:combobox field="Entity.WareHouseId"  item-url="/BaseData/BaseWhArea/GetBaseWareHouses" label-text="@Localizer["Page.存储地点"].Value" empty-text="@Localizer["Sys.PleaseSelect"]" id="ga2121d9ae56a4563a26c4b5a31442581" multi-select="false"/>
-      <wt:combobox field="Entity.AreaType" empty-text="@Localizer["Sys.PleaseSelect"]" id="g601f57be27964b0bb6984cd96f1b91b5" multi-select="false"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:combobox field="Entity.IsEffective" empty-text="@Localizer["Sys.PleaseSelect"]" id="g339b09f605884cb7a839f577dc042d9a" multi-select="false"/>
-    </wt:row>
+    <wt:form vm="@Model" url="/BaseData/BaseWhArea/Edit">
+        <wt:row items-per-row="ItemsPerRowEnum.One">
+            <wt:combobox field="Entity.WareHouseId" disabled="true" item-url="/BaseData/BaseWhArea/GetBaseWareHouses" label-text="@Localizer["Page.存储地点"].Value" empty-text="@Localizer["Sys.PleaseSelect"]" id="ga2121d9ae56a4563a26c4b5a31442581" multi-select="false" />
+            <wt:combobox field="Entity.AreaType" disabled="true" empty-text="@Localizer["Sys.PleaseSelect"]" id="g601f57be27964b0bb6984cd96f1b91b5" multi-select="false" />
+            <wt:textbox field="Entity.Code" disabled="true" />
+            <wt:textbox field="Entity.Name" />
+            <wt:combobox field="Entity.IsEffective" empty-text="@Localizer["Sys.PleaseSelect"]" id="g339b09f605884cb7a839f577dc042d9a" multi-select="false" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.One">
+            <wt:textarea field="Entity.Memo" />
+        </wt:row>
 
-    <wt:row  items-per-row="ItemsPerRowEnum.One">
-      <wt:textarea field="Entity.Memo"/>
-    </wt:row>
+        <wt:container align="AlignEnum.Right">
+            <wt:submitbutton text="@Localizer["Sys.Submit"].Value" />
+            <wt:closebutton text="@Localizer["Sys.Close"].Value" />
+        </wt:container>
 
-    <wt:container align="AlignEnum.Right">
-      <wt:submitbutton  text="@Localizer["Sys.Submit"].Value"/>
-      <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>
-    </wt:container>
-
-    <wt:hidden field="Entity.ID" />
-  </wt:form>
+        <wt:hidden field="Entity.ID" />
+    </wt:form>
 
 </wt:container>
 

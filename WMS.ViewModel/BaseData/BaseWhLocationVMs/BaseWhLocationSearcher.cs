@@ -27,7 +27,9 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
         public bool? Locked { get; set; }
         [Display(Name = "_Model._BaseWhLocation._IsEffective")]
         public EffectiveEnum? IsEffective { get; set; }
-
+        [Display(Name = "存储地点")]
+        public Guid? WareHouseId { get; set; }
+        public List<ComboSelectListItem> AllWhs { get; set; }
         protected override void InitVM()
         {
             

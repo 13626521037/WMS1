@@ -33,7 +33,7 @@ namespace WMS.ViewModel.BaseData.BaseUserWhRelationVMs
         {
             
             Wh_Excel.DataType = ColumnDataType.ComboBox;
-            Wh_Excel.ListItems = DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
+            Wh_Excel.ListItems = DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, y => y.Code.CodeCombinName(y.Name));
 
         }
 

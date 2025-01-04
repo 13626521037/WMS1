@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseWhLocationVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.BaseData.Controllers
 {
@@ -24,16 +25,16 @@ namespace WMS.BaseData.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-                
+
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../BaseWhLocation/Create", vm);
                 }
@@ -46,7 +47,7 @@ namespace WMS.BaseData.Controllers
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -54,7 +55,7 @@ namespace WMS.BaseData.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -62,7 +63,7 @@ namespace WMS.BaseData.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../BaseWhLocation/Edit", vm);
                 }
@@ -73,8 +74,8 @@ namespace WMS.BaseData.Controllers
             }
         }
         #endregion
-      
-                
+
+
 
 
         #region BatchEdit
@@ -114,11 +115,11 @@ namespace WMS.BaseData.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -136,12 +137,21 @@ namespace WMS.BaseData.Controllers
         #endregion
 
 
-
-        
-        public ActionResult GetBaseWhAreas()
+        public ActionResult GetBaseWh()
         {
-            return JsonMore(DC.Set<BaseWhArea>().GetSelectListItems(Wtm, x => x.Code));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
+
+        /// <summary>
+        /// 库区下拉选项与存储地点下拉选项联动
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        public ActionResult GetBaseWhAreas(Guid id)
+        {
+            return JsonMore(DC.Set<BaseWhArea>().Where(x => x.WareHouseId == id).GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
+        }
+
         public ActionResult Select_GetBaseWhAreaByBaseWhAreaId(List<string> id)
         {
             var rv = DC.Set<BaseWhArea>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Code);
@@ -150,7 +160,7 @@ namespace WMS.BaseData.Controllers
 
         public ActionResult Select_GetBaseWhLocationByBaseWhArea(List<string> id)
         {
-            var rv = DC.Set<BaseWhLocation>().CheckIDs(id, x => x.WhAreaId).GetSelectListItems(Wtm,x=>x.Code);
+            var rv = DC.Set<BaseWhLocation>().CheckIDs(id, x => x.WhAreaId).GetSelectListItems(Wtm, x => x.Code);
             return JsonMore(rv);
         }
 

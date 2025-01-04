@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using WMS.ViewModel.BaseData.BaseWareHouseVMs;
 using WMS.Model.BaseData;
 using WMS.Model;
+using Microsoft.Data.SqlClient;
 namespace WMS.ViewModel.BaseData.BaseWhAreaVMs
 {
     public partial class BaseWhAreaVM : BaseCRUDVM<BaseWhArea>
@@ -32,15 +33,27 @@ namespace WMS.ViewModel.BaseData.BaseWhAreaVMs
 
         public override DuplicatedInfo<BaseWhArea> SetDuplicatedCheck()
         {
-            return null;
-
+            var rv = CreateFieldsInfo(SimpleField(x => x.Code), SimpleField(x => x.WareHouseId));
+            return rv;
         }
 
         public override async Task DoAddAsync()        
         {
-            
-            await base.DoAddAsync();
-
+            try
+            {
+                await base.DoAddAsync();
+            }
+            catch(Exception ex)
+            {
+                if(ex.InnerException != null && ex.InnerException is SqlException && ex.InnerException.Message.Contains("IX_BaseWhArea_Code_WareHouseId"))
+                {
+                    MSD.AddModelError("Error", "当前存储地点已经存在相同编码的库区");
+                }
+                else
+                {
+                    MSD.AddModelError("Error", ex.Message);
+                }
+            }
         }
 
         public override async Task DoEditAsync(bool updateAllFields = false)

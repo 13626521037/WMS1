@@ -41,7 +41,7 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
         {
             
             WhArea_Excel.DataType = ColumnDataType.ComboBox;
-            WhArea_Excel.ListItems = DC.Set<BaseWhArea>().GetSelectListItems(Wtm, y => y.Code.ToString());
+            WhArea_Excel.ListItems = DC.Set<BaseWhArea>().GetSelectListItems(Wtm, y => y.Code.CodeCombinName(y.Name));
 
         }
 

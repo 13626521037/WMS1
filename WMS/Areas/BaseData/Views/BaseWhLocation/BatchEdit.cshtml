@@ -5,15 +5,15 @@
 
 <wt:form vm="@Model" url="/BaseData/BaseWhLocation/DoBatchEdit?1=1">
   <div style="margin-bottom:10px;"> "@Localizer["Sys.BatchEditConfirm"].Value"</div>
-  <wt:row  items-per-row="ItemsPerRowEnum.Two">
+@*   <wt:row  items-per-row="ItemsPerRowEnum.Two">
     <wt:textbox field="LinkedVM.Name"/>
     <wt:combobox field="LinkedVM.AreaType" id="g18d27fdad7654ca1ad1716c0a18ea4c0"/>
   </wt:row>
   <wt:row  items-per-row="ItemsPerRowEnum.Two">
     <wt:switch field="LinkedVM.Locked"/>
-    <wt:combobox field="LinkedVM.IsEffective" id="g8461b3e7e12d43b185a0a3d2f12857b2"/>
-  </wt:row>
+  </wt:row> *@
   <wt:row  items-per-row="ItemsPerRowEnum.Two">
+        <wt:combobox field="LinkedVM.IsEffective" id="g8461b3e7e12d43b185a0a3d2f12857b2" />
     <wt:textarea field="LinkedVM.Memo"/>
   </wt:row>
 

@@ -341,9 +341,21 @@ namespace WMS.DataAccess
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            // “系统参数”实体Code唯一键
             modelBuilder.Entity<BaseSysPara>()
                 .HasIndex(p => new { p.Code })
                 .IsUnique(true);
+
+            // “库区”实体Code+存储地点ID唯一键
+            modelBuilder.Entity<BaseWhArea>()
+                .HasIndex(x => new { x.Code, x.WareHouseId })
+                .IsUnique(true);
+
+            // “库位”实体Code+库区ID唯一键
+            modelBuilder.Entity<BaseWhLocation>()
+                .HasIndex(x => new { x.Code, x.WhAreaId })
+                .IsUnique(true);
+            
 
             base.OnModelCreating(modelBuilder);
         }

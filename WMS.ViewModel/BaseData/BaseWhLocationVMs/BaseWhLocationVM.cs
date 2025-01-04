@@ -17,17 +17,20 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
         
         public List<string> BaseDataBaseWhLocationFTempSelected { get; set; }
 
+        /// <summary>
+        /// 多级联动使用
+        /// </summary>
+        public Guid WareHouseId { get; set; }
+
         public BaseWhLocationVM()
         {
-            
             SetInclude(x => x.WhArea);
 
         }
 
         protected override void InitVM()
         {
-            
-
+            WareHouseId = Entity?.WhArea?.WareHouseId ?? Guid.Empty;
         }
 
         public override DuplicatedInfo<BaseWhLocation> SetDuplicatedCheck()

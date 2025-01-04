@@ -17,9 +17,9 @@ namespace WMS.ViewModel.BaseData.BaseUserWhRelationVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("BaseUserWhRelation","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("BaseUserWhRelation","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("BaseUserWhRelation","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeAction("BaseUserWhRelation","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",600,800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                this.MakeAction("BaseUserWhRelation","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",600,800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("BaseUserWhRelation","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",600).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
                 this.MakeStandardAction("BaseUserWhRelation", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 this.MakeStandardAction("BaseUserWhRelation", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 this.MakeAction("BaseUserWhRelation","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
@@ -56,13 +56,12 @@ namespace WMS.ViewModel.BaseData.BaseUserWhRelationVMs
                 .Select(x => new BaseUserWhRelation_View
                 {
 				    ID = x.ID,
-                    
                     BaseUserWhRelation_User = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.UserId).Select(y => y.Name).FirstOrDefault(),
-                    BaseUserWhRelation_Wh = x.Wh.SourceSystemId,
+                    BaseUserWhRelation_Wh = x.Wh.Code.CodeCombinName(x.Wh.Name),
                     BaseUserWhRelation_Memo = x.Memo,
                     BaseUserWhRelation_CreateTime = x.CreateTime,
-                    BaseUserWhRelation_UpdateTime = x.UpdateTime,
                     BaseUserWhRelation_CreateBy = x.CreateBy,
+                    BaseUserWhRelation_UpdateTime = x.UpdateTime,
                     BaseUserWhRelation_UpdateBy = x.UpdateBy,
                 })
                 .OrderBy(x => x.ID);

@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseUserWhRelationVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.BaseData.Controllers
 {
@@ -24,16 +25,16 @@ namespace WMS.BaseData.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-                
+
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../BaseUserWhRelation/Create", vm);
                 }
@@ -46,7 +47,7 @@ namespace WMS.BaseData.Controllers
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -54,7 +55,7 @@ namespace WMS.BaseData.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -62,7 +63,7 @@ namespace WMS.BaseData.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../BaseUserWhRelation/Edit", vm);
                 }
@@ -73,8 +74,8 @@ namespace WMS.BaseData.Controllers
             }
         }
         #endregion
-      
-                
+
+
 
 
         #region BatchEdit
@@ -114,11 +115,11 @@ namespace WMS.BaseData.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -137,10 +138,10 @@ namespace WMS.BaseData.Controllers
 
 
 
-        
+
         public ActionResult GetFrameworkUsers()
         {
-            return JsonMore(DC.Set<FrameworkUser>().GetSelectListItems(Wtm, x => x.Name, x => x.ITCode.ToString()));
+            return JsonMore(DC.Set<FrameworkUser>().GetSelectListItems(Wtm, x => x.ITCode.ToString().CodeCombinName(x.Name), x => x.ITCode));
         }
         public ActionResult Select_GetFrameworkUserByFrameworkUserId(List<string> id)
         {
@@ -150,14 +151,14 @@ namespace WMS.BaseData.Controllers
 
         public ActionResult Select_GetBaseUserWhRelationByFrameworkUser(List<string> id)
         {
-            var rv = DC.Set<BaseUserWhRelation>().CheckIDs(id, x => x.UserId).GetSelectListItems(Wtm,x=>x.Memo);
+            var rv = DC.Set<BaseUserWhRelation>().CheckIDs(id, x => x.UserId).GetSelectListItems(Wtm, x => x.Memo);
             return JsonMore(rv);
         }
 
 
         public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseWareHouseByBaseWareHouseId(List<string> id)
         {
@@ -167,7 +168,7 @@ namespace WMS.BaseData.Controllers
 
         public ActionResult Select_GetBaseUserWhRelationByBaseWareHouse(List<string> id)
         {
-            var rv = DC.Set<BaseUserWhRelation>().CheckIDs(id, x => x.WhId).GetSelectListItems(Wtm,x=>x.Memo);
+            var rv = DC.Set<BaseUserWhRelation>().CheckIDs(id, x => x.WhId).GetSelectListItems(Wtm, x => x.Memo);
             return JsonMore(rv);
         }
 

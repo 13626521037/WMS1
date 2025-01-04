@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseWhAreaVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.BaseData.Controllers
 {
@@ -140,7 +141,7 @@ namespace WMS.BaseData.Controllers
         
         public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseWareHouseByBaseWareHouseId(List<string> id)
         {

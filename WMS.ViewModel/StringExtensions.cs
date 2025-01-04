@@ -25,13 +25,13 @@ namespace WMS.ViewModel
         }
 
         /// <summary>
-        /// 将字符串添加HTML格式的11像素的字体大小样式标签
+        /// 将字符串添加HTML格式的12像素的字体大小样式标签
         /// </summary>
         /// <param name="str"></param>
         /// <returns></returns>
         public static string SetFontSmallSize(this string str)
         {
-            return $"<span style='font-size:11px'>{str}</span>";
+            return $"<span style='font-size:12px'>{str}</span>";
         }
 
         /// <summary>
