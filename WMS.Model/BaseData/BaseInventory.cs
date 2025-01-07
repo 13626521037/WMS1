@@ -56,7 +56,7 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseInventory._ItemSourceType")]
         [Comment("料品来源类型")]
         [Required(ErrorMessage = "Validate.{0}required")]
-        public int? ItemSourceType { get; set; }
+        public ItemSourceTypeEnum? ItemSourceType { get; set; }
         [Display(Name = "_Model._BaseInventory._FrozenStatus")]
         [Comment("冻结状态")]
         [Required(ErrorMessage = "Validate.{0}required")]

@@ -17,12 +17,12 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("BaseInventory","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("BaseInventory","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                //this.MakeAction("BaseInventory","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                //this.MakeAction("BaseInventory","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
                 this.MakeAction("BaseInventory","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("BaseInventory", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("BaseInventory", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("BaseInventory","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeStandardAction("BaseInventory", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeStandardAction("BaseInventory", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("BaseInventory","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 this.MakeAction("BaseInventory","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("BaseInventory","BaseInventoryExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
@@ -34,6 +34,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
             return new List<GridColumn<BaseInventory_View>>{
                 
                 this.MakeGridHeader(x => x.BaseInventory_ItemMaster).SetTitle(@Localizer["Page.料品"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_Wh).SetTitle("存储地点"),
+                this.MakeGridHeader(x => x.BaseInventory_WhArea).SetTitle("库区"),
                 this.MakeGridHeader(x => x.BaseInventory_WhLocation).SetTitle(@Localizer["Page.库位"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_BatchNumber).SetTitle(@Localizer["Page.批号"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_SerialNumber).SetTitle(@Localizer["Page.序列号"].Value),
@@ -53,10 +55,14 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         {
             var query = DC.Set<BaseInventory>()
                 
-                .CheckEqual(Searcher.ItemMasterId, x=>x.ItemMasterId)
-                .CheckEqual(Searcher.WhLocationId, x=>x.WhLocationId)
+                //.CheckEqual(Searcher.ItemMasterId, x=>x.ItemMasterId)
+                //.CheckEqual(Searcher.WhLocationId, x=>x.WhLocationId)
                 .CheckContain(Searcher.BatchNumber, x=>x.BatchNumber)
                 .CheckContain(Searcher.SerialNumber, x=>x.SerialNumber)
+                .CheckContain(Searcher.ItemCode, x=>x.ItemMaster.Code)
+                .CheckContain(Searcher.Wh, x=>x.WhLocation.WhArea.WareHouse.Code)
+                .CheckContain(Searcher.Area, x=>x.WhLocation.WhArea.Code)
+                .CheckContain(Searcher.Location, x=>x.WhLocation.Code)
                 .CheckContain(Searcher.Seiban, x=>x.Seiban)
                 .CheckEqual(Searcher.Qty, x=>x.Qty)
                 .CheckEqual(Searcher.IsAbandoned, x=>x.IsAbandoned)
@@ -66,8 +72,10 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 {
 				    ID = x.ID,
                     
-                    BaseInventory_ItemMaster = x.ItemMaster.SourceSystemId,
-                    BaseInventory_WhLocation = x.WhLocation.Code,
+                    BaseInventory_ItemMaster = x.ItemMaster.Code,
+                    BaseInventory_Wh = x.WhLocation.WhArea.WareHouse.Code.CodeCombinName(x.WhLocation.WhArea.WareHouse.Name),
+                    BaseInventory_WhArea = x.WhLocation.WhArea.Code.CodeCombinName(x.WhLocation.WhArea.Name),
+                    BaseInventory_WhLocation = x.WhLocation.Code.CodeCombinName(x.WhLocation.Name),
                     BaseInventory_BatchNumber = x.BatchNumber,
                     BaseInventory_SerialNumber = x.SerialNumber,
                     BaseInventory_Seiban = x.Seiban,
@@ -86,13 +94,15 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
     {
         
         public string BaseInventory_ItemMaster { get; set; }
+        public string BaseInventory_Wh { get; set; }
+        public string BaseInventory_WhArea { get; set; }
         public string BaseInventory_WhLocation { get; set; }
         public string BaseInventory_BatchNumber { get; set; }
         public string BaseInventory_SerialNumber { get; set; }
         public string BaseInventory_Seiban { get; set; }
         public decimal? BaseInventory_Qty { get; set; }
         public bool? BaseInventory_IsAbandoned { get; set; }
-        public int? BaseInventory_ItemSourceType { get; set; }
+        public ItemSourceTypeEnum? BaseInventory_ItemSourceType { get; set; }
         public FrozenStatusEnum? BaseInventory_FrozenStatus { get; set; }
 
     }

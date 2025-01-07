@@ -19,7 +19,7 @@ namespace WMS.ViewModel.BaseData.BaseSysParaVMs
             {
                 this.MakeStandardAction("BaseSysPara", GridActionStandardTypesEnum.Create, Localizer["Sys.Create"],"BaseData", dialogWidth: 800),
                 this.MakeStandardAction("BaseSysPara", GridActionStandardTypesEnum.Edit, Localizer["Sys.Edit"], "BaseData", dialogWidth: 800),
-                this.MakeStandardAction("BaseSysPara", GridActionStandardTypesEnum.Delete, Localizer["Sys.Delete"], "BaseData", dialogWidth: 800),
+                //this.MakeStandardAction("BaseSysPara", GridActionStandardTypesEnum.Delete, Localizer["Sys.Delete"], "BaseData", dialogWidth: 800),
                 this.MakeStandardAction("BaseSysPara", GridActionStandardTypesEnum.Details, Localizer["Sys.Details"], "BaseData", dialogWidth: 800),
                 //this.MakeStandardAction("BaseSysPara", GridActionStandardTypesEnum.BatchEdit, Localizer["Sys.BatchEdit"], "BaseData", dialogWidth: 800),
                 //this.MakeStandardAction("BaseSysPara", GridActionStandardTypesEnum.BatchDelete, Localizer["Sys.BatchDelete"], "BaseData", dialogWidth: 800),

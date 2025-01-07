@@ -3,6 +3,14 @@ using System.ComponentModel.DataAnnotations;
 
 namespace WMS.Model
 {
+    public enum ItemSourceTypeEnum
+    {
+        [Display(Name = "外购")]
+        Buy = 1,
+
+        [Display(Name = "自制")]
+        Make = 3,
+    }
     public enum EffectiveEnum
     {
         [Display(Name = "_Enum._EffectiveEnum._Effective")]

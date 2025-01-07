@@ -14,12 +14,20 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
     {
         
         public List<string> BaseDataBaseInventorySTempSelected { get; set; }
-        [Display(Name = "_Model._BaseInventory._ItemMaster")]
-        public Guid? ItemMasterId { get; set; }
-        public List<ComboSelectListItem> AllItemMasters { get; set; }
-        [Display(Name = "_Model._BaseInventory._WhLocation")]
-        public Guid? WhLocationId { get; set; }
-        public List<ComboSelectListItem> AllWhLocations { get; set; }
+        //[Display(Name = "_Model._BaseInventory._ItemMaster")]
+        //public Guid? ItemMasterId { get; set; }
+        //public List<ComboSelectListItem> AllItemMasters { get; set; }
+        [Display(Name = "料号")]
+        public string ItemCode { get; set; }
+        //[Display(Name = "_Model._BaseInventory._WhLocation")]
+        //public Guid? WhLocationId { get; set; }
+        //public List<ComboSelectListItem> AllWhLocations { get; set; }
+        [Display(Name = "存储地点")]
+        public string Wh { get; set; }
+        [Display(Name = "库区")]
+        public string Area { get; set; }
+        [Display(Name = "库位")]
+        public string Location { get; set; }
         [Display(Name = "_Model._BaseInventory._BatchNumber")]
         public string BatchNumber { get; set; }
         [Display(Name = "_Model._BaseInventory._SerialNumber")]
@@ -31,7 +39,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         [Display(Name = "_Model._BaseInventory._IsAbandoned")]
         public bool? IsAbandoned { get; set; }
         [Display(Name = "_Model._BaseInventory._ItemSourceType")]
-        public int? ItemSourceType { get; set; }
+        public ItemSourceTypeEnum? ItemSourceType { get; set; }
         [Display(Name = "_Model._BaseInventory._FrozenStatus")]
         public FrozenStatusEnum? FrozenStatus { get; set; }
 

@@ -137,22 +137,23 @@ namespace WMS.BaseData.Controllers
 
 
 
-        
-        public ActionResult GetBaseItemMasters()
-        {
-            return JsonMore(DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, x => x.SourceSystemId));
-        }
-        public ActionResult Select_GetBaseItemMasterByBaseItemMasterId(List<string> id)
-        {
-            var rv = DC.Set<BaseItemMaster>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SourceSystemId);
-            return JsonMore(rv);
-        }
 
-        public ActionResult Select_GetBaseInventoryByBaseItemMaster(List<string> id)
-        {
-            var rv = DC.Set<BaseInventory>().CheckIDs(id, x => x.ItemMasterId).GetSelectListItems(Wtm,x=>x.BatchNumber);
-            return JsonMore(rv);
-        }
+        //public ActionResult GetBaseItemMasters()
+        //{
+        //    // 此方法不能用，会卡死
+        //    return JsonMore(DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+        //}
+        //public ActionResult Select_GetBaseItemMasterByBaseItemMasterId(List<string> id)
+        //{
+        //    var rv = DC.Set<BaseItemMaster>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SourceSystemId);
+        //    return JsonMore(rv);
+        //}
+
+        //public ActionResult Select_GetBaseInventoryByBaseItemMaster(List<string> id)
+        //{
+        //    var rv = DC.Set<BaseInventory>().CheckIDs(id, x => x.ItemMasterId).GetSelectListItems(Wtm, x => x.BatchNumber);
+        //    return JsonMore(rv);
+        //}
 
 
         public ActionResult GetBaseWhLocations()
