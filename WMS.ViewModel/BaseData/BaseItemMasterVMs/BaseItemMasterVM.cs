@@ -115,7 +115,7 @@ namespace WMS.ViewModel.BaseData.BaseItemMasterVMs
                 codes = code.Split(',').ToList();
                 lastUpdateTime = new DateTime(2000, 1, 1);  // 单条数据同步时，将最后更新时间设置为2000-01-01，保证此条数据被同步
             }
-            Expression<Func<BaseItemMaster, bool>> predicate = x => (codes.Count == 0 || codes.Contains(x.Code) || codes.Contains(x.SourceSystemId)) && x.LastUpdateTime > lastUpdateTime;
+            Expression<Func<BaseItemMaster, bool>> predicate = x => (codes.Count == 0 || codes.Contains(x.Code) || codes.Contains(x.SourceSystemId));   // && x.LastUpdateTime > lastUpdateTime;
             string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
             string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
             U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode);
@@ -303,31 +303,31 @@ namespace WMS.ViewModel.BaseData.BaseItemMasterVMs
                             // 批量更新数据
                             ((DataContext)DC).BulkUpdate(updateDatas);
                         }
-                        // 遍历原来的数据，如果U9返回的数据中不存在，则设置为无效（不能真删除）
-                        foreach (var originalItem in originalItems)
-                        {
-                            if (!MSD.IsValid)
-                            {
-                                break;
-                            }
-                            BaseItemMaster matchItem = null;
-                            if (u9Return.Entity != null && u9Return.Entity.Count > 0)
-                            {
-                                matchItem = u9Return.Entity.Find(x => x.SourceSystemId == originalItem.SourceSystemId);
-                            }
-                            if (matchItem == null)
-                            {
-                                Entity = originalItem;
-                                Entity.IsValid = false;
-                                deleteDatas.Add(Entity);
-                                DeleteQty++;
-                            }
-                        }
-                        if (deleteDatas.Count > 0)
-                        {
-                            // 批量失效（假删除）数据
-                            ((DataContext)DC).BulkUpdate(deleteDatas);
-                        }
+                        //// 遍历原来的数据，如果U9返回的数据中不存在，则设置为无效（不能真删除）
+                        //foreach (var originalItem in originalItems)
+                        //{
+                        //    if (!MSD.IsValid)
+                        //    {
+                        //        break;
+                        //    }
+                        //    BaseItemMaster matchItem = null;
+                        //    if (u9Return.Entity != null && u9Return.Entity.Count > 0)
+                        //    {
+                        //        matchItem = u9Return.Entity.Find(x => x.SourceSystemId == originalItem.SourceSystemId);
+                        //    }
+                        //    if (matchItem == null)
+                        //    {
+                        //        Entity = originalItem;
+                        //        Entity.IsValid = false;
+                        //        deleteDatas.Add(Entity);
+                        //        DeleteQty++;
+                        //    }
+                        //}
+                        //if (deleteDatas.Count > 0)
+                        //{
+                        //    // 批量失效（假删除）数据
+                        //    ((DataContext)DC).BulkUpdate(deleteDatas);
+                        //}
                         // 更新系统参数，记录最后同步时间。仅在code为空时更新（即：仅全量同步时更新。单个编码更新时不更新）
                         if (MSD.IsValid && string.IsNullOrEmpty(code))
                         {
