@@ -32,7 +32,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         protected override IEnumerable<IGridColumn<BaseInventory_View>> InitGridHeader()
         {
             return new List<GridColumn<BaseInventory_View>>{
-                
+                this.MakeGridHeader(x => x.ID, width: 245).SetTitle("ID").SetHide(),
                 this.MakeGridHeader(x => x.BaseInventory_ItemMaster).SetTitle(@Localizer["Page.料品"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_Wh).SetTitle("存储地点"),
                 this.MakeGridHeader(x => x.BaseInventory_WhArea).SetTitle("库区"),

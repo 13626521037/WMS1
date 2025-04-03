@@ -12,6 +12,7 @@ using WalkingTec.Mvvm.Core.Models;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.DataAccess
 {
@@ -32,6 +33,14 @@ namespace WMS.DataAccess
         public DbSet<BaseSysPara> BaseSysParas { get; set; }
         public DbSet<FrameworkUserRole> FrameworkUserRoles { get; set; }
         public DbSet<FrameworkUserGroup> FrameworkUserGroups { get; set; }
+
+        #region 库存管理
+
+        public DbSet<InventoryPalletVirtual> InventoryPalletVirtuals { get; set; }
+
+        public DbSet<InventoryPalletVirtualLine> InventoryPalletVirtualLines { get; set; }
+
+        #endregion
 
         public DataContext(CS cs)
              : base(cs)

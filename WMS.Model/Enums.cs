@@ -86,9 +86,9 @@ namespace WMS.Model
     public enum FrozenStatusEnum
     {
         [Display(Name = "_Enum._FrozenStatusEnum._Normal")]
-        Normal,
+        Normal = 0,
         [Display(Name = "_Enum._FrozenStatusEnum._Freezed")]
-        Freezed
+        Freezed = 1
     }
 
     public class RefDicNameAttribute : Attribute

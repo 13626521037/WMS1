@@ -44,7 +44,8 @@ namespace WMS
                 options.UseWtmMvcOptions();
             })
             .AddJsonOptions(options => {
-                options.UseWtmJsonOptions();
+                options.UseWtmJsonOptions(); // 使用系统默认的json序列化配置时，会忽略空值属性。下面对忽略的进行重写。这句不能直接注销掉，会影响大小写，影响系统功能。添加下面的代码是否有其它影响未知
+                options.JsonSerializerOptions.DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.Never;
             })
             
             .ConfigureApiBehaviorOptions(options =>

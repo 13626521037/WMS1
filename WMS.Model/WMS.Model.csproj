@@ -9,6 +9,6 @@
 
   <ItemGroup>
     <PackageReference Include="WalkingTec.Mvvm.Core" Version="8.1.12" />
-  </ItemGroup >
+  </ItemGroup>
 </Project>
 

@@ -1,0 +1,231 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using WalkingTec.Mvvm.Core;
+using WalkingTec.Mvvm.Core.Extensions;
+using WalkingTec.Mvvm.Mvc;
+using WMS.ViewModel.BaseData.BaseInventoryVMs;
+using WMS.Model.BaseData;
+using WMS.Model;
+using WMS.Util;
+using NPOI.SS.Formula.Functions;
+
+
+namespace WMS.Controllers
+{
+    [Area("BaseData")]
+    [AuthorizeJwtWithCookie]
+    [ActionDescription("库存信息API")]
+    [ApiController]
+    [Route("api/BaseInventory")]
+    public partial class BaseInventoryApiController : BaseApiController
+    {
+        //[ActionDescription("Sys.Search")]
+        //[HttpPost("Search")]
+        //public IActionResult Search(BaseInventoryApiSearcher searcher)
+        //{
+        //    if (ModelState.IsValid)
+        //    {
+        //        var vm = Wtm.CreateVM<BaseInventoryApiListVM>(passInit: true);
+        //        vm.Searcher = searcher;
+        //        return Content(vm.GetJson());
+        //    }
+        //    else
+        //    {
+        //        return BadRequest(ModelState.GetErrorJson());
+        //    }
+        //}
+
+        //[ActionDescription("Sys.Get")]
+        //[HttpGet("{id}")]
+        //public BaseInventoryApiVM Get(string id)
+        //{
+        //    var vm = Wtm.CreateVM<BaseInventoryApiVM>(id);
+        //    return vm;
+        //}
+
+        //[ActionDescription("Sys.Create")]
+        //[HttpPost("Add")]
+        //public IActionResult Add(BaseInventoryApiVM vm)
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return BadRequest(ModelState.GetErrorJson());
+        //    }
+        //    else
+        //    {
+        //        vm.DoAdd();
+        //        if (!ModelState.IsValid)
+        //        {
+        //            return BadRequest(ModelState.GetErrorJson());
+        //        }
+        //        else
+        //        {
+        //            return Ok(vm.Entity);
+        //        }
+        //    }
+
+        //}
+
+        //[ActionDescription("Sys.Edit")]
+        //[HttpPut("Edit")]
+        //public IActionResult Edit(BaseInventoryApiVM vm)
+        //{
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return BadRequest(ModelState.GetErrorJson());
+        //    }
+        //    else
+        //    {
+        //        vm.DoEdit(false);
+        //        if (!ModelState.IsValid)
+        //        {
+        //            return BadRequest(ModelState.GetErrorJson());
+        //        }
+        //        else
+        //        {
+        //            return Ok(vm.Entity);
+        //        }
+        //    }
+        //}
+
+        //[HttpPost("BatchDelete")]
+        //[ActionDescription("Sys.Delete")]
+        //public IActionResult BatchDelete(string[] ids)
+        //{
+        //    var vm = Wtm.CreateVM<BaseInventoryApiBatchVM>();
+        //    if (ids != null && ids.Count() > 0)
+        //    {
+        //        vm.Ids = ids;
+        //    }
+        //    else
+        //    {
+        //        return Ok();
+        //    }
+        //    if (!ModelState.IsValid || !vm.DoBatchDelete())
+        //    {
+        //        return BadRequest(ModelState.GetErrorJson());
+        //    }
+        //    else
+        //    {
+        //        return Ok(ids.Count());
+        //    }
+        //}
+
+
+        //[ActionDescription("Sys.Export")]
+        //[HttpPost("ExportExcel")]
+        //public IActionResult ExportExcel(BaseInventoryApiSearcher searcher)
+        //{
+        //    var vm = Wtm.CreateVM<BaseInventoryApiListVM>();
+        //    vm.Searcher = searcher;
+        //    vm.SearcherMode = ListVMSearchModeEnum.Export;
+        //    return vm.GetExportData();
+        //}
+
+        //[ActionDescription("Sys.CheckExport")]
+        //[HttpPost("ExportExcelByIds")]
+        //public IActionResult ExportExcelByIds(string[] ids)
+        //{
+        //    var vm = Wtm.CreateVM<BaseInventoryApiListVM>();
+        //    if (ids != null && ids.Count() > 0)
+        //    {
+        //        vm.Ids = new List<string>(ids);
+        //        vm.SearcherMode = ListVMSearchModeEnum.CheckExport;
+        //    }
+        //    return vm.GetExportData();
+        //}
+
+        //[ActionDescription("Sys.DownloadTemplate")]
+        //[HttpGet("GetExcelTemplate")]
+        //public IActionResult GetExcelTemplate()
+        //{
+        //    var vm = Wtm.CreateVM<BaseInventoryApiImportVM>();
+        //    var qs = new Dictionary<string, string>();
+        //    foreach (var item in Request.Query.Keys)
+        //    {
+        //        qs.Add(item, Request.Query[item]);
+        //    }
+        //    vm.SetParms(qs);
+        //    var data = vm.GenerateTemplate(out string fileName);
+        //    return File(data, "application/vnd.ms-excel", fileName);
+        //}
+
+        //[ActionDescription("Sys.Import")]
+        //[HttpPost("Import")]
+        //public ActionResult Import(BaseInventoryApiImportVM vm)
+        //{
+        //    if (vm != null && (vm.ErrorListVM.EntityList.Count > 0 || !vm.BatchSaveData()))
+        //    {
+        //        return BadRequest(vm.GetErrorJson());
+        //    }
+        //    else
+        //    {
+        //        return Ok(vm?.EntityList?.Count ?? 0);
+        //    }
+        //}
+
+
+        //[HttpGet("GetBaseItemMasters")]
+        //public ActionResult GetBaseItemMasters()
+        //{
+        //    return Ok(DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, x => x.Name));
+        //}
+
+        //[HttpGet("GetBaseWhLocations")]
+        //public ActionResult GetBaseWhLocations()
+        //{
+        //    return Ok(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Name));
+        //}
+
+        /// <summary>
+        /// 根据序列号获取库存信息
+        /// </summary>
+        /// <param name="sn">序列号</param>
+        /// <returns></returns>
+        [HttpPost("GetDataBySn")]
+        [ActionDescription("根据序列号获取库存信息")]
+        public ActionResult GetDataBySn(string sn)
+        {
+            ReturnResult<BaseInventory> rr = new ReturnResult<BaseInventory>();
+            if (string.IsNullOrEmpty(sn))
+            {
+                rr.SetFail("条码不能为空");
+                return Ok(rr);
+            }
+            var vm = Wtm.CreateVM<BaseInventoryApiVM>();
+            rr.Entity = vm.GetDataBySn(sn);
+            if (rr.Entity == null)
+            {
+                rr.SetFail("条码无效");
+            }
+            return Ok(rr);
+        }
+
+        /// <summary>
+        /// 创建一条库存信息（开发测试专用，权限勿赋值给用户使用）
+        /// </summary>
+        /// <param name="data">库存信息数据</param>
+        /// <returns></returns>
+        [HttpPost("Create")]
+        [ActionDescription("创建一条库存信息（测试用）")]
+        public ActionResult Create(string itemCode, string locationCode, decimal qty, bool isAbandoned, int itemSourceType, int frozenStatus)
+        {
+            ReturnResult rr = new ReturnResult();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            BaseInventoryApiVM vm = Wtm.CreateVM<BaseInventoryApiVM>();
+            vm.Create(itemCode, locationCode, qty, isAbandoned, itemSourceType, frozenStatus);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            return Ok(rr);
+        }
+    }
+}
