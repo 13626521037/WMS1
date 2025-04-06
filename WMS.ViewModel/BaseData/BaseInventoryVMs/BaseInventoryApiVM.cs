@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using WMS.ViewModel.BaseData.BaseWhLocationVMs;
 using WMS.ViewModel.BaseData.BaseItemMasterVMs;
 using WMS.Model;
+using Elsa;
 
 
 namespace WMS.ViewModel.BaseData.BaseInventoryVMs
@@ -47,15 +48,29 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         /// </summary>
         /// <param name="sn">条码</param>
         /// <returns></returns>
-        public BaseInventory GetDataBySn(string sn)
+        public BaseInventoryReturn GetDataBySn(string sn)
         {
+            // 重启服务时，其它信息正常，whid会为空（暂未找到合适的方法解决重启服务的问题）
+            if (!LoginUserInfo.Attributes.HasKey("WhId") || LoginUserInfo.Attributes["WhId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WhId"].ToString(), out whid);
             BaseInventory data = DC.Set<BaseInventory>()
                 .AsNoTracking()
+                .Where(x => x.WhLocation.WhArea.WareHouseId == whid)
                 .Include(x => x.ItemMaster)
-                .Include(x => x.WhLocation)
+                .Include(x => x.WhLocation.WhArea.WareHouse)
                 .FirstOrDefault(x => x.SerialNumber == sn);
+            if (data == null)
+            {
+                MSD.AddModelError("", "条码在当前存储地点中无效");
+                return null;
+            }
 
-            return data;
+            return new BaseInventoryReturn(data);
         }
 
         /// <summary>
@@ -111,6 +126,63 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 FrozenStatus = (FrozenStatusEnum)frozenStatus,
             };
             DoAdd();
+        }
+    }
+
+    /// <summary>
+    /// 库存信息返回实体
+    /// </summary>
+    public class BaseInventoryReturn
+    {
+        public Guid? ItemID { get; set; }
+
+        public string ItemCode { get; set; }
+
+        public string ItemName { get; set; }
+
+        public string ItemSPECS { get; set; }
+
+        public string ItemMateriaModel { get; set; }
+
+        public decimal? Qty { get; set; }
+
+        public FrozenStatusEnum? FrozenStatus { get; set; }
+
+        public Guid? LocationID { get; set; }
+
+        public string LocationCode { get; set; }
+
+        public string LocationName { get; set; }
+
+        public Guid? AreaID { get; set; }
+
+        public string AreaCode { get; set; }
+
+        public string AreaName { get; set; }
+
+        public Guid? WhID { get; set; }
+
+        public string WhCode { get; set; }
+
+        public string WhName { get; set; }
+        public BaseInventoryReturn(BaseInventory inventory)
+        {
+            ItemID = inventory?.ItemMaster.ID;
+            ItemCode = inventory?.ItemMaster.Code;
+            ItemName = inventory?.ItemMaster.Name;
+            ItemSPECS = inventory?.ItemMaster.SPECS;
+            ItemMateriaModel = inventory?.ItemMaster.MateriaModel;
+            Qty = inventory?.Qty;
+            FrozenStatus = inventory?.FrozenStatus;
+            LocationID = inventory?.WhLocation.ID;
+            LocationCode = inventory?.WhLocation.Code;
+            LocationName = inventory?.WhLocation.Name;
+            AreaID = inventory?.WhLocation.WhArea.ID;
+            AreaCode = inventory?.WhLocation.WhArea.Code;
+            AreaName = inventory?.WhLocation.WhArea.Name;
+            WhID = inventory?.WhLocation.WhArea.WareHouse.ID;
+            WhCode = inventory?.WhLocation.WhArea.WareHouse.Code;
+            WhName = inventory?.WhLocation.WhArea.WareHouse.Name;
         }
     }
 }

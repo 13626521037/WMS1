@@ -188,7 +188,7 @@ namespace WMS.Controllers
         [ActionDescription("根据序列号获取库存信息")]
         public ActionResult GetDataBySn(string sn)
         {
-            ReturnResult<BaseInventory> rr = new ReturnResult<BaseInventory>();
+            ReturnResult<BaseInventoryReturn> rr = new ReturnResult<BaseInventoryReturn>();
             if (string.IsNullOrEmpty(sn))
             {
                 rr.SetFail("条码不能为空");
@@ -198,7 +198,7 @@ namespace WMS.Controllers
             rr.Entity = vm.GetDataBySn(sn);
             if (rr.Entity == null)
             {
-                rr.SetFail("条码无效");
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);
         }

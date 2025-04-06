@@ -64,6 +64,8 @@ namespace WalkingTec.Mvvm.Admin.Api
         [HttpPost("[action]")]
         public async Task<IActionResult> LoginJwt(SimpleLogin loginInfo)
         {
+            Guid whid;
+            BaseWareHouse wh;
             if (string.IsNullOrEmpty(loginInfo.WhId))
             {
                 ModelState.AddModelError("whId", "不能为空");
@@ -74,9 +76,8 @@ namespace WalkingTec.Mvvm.Admin.Api
                 // 验证存储地点是否存在、是否禁用
                 try
                 {
-                    Guid whid;
                     Guid.TryParse(loginInfo.WhId, out whid);
-                    var wh = DC.Set<BaseWareHouse>().Where(x => x.ID == whid).AsNoTracking().FirstOrDefault();
+                    wh = DC.Set<BaseWareHouse>().Where(x => x.ID == whid).AsNoTracking().FirstOrDefault();
 
                     if (wh == null)
                     {
@@ -99,6 +100,13 @@ namespace WalkingTec.Mvvm.Admin.Api
             if (user == null)
             {
                 ModelState.AddModelError("", Localizer["Sys.LoginFailed"]);
+                return BadRequest(ModelState.GetErrorJson());
+            }
+            // 用户、存储地点配置验证
+            var userwh = DC.Set<BaseUserWhRelation>().Where(x => x.UserId == user.ITCode && x.WhId == wh.ID).AsNoTracking().FirstOrDefault();
+            if (userwh == null)
+            {
+                ModelState.AddModelError("", $"用户{user.ITCode}无权限登录存储地点{wh.Code}");
                 return BadRequest(ModelState.GetErrorJson());
             }
 

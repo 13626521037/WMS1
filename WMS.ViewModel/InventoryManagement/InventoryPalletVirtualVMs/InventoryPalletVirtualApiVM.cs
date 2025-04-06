@@ -9,6 +9,8 @@ using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
 using Microsoft.EntityFrameworkCore;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
+using Elsa;
+using WMS.Model;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
@@ -45,15 +47,30 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
         /// </summary>
         /// <param name="Code"></param>
         /// <returns></returns>
-        public InventoryPalletVirtual GetDataByCode(string code)
+        public InventoryPalletVirtualReturn GetDataByCode(string code)
         {
+            if (!LoginUserInfo.Attributes.HasKey("WhId") || LoginUserInfo.Attributes["WhId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WhId"].ToString(), out whid);
             InventoryPalletVirtual data = DC.Set<InventoryPalletVirtual>()
                 .AsNoTracking()
                 .Include(x => x.InventoryPalletVirtualLine_InventoryPallet)
-                .Where(x => x.Code == code)
+                .ThenInclude(x => x.BaseInventory.ItemMaster)
+                .Include(x => x.Location)
+                .Where(x => x.Code == code && x.Location.WhArea.WareHouseId == whid)
                 .FirstOrDefault();
 
-            return data;
+            if (data == null)
+            {
+                MSD.AddModelError("", "托盘码在当前存储地点中无效");
+                return null;
+            }
+
+            return new InventoryPalletVirtualReturn(data);
         }
 
         /// <summary>
@@ -230,6 +247,88 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
         private string GenerateCode()
         {
             return "P-" + Guid.NewGuid().ToString().Replace("-", "");  // 随机生成一个GUID字符串作为托盘码
+        }
+    }
+
+    /// <summary>
+    /// 组托单返回信息
+    /// </summary>
+    public class InventoryPalletVirtualReturn
+    {
+        public Guid? ID { get; set; }
+
+        public string Code { get; set; }
+
+        public FrozenStatusEnum? Status { get; set; }
+
+        public string LocationID { get; set; }
+
+        public string LocationCode { get; set; }
+
+        public string LocationName { get; set; }
+
+        public int? SysVersion { get; set; }
+
+        public string Memo { get; set; }
+
+        public List<InventoryPalletVirtualLineReturn> Lines { get; set; }
+
+        public InventoryPalletVirtualReturn(InventoryPalletVirtual inventoryPallet)
+        {
+            ID = inventoryPallet?.ID;
+            Code = inventoryPallet?.Code;
+            Status = inventoryPallet?.Status;
+            LocationID = inventoryPallet?.LocationId.ToString();
+            LocationCode = inventoryPallet?.Location?.Code;
+            LocationName = inventoryPallet?.Location?.Name;
+            SysVersion = inventoryPallet?.SysVersion;
+            Memo = inventoryPallet?.Memo;
+            Lines = new List<InventoryPalletVirtualLineReturn>();
+            if (inventoryPallet?.InventoryPalletVirtualLine_InventoryPallet != null && inventoryPallet.InventoryPalletVirtualLine_InventoryPallet.Count > 0)
+            {
+                foreach (var line in inventoryPallet.InventoryPalletVirtualLine_InventoryPallet)
+                {
+                    var lineReturn = new InventoryPalletVirtualLineReturn(line);
+                    Lines.Add(lineReturn);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 组托单明细行返回信息
+    /// </summary>
+    public class InventoryPalletVirtualLineReturn
+    {
+        public Guid? ID { get; set; }
+
+        public int? DocLineNo { get; set; }
+
+        public string BaseInventoryID { get; set; }
+
+        public string ItemCode { get; set; }
+
+        public string ItemName { get; set; }
+
+        public string SPECS { get; set; }
+
+        public decimal? Qty { get; set; }
+
+        public string SerialNumber { get; set; }
+
+        public string Memo { get; set; }
+
+        public InventoryPalletVirtualLineReturn(InventoryPalletVirtualLine inventoryPalletVirtualLine)
+        {
+            ID = inventoryPalletVirtualLine?.ID;
+            DocLineNo = inventoryPalletVirtualLine?.DocLineNo;
+            BaseInventoryID = inventoryPalletVirtualLine?.BaseInventoryId.ToString();
+            ItemCode = inventoryPalletVirtualLine?.BaseInventory?.ItemMaster?.Code;
+            ItemName = inventoryPalletVirtualLine?.BaseInventory?.ItemMaster?.Name;
+            SPECS = inventoryPalletVirtualLine?.BaseInventory?.ItemMaster?.SPECS;
+            Qty = inventoryPalletVirtualLine?.BaseInventory?.Qty;
+            SerialNumber = inventoryPalletVirtualLine?.BaseInventory?.SerialNumber;
+            Memo = inventoryPalletVirtualLine?.Memo;
         }
     }
 }

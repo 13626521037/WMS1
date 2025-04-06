@@ -186,7 +186,7 @@ namespace WMS.Controllers
         [ActionDescription("根据托盘码获取托盘信息")]
         public ActionResult GetDataByCode(string code)
         {
-            ReturnResult<InventoryPalletVirtual> rr = new ReturnResult<InventoryPalletVirtual>();
+            ReturnResult<InventoryPalletVirtualReturn> rr = new ReturnResult<InventoryPalletVirtualReturn>();
             if (string.IsNullOrEmpty(code))
             {
                 rr.SetFail("托盘码不能为空");
@@ -196,7 +196,7 @@ namespace WMS.Controllers
             rr.Entity = vm.GetDataByCode(code);
             if (rr.Entity == null)
             {
-                rr.SetFail("托盘码无效");
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);
         }
