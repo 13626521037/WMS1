@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model;
 
 using WMS.Model.BaseData;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualLineVMs
@@ -28,10 +29,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualLineVMs
         {
             return new List<GridColumn<InventoryPalletVirtualLine>>{
                 
-                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.ID"].Value),
-                this.MakeGridHeader(x => x.DocLineNo).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Sys.RowIndex"].Value),
-                this.MakeGridHeader(x => x.BaseInventoryId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber,SortByName:true)).SetTitle(@Localizer["Page.库存信息"].Value),
-                this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["_Admin.Remark"].Value),
+                this.MakeGridHeader(x => x.ID,width: 100).SetTitle(@Localizer["Page.ID"].Value),   //.SetEditType(EditTypeEnum.TextBox)
+                this.MakeGridHeader(x => x.DocLineNo, width: 80).SetTitle(@Localizer["Sys.RowIndex"].Value),   // .SetEditType(EditTypeEnum.TextBox)
+                this.MakeGridHeader(x => x.BaseInventory.ItemMaster.Code, width:90).SetTitle("料号"),    // .SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber,SortByName:true))
+                this.MakeGridHeader(x => x.BaseInventory.SerialNumber, width:150).SetTitle("序列号"),    // .SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber,SortByName:true))
+                this.MakeGridHeader(x => x.BaseInventory.BatchNumber, width:150).SetTitle("批号"),
+                this.MakeGridHeader(x => x.BaseInventory.Seiban, width:120).SetTitle("番号"),
+                this.MakeGridHeader(x => x.Memo).SetTitle(@Localizer["_Admin.Remark"].Value),   // .SetEditType(EditTypeEnum.TextBox)
 
             };
         }
@@ -45,7 +49,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualLineVMs
                 return new List<InventoryPalletVirtualLine>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<InventoryPalletVirtualLine>()
                 .Where(x => id == x.InventoryPalletId)
-
+                .Include(x => x.BaseInventory.ItemMaster)
                 .OrderBy(x=>x.DocLineNo);
             return query;
         }

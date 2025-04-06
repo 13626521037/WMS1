@@ -113,6 +113,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                     MSD.AddModelError("", "当前为修改操作，操作的数据不存在");
                     return;
                 }
+                if (oldData.Code != data.Code)
+                {
+                    MSD.AddModelError("", "参数错误。ID与Code不匹配。请尝试重新操作");
+                    return;
+                }
                 if (oldData.SysVersion != data.SysVersion)
                 {
                     MSD.AddModelError("", "数据已被修改，请重新操作");

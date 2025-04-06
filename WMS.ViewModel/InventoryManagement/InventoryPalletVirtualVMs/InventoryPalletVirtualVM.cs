@@ -24,7 +24,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
         public InventoryPalletVirtualVM()
         {
             
-            SetInclude(x => x.Location);
+            SetInclude(x => x.Location.WhArea.WareHouse);
             InventoryPalletVirtualLineInventoryPalletList = new InventoryPalletVirtualLineInventoryPalletDetailListVM();
             InventoryPalletVirtualLineInventoryPalletList.DetailGridPrix = "Entity.InventoryPalletVirtualLine_InventoryPallet";
             InventoryPalletVirtualLineInventoryPalletList1 = new InventoryPalletVirtualLineInventoryPalletDetailListVM1();

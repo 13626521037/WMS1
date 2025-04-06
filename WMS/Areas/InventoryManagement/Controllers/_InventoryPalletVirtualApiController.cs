@@ -141,7 +141,7 @@ namespace WMS.InventoryManagement.Controllers
         
         public ActionResult GetBaseWhLocations()
         {
-            return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code));
+            return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => $"[{x.WhArea.WareHouse.Code}] [{x.WhArea.Code}] {x.Code}"));
         }
         public ActionResult Select_GetBaseWhLocationByBaseWhLocationId(List<string> id)
         {
