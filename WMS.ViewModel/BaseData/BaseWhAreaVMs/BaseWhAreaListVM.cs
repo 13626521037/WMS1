@@ -32,7 +32,7 @@ namespace WMS.ViewModel.BaseData.BaseWhAreaVMs
         protected override IEnumerable<IGridColumn<BaseWhArea_View>> InitGridHeader()
         {
             return new List<GridColumn<BaseWhArea_View>>{
-                
+                this.MakeGridHeader(x => x.ID, width: 250).SetTitle("ID").SetHide(),
                 this.MakeGridHeader(x => x.BaseWhArea_Code).SetTitle(@Localizer["Page.编码"].Value),
                 this.MakeGridHeader(x => x.BaseWhArea_Name).SetTitle(@Localizer["Page.名称"].Value),
                 this.MakeGridHeader(x => x.BaseWhArea_WareHouse).SetTitle(@Localizer["Page.存储地点"].Value),

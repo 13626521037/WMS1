@@ -33,7 +33,7 @@ namespace WMS.ViewModel.BaseData.BaseWareHouseVMs
         protected override IEnumerable<IGridColumn<BaseWareHouse_View>> InitGridHeader()
         {
             return new List<GridColumn<BaseWareHouse_View>>{
-                
+                this.MakeGridHeader(x => x.ID, width: 250).SetTitle("ID").SetHide(),
                 this.MakeGridHeader(x => x.BaseWareHouse_Code, width: 85).SetTitle(@Localizer["Page.编码"].Value),
                 this.MakeGridHeader(x => x.BaseWareHouse_Name).SetTitle(@Localizer["Page.名称"].Value),
                 this.MakeGridHeader(x => x.BaseWareHouse_Organization, width : 210).SetTitle(@Localizer["Page.组织"].Value),

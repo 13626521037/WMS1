@@ -10,12 +10,14 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Core.Support.Json;
 using WalkingTec.Mvvm.Mvc;
 using WalkingTec.Mvvm.Mvc.Admin.ViewModels.FrameworkUserVms;
+using WMS.Model.BaseData;
 
 namespace WalkingTec.Mvvm.Admin.Api
 {
@@ -62,15 +64,46 @@ namespace WalkingTec.Mvvm.Admin.Api
         [HttpPost("[action]")]
         public async Task<IActionResult> LoginJwt(SimpleLogin loginInfo)
         {
+            if (string.IsNullOrEmpty(loginInfo.WhId))
+            {
+                ModelState.AddModelError("whId", "不能为空");
+                return BadRequest(ModelState.GetErrorJson());
+            }
+            else
+            {
+                // 验证存储地点是否存在、是否禁用
+                try
+                {
+                    Guid whid;
+                    Guid.TryParse(loginInfo.WhId, out whid);
+                    var wh = DC.Set<BaseWareHouse>().Where(x => x.ID == whid).AsNoTracking().FirstOrDefault();
+
+                    if (wh == null)
+                    {
+                        ModelState.AddModelError("", $"存储地点{loginInfo.WhId}不存在");
+                        return BadRequest(ModelState.GetErrorJson());
+                    }
+                    if(!wh.IsValid || wh.IsEffective == WMS.Model.EffectiveEnum.Ineffective)
+                    {
+                        ModelState.AddModelError("", $"存储地点{loginInfo.WhId}已禁用");
+                        return BadRequest(ModelState.GetErrorJson());
+                    }
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError("", ex.Message);
+                    return BadRequest(ModelState.GetErrorJson());
+                }
+            }
             var user = Wtm.DoLogin(loginInfo.Account, loginInfo.Password, loginInfo.Tenant);
             if (user == null)
             {
-                ModelState.AddModelError(" ", Localizer["Sys.LoginFailed"]);
+                ModelState.AddModelError("", Localizer["Sys.LoginFailed"]);
                 return BadRequest(ModelState.GetErrorJson());
             }
 
             //其他属性可以通过user.Attributes["aaa"] = "bbb"方式赋值
-
+            user.Attributes["WhId"] = loginInfo.WhId;
             Wtm.LoginUserInfo = user;
             var authService = HttpContext.RequestServices.GetService(typeof(ITokenService)) as ITokenService;
             var token = await authService.IssueTokenAsync(Wtm.LoginUserInfo);
@@ -314,6 +347,9 @@ namespace WalkingTec.Mvvm.Admin.Api
         public string Tenant { get; set; }
 
         public string RemoteToken { get; set; }
+
+        // 自定义参数
+        public string WhId { get; set; }    // 存储地点ID
     }
     public class SimpleReg
     {
