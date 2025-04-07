@@ -49,13 +49,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
         /// <returns></returns>
         public InventoryPalletVirtualReturn GetDataByCode(string code)
         {
-            if (!LoginUserInfo.Attributes.HasKey("WhId") || LoginUserInfo.Attributes["WhId"] == null)
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
             {
                 MSD.AddModelError("", "登录信息已过期，请重新登录");
                 return null;
             }
             Guid whid;
-            Guid.TryParse(LoginUserInfo.Attributes["WhId"].ToString(), out whid);
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
             InventoryPalletVirtual data = DC.Set<InventoryPalletVirtual>()
                 .AsNoTracking()
                 .Include(x => x.InventoryPalletVirtualLine_InventoryPallet)

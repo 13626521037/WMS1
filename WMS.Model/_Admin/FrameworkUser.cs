@@ -43,6 +43,8 @@ namespace WalkingTec.Mvvm.Core
         [Comment("邮编")]
         [RegularExpression("^[0-9]{6,6}$", ErrorMessage = "Validate.{0}formaterror")]
         public string ZipCode { get; set; }
+        [Display(Name = "最后登录仓库")]  // 因为前端显示不下，所以此处称为仓库（存储地点）
+        public Guid? WarehouseId { get; set; }
         [Display(Name = "_Model._BaseUserWhRelation._User")]
         [InverseProperty("User")]
         [NotMapped]

@@ -35,6 +35,7 @@ namespace WMS.ViewModel._Admin.FrameworkUserVMs
                 
                 this.MakeGridHeader(x => x.FrameworkUser_ITCode).SetTitle(@Localizer["Sys.Account"].Value),
                 this.MakeGridHeader(x => x.FrameworkUser_Name).SetTitle(@Localizer["_Admin.Name"].Value),
+                this.MakeGridHeader(x => x.WarehouseId),
                 this.MakeGridHeader(x => x.FrameworkUser_Gender).SetTitle(@Localizer["_Admin.Gender"].Value),
                 this.MakeGridHeader(x => x.FrameworkUser_CellPhone).SetTitle(@Localizer["_Admin.CellPhone"].Value),
                 this.MakeGridHeader(x => x.FrameworkUser_Role).SetTitle(@Localizer["_Admin.Role"].Value),
@@ -78,6 +79,7 @@ namespace WMS.ViewModel._Admin.FrameworkUserVMs
                         .Join(DC.Set<FrameworkGroup>(), ug => ug.GroupCode, group => group.GroupCode, (ug, group) => group ).Select(y0=>y0.GroupName).ToSepratedString(null,","),
                     FrameworkUser_IsValid = x.IsValid,
                     FrameworkUser_Photo = x.PhotoId,
+                    WarehouseId = x.WarehouseId,
                 })
                 .OrderBy(x => x.ID);
             return query;

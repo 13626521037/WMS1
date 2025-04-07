@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Elsa.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -109,9 +110,16 @@ namespace WalkingTec.Mvvm.Admin.Api
                 ModelState.AddModelError("", $"用户{user.ITCode}无权限登录存储地点{wh.Code}");
                 return BadRequest(ModelState.GetErrorJson());
             }
+            var userEntity = DC.Set<FrameworkUser>().Where(x => x.ITCode == user.ITCode).FirstOrDefault();
+            if (userEntity != null)
+            {
+                userEntity.WarehouseId = wh.ID; // 建立实体字段是为了防止web服务重启后，值丢失。但这样做需要满足同一用户只能在一个设备登录，否则会导致先登录的用户存储地点与其实际登录的存储地点不一致。
+                DC.SaveChanges();
+                // await Wtm.RemoveUserCache(userEntity.ITCode);
+            }
 
             //其他属性可以通过user.Attributes["aaa"] = "bbb"方式赋值
-            user.Attributes["WhId"] = loginInfo.WhId;
+            user.Attributes["WarehouseId"] = loginInfo.WhId;    // 因为user对象是先取的，再改变了数据库中的存储地点。所以需要在这里再赋值一次存储地点
             Wtm.LoginUserInfo = user;
             var authService = HttpContext.RequestServices.GetService(typeof(ITokenService)) as ITokenService;
             var token = await authService.IssueTokenAsync(Wtm.LoginUserInfo);
