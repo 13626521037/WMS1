@@ -11,6 +11,9 @@ using WMS.ViewModel.BaseData.BaseWhLocationVMs;
 using WMS.ViewModel.BaseData.BaseItemMasterVMs;
 using WMS.Model;
 using Elsa;
+using WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs;
+using System.IO;
+using WMS.Model.InventoryManagement;
 
 
 namespace WMS.ViewModel.BaseData.BaseInventoryVMs
@@ -50,17 +53,16 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         /// <returns></returns>
         public BaseInventoryReturn GetDataBySn(string sn)
         {
-            // 重启服务时，其它信息正常，whid会为空（暂未找到合适的方法解决重启服务的问题）
-            if (!LoginUserInfo.Attributes.HasKey("WhId") || LoginUserInfo.Attributes["WhId"] == null)
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
             {
                 MSD.AddModelError("", "登录信息已过期，请重新登录");
                 return null;
             }
             Guid whid;
-            Guid.TryParse(LoginUserInfo.Attributes["WhId"].ToString(), out whid);
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
             BaseInventory data = DC.Set<BaseInventory>()
                 .AsNoTracking()
-                .Where(x => x.WhLocation.WhArea.WareHouseId == whid)
+                .Where(x => x.WhLocation.WhArea.WareHouseId == whid && x.IsAbandoned == false)
                 .Include(x => x.ItemMaster)
                 .Include(x => x.WhLocation.WhArea.WareHouse)
                 .FirstOrDefault(x => x.SerialNumber == sn);
@@ -127,6 +129,138 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
             };
             DoAdd();
         }
+
+        /// <summary>
+        /// 获取库存或托盘信息通用接口
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="type">0：混合（全部），1：库存条码（全部），2：库存条码（不含托盘内的库存条码），3：库存条码（只看托盘内的库存条码），4：托盘码，5：混合（不含托盘内的库存条码），6：混合（只看托盘内的库存条码）</param>
+        /// <returns></returns>
+        public InvOrPalletReturn GetInvOrPalletData(string code, int type)
+        {
+            if (type < 0 || type > 6)
+            {
+                MSD.AddModelError("", "类型不正确");
+                return null;
+            }
+            // 重启服务时，其它信息正常，whid会为空（暂未找到合适的方法解决重启服务的问题）
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+
+            // 判断料品条码
+            if (type == 0 || type == 1 || type == 2 || type == 3 || type == 5 || type == 6)
+            {
+                BaseInventory data = DC.Set<BaseInventory>()
+                    .AsNoTracking()
+                    .Where(x => x.WhLocation.WhArea.WareHouseId == whid && x.IsAbandoned == false)
+                    .Include(x => x.ItemMaster)
+                    .Include(x => x.WhLocation.WhArea.WareHouse)
+                    .FirstOrDefault(x => x.SerialNumber == code);
+                if (data != null)
+                {
+                    int actualType;
+                    // 查询条码是否在托盘内
+                    InventoryPalletVirtualLine palletLine = DC.Set<InventoryPalletVirtualLine>()
+                        .AsNoTracking()
+                        .FirstOrDefault(x => x.BaseInventoryId == data.ID);
+                    if (palletLine != null)
+                    {
+                        actualType = 3;
+                    }
+                    else
+                    {
+                        actualType = 2;
+                    }
+                    if ((type == 2 || type == 5) && actualType == 3)  // 请求为：库存条码（不含托盘内的库存条码）或库存条码（只看托盘内的库存条码）时，实际类型与请求类型必须一致
+                    {
+                        MSD.AddModelError("", "此条码在托盘内");
+                        return null;
+                    }
+                    if ((type == 3 || type == 6) && actualType == 2)  // 请求为：库存条码（只看托盘内的库存条码）或库存条码（只看托盘内的库存条码）时，实际类型与请求类型必须一致
+                    {
+                        MSD.AddModelError("", "此条码不在托盘内");
+                        return null;
+                    }
+                    return new InvOrPalletReturn() { RequestType = type, ActualType = actualType, Invs = new List<BaseInventoryReturn>() { new BaseInventoryReturn(data) } };
+                }
+            }
+            // 判断托盘条码
+            if (type == 0 || type == 4 || type == 5 || type == 6)
+            {
+                InventoryPalletVirtual data = DC.Set<InventoryPalletVirtual>()
+                    .AsNoTracking()
+                    .Include(x => x.InventoryPalletVirtualLine_InventoryPallet)
+                    .ThenInclude(x => x.BaseInventory.ItemMaster)
+                    .Include(x => x.InventoryPalletVirtualLine_InventoryPallet)
+                    .ThenInclude(x => x.BaseInventory.WhLocation.WhArea.WareHouse)
+                    .Include(x => x.Location)
+                    .Where(x => x.Code == code && x.Location.WhArea.WareHouseId == whid)
+                    .FirstOrDefault();
+
+                if (data != null)
+                {
+                    //if (data.InventoryPalletVirtualLine_InventoryPallet.Count == 0)
+                    //{
+                    //    MSD.AddModelError("", "此托盘码为空（无关联库存条码）");
+                    //    return null;
+                    //}
+                    //else
+                    //{
+                    InvOrPalletReturn result = new InvOrPalletReturn() { RequestType = type, ActualType = 4, Pallet = new InventoryPalletVirtualReturn(data, false), Invs = new List<BaseInventoryReturn>() };
+                    foreach (var line in data.InventoryPalletVirtualLine_InventoryPallet)
+                    {
+                        result.Invs.Add(new BaseInventoryReturn(line.BaseInventory));
+                    }
+                    return result;
+                    //}
+                }
+            }
+
+            if (type == 0 || type == 5 || type == 6)
+            {
+                MSD.AddModelError("", "此二维码无效");
+            }
+            else if (type == 1 || type == 2 || type == 3)
+            {
+                MSD.AddModelError("", "此条码无效");
+            }
+            else if (type == 4)
+            {
+                MSD.AddModelError("", "此托盘码无效");
+            }
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// 获取库存或托盘信息返回实体
+    /// </summary>
+    public class InvOrPalletReturn
+    {
+        /// <summary>
+        /// 请求类型
+        /// </summary>
+        public int RequestType { get; set; }
+
+        /// <summary>
+        /// 实际类型（只返回2,3,4）
+        /// </summary>
+        public int ActualType { get; set; }
+
+        /// <summary>
+        /// 托盘信息
+        /// </summary>
+        public InventoryPalletVirtualReturn Pallet { get; set; }
+
+        /// <summary>
+        /// 库存信息（为保证格式统一，托盘的行信息也会在此）
+        /// </summary>
+        public List<BaseInventoryReturn> Invs { get; set; }
     }
 
     /// <summary>

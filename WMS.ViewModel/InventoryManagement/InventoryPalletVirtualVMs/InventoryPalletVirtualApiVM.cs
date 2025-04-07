@@ -273,7 +273,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
 
         public List<InventoryPalletVirtualLineReturn> Lines { get; set; }
 
-        public InventoryPalletVirtualReturn(InventoryPalletVirtual inventoryPallet)
+        public InventoryPalletVirtualReturn(InventoryPalletVirtual inventoryPallet, bool initLines = true)
         {
             ID = inventoryPallet?.ID;
             Code = inventoryPallet?.Code;
@@ -284,7 +284,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
             SysVersion = inventoryPallet?.SysVersion;
             Memo = inventoryPallet?.Memo;
             Lines = new List<InventoryPalletVirtualLineReturn>();
-            if (inventoryPallet?.InventoryPalletVirtualLine_InventoryPallet != null && inventoryPallet.InventoryPalletVirtualLine_InventoryPallet.Count > 0)
+            if (initLines && inventoryPallet?.InventoryPalletVirtualLine_InventoryPallet != null && inventoryPallet.InventoryPalletVirtualLine_InventoryPallet.Count > 0)
             {
                 foreach (var line in inventoryPallet.InventoryPalletVirtualLine_InventoryPallet)
                 {

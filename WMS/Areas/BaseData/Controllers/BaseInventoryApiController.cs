@@ -21,6 +21,7 @@ namespace WMS.Controllers
     [Route("api/BaseInventory")]
     public partial class BaseInventoryApiController : BaseApiController
     {
+        #region 自动生成代码
         //[ActionDescription("Sys.Search")]
         //[HttpPost("Search")]
         //public IActionResult Search(BaseInventoryApiSearcher searcher)
@@ -179,6 +180,8 @@ namespace WMS.Controllers
         //    return Ok(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Name));
         //}
 
+        #endregion
+
         /// <summary>
         /// 根据序列号获取库存信息
         /// </summary>
@@ -224,6 +227,31 @@ namespace WMS.Controllers
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
                 return Ok(rr);
+            }
+            return Ok(rr);
+        }
+
+        /// <summary>
+        /// 获取库存或托盘信息通用接口
+        /// </summary>
+        /// <param name="code">条码或托盘码</param>
+        /// <param name="type">0：混合（全部），1：库存条码（全部），2：库存条码（不含托盘内的库存条码），3：库存条码（只看托盘内的库存条码），4：托盘码，5：混合（不含托盘内的库存条码），6：混合（只看托盘内的库存条码）</param>
+        /// <returns></returns>
+        [HttpPost("GetInvOrPalletData")]
+        [ActionDescription("获取库存或托盘信息通用接口")]
+        public ActionResult GetInvOrPalletData(string code, int type)
+        {
+            ReturnResult<InvOrPalletReturn> rr = new ReturnResult<InvOrPalletReturn>();
+            if (string.IsNullOrEmpty(code))
+            {
+                rr.SetFail("参数code不能为空");
+                return Ok(rr);
+            }
+            var vm = Wtm.CreateVM<BaseInventoryApiVM>();
+            rr.Entity = vm.GetInvOrPalletData(code, type);
+            if (rr.Entity == null)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);
         }
