@@ -37,8 +37,13 @@ namespace WMS.DataAccess
         #region 库存管理
 
         public DbSet<InventoryPalletVirtual> InventoryPalletVirtuals { get; set; }
-
         public DbSet<InventoryPalletVirtualLine> InventoryPalletVirtualLines { get; set; }
+
+        public DbSet<InventoryFreeze> InventoryFreezes { get; set; }
+        public DbSet<InventoryFreezeLine> InventoryFreezeLines { get; set; }
+
+        public DbSet<InventoryUnfreeze> InventoryUnfreezes { get; set; }
+        public DbSet<InventoryUnfreezeLine> InventoryUnfreezeLines { get; set; }
 
         #endregion
 

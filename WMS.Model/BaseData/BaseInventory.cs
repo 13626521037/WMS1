@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -61,7 +62,15 @@ namespace WMS.Model.BaseData
         [Comment("冻结状态")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public FrozenStatusEnum? FrozenStatus { get; set; }
-
-	}
+        [Display(Name = "_Model._InventoryPalletVirtualLine._BaseInventory")]
+        [InverseProperty("BaseInventory")]
+        public List<InventoryPalletVirtualLine> InventoryPalletVirtualLine_BaseInventory { get; set; }
+        [Display(Name = "_Model._InventoryFreezeLine._BaseInventory")]
+        [InverseProperty("BaseInventory")]
+        public List<InventoryFreezeLine> InventoryFreezeLine_BaseInventory { get; set; }
+        [Display(Name = "_Model._InventoryUnfreezeLine._BaseInventory")]
+        [InverseProperty("BaseInventory")]
+        public List<InventoryUnfreezeLine> InventoryUnfreezeLine_BaseInventory { get; set; }
+    }
 
 }

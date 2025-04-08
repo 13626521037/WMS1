@@ -2037,6 +2037,12 @@
 <data name="_Model._BaseInventory._InventoryPalletVirtualLine_BaseInventory" xml:space="preserve">
 <value>组托单行</value>
 </data>
+<data name="_Model._BaseInventory._InventoryFreezeLine_BaseInventory" xml:space="preserve">
+<value>库存冻结单行</value>
+</data>
+<data name="_Model._BaseInventory._InventoryUnfreezeLine_BaseInventory" xml:space="preserve">
+<value>库存解冻单行</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>用户存储地点对照关系</value>
 </data>
@@ -2128,6 +2134,126 @@
 <value>创建人</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventoryFreeze" xml:space="preserve">
+<value>库存冻结单</value>
+</data>
+<data name="_Model._InventoryFreeze._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventoryFreeze._Reason" xml:space="preserve">
+<value>冻结原因</value>
+</data>
+<data name="_Model._InventoryFreeze._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryFreeze._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryFreeze._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryFreeze._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryFreeze._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryFreeze._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryFreeze._InventoryFreezeLine_InventoryFreeze" xml:space="preserve">
+<value>库存冻结单行</value>
+</data>
+<data name="_Model.InventoryFreezeLine" xml:space="preserve">
+<value>库存冻结单行</value>
+</data>
+<data name="_Model._InventoryFreezeLine._InventoryFreeze" xml:space="preserve">
+<value>库存冻结单</value>
+</data>
+<data name="_Model._InventoryFreezeLine._BaseInventory" xml:space="preserve">
+<value>库存信息</value>
+</data>
+<data name="_Model._InventoryFreezeLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventoryFreezeLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryFreezeLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryFreezeLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryFreezeLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryFreezeLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryFreezeLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventoryUnfreeze" xml:space="preserve">
+<value>库存解冻单</value>
+</data>
+<data name="_Model._InventoryUnfreeze._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventoryUnfreeze._Reason" xml:space="preserve">
+<value>解冻原因</value>
+</data>
+<data name="_Model._InventoryUnfreeze._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryUnfreeze._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryUnfreeze._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryUnfreeze._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryUnfreeze._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryUnfreeze._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryUnfreeze._InventoryUnfreezeLine_InventoryUnfreeze" xml:space="preserve">
+<value>库存解冻单行</value>
+</data>
+<data name="_Model.InventoryUnfreezeLine" xml:space="preserve">
+<value>库存解冻单行</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._InventoryUnfreeze" xml:space="preserve">
+<value>库存解冻单</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._BaseInventory" xml:space="preserve">
+<value>库存信息</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryUnfreezeLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -2469,6 +2595,42 @@
 <data name="_Page.InventoryManagement.InventoryPalletVirtual.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.InventoryManagement.InventoryFreeze.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryFreeze.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryFreeze.Index" xml:space="preserve">
+<value>库存冻结单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryFreeze.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryFreeze.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryFreeze.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryUnfreeze.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryUnfreeze.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryUnfreeze.Index" xml:space="preserve">
+<value>库存解冻单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryUnfreeze.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryUnfreeze.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryUnfreeze.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -2637,8 +2799,23 @@
 <data name="Page.事务版本" xml:space="preserve">
 <value>事务版本</value>
 </data>
+<data name="Page.单号" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="Page.冻结原因" xml:space="preserve">
+<value>冻结原因</value>
+</data>
+<data name="Page.解冻原因" xml:space="preserve">
+<value>解冻原因</value>
+</data>
 <data name="_Model._InventoryPalletVirtual._InventoryPallet" xml:space="preserve">
 <value>库存托盘</value>
+</data>
+<data name="_Model._InventoryFreeze._InventoryFreeze" xml:space="preserve">
+<value>库存冻结</value>
+</data>
+<data name="_Model._InventoryUnfreeze._InventoryUnfreeze" xml:space="preserve">
+<value>库存解冻</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -2678,5 +2855,11 @@
 </data>
 <data name="_Group.InventoryPalletVirtual" xml:space="preserve">
 <value>库存托盘虚拟</value>
+</data>
+<data name="_Group.InventoryFreeze" xml:space="preserve">
+<value>库存冻结</value>
+</data>
+<data name="_Group.InventoryUnfreeze" xml:space="preserve">
+<value>库存解冻</value>
 </data>
 </root>
