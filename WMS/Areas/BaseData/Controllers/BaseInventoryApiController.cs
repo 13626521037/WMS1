@@ -236,10 +236,12 @@ namespace WMS.Controllers
         /// </summary>
         /// <param name="code">条码或托盘码</param>
         /// <param name="type">0：混合（全部），1：库存条码（全部），2：库存条码（不含托盘内的库存条码），3：库存条码（只看托盘内的库存条码），4：托盘码，5：混合（不含托盘内的库存条码），6：混合（只看托盘内的库存条码）</param>
+        /// <param name="locationType">库位类型（-1：不限，0：正常库位）</param>
+        /// <param name="takingType">盘点类型（-1：不限，0：未盘点锁定， 1：已盘点锁定）</param>
         /// <returns></returns>
         [HttpPost("GetInvOrPalletData")]
         [ActionDescription("获取库存或托盘信息通用接口")]
-        public ActionResult GetInvOrPalletData(string code, int type)
+        public ActionResult GetInvOrPalletData(string code, int type, int locationType, int takingType)
         {
             ReturnResult<InvOrPalletReturn> rr = new ReturnResult<InvOrPalletReturn>();
             if (string.IsNullOrEmpty(code))
@@ -248,7 +250,7 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
             var vm = Wtm.CreateVM<BaseInventoryApiVM>();
-            rr.Entity = vm.GetInvOrPalletData(code, type);
+            rr.Entity = vm.GetInvOrPalletData(code, type, locationType, takingType);
             if (rr.Entity == null)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());

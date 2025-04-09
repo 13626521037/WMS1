@@ -135,12 +135,24 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         /// </summary>
         /// <param name="code"></param>
         /// <param name="type">0：混合（全部），1：库存条码（全部），2：库存条码（不含托盘内的库存条码），3：库存条码（只看托盘内的库存条码），4：托盘码，5：混合（不含托盘内的库存条码），6：混合（只看托盘内的库存条码）</param>
+        /// <param name="locationType">库位类型（-1：不限，0：正常库位）</param>
+        /// <param name="takingType">盘点类型（-1：不限，0：未盘点锁定， 1：已盘点锁定）</param>
         /// <returns></returns>
-        public InvOrPalletReturn GetInvOrPalletData(string code, int type)
+        public InvOrPalletReturn GetInvOrPalletData(string code, int type, int locationType, int takingType)
         {
             if (type < 0 || type > 6)
             {
                 MSD.AddModelError("", "类型不正确");
+                return null;
+            }
+            if (locationType != -1 && locationType != 0)
+            {
+                MSD.AddModelError("", "库位类型不正确");
+                return null;
+            }
+            if (takingType != -1 && takingType != 0 && takingType != 1)
+            {
+                MSD.AddModelError("", "盘点类型不正确");
                 return null;
             }
             // 重启服务时，其它信息正常，whid会为空（暂未找到合适的方法解决重启服务的问题）
@@ -158,6 +170,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 BaseInventory data = DC.Set<BaseInventory>()
                     .AsNoTracking()
                     .Where(x => x.WhLocation.WhArea.WareHouseId == whid && x.IsAbandoned == false)
+                    .Where(x => locationType == -1 || (locationType == 0 && x.WhLocation.AreaType == WhLocationEnum.Normal))
                     .Include(x => x.ItemMaster)
                     .Include(x => x.WhLocation.WhArea.WareHouse)
                     .FirstOrDefault(x => x.SerialNumber == code);
@@ -200,6 +213,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     .ThenInclude(x => x.BaseInventory.WhLocation.WhArea.WareHouse)
                     .Include(x => x.Location)
                     .Where(x => x.Code == code && x.Location.WhArea.WareHouseId == whid)
+                    .Where(x => locationType == -1 || (locationType == 0 && x.Location.AreaType == WhLocationEnum.Normal))
                     .FirstOrDefault();
 
                 if (data != null)

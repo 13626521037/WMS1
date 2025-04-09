@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
 using Elsa;
 using WMS.Model;
+using EFCore.BulkExtensions;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
@@ -142,6 +143,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                 }
             }
             List<InventoryPalletVirtualLine> existLines = new List<InventoryPalletVirtualLine>();   // 已存在别的单据中的明细行（需要删除掉。即从原来的托盘中删除，新增到新托盘中）
+            List<Guid> existPallets = new List<Guid>();   // 已存在别的单据中的托盘（更新事务版本号）
             // 明细行数据有效性验证
             if (data.InventoryPalletVirtualLine_InventoryPallet != null && data.InventoryPalletVirtualLine_InventoryPallet.Count > 0)
             {
@@ -201,6 +203,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                     if(existLine != null)
                     {
                         existLines.Add(existLine);
+                        if(!existPallets.Exists(x => x == existLine.InventoryPalletId))
+                        {
+                            existPallets.Add((Guid)existLine.InventoryPalletId);
+                        }
                     }
                     i++;
                 }
@@ -232,8 +238,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                 if(existLines.Count > 0)
                 {
                     DC.Set<InventoryPalletVirtualLine>().RemoveRange(existLines); // 删除原来的明细行
-                    DC.SaveChanges();
                 }
+                if(existPallets.Count > 0)
+                {
+                    DC.Set<InventoryPalletVirtual>().Where(x => existPallets.Contains(x.ID)).ExecuteUpdate(x => x.SetProperty(y => y.SysVersion, y => y.SysVersion + 1)); // 更新原来的托盘的事务版本号
+                }
+                DC.SaveChanges();
                 if (MSD.IsValid)
                 {
                     trans.Commit();

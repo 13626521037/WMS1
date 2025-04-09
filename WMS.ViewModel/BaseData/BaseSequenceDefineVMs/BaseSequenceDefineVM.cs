@@ -73,6 +73,15 @@ namespace WMS.ViewModel.BaseData.BaseSequenceDefineVMs
 
         public override void Validate()
         {
+            // 同一单据类型只能有一个有效的批次规则定义
+            if (Entity.IsEffective == EffectiveEnum.Effective)
+            {
+                var exist = DC.Set<BaseSequenceDefine>().Where(x => x.DocType == Entity.DocType && x.ID != Entity.ID && x.IsEffective == EffectiveEnum.Effective).FirstOrDefault();
+                if (exist != null)
+                {
+                    MSD.AddModelError("", "同一单据类型只能有一个有效的批次规则定义");
+                }
+            }
             if (Entity.BaseSequenceDefineLine_SequenceDefine.Count == 0)
             {
                 MSD.AddModelError("", "请至少定义一行段规则");
