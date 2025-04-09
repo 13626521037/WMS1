@@ -68,7 +68,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                     InventoryPalletVirtual_CreateBy = x.CreateBy,
                     InventoryPalletVirtual_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
     }

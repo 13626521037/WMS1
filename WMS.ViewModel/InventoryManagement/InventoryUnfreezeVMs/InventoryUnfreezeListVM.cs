@@ -62,7 +62,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeVMs
                     InventoryUnfreeze_CreateTime = x.CreateTime,
                     InventoryUnfreeze_CreateBy = x.CreateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 

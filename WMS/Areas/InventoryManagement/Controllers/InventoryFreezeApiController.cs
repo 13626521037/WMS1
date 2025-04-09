@@ -178,5 +178,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("保存库存冻结单")]
+        [HttpPost("Save")]
+        public ActionResult Save(InventoryFreezeSavePara para)
+        {
+            ReturnResult rr = new ReturnResult();
+            var vm = Wtm.CreateVM<InventoryFreezeApiVM>();
+            vm.Save(para);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

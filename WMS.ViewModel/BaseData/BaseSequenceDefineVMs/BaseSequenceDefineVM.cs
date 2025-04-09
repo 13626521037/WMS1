@@ -157,9 +157,34 @@ namespace WMS.ViewModel.BaseData.BaseSequenceDefineVMs
         /// <summary>
         /// 获取一个批次号（或单据编号）
         /// </summary>
-        /// <param name="sequenceDefineId">批次规则定义ID</param>
+        /// <param name="sequenceDefineCode">定义编码</param>
         /// <returns></returns>
-        public string GetSequence(Guid sequenceDefineId)
+        public string GetSequence(string sequenceDefineCode, Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = null)
+        {
+            var exist = DC.Set<BaseSequenceDefine>()
+                .AsNoTracking()
+                .Include(x => x.BaseSequenceDefineLine_SequenceDefine)
+                .FirstOrDefault(x => x.Code == sequenceDefineCode);
+            if (exist == null)
+            {
+                MSD.AddModelError("", "未找到批次规则定义");
+                return null;
+            }
+            if (exist.IsEffective == EffectiveEnum.Ineffective)
+            {
+                MSD.AddModelError("", "批次规则定义已失效");
+                return null;
+            }
+            return GetSequence(exist.ID, transaction);
+        }
+
+        /// <summary>
+        /// 获取一个批次号（或单据编号）
+        /// </summary>
+        /// <param name="sequenceDefineId">批次规则定义ID</param>
+        /// <param name="transaction">事务，外层如果有实物，请传进行</param>
+        /// <returns></returns>
+        public string GetSequence(Guid sequenceDefineId, Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = null)
         {
             Entity = DC.Set<BaseSequenceDefine>().AsNoTracking().Include(x => x.BaseSequenceDefineLine_SequenceDefine).FirstOrDefault(x => x.ID == sequenceDefineId);
             if (Entity == null)
@@ -186,120 +211,118 @@ namespace WMS.ViewModel.BaseData.BaseSequenceDefineVMs
             string SegmentFlag = "";
             // 流水字段（不能为空）
             string SerialField = "";
-            using (var tran = DC.Database.BeginTransaction())
+            var tran = transaction ?? DC.Database.BeginTransaction();
+            foreach (var line in Entity.BaseSequenceDefineLine_SequenceDefine.OrderBy(x => x.SegmentOrder))
             {
-                foreach (var line in Entity.BaseSequenceDefineLine_SequenceDefine.OrderBy(x => x.SegmentOrder))
+                if (line.SegmentType == SegmentTypeEnum.Constant)    // 常量
                 {
-                    if (line.SegmentType == SegmentTypeEnum.Constant)    // 常量
+                    SegmentFlag += line.SegmentValue;
+                }
+                else if (line.SegmentType == SegmentTypeEnum.OrganizationCode)  // 组织编码
+                {
+                    var org = DC.Set<BaseWareHouse>().Include(x => x.Organization).AsNoTracking().FirstOrDefault(x => x.ID == whid);
+                    if (org == null)
                     {
-                        SegmentFlag += line.SegmentValue;
+                        return "";
                     }
-                    else if (line.SegmentType == SegmentTypeEnum.OrganizationCode)  // 组织编码
+                    SegmentFlag += org.Code;
+                }
+                else if (line.SegmentType == SegmentTypeEnum.CurrentDate)   // 当前日期
+                {
+                    if (line.DateFormat == null)
                     {
-                        var org = DC.Set<BaseWareHouse>().Include(x => x.Organization).AsNoTracking().FirstOrDefault(x => x.ID == whid);
-                        if (org == null)
-                        {
-                            return "";
-                        }
-                        SegmentFlag += org.Code;
+                        return "";
                     }
-                    else if (line.SegmentType == SegmentTypeEnum.CurrentDate)   // 当前日期
+                    else if (line.DateFormat == DateFormatEnum.YYMM)
                     {
-                        if (line.DateFormat == null)
-                        {
-                            return "";
-                        }
-                        else if (line.DateFormat == DateFormatEnum.YYMM)
-                        {
-                            SegmentFlag += DateTime.Now.ToString("yyMM");
-                        }
-                        else if (line.DateFormat == DateFormatEnum.YYMMDD)
-                        {
-                            SegmentFlag += DateTime.Now.ToString("yyMMdd");
-                        }
-                        else if (line.DateFormat == DateFormatEnum.YYYYMM)
-                        {
-                            SegmentFlag += DateTime.Now.ToString("yyyyMM");
-                        }
-                        else if (line.DateFormat == DateFormatEnum.YYYYMMDD)
-                        {
-                            SegmentFlag += DateTime.Now.ToString("yyyyMMdd");
-                        }
+                        SegmentFlag += DateTime.Now.ToString("yyMM");
                     }
-                    else if (line.SegmentType == SegmentTypeEnum.Serial)    // 流水号
+                    else if (line.DateFormat == DateFormatEnum.YYMMDD)
                     {
-                        if (line.SerialLength == null || line.SerialLength < 1 || line.PadChar == null || line.PadChar.Length != 1)
-                        {
-                            MSD.AddModelError("", "流水段配置错误");
-                            return "";
-                        }
-                        int serialValue = 0;
-                        var recordVM = Wtm.CreateVM<BaseSequenceRecordsVM>();
-                        BaseSequenceRecords record = DC.Set<BaseSequenceRecords>()
-                            // .Include(x => x.BaseSequenceRecordsDetail_BaseSequenceRecords)   // 使用DC.UpdateEntity更新时需要注释掉include和AsNoTracking这两行
-                            // .AsNoTracking() // 必须不追踪。否则DoEdit会报错
-                            .FirstOrDefault(x => x.SegmentFlag == SegmentFlag && x.SequenceDefineId == sequenceDefineId);
-                        if (record == null)
-                        {
-                            serialValue = 1;
-                            SerialField = GetSerialNum(line.SerialLength.Value, serialValue, line.PadChar);
-                            record = new BaseSequenceRecords();
-                            record.SegmentFlag = SegmentFlag;
-                            record.SequenceDefineId = sequenceDefineId;
-                            record.SerialValue = serialValue;
-                            //record.CreateBy = LoginUserInfo.ITCode;
-                            //record.CreateTime = DateTime.Now;
-                            record.BaseSequenceRecordsDetail_BaseSequenceRecords = new List<BaseSequenceRecordsDetail>()
-                            {
-                                new BaseSequenceRecordsDetail()
-                                {
-                                    DocNo = SegmentFlag + SerialField,
-                                    CreateBy = LoginUserInfo.ITCode,
-                                    CreateTime = DateTime.Now
-                                }
-                            };
-                            //DC.UpdateEntity(record);  // 用这个方法行会加不上
-                            //DC.SaveChanges();
-                            recordVM.Entity = record;
-                            recordVM.DoAdd();
-                        }
-                        else
-                        {
-                            serialValue = (int)record.SerialValue + 1;
-                            if (serialValue >= (int)Math.Pow(10, (double)line.SerialLength))
-                            {
-                                MSD.AddModelError("", "流水号段已用完");
-                                return "";
-                            }
-                            SerialField = GetSerialNum(line.SerialLength.Value, serialValue, line.PadChar);
-                            record.SerialValue = serialValue;
-                            record.UpdateBy = LoginUserInfo.ITCode;
-                            record.UpdateTime = DateTime.Now;
-                            record.BaseSequenceRecordsDetail_BaseSequenceRecords = new List<BaseSequenceRecordsDetail>()
-                            {
-                                new BaseSequenceRecordsDetail()
-                                {
-                                    DocNo = SegmentFlag + SerialField,
-                                    CreateBy = LoginUserInfo.ITCode,
-                                    CreateTime = DateTime.Now
-                                }
-                            };
-                            DC.UpdateEntity(record);
-                            DC.SaveChanges();
-
-                            // 可以实现，担心Detail多了会慢
-                            //record.BaseSequenceRecordsDetail_BaseSequenceRecords.Add(new BaseSequenceRecordsDetail()
-                            //{
-                            //    DocNo = SegmentFlag + SerialField
-                            //});
-                            //recordVM.Entity = record;
-                            //recordVM.DoEdit(true);
-                        }
+                        SegmentFlag += DateTime.Now.ToString("yyMMdd");
+                    }
+                    else if (line.DateFormat == DateFormatEnum.YYYYMM)
+                    {
+                        SegmentFlag += DateTime.Now.ToString("yyyyMM");
+                    }
+                    else if (line.DateFormat == DateFormatEnum.YYYYMMDD)
+                    {
+                        SegmentFlag += DateTime.Now.ToString("yyyyMMdd");
                     }
                 }
-                if (MSD.IsValid)
-                    tran.Commit();
+                else if (line.SegmentType == SegmentTypeEnum.Serial)    // 流水号
+                {
+                    if (line.SerialLength == null || line.SerialLength < 1 || line.PadChar == null || line.PadChar.Length != 1)
+                    {
+                        MSD.AddModelError("", "流水段配置错误");
+                        return "";
+                    }
+                    int serialValue = 0;
+                    var recordVM = Wtm.CreateVM<BaseSequenceRecordsVM>();
+                    BaseSequenceRecords record = DC.Set<BaseSequenceRecords>()
+                        // .Include(x => x.BaseSequenceRecordsDetail_BaseSequenceRecords)   // 使用DC.UpdateEntity更新时需要注释掉include和AsNoTracking这两行
+                        // .AsNoTracking() // 必须不追踪。否则DoEdit会报错
+                        .FirstOrDefault(x => x.SegmentFlag == SegmentFlag && x.SequenceDefineId == sequenceDefineId);
+                    if (record == null)
+                    {
+                        serialValue = 1;
+                        SerialField = GetSerialNum(line.SerialLength.Value, serialValue, line.PadChar);
+                        record = new BaseSequenceRecords();
+                        record.SegmentFlag = SegmentFlag;
+                        record.SequenceDefineId = sequenceDefineId;
+                        record.SerialValue = serialValue;
+                        //record.CreateBy = LoginUserInfo.ITCode;
+                        //record.CreateTime = DateTime.Now;
+                        record.BaseSequenceRecordsDetail_BaseSequenceRecords = new List<BaseSequenceRecordsDetail>()
+                        {
+                            new BaseSequenceRecordsDetail()
+                            {
+                                DocNo = SegmentFlag + SerialField,
+                                CreateBy = LoginUserInfo.ITCode,
+                                CreateTime = DateTime.Now
+                            }
+                        };
+                        //DC.UpdateEntity(record);  // 用这个方法行会加不上
+                        //DC.SaveChanges();
+                        recordVM.Entity = record;
+                        recordVM.DoAdd();
+                    }
+                    else
+                    {
+                        serialValue = (int)record.SerialValue + 1;
+                        if (serialValue >= (int)Math.Pow(10, (double)line.SerialLength))
+                        {
+                            MSD.AddModelError("", "流水号段已用完");
+                            return "";
+                        }
+                        SerialField = GetSerialNum(line.SerialLength.Value, serialValue, line.PadChar);
+                        record.SerialValue = serialValue;
+                        record.UpdateBy = LoginUserInfo.ITCode;
+                        record.UpdateTime = DateTime.Now;
+                        record.BaseSequenceRecordsDetail_BaseSequenceRecords = new List<BaseSequenceRecordsDetail>()
+                        {
+                            new BaseSequenceRecordsDetail()
+                            {
+                                DocNo = SegmentFlag + SerialField,
+                                CreateBy = LoginUserInfo.ITCode,
+                                CreateTime = DateTime.Now
+                            }
+                        };
+                        DC.UpdateEntity(record);
+                        DC.SaveChanges();
+
+                        // 可以实现，担心Detail多了会慢
+                        //record.BaseSequenceRecordsDetail_BaseSequenceRecords.Add(new BaseSequenceRecordsDetail()
+                        //{
+                        //    DocNo = SegmentFlag + SerialField
+                        //});
+                        //recordVM.Entity = record;
+                        //recordVM.DoEdit(true);
+                    }
+                }
             }
+            if (MSD.IsValid && transaction == null)
+                tran.Commit();
             if (string.IsNullOrEmpty(SerialField))
             {
                 MSD.AddModelError("", "流水号段配置错误");
