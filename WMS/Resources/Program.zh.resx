@@ -2256,6 +2256,141 @@
 <data name="_Model._InventoryUnfreezeLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
+<data name="_Model.BaseSequenceDefine" xml:space="preserve">
+<value>批次规则定义</value>
+</data>
+<data name="_Model._BaseSequenceDefine._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseSequenceDefine._Name" xml:space="preserve">
+<value>名称</value>
+</data>
+<data name="_Model._BaseSequenceDefine._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._BaseSequenceDefine._IsEffective" xml:space="preserve">
+<value>是否生效</value>
+</data>
+<data name="_Model._BaseSequenceDefine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseSequenceDefine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseSequenceDefine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseSequenceDefine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseSequenceDefine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseSequenceDefine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._BaseSequenceDefine._BaseSequenceDefineLine_SequenceDefine" xml:space="preserve">
+<value>批次规则定义明细行</value>
+</data>
+<data name="_Model._BaseSequenceDefine._BaseSequenceRecords_SequenceDefine" xml:space="preserve">
+<value>批次流水记录表</value>
+</data>
+<data name="_Model.BaseSequenceDefineLine" xml:space="preserve">
+<value>批次规则定义明细行</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._SequenceDefine" xml:space="preserve">
+<value>批次规则定义主表</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._SegmentOrder" xml:space="preserve">
+<value>段顺序</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._SegmentType" xml:space="preserve">
+<value>段类型</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._SegmentValue" xml:space="preserve">
+<value>段值</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._SerialLength" xml:space="preserve">
+<value>流水号位数</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._PadChar" xml:space="preserve">
+<value>补位字符</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._DateFormat" xml:space="preserve">
+<value>日期格式</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseSequenceDefineLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.BaseSequenceRecords" xml:space="preserve">
+<value>批次流水记录表</value>
+</data>
+<data name="_Model._BaseSequenceRecords._SequenceDefine" xml:space="preserve">
+<value>批次规则定义主表</value>
+</data>
+<data name="_Model._BaseSequenceRecords._SegmentFlag" xml:space="preserve">
+<value>段标识</value>
+</data>
+<data name="_Model._BaseSequenceRecords._SerialValue" xml:space="preserve">
+<value>流水值</value>
+</data>
+<data name="_Model._BaseSequenceRecords._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseSequenceRecords._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseSequenceRecords._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseSequenceRecords._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseSequenceRecords._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._BaseSequenceRecords._BaseSequenceRecordsDetail_BaseSequenceRecords" xml:space="preserve">
+<value>批次规则流水明细</value>
+</data>
+<data name="_Model.BaseSequenceRecordsDetail" xml:space="preserve">
+<value>批次规则流水明细</value>
+</data>
+<data name="_Model._BaseSequenceRecordsDetail._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._BaseSequenceRecordsDetail._BaseSequenceRecords" xml:space="preserve">
+<value>主表</value>
+</data>
+<data name="_Model._BaseSequenceRecordsDetail._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseSequenceRecordsDetail._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseSequenceRecordsDetail._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseSequenceRecordsDetail._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseSequenceRecordsDetail._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
 </data>
@@ -2357,6 +2492,117 @@
 </data>
 <data name="_Enum._FrozenStatusEnum._Freezed" xml:space="preserve">
 <value>冻结</value>
+</data>
+<data name="_Enum._DocTypeEnum._ShipPlan" xml:space="preserve">
+<value>出货通知</value>
+</data>
+<data name="_Enum._DocTypeEnum._Ship" xml:space="preserve">
+<value>出货单</value>
+</data>
+<data name="_Enum._DocTypeEnum._RMA" xml:space="preserve">
+<value>退回处理</value>
+</data>
+<data name="_Enum._DocTypeEnum._ReturnReceivement" xml:space="preserve">
+<value>退回收货</value>
+</data>
+<data name="_Enum._DocTypeEnum._Batch" xml:space="preserve">
+<value>批号</value>
+</data>
+<data name="_Enum._DocTypeEnum._PurchaseDelivery" xml:space="preserve">
+<value>采购到货</value>
+</data>
+<data name="_Enum._DocTypeEnum._PurchaseReceivement" xml:space="preserve">
+<value>采购收货</value>
+</data>
+<data name="_Enum._DocTypeEnum._PurchaseReturn" xml:space="preserve">
+<value>采购退料</value>
+</data>
+<data name="_Enum._DocTypeEnum._OutsourcingIssue" xml:space="preserve">
+<value>委外发料</value>
+</data>
+<data name="_Enum._DocTypeEnum._OutsourcingReturn" xml:space="preserve">
+<value>委外退料</value>
+</data>
+<data name="_Enum._DocTypeEnum._ProductionPreIssue" xml:space="preserve">
+<value>生产待发料</value>
+</data>
+<data name="_Enum._DocTypeEnum._ProductionIssue" xml:space="preserve">
+<value>生产领料</value>
+</data>
+<data name="_Enum._DocTypeEnum._ProductionReturnIssue" xml:space="preserve">
+<value>生产退料</value>
+</data>
+<data name="_Enum._DocTypeEnum._ProductionRcvRpt" xml:space="preserve">
+<value>生产入库</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryOtherShip" xml:space="preserve">
+<value>其它出库单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryOtherReceivement" xml:space="preserve">
+<value>其他入库单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryTransferOutDirect" xml:space="preserve">
+<value>直接调出单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryTransferOutManual" xml:space="preserve">
+<value>手动调出单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryTransferIn" xml:space="preserve">
+<value>调入单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryPalletVirtual" xml:space="preserve">
+<value>组托（虚拟）</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryFreeze" xml:space="preserve">
+<value>库存冻结</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryUnfreeze" xml:space="preserve">
+<value>库存解冻</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryStockTaking" xml:space="preserve">
+<value>库存盘点</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryMoveLocation" xml:space="preserve">
+<value>库存移动单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryLendTrans" xml:space="preserve">
+<value>借出单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryLendBackTrans" xml:space="preserve">
+<value>还入单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryTransfer" xml:space="preserve">
+<value>形态转换单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventorySplit" xml:space="preserve">
+<value>库存拆分单</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryAdjustDirect" xml:space="preserve">
+<value>库存手动调整单</value>
+</data>
+<data name="_Enum._SegmentTypeEnum._Constant" xml:space="preserve">
+<value>常量</value>
+</data>
+<data name="_Enum._SegmentTypeEnum._OrganizationCode" xml:space="preserve">
+<value>组织编码</value>
+</data>
+<data name="_Enum._SegmentTypeEnum._CurrentDate" xml:space="preserve">
+<value>当前日期</value>
+</data>
+<data name="_Enum._SegmentTypeEnum._Serial" xml:space="preserve">
+<value>流水号</value>
+</data>
+<data name="_Enum._DateFormatEnum._YYMMDD" xml:space="preserve">
+<value>YYMMDD</value>
+</data>
+<data name="_Enum._DateFormatEnum._YYMM" xml:space="preserve">
+<value>YYMM</value>
+</data>
+<data name="_Enum._DateFormatEnum._YYYYMMDD" xml:space="preserve">
+<value>YYYYMMDD</value>
+</data>
+<data name="_Enum._DateFormatEnum._YYYYMM" xml:space="preserve">
+<value>YYYYMM</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
@@ -2631,6 +2877,42 @@
 <data name="_Page.InventoryManagement.InventoryUnfreeze.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.BaseData.BaseSequenceDefine.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceDefine.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceDefine.Index" xml:space="preserve">
+<value>批次规则定义列表</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceDefine.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceDefine.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceDefine.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceRecords.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceRecords.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceRecords.Index" xml:space="preserve">
+<value>批次流水记录表列表</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceRecords.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceRecords.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseSequenceRecords.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -2808,6 +3090,36 @@
 <data name="Page.解冻原因" xml:space="preserve">
 <value>解冻原因</value>
 </data>
+<data name="Page.段顺序" xml:space="preserve">
+<value>段顺序</value>
+</data>
+<data name="Page.段类型" xml:space="preserve">
+<value>段类型</value>
+</data>
+<data name="Page.段值" xml:space="preserve">
+<value>段值</value>
+</data>
+<data name="Page.流水号位数" xml:space="preserve">
+<value>流水号位数</value>
+</data>
+<data name="Page.补位字符" xml:space="preserve">
+<value>补位字符</value>
+</data>
+<data name="Page.日期格式" xml:space="preserve">
+<value>日期格式</value>
+</data>
+<data name="Page.单据类型" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="Page.批次规则定义主表" xml:space="preserve">
+<value>批次规则定义主表</value>
+</data>
+<data name="Page.段标识" xml:space="preserve">
+<value>段标识</value>
+</data>
+<data name="Page.流水值" xml:space="preserve">
+<value>流水值</value>
+</data>
 <data name="_Model._InventoryPalletVirtual._InventoryPallet" xml:space="preserve">
 <value>库存托盘</value>
 </data>
@@ -2816,6 +3128,12 @@
 </data>
 <data name="_Model._InventoryUnfreeze._InventoryUnfreeze" xml:space="preserve">
 <value>库存解冻</value>
+</data>
+<data name="_Model._BaseSequenceDefine._SequenceDefine" xml:space="preserve">
+<value>定序精细</value>
+</data>
+<data name="_Model._BaseSequenceRecords._BaseSequenceRecords" xml:space="preserve">
+<value>碱基序列记录</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -2861,5 +3179,11 @@
 </data>
 <data name="_Group.InventoryUnfreeze" xml:space="preserve">
 <value>库存解冻</value>
+</data>
+<data name="_Group.BaseSequenceDefine" xml:space="preserve">
+<value>基序精细</value>
+</data>
+<data name="_Group.BaseSequenceRecords" xml:space="preserve">
+<value>碱基序列记录</value>
 </data>
 </root>

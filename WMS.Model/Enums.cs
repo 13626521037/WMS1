@@ -90,7 +90,89 @@ namespace WMS.Model
         [Display(Name = "_Enum._FrozenStatusEnum._Freezed")]
         Freezed = 1
     }
-
+    public enum DocTypeEnum
+    {
+        [Display(Name = "_Enum._DocTypeEnum._ShipPlan")]
+        ShipPlan,
+        [Display(Name = "_Enum._DocTypeEnum._Ship")]
+        Ship,
+        [Display(Name = "_Enum._DocTypeEnum._RMA")]
+        RMA,
+        [Display(Name = "_Enum._DocTypeEnum._ReturnReceivement")]
+        ReturnReceivement,
+        [Display(Name = "_Enum._DocTypeEnum._Batch")]
+        Batch,
+        [Display(Name = "_Enum._DocTypeEnum._PurchaseDelivery")]
+        PurchaseDelivery,
+        [Display(Name = "_Enum._DocTypeEnum._PurchaseReceivement")]
+        PurchaseReceivement,
+        [Display(Name = "_Enum._DocTypeEnum._PurchaseReturn")]
+        PurchaseReturn,
+        [Display(Name = "_Enum._DocTypeEnum._OutsourcingIssue")]
+        OutsourcingIssue,
+        [Display(Name = "_Enum._DocTypeEnum._OutsourcingReturn")]
+        OutsourcingReturn,
+        [Display(Name = "_Enum._DocTypeEnum._ProductionPreIssue")]
+        ProductionPreIssue,
+        [Display(Name = "_Enum._DocTypeEnum._ProductionIssue")]
+        ProductionIssue,
+        [Display(Name = "_Enum._DocTypeEnum._ProductionReturnIssue")]
+        ProductionReturnIssue,
+        [Display(Name = "_Enum._DocTypeEnum._ProductionRcvRpt")]
+        ProductionRcvRpt,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryOtherShip")]
+        InventoryOtherShip,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryOtherReceivement")]
+        InventoryOtherReceivement,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryTransferOutDirect")]
+        InventoryTransferOutDirect,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryTransferOutManual")]
+        InventoryTransferOutManual,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryTransferIn")]
+        InventoryTransferIn,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryPalletVirtual")]
+        InventoryPalletVirtual,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryFreeze")]
+        InventoryFreeze,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryUnfreeze")]
+        InventoryUnfreeze,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryStockTaking")]
+        InventoryStockTaking,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryMoveLocation")]
+        InventoryMoveLocation,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryLendTrans")]
+        InventoryLendTrans,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryLendBackTrans")]
+        InventoryLendBackTrans,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryTransfer")]
+        InventoryTransfer,
+        [Display(Name = "_Enum._DocTypeEnum._InventorySplit")]
+        InventorySplit,
+        [Display(Name = "_Enum._DocTypeEnum._InventoryAdjustDirect")]
+        InventoryAdjustDirect
+    }
+    public enum SegmentTypeEnum
+    {
+        [Display(Name = "_Enum._SegmentTypeEnum._Constant")]
+        Constant,
+        [Display(Name = "_Enum._SegmentTypeEnum._OrganizationCode")]
+        OrganizationCode,
+        [Display(Name = "_Enum._SegmentTypeEnum._CurrentDate")]
+        CurrentDate,
+        [Display(Name = "_Enum._SegmentTypeEnum._Serial")]
+        Serial
+    }
+    public enum DateFormatEnum
+    {
+        [Display(Name = "_Enum._DateFormatEnum._YYMMDD")]
+        YYMMDD,
+        [Display(Name = "_Enum._DateFormatEnum._YYMM")]
+        YYMM,
+        [Display(Name = "_Enum._DateFormatEnum._YYYYMMDD")]
+        YYYYMMDD,
+        [Display(Name = "_Enum._DateFormatEnum._YYYYMM")]
+        YYYYMM
+    }
     public class RefDicNameAttribute : Attribute
     {
         public string Name { get; set; }

@@ -33,6 +33,10 @@ namespace WMS.DataAccess
         public DbSet<BaseSysPara> BaseSysParas { get; set; }
         public DbSet<FrameworkUserRole> FrameworkUserRoles { get; set; }
         public DbSet<FrameworkUserGroup> FrameworkUserGroups { get; set; }
+        public DbSet<BaseSequenceDefine> BaseSequenceDefines { get; set; }
+        public DbSet<BaseSequenceDefineLine> BaseSequenceDefineLines { get; set; }
+        public DbSet<BaseSequenceRecords> BaseSequenceRecordss { get; set; }
+        public DbSet<BaseSequenceRecordsDetail> BaseSequenceRecordsDetails { get; set; }
 
         #region 库存管理
 
