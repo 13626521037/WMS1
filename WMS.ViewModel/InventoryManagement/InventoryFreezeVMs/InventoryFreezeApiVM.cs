@@ -228,7 +228,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryFreezeVMs
                 // 将所有托盘进行冻结
                 DC.Set<InventoryPalletVirtual>()
                    .Where(x => pallets.Select(y => y.ID).Contains(x.ID))
-                   .ExecuteUpdate(x => x.SetProperty(y => y.Status, Model.FrozenStatusEnum.Freezed));
+                   .ExecuteUpdate(x => x.SetProperty(y => y.Status, Model.FrozenStatusEnum.Freezed).SetProperty(y => y.SysVersion, y => y.SysVersion + 1));
                 DC.SaveChanges();
                 tran.Commit();
             }

@@ -14,7 +14,7 @@ using WMS.Model.BaseData;
 
 namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeLineVMs
 {
-    public partial class InventoryUnfreezeLineInventoryUnfreezeDetailListVM2 : BasePagedListVM<InventoryUnfreezeLine, InventoryUnfreezeLineDetailSearcher2>
+    public partial class InventoryUnfreezeLineInventoryUnfreezeDetailListVM2 : BasePagedListVM<InventoryUnfreezeLine_DetailView2, InventoryUnfreezeLineDetailSearcher2>
     {
         
         protected override List<GridAction> InitGridAction()
@@ -24,28 +24,38 @@ namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeLineVMs
             };
         }
  
-        protected override IEnumerable<IGridColumn<InventoryUnfreezeLine>> InitGridHeader()
+        protected override IEnumerable<IGridColumn<InventoryUnfreezeLine_DetailView2>> InitGridHeader()
         {
-            return new List<GridColumn<InventoryUnfreezeLine>>{
+            return new List<GridColumn<InventoryUnfreezeLine_DetailView2>>{
                 
-                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.ID"].Value),
-                this.MakeGridHeader(x => x.BaseInventoryId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber,SortByName:true)).SetTitle(@Localizer["Page.库存信息"].Value),
-                this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.数量"].Value),
-                this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["_Admin.Remark"].Value),
+                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.ID"].Value).SetHide(),
+                this.MakeGridHeader(x => x.BaseInventory_BatchNumber),
+                this.MakeGridHeader(x => x.BaseInventory_SerialNumber),
+                this.MakeGridHeader(x => x.BaseInventory_ItemMaster_Code),
+                this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.数量"].Value),
+                this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["_Admin.Remark"].Value),
 
             };
         }
 
         
-        public override IOrderedQueryable<InventoryUnfreezeLine> GetSearchQuery()
+        public override IOrderedQueryable<InventoryUnfreezeLine_DetailView2> GetSearchQuery()
         {
                 
             var id = (Guid?)Searcher.InventoryUnfreezeId.ConvertValue(typeof(Guid?));
             if (id == null)
-                return new List<InventoryUnfreezeLine>().AsQueryable().OrderBy(x => x.ID);
+                return new List<InventoryUnfreezeLine_DetailView2>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<InventoryUnfreezeLine>()
                 .Where(x => id == x.InventoryUnfreezeId)
-
+                .Select(x => new InventoryUnfreezeLine_DetailView2
+                {
+                    ID = x.ID,
+                    BaseInventory_BatchNumber = x.BaseInventory.BatchNumber,
+                    BaseInventory_SerialNumber = x.BaseInventory.SerialNumber,
+                    BaseInventory_ItemMaster_Code = x.BaseInventory.ItemMaster.Code,
+                    Qty = x.Qty,
+                    Memo = x.Memo
+                })
                 .OrderBy(x => x.ID);
             return query;
         }
@@ -59,5 +69,16 @@ namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeLineVMs
         public string InventoryUnfreezeId { get; set; }
     }
 
+    public class InventoryUnfreezeLine_DetailView2 : InventoryUnfreezeLine
+    {
+        [Display(Name = "批号")]
+        public string BaseInventory_BatchNumber { get; set; }
+
+        [Display(Name = "序列号")]
+        public string BaseInventory_SerialNumber { get; set; }
+
+        [Display(Name = "料号")]
+        public string BaseInventory_ItemMaster_Code { get; set; }
+    }
 }
 

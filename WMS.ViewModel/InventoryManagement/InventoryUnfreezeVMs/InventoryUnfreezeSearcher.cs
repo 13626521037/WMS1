@@ -18,8 +18,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeVMs
         public string DocNo { get; set; }
         [Display(Name = "_Model._InventoryUnfreeze._CreateTime")]
         public DateRange CreateTime { get; set; }
-        [Display(Name = "_Model._InventoryUnfreeze._UpdateTime")]
-        public DateRange UpdateTime { get; set; }
+        [Display(Name = "_Model._InventoryUnfreeze._CreateBy")]
+        public string CreateBy { get; set; }
 
         protected override void InitVM()
         {

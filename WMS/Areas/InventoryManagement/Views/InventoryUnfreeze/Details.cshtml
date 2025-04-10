@@ -1,29 +1,28 @@
-﻿
-@model WMS.ViewModel.InventoryManagement.InventoryUnfreezeVMs.InventoryUnfreezeVM
+﻿@model WMS.ViewModel.InventoryManagement.InventoryUnfreezeVMs.InventoryUnfreezeVM
 @using WalkingTec.Mvvm.Core.Extensions;
 @inject IStringLocalizer<Program> Localizer;
 
 <wt:container>
-  <wt:form vm="@Model"  >
-    <wt:row  items-per-row="ItemsPerRowEnum.Three">
-      <wt:display field="Entity.DocNo" disabled="true"/>
-      <wt:display field="Entity.Reason" disabled="true"/>
-      <wt:display field="Entity.Memo" disabled="true"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Three">
-      <wt:display field="Entity.CreateTime" disabled="true"/>
-      <wt:display field="Entity.CreateBy" disabled="true"/>
-    </wt:row>
+    <wt:form vm="@Model">
+        <wt:row items-per-row="ItemsPerRowEnum.Three">
+            <wt:display field="Entity.DocNo" />
+            <wt:display field="Entity.Reason" />
+            <wt:display field="Entity.Memo" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Three">
+            <wt:display field="Entity.CreateTime" />
+            <wt:display field="Entity.CreateBy" />
+        </wt:row>
 
-    <wt:container id="g8622026551">
-      <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400"  vm="InventoryUnfreezeLineInventoryUnfreezeList2" disabled="true" label-text="@Localizer["Page.库存解冻单"].Value" hide-label="true"/>
-    </wt:container>
+        <wt:container id="g8622026551">
+            <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryUnfreezeLineInventoryUnfreezeList2" disabled="true" label-text="@Localizer["Page.库存解冻单"].Value" hide-label="true" />
+        </wt:container>
 
-    <wt:container align="AlignEnum.Right">
-      <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>
-    </wt:container>
+        <wt:container align="AlignEnum.Right">
+            <wt:closebutton text="@Localizer["Sys.Close"].Value" />
+        </wt:container>
 
-  </wt:form>
+    </wt:form>
 
 </wt:container>
 
