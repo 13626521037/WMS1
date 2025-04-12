@@ -9,6 +9,7 @@ using WalkingTec.Mvvm.Core;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 using WMS.ViewModel.BaseData.BaseInventoryLogVMs;
 
 namespace WMS.ViewModel
@@ -153,6 +154,26 @@ namespace WMS.ViewModel
             {
                 return false;
             }
+        }
+
+        /// <summary>
+        /// 判断库存是否在托盘中
+        /// </summary>
+        /// <param name="vm"></param>
+        /// <param name="inventoryId"></param>
+        /// <returns></returns>
+        public static bool IsInvInPallet<T>(this BaseCRUDVM<T> vm, Guid? inventoryId) where T : TopBasePoco, new()
+        {
+            if (inventoryId == null)
+            {
+                return false;
+            }
+            InventoryPalletVirtualLine palletLine = vm.DC.Set<InventoryPalletVirtualLine>().AsNoTracking().Where(x => x.BaseInventoryId == inventoryId).FirstOrDefault();
+            if (palletLine == null)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }

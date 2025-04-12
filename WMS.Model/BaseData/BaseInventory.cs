@@ -77,6 +77,18 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseInventoryLog._TargetInventory")]
         [InverseProperty("TargetInventory")]
         public List<BaseInventoryLog> BaseInventoryLog_TargetInventory { get; set; }
+        [Display(Name = "_Model._InventorySplit._OldInv")]
+        [InverseProperty("OldInv")]
+        public List<InventorySplit> InventorySplit_OldInv { get; set; }
+        [Display(Name = "_Model._InventorySplit._NewInv")]
+        [InverseProperty("NewInv")]
+        public List<InventorySplit> InventorySplit_NewInv { get; set; }
+        [Display(Name = "_Model._InventoryAdjustDirect._OldInv")]
+        [InverseProperty("OldInv")]
+        public List<InventoryAdjustDirect> InventoryAdjustDirect_OldInv { get; set; }
+        [Display(Name = "_Model._InventoryAdjustDirect._NewInv")]
+        [InverseProperty("NewInv")]
+        public List<InventoryAdjustDirect> InventoryAdjustDirect_NewInv { get; set; }
     }
 
 }

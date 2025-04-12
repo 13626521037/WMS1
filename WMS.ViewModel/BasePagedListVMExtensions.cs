@@ -11,6 +11,6 @@ namespace WMS.ViewModel
 {
     public static class BasePagedListVMExtensions
     {
-
+        
     }
 }

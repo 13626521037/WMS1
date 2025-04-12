@@ -291,12 +291,12 @@ namespace WMS.Model
         InventorySplitCreate,
         [Display(Name = "_Enum._OperationTypeEnum._InventoryAdjustDirectCreate")]
         InventoryAdjustDirectCreate,
-        [Display(Name = "组托单创建")]
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryPalletVirtualCreate")]
         InventoryPalletVirtualCreate,
-        [Display(Name = "库存冻结单创建")]
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryFreezeCreate")]
         InventoryFreezeCreate,
-        [Display(Name = "库存解冻单创建")]
-        InventoryUnfreezeCreate,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryUnfreezeCreate")]
+        InventoryUnfreezeCreate
     }
 
     public class RefDicNameAttribute : Attribute

@@ -2049,6 +2049,12 @@
 <data name="_Model._BaseInventory._BaseInventoryLog_TargetInventory" xml:space="preserve">
 <value>库存流水（日志）</value>
 </data>
+<data name="_Model._BaseInventory._InventorySplit_OldInv" xml:space="preserve">
+<value>库存拆分单</value>
+</data>
+<data name="_Model._BaseInventory._InventorySplit_NewInv" xml:space="preserve">
+<value>库存拆分单</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>用户存储地点对照关系</value>
 </data>
@@ -2431,6 +2437,102 @@
 <value>创建人</value>
 </data>
 <data name="_Model._BaseInventoryLog._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.BaseSysPara" xml:space="preserve">
+<value>系统参数设置</value>
+</data>
+<data name="_Model._BaseSysPara._Code" xml:space="preserve">
+<value>参数编码</value>
+</data>
+<data name="_Model._BaseSysPara._Name" xml:space="preserve">
+<value>参数名称</value>
+</data>
+<data name="_Model._BaseSysPara._Value" xml:space="preserve">
+<value>参数值</value>
+</data>
+<data name="_Model._BaseSysPara._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseSysPara._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseSysPara._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseSysPara._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseSysPara._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseSysPara._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventorySplit" xml:space="preserve">
+<value>库存拆分单</value>
+</data>
+<data name="_Model._InventorySplit._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventorySplit._OldInv" xml:space="preserve">
+<value>原库存信息</value>
+</data>
+<data name="_Model._InventorySplit._NewInv" xml:space="preserve">
+<value>新库存信息</value>
+</data>
+<data name="_Model._InventorySplit._OrigQty" xml:space="preserve">
+<value>原库存数量</value>
+</data>
+<data name="_Model._InventorySplit._SplitQty" xml:space="preserve">
+<value>拆分数量</value>
+</data>
+<data name="_Model._InventorySplit._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventorySplit._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventorySplit._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventorySplit._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventorySplit._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventorySplit._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._OldInv" xml:space="preserve">
+<value>原库存信息</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._NewInv" xml:space="preserve">
+<value>新库存信息</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._DiffQty" xml:space="preserve">
+<value>差异数量</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -2817,6 +2919,15 @@
 <data name="_Enum._OperationTypeEnum._InventoryAdjustDirectCreate" xml:space="preserve">
 <value>库存手动调整单创建</value>
 </data>
+<data name="_Enum._OperationTypeEnum._InventoryPalletVirtualCreate" xml:space="preserve">
+<value>组托单创建</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryFreezeCreate" xml:space="preserve">
+<value>库存冻结单创建</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryUnfreezeCreate" xml:space="preserve">
+<value>库存解冻单创建</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
 </data>
@@ -3144,6 +3255,60 @@
 <data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.BaseData.BaseSysPara.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.Index" xml:space="preserve">
+<value>系统参数设置列表</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Index" xml:space="preserve">
+<value>库存拆分单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Index" xml:space="preserve">
+<value>InventoryAdjustDirect列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -3369,6 +3534,27 @@
 <data name="Page.目标库存信息" xml:space="preserve">
 <value>目标库存信息</value>
 </data>
+<data name="Page.原库存信息" xml:space="preserve">
+<value>原库存信息</value>
+</data>
+<data name="Page.新库存信息" xml:space="preserve">
+<value>新库存信息</value>
+</data>
+<data name="Page.原库存数量" xml:space="preserve">
+<value>原库存数量</value>
+</data>
+<data name="Page.拆分数量" xml:space="preserve">
+<value>拆分数量</value>
+</data>
+<data name="Page.差异数量" xml:space="preserve">
+<value>差异数量</value>
+</data>
+<data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
+<value>库存调整direct_oldinov</value>
+</data>
+<data name="_Model._BaseInventory._InventoryAdjustDirect_NewInv" xml:space="preserve">
+<value>库存调整direct_newiv</value>
+</data>
 <data name="_Model._BaseInventory._SourceInventory" xml:space="preserve">
 <value>来源清单</value>
 </data>
@@ -3389,6 +3575,9 @@
 </data>
 <data name="_Model._BaseSequenceRecords._BaseSequenceRecords" xml:space="preserve">
 <value>碱基序列记录</value>
+</data>
+<data name="_Model.InventoryAdjustDirect" xml:space="preserve">
+<value>库存调整直接</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -3443,5 +3632,14 @@
 </data>
 <data name="_Group.BaseInventoryLog" xml:space="preserve">
 <value>基本库存日志</value>
+</data>
+<data name="_Group.BaseSysPara" xml:space="preserve">
+<value>basesyspara</value>
+</data>
+<data name="_Group.InventorySplit" xml:space="preserve">
+<value>库存分割</value>
+</data>
+<data name="_Group.InventoryAdjustDirect" xml:space="preserve">
+<value>库存调整直接</value>
 </data>
 </root>

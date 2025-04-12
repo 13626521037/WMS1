@@ -120,7 +120,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 ItemMasterId = item.ID,
                 WhLocationId = location.ID,
                 BatchNumber = DateTime.Now.ToString("yyyyMMddHHmmssfff"),   // 乱写的，后面要按实际的生产规则来
-                SerialNumber = Guid.NewGuid().ToString(),   // 乱写的，后面要按实际的生产规则来
+                SerialNumber = GetSerialNumber(),   // 乱写的，后面要按实际的生产规则来
                 Seiban = "",
                 Qty = qty,
                 IsAbandoned = isAbandoned,
@@ -248,6 +248,11 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 MSD.AddModelError("", "此托盘码无效");
             }
             return null;
+        }
+
+        public string GetSerialNumber()
+        {
+            return Guid.NewGuid().ToString();
         }
     }
 

@@ -50,6 +50,8 @@ namespace WMS.DataAccess
         public DbSet<InventoryUnfreeze> InventoryUnfreezes { get; set; }
         public DbSet<InventoryUnfreezeLine> InventoryUnfreezeLines { get; set; }
 
+        public DbSet<InventorySplit> InventorySplits { get; set; }
+        public DbSet<InventoryAdjustDirect> InventoryAdjustDirects { get; set; }
         #endregion
 
         public DataContext(CS cs)

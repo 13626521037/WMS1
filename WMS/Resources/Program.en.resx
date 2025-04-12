@@ -2043,6 +2043,12 @@
 <data name="_Model._BaseInventory._BaseInventoryLog_TargetInventory" xml:space="preserve">
 <value>Inventory flow (log)</value>
 </data>
+<data name="_Model._BaseInventory._InventorySplit_OldInv" xml:space="preserve">
+<value>Inventory splitting order</value>
+</data>
+<data name="_Model._BaseInventory._InventorySplit_NewInv" xml:space="preserve">
+<value>Inventory splitting order</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>User storage location comparison relationship</value>
 </data>
@@ -2425,6 +2431,102 @@
 <value>founder</value>
 </data>
 <data name="_Model._BaseInventoryLog._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.BaseSysPara" xml:space="preserve">
+<value>system parameter setting</value>
+</data>
+<data name="_Model._BaseSysPara._Code" xml:space="preserve">
+<value>parameter coding</value>
+</data>
+<data name="_Model._BaseSysPara._Name" xml:space="preserve">
+<value>Parameter</value>
+</data>
+<data name="_Model._BaseSysPara._Value" xml:space="preserve">
+<value>Parameter values</value>
+</data>
+<data name="_Model._BaseSysPara._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._BaseSysPara._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._BaseSysPara._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._BaseSysPara._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._BaseSysPara._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._BaseSysPara._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.InventorySplit" xml:space="preserve">
+<value>Inventory splitting order</value>
+</data>
+<data name="_Model._InventorySplit._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._InventorySplit._OldInv" xml:space="preserve">
+<value>Original inventory information</value>
+</data>
+<data name="_Model._InventorySplit._NewInv" xml:space="preserve">
+<value>New inventory information</value>
+</data>
+<data name="_Model._InventorySplit._OrigQty" xml:space="preserve">
+<value>Original inventory quantity</value>
+</data>
+<data name="_Model._InventorySplit._SplitQty" xml:space="preserve">
+<value>Split quantity</value>
+</data>
+<data name="_Model._InventorySplit._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventorySplit._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventorySplit._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventorySplit._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventorySplit._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventorySplit._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._OldInv" xml:space="preserve">
+<value>Original inventory information</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._NewInv" xml:space="preserve">
+<value>New inventory information</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._DiffQty" xml:space="preserve">
+<value>Difference quantity</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryAdjustDirect._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -2811,6 +2913,15 @@
 <data name="_Enum._OperationTypeEnum._InventoryAdjustDirectCreate" xml:space="preserve">
 <value>Create manual inventory adjustment order</value>
 </data>
+<data name="_Enum._OperationTypeEnum._InventoryPalletVirtualCreate" xml:space="preserve">
+<value>Create a group consignment note</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryFreezeCreate" xml:space="preserve">
+<value>Create inventory freeze order</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryUnfreezeCreate" xml:space="preserve">
+<value>Create inventory thawing order</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>newly added</value>
 </data>
@@ -3138,6 +3249,60 @@
 <data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.BaseData.BaseSysPara.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.Index" xml:space="preserve">
+<value>List of System Parameter Settings</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.BaseData.BaseSysPara.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Index" xml:space="preserve">
+<value>Inventory splitting list</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplit.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Index" xml:space="preserve">
+<value>Inventorya Adjusted Direct List</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjustDirect.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -3363,6 +3528,27 @@
 <data name="Page.目标库存信息" xml:space="preserve">
 <value>Target inventory information</value>
 </data>
+<data name="Page.原库存信息" xml:space="preserve">
+<value>Original inventory information</value>
+</data>
+<data name="Page.新库存信息" xml:space="preserve">
+<value>New inventory information</value>
+</data>
+<data name="Page.原库存数量" xml:space="preserve">
+<value>Original inventory quantity</value>
+</data>
+<data name="Page.拆分数量" xml:space="preserve">
+<value>Split quantity</value>
+</data>
+<data name="Page.差异数量" xml:space="preserve">
+<value>Difference quantity</value>
+</data>
+<data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
+<value>InventoryAdjustDirect_OldInv</value>
+</data>
+<data name="_Model._BaseInventory._InventoryAdjustDirect_NewInv" xml:space="preserve">
+<value>InventoryAdjustDirect_NewInv</value>
+</data>
 <data name="_Model._BaseInventory._SourceInventory" xml:space="preserve">
 <value>SourceInventory</value>
 </data>
@@ -3383,6 +3569,9 @@
 </data>
 <data name="_Model._BaseSequenceRecords._BaseSequenceRecords" xml:space="preserve">
 <value>BaseSequenceRecords</value>
+</data>
+<data name="_Model.InventoryAdjustDirect" xml:space="preserve">
+<value>InventoryAdjustDirect</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -3437,5 +3626,14 @@
 </data>
 <data name="_Group.BaseInventoryLog" xml:space="preserve">
 <value>BaseInventoryLog</value>
+</data>
+<data name="_Group.BaseSysPara" xml:space="preserve">
+<value>BaseSysPara</value>
+</data>
+<data name="_Group.InventorySplit" xml:space="preserve">
+<value>InventorySplit</value>
+</data>
+<data name="_Group.InventoryAdjustDirect" xml:space="preserve">
+<value>InventoryAdjustDirect</value>
 </data>
 </root>
