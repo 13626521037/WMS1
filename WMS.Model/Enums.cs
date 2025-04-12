@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.Runtime.CompilerServices;
 
 namespace WMS.Model
 {
@@ -173,6 +174,131 @@ namespace WMS.Model
         [Display(Name = "_Enum._DateFormatEnum._YYYYMM")]
         YYYYMM
     }
+
+    public enum OperationTypeEnum
+    {
+        [Display(Name = "_Enum._OperationTypeEnum._ShipPlanOff")]
+        ShipPlanOff,
+        [Display(Name = "_Enum._OperationTypeEnum._ShipPlanOffCancel")]
+        ShipPlanOffCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._ShipPlanApprove")]
+        ShipPlanApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._ShipOff")]
+        ShipOff,
+        [Display(Name = "_Enum._OperationTypeEnum._ShipOffCancel")]
+        ShipOffCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._ShipApprove")]
+        ShipApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._RMAReceive")]
+        RMAReceive,
+        [Display(Name = "_Enum._OperationTypeEnum._RMAReceiveCancel")]
+        RMAReceiveCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._RMAReceiveApprove")]
+        RMAReceiveApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._ReturnReceivementReceive")]
+        ReturnReceivementReceive,
+        [Display(Name = "_Enum._OperationTypeEnum._ReturnReceivementReceiveCancel")]
+        ReturnReceivementReceiveCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._ReturnReceivementApprove")]
+        ReturnReceivementApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._PurchaseReceivementInspect")]
+        PurchaseReceivementInspect,
+        [Display(Name = "_Enum._OperationTypeEnum._PurchaseReceivementInspectCancel")]
+        PurchaseReceivementInspectCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._PurchaseReceivementReceive")]
+        PurchaseReceivementReceive,
+        [Display(Name = "_Enum._OperationTypeEnum._PurchaseReceivementReceiveCancel")]
+        PurchaseReceivementReceiveCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._PurchaseReceivementApprove")]
+        PurchaseReceivementApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._PurchaseReturnOff")]
+        PurchaseReturnOff,
+        [Display(Name = "_Enum._OperationTypeEnum._PurchaseReturnOffCancel")]
+        PurchaseReturnOffCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._PurchaseReturnApprove")]
+        PurchaseReturnApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._OutsourcingIssueOff")]
+        OutsourcingIssueOff,
+        [Display(Name = "_Enum._OperationTypeEnum._OutsourcingIssueOffCancel")]
+        OutsourcingIssueOffCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._OutsourcingIssueApprove")]
+        OutsourcingIssueApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._OutsourcingReturnReceive")]
+        OutsourcingReturnReceive,
+        [Display(Name = "_Enum._OperationTypeEnum._OutsourcingReturnReceiveCancel")]
+        OutsourcingReturnReceiveCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._OutsourcingReturnApprove")]
+        OutsourcingReturnApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionPreIssueOff")]
+        ProductionPreIssueOff,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionPreIssueOffCancel")]
+        ProductionPreIssueOffCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionPreIssueApprove")]
+        ProductionPreIssueApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionIssueOff")]
+        ProductionIssueOff,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionIssueOffCancel")]
+        ProductionIssueOffCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionIssueApprove")]
+        ProductionIssueApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionReturnIssueReceive")]
+        ProductionReturnIssueReceive,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionReturnIssueReceiveCancel")]
+        ProductionReturnIssueReceiveCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionRcvRptReport")]
+        ProductionRcvRptReport,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionRcvRptReportCancel")]
+        ProductionRcvRptReportCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionRcvRptReceive")]
+        ProductionRcvRptReceive,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionRcvRptReceiveCancel")]
+        ProductionRcvRptReceiveCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionRcvRptApprove")]
+        ProductionRcvRptApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._ProductionReturnIssueApprove")]
+        ProductionReturnIssueApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryOtherShipCreate")]
+        InventoryOtherShipCreate,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryOtherReceivementCreate")]
+        InventoryOtherReceivementCreate,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferOutDirectCreate")]
+        InventoryTransferOutDirectCreate,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferOutManualOff")]
+        InventoryTransferOutManualOff,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferOutManualOffCancel")]
+        InventoryTransferOutManualOffCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferOutManualApprove")]
+        InventoryTransferOutManualApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferInCreate")]
+        InventoryTransferInCreate,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferInApprove")]
+        InventoryTransferInApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryStockTakingApprove")]
+        InventoryStockTakingApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransfer")]
+        InventoryTransfer,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryLendTransCreate")]
+        InventoryLendTransCreate,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryLendBackTransCreate")]
+        InventoryLendBackTransCreate,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferOff")]
+        InventoryTransferOff,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferOffCancel")]
+        InventoryTransferOffCancel,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryTransferApprove")]
+        InventoryTransferApprove,
+        [Display(Name = "_Enum._OperationTypeEnum._InventorySplitCreate")]
+        InventorySplitCreate,
+        [Display(Name = "_Enum._OperationTypeEnum._InventoryAdjustDirectCreate")]
+        InventoryAdjustDirectCreate,
+        [Display(Name = "组托单创建")]
+        InventoryPalletVirtualCreate,
+        [Display(Name = "库存冻结单创建")]
+        InventoryFreezeCreate,
+        [Display(Name = "库存解冻单创建")]
+        InventoryUnfreezeCreate,
+    }
+
     public class RefDicNameAttribute : Attribute
     {
         public string Name { get; set; }

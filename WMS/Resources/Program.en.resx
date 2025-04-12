@@ -2037,6 +2037,12 @@
 <data name="_Model._BaseInventory._InventoryUnfreezeLine_BaseInventory" xml:space="preserve">
 <value>Inventory unfreezing single line</value>
 </data>
+<data name="_Model._BaseInventory._BaseInventoryLog_SourceInventory" xml:space="preserve">
+<value>Inventory flow (log)</value>
+</data>
+<data name="_Model._BaseInventory._BaseInventoryLog_TargetInventory" xml:space="preserve">
+<value>Inventory flow (log)</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>User storage location comparison relationship</value>
 </data>
@@ -2335,7 +2341,7 @@
 <value>Batch Flow Record Form</value>
 </data>
 <data name="_Model._BaseSequenceRecords._SequenceDefine" xml:space="preserve">
-<value>Batch rule definition main table</value>
+<value>Batch rule definition</value>
 </data>
 <data name="_Model._BaseSequenceRecords._SegmentFlag" xml:space="preserve">
 <value>segment identifier</value>
@@ -2383,6 +2389,42 @@
 <value>founder</value>
 </data>
 <data name="_Model._BaseSequenceRecordsDetail._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.BaseInventoryLog" xml:space="preserve">
+<value>Inventory flow (log)</value>
+</data>
+<data name="_Model._BaseInventoryLog._OperationType" xml:space="preserve">
+<value>Business Operations</value>
+</data>
+<data name="_Model._BaseInventoryLog._DocNo" xml:space="preserve">
+<value>business document</value>
+</data>
+<data name="_Model._BaseInventoryLog._SourceInventory" xml:space="preserve">
+<value>Source inventory information</value>
+</data>
+<data name="_Model._BaseInventoryLog._TargetInventory" xml:space="preserve">
+<value>Target inventory information</value>
+</data>
+<data name="_Model._BaseInventoryLog._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._BaseInventoryLog._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._BaseInventoryLog._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._BaseInventoryLog._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._BaseInventoryLog._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._BaseInventoryLog._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -2597,6 +2639,177 @@
 </data>
 <data name="_Enum._DateFormatEnum._YYYYMM" xml:space="preserve">
 <value>yyyymm</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipPlanOff" xml:space="preserve">
+<value>Notice of shipment removal</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipPlanOffCancel" xml:space="preserve">
+<value>Shipment notice: Cancel delisting</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipPlanApprove" xml:space="preserve">
+<value>Shipment notification review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipOff" xml:space="preserve">
+<value>Remove the shipment order from the shelves</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipOffCancel" xml:space="preserve">
+<value>Cancel the removal of the shipment order</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipApprove" xml:space="preserve">
+<value>Shipment review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._RMAReceive" xml:space="preserve">
+<value>Return Processing Receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._RMAReceiveCancel" xml:space="preserve">
+<value>Return Processing Cancel Receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._RMAReceiveApprove" xml:space="preserve">
+<value>Return processing review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ReturnReceivementReceive" xml:space="preserve">
+<value>Return received goods</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ReturnReceivementReceiveCancel" xml:space="preserve">
+<value>Return received goods, cancel received goods</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ReturnReceivementApprove" xml:space="preserve">
+<value>Return the received goods for review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementInspect" xml:space="preserve">
+<value>Procurement receiving inspection</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementInspectCancel" xml:space="preserve">
+<value>Cancel inspection upon purchase receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementReceive" xml:space="preserve">
+<value>Purchase Receipt Receipt Receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementReceiveCancel" xml:space="preserve">
+<value>Purchase receipt cancellation of receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementApprove" xml:space="preserve">
+<value>Procurement Receipt Review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReturnOff" xml:space="preserve">
+<value>Procurement, material return, and removal from shelves</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReturnOffCancel" xml:space="preserve">
+<value>Purchase returns, cancellation of delisting</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReturnApprove" xml:space="preserve">
+<value>Procurement Return Review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingIssueOff" xml:space="preserve">
+<value>Outsourced material removal from shelves</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingIssueOffCancel" xml:space="preserve">
+<value>Cancel the delisting of outsourced materials</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingIssueApprove" xml:space="preserve">
+<value>Outsourcing Material Audit</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingReturnReceive" xml:space="preserve">
+<value>Outsourced material return and receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingReturnReceiveCancel" xml:space="preserve">
+<value>Outsourced material return and cancellation of receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingReturnApprove" xml:space="preserve">
+<value>Outsourced material return review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionPreIssueOff" xml:space="preserve">
+<value>Pending material removal from shelves</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionPreIssueOffCancel" xml:space="preserve">
+<value>Cancel the delisting of pending materials</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionPreIssueApprove" xml:space="preserve">
+<value>Pending material review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionIssueOff" xml:space="preserve">
+<value>Production material requisition and removal from shelves</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionIssueOffCancel" xml:space="preserve">
+<value>Production material requisition cancelled and removed from shelves</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionIssueApprove" xml:space="preserve">
+<value>Production material requisition review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionReturnIssueReceive" xml:space="preserve">
+<value>Production returns and receipt of goods</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionReturnIssueReceiveCancel" xml:space="preserve">
+<value>Production returns, cancellation of receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptReport" xml:space="preserve">
+<value>Production work report</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptReportCancel" xml:space="preserve">
+<value>Cancel production reporting</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptReceive" xml:space="preserve">
+<value>Report work, receive goods, receive goods</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptReceiveCancel" xml:space="preserve">
+<value>Report work, receive goods, cancel receipt</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptApprove" xml:space="preserve">
+<value>Production and warehouse audit</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionReturnIssueApprove" xml:space="preserve">
+<value>Production return material audit</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryOtherShipCreate" xml:space="preserve">
+<value>Create other outbound orders</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryOtherReceivementCreate" xml:space="preserve">
+<value>Create other warehouse receipts</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOutDirectCreate" xml:space="preserve">
+<value>Create a direct transfer order</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOutManualOff" xml:space="preserve">
+<value>Manually remove the order from the shelves</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOutManualOffCancel" xml:space="preserve">
+<value>Manually cancel the removal of the order</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOutManualApprove" xml:space="preserve">
+<value>Manually transfer out the form for review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferInCreate" xml:space="preserve">
+<value>Transfer in order creation (receipt)</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferInApprove" xml:space="preserve">
+<value>Transfer in form review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryStockTakingApprove" xml:space="preserve">
+<value>Inventory check and audit</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransfer" xml:space="preserve">
+<value>Inventory Transfer</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryLendTransCreate" xml:space="preserve">
+<value>Create a loan form</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryLendBackTransCreate" xml:space="preserve">
+<value>Return order creation</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOff" xml:space="preserve">
+<value>Form conversion single removal</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOffCancel" xml:space="preserve">
+<value>Cancel the removal of the form conversion order</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferApprove" xml:space="preserve">
+<value>Form Conversion Form Review</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventorySplitCreate" xml:space="preserve">
+<value>Inventory splitting order creation</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryAdjustDirectCreate" xml:space="preserve">
+<value>Create manual inventory adjustment order</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>newly added</value>
@@ -2907,6 +3120,24 @@
 <data name="_Page.BaseData.BaseSequenceRecords.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.BaseData.BaseInventoryLog.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Index" xml:space="preserve">
+<value>Inventory flow (log) list</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -3009,6 +3240,21 @@
 <data name="Page.冻结状态" xml:space="preserve">
 <value>Frozen state</value>
 </data>
+<data name="Page.ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="Page.业务操作" xml:space="preserve">
+<value>Business Operations</value>
+</data>
+<data name="Page.业务单据" xml:space="preserve">
+<value>business document</value>
+</data>
+<data name="Page.出入库记录" xml:space="preserve">
+<value>Inbound and outbound records</value>
+</data>
+<data name="Page.其它" xml:space="preserve">
+<value>other</value>
+</data>
 <data name="Page.分类" xml:space="preserve">
 <value>classification</value>
 </data>
@@ -3060,9 +3306,6 @@
 <data name="Page.自动判定散单数量" xml:space="preserve">
 <value>Automatically determine the quantity of individual orders</value>
 </data>
-<data name="Page.ID" xml:space="preserve">
-<value>id</value>
-</data>
 <data name="Page.库存信息" xml:space="preserve">
 <value>Inventory information</value>
 </data>
@@ -3113,6 +3356,18 @@
 </data>
 <data name="Page.流水值" xml:space="preserve">
 <value>Flow value</value>
+</data>
+<data name="Page.来源库存信息" xml:space="preserve">
+<value>Source inventory information</value>
+</data>
+<data name="Page.目标库存信息" xml:space="preserve">
+<value>Target inventory information</value>
+</data>
+<data name="_Model._BaseInventory._SourceInventory" xml:space="preserve">
+<value>SourceInventory</value>
+</data>
+<data name="_Model._BaseInventory._TargetInventory" xml:space="preserve">
+<value>TargetInventory</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._InventoryPallet" xml:space="preserve">
 <value>InventoryPallet</value>
@@ -3179,5 +3434,8 @@
 </data>
 <data name="_Group.BaseSequenceRecords" xml:space="preserve">
 <value>BaseSequenceRecords</value>
+</data>
+<data name="_Group.BaseInventoryLog" xml:space="preserve">
+<value>BaseInventoryLog</value>
 </data>
 </root>

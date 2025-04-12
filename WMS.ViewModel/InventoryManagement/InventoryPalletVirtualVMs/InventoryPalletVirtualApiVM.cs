@@ -12,6 +12,8 @@ using WMS.ViewModel.BaseData.BaseInventoryVMs;
 using Elsa;
 using WMS.Model;
 using EFCore.BulkExtensions;
+using WMS.ViewModel;
+using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
@@ -79,6 +81,17 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
         /// </summary>
         public void Save(InventoryPalletVirtual data)
         {
+            if (!MSD.IsValid)
+            {
+                return;
+            }
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
             bool isNew = false;
             // data的ID和Code只能同时为空或同时有值，否则报错
             // 数据有效性验证
@@ -124,7 +137,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                 // 事务版本核对
                 var oldData = DC.Set<InventoryPalletVirtual>()
                    .AsNoTracking()
-                   .Where(x => x.ID == data.ID)
+                   .Where(x => x.ID == data.ID && x.Location.WhArea.WareHouseId == whid)
                    .FirstOrDefault();
                 if (oldData == null)
                 {
@@ -154,7 +167,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                     line.DocLineNo = i; // 行号
                     BaseInventory inventory = DC.Set<BaseInventory>()
                         .Include(x => x.WhLocation.WhArea)
-                       .Where(x => x.ID == line.BaseInventoryId && x.IsAbandoned == false)
+                       .Where(x => x.ID == line.BaseInventoryId && x.IsAbandoned == false && x.WhLocation.WhArea.WareHouseId == whid)
                        .AsNoTracking()
                        .FirstOrDefault();   // 库存信息
                     if (inventory == null)
@@ -222,7 +235,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
             {
                 if (isNew)
                 {
-                    Entity.Code = GenerateCode();   // 生成托盘码
+                    Entity.Code = Wtm.CreateVM<BaseSequenceDefineVM>().GetSequence("InventoryPalletDocNoRule", trans);
+                    if (!MSD.IsValid)
+                    {
+                        return;
+                    }
+                    // Entity.Code = GenerateCode();   // 生成托盘码
                     Entity.SysVersion = 1;
                     DoAdd();
                 }
@@ -246,17 +264,17 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                 DC.SaveChanges();
                 if (MSD.IsValid)
                 {
+                    foreach (var line in data.InventoryPalletVirtualLine_InventoryPallet)
+                    {
+                        // 逐条创建库存流水日志
+                        if (!this.CreateInvLog(OperationTypeEnum.InventoryPalletVirtualCreate, Entity.Code, line.BaseInventoryId, null, null, line.Memo))    // 组托单无目标库存数据、数量
+                        {
+                            return;
+                        }
+                    }
                     trans.Commit();
                 }
             }
-        }
-
-        /// <summary>
-        /// 生成托盘码
-        /// </summary>
-        private string GenerateCode()
-        {
-            return "P-" + Guid.NewGuid().ToString().Replace("-", "");  // 随机生成一个GUID字符串作为托盘码
         }
     }
 

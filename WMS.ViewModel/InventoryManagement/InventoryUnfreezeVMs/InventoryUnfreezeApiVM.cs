@@ -10,6 +10,7 @@ using WMS.Model.BaseData;
 using Elsa;
 using Microsoft.EntityFrameworkCore;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
+using WMS.Model;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeVMs
@@ -232,6 +233,14 @@ namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeVMs
                    .Where(x => pallets.Select(y => y.ID).Contains(x.ID))
                    .ExecuteUpdate(x => x.SetProperty(y => y.Status, Model.FrozenStatusEnum.Normal).SetProperty(y => y.SysVersion, y => y.SysVersion + 1));
                 DC.SaveChanges();
+                foreach (var line in unfreeze.InventoryUnfreezeLine_InventoryUnfreeze)
+                {
+                    // 逐条创建库存流水日志
+                    if (!this.CreateInvLog(OperationTypeEnum.InventoryUnfreezeCreate, Entity.DocNo, line.BaseInventoryId, null, null, line.Memo))   // 冻结、解冻不涉及数量变更，不传数量
+                    {
+                        return;
+                    }
+                }
                 tran.Commit();
             }
         }

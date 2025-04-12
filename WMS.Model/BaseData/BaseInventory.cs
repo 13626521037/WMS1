@@ -71,6 +71,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryUnfreezeLine._BaseInventory")]
         [InverseProperty("BaseInventory")]
         public List<InventoryUnfreezeLine> InventoryUnfreezeLine_BaseInventory { get; set; }
+        [Display(Name = "_Model._BaseInventoryLog._SourceInventory")]
+        [InverseProperty("SourceInventory")]
+        public List<BaseInventoryLog> BaseInventoryLog_SourceInventory { get; set; }
+        [Display(Name = "_Model._BaseInventoryLog._TargetInventory")]
+        [InverseProperty("TargetInventory")]
+        public List<BaseInventoryLog> BaseInventoryLog_TargetInventory { get; set; }
     }
 
 }

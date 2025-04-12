@@ -2043,6 +2043,12 @@
 <data name="_Model._BaseInventory._InventoryUnfreezeLine_BaseInventory" xml:space="preserve">
 <value>库存解冻单行</value>
 </data>
+<data name="_Model._BaseInventory._BaseInventoryLog_SourceInventory" xml:space="preserve">
+<value>库存流水（日志）</value>
+</data>
+<data name="_Model._BaseInventory._BaseInventoryLog_TargetInventory" xml:space="preserve">
+<value>库存流水（日志）</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>用户存储地点对照关系</value>
 </data>
@@ -2341,7 +2347,7 @@
 <value>批次流水记录表</value>
 </data>
 <data name="_Model._BaseSequenceRecords._SequenceDefine" xml:space="preserve">
-<value>批次规则定义主表</value>
+<value>批次规则定义</value>
 </data>
 <data name="_Model._BaseSequenceRecords._SegmentFlag" xml:space="preserve">
 <value>段标识</value>
@@ -2389,6 +2395,42 @@
 <value>创建人</value>
 </data>
 <data name="_Model._BaseSequenceRecordsDetail._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.BaseInventoryLog" xml:space="preserve">
+<value>库存流水（日志）</value>
+</data>
+<data name="_Model._BaseInventoryLog._OperationType" xml:space="preserve">
+<value>业务操作</value>
+</data>
+<data name="_Model._BaseInventoryLog._DocNo" xml:space="preserve">
+<value>业务单据</value>
+</data>
+<data name="_Model._BaseInventoryLog._SourceInventory" xml:space="preserve">
+<value>来源库存信息</value>
+</data>
+<data name="_Model._BaseInventoryLog._TargetInventory" xml:space="preserve">
+<value>目标库存信息</value>
+</data>
+<data name="_Model._BaseInventoryLog._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._BaseInventoryLog._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseInventoryLog._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseInventoryLog._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseInventoryLog._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseInventoryLog._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -2603,6 +2645,177 @@
 </data>
 <data name="_Enum._DateFormatEnum._YYYYMM" xml:space="preserve">
 <value>YYYYMM</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipPlanOff" xml:space="preserve">
+<value>出货通知下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipPlanOffCancel" xml:space="preserve">
+<value>出货通知取消下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipPlanApprove" xml:space="preserve">
+<value>出货通知审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipOff" xml:space="preserve">
+<value>出货单下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipOffCancel" xml:space="preserve">
+<value>出货单取消下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ShipApprove" xml:space="preserve">
+<value>出货单审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._RMAReceive" xml:space="preserve">
+<value>退回处理收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._RMAReceiveCancel" xml:space="preserve">
+<value>退回处理取消收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._RMAReceiveApprove" xml:space="preserve">
+<value>退回处理审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ReturnReceivementReceive" xml:space="preserve">
+<value>退回收货收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ReturnReceivementReceiveCancel" xml:space="preserve">
+<value>退回收货取消收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ReturnReceivementApprove" xml:space="preserve">
+<value>退回收货审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementInspect" xml:space="preserve">
+<value>采购收货检验</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementInspectCancel" xml:space="preserve">
+<value>采购收货取消检验</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementReceive" xml:space="preserve">
+<value>采购收货收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementReceiveCancel" xml:space="preserve">
+<value>采购收货取消收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReceivementApprove" xml:space="preserve">
+<value>采购收货审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReturnOff" xml:space="preserve">
+<value>采购退料下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReturnOffCancel" xml:space="preserve">
+<value>采购退料取消下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._PurchaseReturnApprove" xml:space="preserve">
+<value>采购退料审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingIssueOff" xml:space="preserve">
+<value>委外发料下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingIssueOffCancel" xml:space="preserve">
+<value>委外发料取消下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingIssueApprove" xml:space="preserve">
+<value>委外发料审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingReturnReceive" xml:space="preserve">
+<value>委外退料收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingReturnReceiveCancel" xml:space="preserve">
+<value>委外退料取消收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._OutsourcingReturnApprove" xml:space="preserve">
+<value>委外退料审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionPreIssueOff" xml:space="preserve">
+<value>待发料下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionPreIssueOffCancel" xml:space="preserve">
+<value>待发料取消下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionPreIssueApprove" xml:space="preserve">
+<value>待发料审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionIssueOff" xml:space="preserve">
+<value>生产领料下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionIssueOffCancel" xml:space="preserve">
+<value>生产领料取消下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionIssueApprove" xml:space="preserve">
+<value>生产领料审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionReturnIssueReceive" xml:space="preserve">
+<value>生产退料收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionReturnIssueReceiveCancel" xml:space="preserve">
+<value>生产退料取消收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptReport" xml:space="preserve">
+<value>生产报工报工</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptReportCancel" xml:space="preserve">
+<value>生产报工取消报工</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptReceive" xml:space="preserve">
+<value>报工收货收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptReceiveCancel" xml:space="preserve">
+<value>报工收货取消收货</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionRcvRptApprove" xml:space="preserve">
+<value>生产入库审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._ProductionReturnIssueApprove" xml:space="preserve">
+<value>生产退料审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryOtherShipCreate" xml:space="preserve">
+<value>其它出库单创建</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryOtherReceivementCreate" xml:space="preserve">
+<value>其它入库单创建</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOutDirectCreate" xml:space="preserve">
+<value>直接调出单创建</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOutManualOff" xml:space="preserve">
+<value>手动调出单下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOutManualOffCancel" xml:space="preserve">
+<value>手动调出单取消下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOutManualApprove" xml:space="preserve">
+<value>手动调出单审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferInCreate" xml:space="preserve">
+<value>调入单创建（收货）</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferInApprove" xml:space="preserve">
+<value>调入单审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryStockTakingApprove" xml:space="preserve">
+<value>库存盘点审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransfer" xml:space="preserve">
+<value>库存转移</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryLendTransCreate" xml:space="preserve">
+<value>借出单创建</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryLendBackTransCreate" xml:space="preserve">
+<value>还入单创建</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOff" xml:space="preserve">
+<value>形态转换单下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferOffCancel" xml:space="preserve">
+<value>形态转换单取消下架</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferApprove" xml:space="preserve">
+<value>形态转换单审核</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventorySplitCreate" xml:space="preserve">
+<value>库存拆分单创建</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryAdjustDirectCreate" xml:space="preserve">
+<value>库存手动调整单创建</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
@@ -2913,6 +3126,24 @@
 <data name="_Page.BaseData.BaseSequenceRecords.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.BaseData.BaseInventoryLog.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Index" xml:space="preserve">
+<value>库存流水（日志）列表</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -3015,6 +3246,21 @@
 <data name="Page.冻结状态" xml:space="preserve">
 <value>冻结状态</value>
 </data>
+<data name="Page.ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="Page.业务操作" xml:space="preserve">
+<value>业务操作</value>
+</data>
+<data name="Page.业务单据" xml:space="preserve">
+<value>业务单据</value>
+</data>
+<data name="Page.出入库记录" xml:space="preserve">
+<value>出入库记录</value>
+</data>
+<data name="Page.其它" xml:space="preserve">
+<value>其它</value>
+</data>
 <data name="Page.分类" xml:space="preserve">
 <value>分类</value>
 </data>
@@ -3066,9 +3312,6 @@
 <data name="Page.自动判定散单数量" xml:space="preserve">
 <value>自动判定散单数量</value>
 </data>
-<data name="Page.ID" xml:space="preserve">
-<value>ID</value>
-</data>
 <data name="Page.库存信息" xml:space="preserve">
 <value>库存信息</value>
 </data>
@@ -3119,6 +3362,18 @@
 </data>
 <data name="Page.流水值" xml:space="preserve">
 <value>流水值</value>
+</data>
+<data name="Page.来源库存信息" xml:space="preserve">
+<value>来源库存信息</value>
+</data>
+<data name="Page.目标库存信息" xml:space="preserve">
+<value>目标库存信息</value>
+</data>
+<data name="_Model._BaseInventory._SourceInventory" xml:space="preserve">
+<value>来源清单</value>
+</data>
+<data name="_Model._BaseInventory._TargetInventory" xml:space="preserve">
+<value>目标库存</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._InventoryPallet" xml:space="preserve">
 <value>库存托盘</value>
@@ -3185,5 +3440,8 @@
 </data>
 <data name="_Group.BaseSequenceRecords" xml:space="preserve">
 <value>碱基序列记录</value>
+</data>
+<data name="_Group.BaseInventoryLog" xml:space="preserve">
+<value>基本库存日志</value>
 </data>
 </root>
