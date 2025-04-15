@@ -14,7 +14,8 @@
       <wt:display field="Entity.TargetInventory.BatchNumber" disabled="true" label-text="@Localizer["Page.目标库存信息"].Value"/>
     </wt:row>
     <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:display field="Entity.Qty" disabled="true"/>
+            <wt:display field="Entity.SourceDiffQty" disabled="true" />
+            <wt:display field="Entity.TargetDiffQty" disabled="true" />
       <wt:display field="Entity.Memo" disabled="true"/>
     </wt:row>
     <wt:row  items-per-row="ItemsPerRowEnum.Two">

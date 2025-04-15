@@ -39,9 +39,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseInventoryLog._TargetInventory")]
         [Comment("目标库存信息")]
         public Guid? TargetInventoryId { get; set; }
-        [Display(Name = "_Model._BaseInventoryLog._Qty")]
-        [Comment("数量")]
-        public decimal? Qty { get; set; }
+        [Display(Name = "来源数量变化")]
+        [Comment("来源数量变化")]
+        public decimal? SourceDiffQty { get; set; }
+        [Display(Name = "目标数量变化")]
+        [Comment("目标数量变化")]
+        public decimal? TargetDiffQty { get; set; }
         [Display(Name = "_Model._BaseInventoryLog._Memo")]
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("备注")]

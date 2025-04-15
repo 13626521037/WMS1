@@ -4,18 +4,21 @@
 
 <wt:container>
     <wt:form vm="@Model">
-        <wt:row items-per-row="ItemsPerRowEnum.One">
-            <wt:display field="Entity.WhArea.Code" disabled="true" label-text="@Localizer["Page.库区"].Value" />
-            <wt:display field="Entity.AreaType" disabled="true" />
-            <wt:display field="Entity.Code" disabled="true" />
-            <wt:display field="Entity.Name" disabled="true" />
-            <wt:display field="Entity.Locked" disabled="true" />
-            <wt:display field="Entity.IsEffective" disabled="true" />
-            <wt:display field="Entity.Memo" disabled="true" />
-            <wt:display field="Entity.CreateTime" disabled="true" />
-            <wt:display field="Entity.CreateBy" disabled="true" />
-            <wt:display field="Entity.UpdateTime" disabled="true" />
-            <wt:display field="Entity.UpdateBy" disabled="true" />
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:display field="Entity.WhArea.WareHouse.Code" label-text="仓库编码" />
+            <wt:display field="Entity.WhArea.WareHouse.Name" label-text="仓库名称" />
+            <wt:display field="Entity.WhArea.Code" label-text="库区编码" />
+            <wt:display field="Entity.WhArea.Name" label-text="库区名称" />
+            <wt:display field="Entity.Code" label-text="库位编码" />
+            <wt:display field="Entity.Name" label-text="库位名称" />
+            <wt:display field="Entity.AreaType" />
+            <wt:display field="Entity.Locked" />
+            <wt:display field="Entity.IsEffective" />
+            <wt:display field="Entity.Memo" />
+            <wt:display field="Entity.CreateTime" />
+            <wt:display field="Entity.CreateBy" />
+            <wt:display field="Entity.UpdateTime" />
+            <wt:display field="Entity.UpdateBy" />
         </wt:row>
 
         <wt:container align="AlignEnum.Right">

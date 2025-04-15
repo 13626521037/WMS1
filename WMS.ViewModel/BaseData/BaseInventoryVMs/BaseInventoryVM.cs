@@ -22,7 +22,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         {
             
             SetInclude(x => x.ItemMaster);
-            SetInclude(x => x.WhLocation);
+            SetInclude(x => x.WhLocation.WhArea.WareHouse);
 
         }
 

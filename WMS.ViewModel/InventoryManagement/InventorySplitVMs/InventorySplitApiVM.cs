@@ -147,7 +147,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                         return;
                     }
                     // 创建库存流水
-                    if (!this.CreateInvLog(OperationTypeEnum.InventorySplitCreate, Entity.DocNo, Entity.OldInvId, Entity.NewInvId, Entity.SplitQty, Entity.Memo))    // 组托单无目标库存数据、数量
+                    if (!this.CreateInvLog(OperationTypeEnum.InventorySplitCreate, Entity.DocNo, Entity.OldInvId, Entity.NewInvId, - Entity.SplitQty, Entity.SplitQty, Entity.Memo))
                     {
                         return;
                     }

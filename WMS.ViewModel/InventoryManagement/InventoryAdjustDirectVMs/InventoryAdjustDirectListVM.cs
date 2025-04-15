@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.InventoryManagement;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs
 {
@@ -32,14 +33,22 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs
         protected override IEnumerable<IGridColumn<InventoryAdjustDirect_View>> InitGridHeader()
         {
             return new List<GridColumn<InventoryAdjustDirect_View>>{
-                
-                this.MakeGridHeader(x => x.InventoryAdjustDirect_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjustDirect_OldInv).SetTitle(@Localizer["Page.原库存信息"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjustDirect_NewInv).SetTitle(@Localizer["Page.新库存信息"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjustDirect_DiffQty).SetTitle(@Localizer["Page.差异数量"].Value),
+
+                this.MakeGridHeader(x => x.InventoryAdjustDirect_DocNo, width: 108).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeaderParent("原库存信息").SetChildren(
+                    this.MakeGridHeader(x => x.InventoryAdjustDirect_OldInv, width: 240).SetTitle("原库存ID").SetHide(),
+                    this.MakeGridHeader(x => x.InventoryAdjustDirect_OldInv_SerialNumber, width: 240).SetTitle("库存信息"),
+                    this.MakeGridHeader(x => x.InventoryAdjustDirect_OldInv_LocationCode, width: 130).SetTitle("库位")
+                ),
+                this.MakeGridHeaderParent("新库存信息").SetChildren(
+                    this.MakeGridHeader(x => x.InventoryAdjustDirect_NewInv, width: 240).SetTitle("新库存ID").SetHide(),
+                    this.MakeGridHeader(x => x.InventoryAdjustDirect_NewInv_SerialNumber, width: 240).SetTitle("库存信息"),
+                    this.MakeGridHeader(x => x.InventoryAdjustDirect_NewInv_LocationCode, width: 130).SetTitle("库位")
+                ),
+                this.MakeGridHeader(x => x.InventoryAdjustDirect_DiffQty, width: 80).SetTitle(@Localizer["Page.差异数量"].Value),
                 this.MakeGridHeader(x => x.InventoryAdjustDirect_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjustDirect_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjustDirect_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryAdjustDirect_CreateTime, width: 135).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryAdjustDirect_CreateBy, width: 80).SetTitle(@Localizer["_Admin.CreateBy"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -59,8 +68,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs
 				    ID = x.ID,
                     
                     InventoryAdjustDirect_DocNo = x.DocNo,
-                    InventoryAdjustDirect_OldInv = x.OldInv.BatchNumber,
-                    InventoryAdjustDirect_NewInv = x.NewInv.BatchNumber,
+                    InventoryAdjustDirect_OldInv = x.OldInvId.ToString(),
+                    InventoryAdjustDirect_OldInv_SerialNumber = Common.AddInventoryDialog(x.OldInv),
+                    InventoryAdjustDirect_OldInv_LocationCode = Common.AddLocationDialog(x.OldInv.WhLocation),
+                    InventoryAdjustDirect_NewInv = x.NewInvId.ToString(),
+                    InventoryAdjustDirect_NewInv_SerialNumber = Common.AddInventoryDialog(x.NewInv),
+                    InventoryAdjustDirect_NewInv_LocationCode = Common.AddLocationDialog(x.NewInv.WhLocation),
                     InventoryAdjustDirect_DiffQty = x.DiffQty,
                     InventoryAdjustDirect_Memo = x.Memo,
                     InventoryAdjustDirect_CreateTime = x.CreateTime,
@@ -77,7 +90,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs
         
         public string InventoryAdjustDirect_DocNo { get; set; }
         public string InventoryAdjustDirect_OldInv { get; set; }
+        public string InventoryAdjustDirect_OldInv_SerialNumber { get; set; }
+        public string InventoryAdjustDirect_OldInv_LocationCode { get; set; }
         public string InventoryAdjustDirect_NewInv { get; set; }
+        public string InventoryAdjustDirect_NewInv_SerialNumber { get; set; }
+        public string InventoryAdjustDirect_NewInv_LocationCode { get; set; }
         public decimal? InventoryAdjustDirect_DiffQty { get; set; }
         public string InventoryAdjustDirect_Memo { get; set; }
         public DateTime? InventoryAdjustDirect_CreateTime { get; set; }

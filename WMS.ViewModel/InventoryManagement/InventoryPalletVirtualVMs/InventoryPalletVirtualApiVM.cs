@@ -267,7 +267,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                     foreach (var line in data.InventoryPalletVirtualLine_InventoryPallet)
                     {
                         // 逐条创建库存流水日志
-                        if (!this.CreateInvLog(OperationTypeEnum.InventoryPalletVirtualCreate, Entity.Code, line.BaseInventoryId, null, null, line.Memo))    // 组托单无目标库存数据、数量
+                        if (!this.CreateInvLog(OperationTypeEnum.InventoryPalletVirtualCreate, Entity.Code, line.BaseInventoryId, null, null, null, line.Memo))    // 组托单无目标库存数据、数量
                         {
                             return;
                         }

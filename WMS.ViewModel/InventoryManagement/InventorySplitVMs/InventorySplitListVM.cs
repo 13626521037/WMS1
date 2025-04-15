@@ -76,8 +76,8 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                     InventorySplit_OldInv_WhLocation_Code = x.OldInv.WhLocation.Code,
                     InventorySplit_OldInv_BatchNumber = x.OldInv.BatchNumber,
                     InventorySplit_OldInv_Seiban = x.OldInv.Seiban,
-                    InventorySplit_OldInv_SerialNumber = Common.AddDetailDialog("/BaseData/BaseInventory/Details", x.OldInv.ID.ToString(), "库存信息", x.OldInv.SerialNumber, 1000),
-                    InventorySplit_NewInv_SerialNumber = Common.AddDetailDialog("/BaseData/BaseInventory/Details", x.NewInv.ID.ToString(), "库存信息", x.NewInv.SerialNumber, 1000),
+                    InventorySplit_OldInv_SerialNumber = Common.AddInventoryDialog(x.OldInv),
+                    InventorySplit_NewInv_SerialNumber = Common.AddInventoryDialog(x.NewInv),
                 })
                 .OrderBy(x => x.ID);
             return query;

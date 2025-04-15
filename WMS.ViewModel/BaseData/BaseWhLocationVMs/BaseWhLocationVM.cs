@@ -24,7 +24,7 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
 
         public BaseWhLocationVM()
         {
-            SetInclude(x => x.WhArea);
+            SetInclude(x => x.WhArea.WareHouse);
 
         }
 

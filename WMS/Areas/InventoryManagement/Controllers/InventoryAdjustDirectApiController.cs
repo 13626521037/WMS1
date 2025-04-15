@@ -8,6 +8,7 @@ using WalkingTec.Mvvm.Mvc;
 using WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs;
 using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.Controllers
@@ -17,11 +18,11 @@ namespace WMS.Controllers
     [ActionDescription("库存手动调整单")]
     [ApiController]
     [Route("api/InventoryAdjustDirect")]
-	public partial class InventoryAdjustDirectApiController : BaseApiController
+    public partial class InventoryAdjustDirectApiController : BaseApiController
     {
         [ActionDescription("Sys.Search")]
         [HttpPost("Search")]
-		public IActionResult Search(InventoryAdjustDirectApiSearcher searcher)
+        public IActionResult Search(InventoryAdjustDirectApiSearcher searcher)
         {
             if (ModelState.IsValid)
             {
@@ -88,7 +89,7 @@ namespace WMS.Controllers
             }
         }
 
-		[HttpPost("BatchDelete")]
+        [HttpPost("BatchDelete")]
         [ActionDescription("Sys.Delete")]
         public IActionResult BatchDelete(string[] ids)
         {
@@ -154,7 +155,7 @@ namespace WMS.Controllers
         [HttpPost("Import")]
         public ActionResult Import(InventoryAdjustDirectApiImportVM vm)
         {
-            if (vm!=null && (vm.ErrorListVM.EntityList.Count > 0 || !vm.BatchSaveData()))
+            if (vm != null && (vm.ErrorListVM.EntityList.Count > 0 || !vm.BatchSaveData()))
             {
                 return BadRequest(vm.GetErrorJson());
             }
@@ -171,5 +172,19 @@ namespace WMS.Controllers
             return Ok(DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber));
         }
 
+        [ActionDescription("保存库存手动调整单")]
+        [HttpPost("Save")]
+        public ActionResult Save(InventoryAdjustDirect para)
+        {
+            ModelState.Clear(); // para参数不全会报错，所以先清除ModelState
+            ReturnResult rr = new ReturnResult();
+            var vm = Wtm.CreateVM<InventoryAdjustDirectApiVM>();
+            vm.Save(para);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

@@ -4,26 +4,24 @@
 
 <wt:container>
     <wt:form vm="@Model">
-        <wt:row items-per-row="ItemsPerRowEnum.Three">
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
             <wt:display field="Entity.ItemMaster.Code" label-text="料号" />
-            <wt:display field="Entity.WhLocation.Code" label-text="@Localizer["Page.库位"].Value" />
             <wt:display field="Entity.Qty" />
-        </wt:row>
-        
-        <wt:row items-per-row="ItemsPerRowEnum.Three">
+            <wt:display field="Entity.WhLocation.WhArea.WareHouse.Code" label-text="仓库编码" />
+            <wt:display field="Entity.WhLocation.WhArea.WareHouse.Name" label-text="仓库名称" />
+            <wt:display field="Entity.WhLocation.WhArea.Code" label-text="库区编码" />
+            <wt:display field="Entity.WhLocation.WhArea.Name" label-text="库区名称" />
+            <wt:display field="Entity.WhLocation.Code" label-text="库位编码" />
+            <wt:display field="Entity.WhLocation.Name" label-text="库位名称" />
             <wt:display field="Entity.IsAbandoned" />
             <wt:display field="Entity.ItemSourceType" />
             <wt:display field="Entity.FrozenStatus" />
-        </wt:row>
-        <wt:row items-per-row="ItemsPerRowEnum.Three">
             <wt:display field="Entity.CreateTime" />
             <wt:display field="Entity.CreateBy" />
             <wt:display field="Entity.UpdateTime" />
-        </wt:row>
-        <wt:row items-per-row="ItemsPerRowEnum.Three">
             <wt:display field="Entity.UpdateBy" />
         </wt:row>
-        <wt:row items-per-row="ItemsPerRowEnum.One">
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
             <wt:display field="Entity.SerialNumber" />
             <wt:display field="Entity.BatchNumber" />
             <wt:display field="Entity.Seiban" />

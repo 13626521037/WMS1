@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.InventoryManagement;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
 {
@@ -60,7 +61,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
 				    ID = x.ID,
                     InventoryPalletVirtual_Code = x.Code,
                     InventoryPalletVirtual_Status = x.Status,
-                    InventoryPalletVirtual_Location = $"[{x.Location.WhArea.WareHouse.Code}] [{x.Location.WhArea.Code}] {x.Location.Code}",
+                    //InventoryPalletVirtual_Location = $"[{x.Location.WhArea.WareHouse.Code}] [{x.Location.WhArea.Code}] {x.Location.Code}",
+                    InventoryPalletVirtual_Location = Common.AddLocationDialog(x.Location),
                     InventoryPalletVirtual_SysVersion = x.SysVersion,
                     InventoryPalletVirtual_Memo = x.Memo,
                     InventoryPalletVirtual_CreateTime = x.CreateTime,

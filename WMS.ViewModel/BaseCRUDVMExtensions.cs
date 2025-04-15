@@ -120,7 +120,7 @@ namespace WMS.ViewModel
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="vm"></param>
-        public static bool CreateInvLog<T>(this BaseCRUDVM<T> vm, OperationTypeEnum operationType, string DocNo, Guid? sourceInventoryId, Guid? targetInventoryId, decimal? qty, string memo ="") where T : TopBasePoco, new()
+        public static bool CreateInvLog<T>(this BaseCRUDVM<T> vm, OperationTypeEnum operationType, string DocNo, Guid? sourceInventoryId, Guid? targetInventoryId, decimal? sourceDiffQty, decimal? targetDiffQty, string memo ="") where T : TopBasePoco, new()
         {
             if (!vm.MSD.IsValid)
             {
@@ -141,7 +141,8 @@ namespace WMS.ViewModel
             log.DocNo = DocNo;
             log.SourceInventoryId = sourceInventoryId;
             log.TargetInventoryId = targetInventoryId;
-            log.Qty = qty;
+            log.SourceDiffQty = sourceDiffQty;
+            log.TargetDiffQty = targetDiffQty;
             log.Memo = memo;
             BaseInventoryLogVM logVM = vm.Wtm.CreateVM<BaseInventoryLogVM>();
             logVM.Entity = log;

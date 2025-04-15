@@ -234,7 +234,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryFreezeVMs
                 foreach(var line in freeze.InventoryFreezeLine_InventoryFreeze)
                 {
                     // 逐条创建库存流水日志
-                    if (!this.CreateInvLog(OperationTypeEnum.InventoryFreezeCreate, Entity.DocNo, line.BaseInventoryId, null, null, line.Memo)) // 冻结、解冻不涉及数量变更，不传数量
+                    if (!this.CreateInvLog(OperationTypeEnum.InventoryFreezeCreate, Entity.DocNo, line.BaseInventoryId, null, null, null, line.Memo)) // 冻结、解冻不涉及数量变更，不传数量
                     {
                         return;
                     }

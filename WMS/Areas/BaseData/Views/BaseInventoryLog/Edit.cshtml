@@ -14,7 +14,8 @@
       <wt:combobox field="Entity.TargetInventoryId"  item-url="/BaseData/BaseInventoryLog/GetBaseInventorys" label-text="@Localizer["Page.目标库存信息"].Value" empty-text="@Localizer["Sys.PleaseSelect"]" id="gd9c48c0e96fa4491b125833f2f72273b" multi-select="false"/>
     </wt:row>
     <wt:row  items-per-row="ItemsPerRowEnum.Two">
-      <wt:textbox field="Entity.Qty"/>
+            <wt:textbox field="Entity.SourceDiffQty" />
+            <wt:textbox field="Entity.TargetDiffQty" />
     </wt:row>
 
     <wt:row  items-per-row="ItemsPerRowEnum.One">

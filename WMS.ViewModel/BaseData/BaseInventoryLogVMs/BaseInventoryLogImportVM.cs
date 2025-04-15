@@ -22,8 +22,10 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
         public ExcelPropety SourceInventory_Excel = ExcelPropety.CreateProperty<BaseInventoryLog>(x => x.SourceInventoryId);
         [Display(Name = "_Model._BaseInventoryLog._TargetInventory")]
         public ExcelPropety TargetInventory_Excel = ExcelPropety.CreateProperty<BaseInventoryLog>(x => x.TargetInventoryId);
-        [Display(Name = "_Model._BaseInventoryLog._Qty")]
-        public ExcelPropety Qty_Excel = ExcelPropety.CreateProperty<BaseInventoryLog>(x => x.Qty);
+        [Display(Name = "来源数量变化")]
+        public ExcelPropety SourceDiffQty_Excel = ExcelPropety.CreateProperty<BaseInventoryLog>(x => x.SourceDiffQty);
+        [Display(Name = "目标数量变化")]
+        public ExcelPropety TargetDiffQty_Excel = ExcelPropety.CreateProperty<BaseInventoryLog>(x => x.TargetDiffQty);
         [Display(Name = "_Model._BaseInventoryLog._Memo")]
         public ExcelPropety Memo_Excel = ExcelPropety.CreateProperty<BaseInventoryLog>(x => x.Memo);
         [Display(Name = "_Model._BaseInventoryLog._CreateTime")]

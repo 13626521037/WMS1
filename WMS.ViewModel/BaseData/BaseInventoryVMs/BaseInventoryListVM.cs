@@ -33,17 +33,17 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         {
             return new List<GridColumn<BaseInventory_View>>{
                 this.MakeGridHeader(x => x.ID, width: 245).SetTitle("ID").SetHide(),
-                this.MakeGridHeader(x => x.BaseInventory_ItemMaster).SetTitle(@Localizer["Page.料品"].Value),
-                this.MakeGridHeader(x => x.BaseInventory_Wh).SetTitle("存储地点"),
-                this.MakeGridHeader(x => x.BaseInventory_WhArea).SetTitle("库区"),
-                this.MakeGridHeader(x => x.BaseInventory_WhLocation).SetTitle(@Localizer["Page.库位"].Value),
-                this.MakeGridHeader(x => x.BaseInventory_BatchNumber).SetTitle(@Localizer["Page.批号"].Value),
-                this.MakeGridHeader(x => x.BaseInventory_SerialNumber).SetTitle(@Localizer["Page.序列号"].Value),
-                this.MakeGridHeader(x => x.BaseInventory_Seiban).SetTitle(@Localizer["Page.番号"].Value),
-                this.MakeGridHeader(x => x.BaseInventory_Qty).SetTitle(@Localizer["Page.数量"].Value),
-                this.MakeGridHeader(x => x.BaseInventory_IsAbandoned).SetTitle(@Localizer["Page.作废标记"].Value),
-                this.MakeGridHeader(x => x.BaseInventory_ItemSourceType).SetTitle(@Localizer["Page.料品来源类型"].Value),
-                this.MakeGridHeader(x => x.BaseInventory_FrozenStatus).SetTitle(@Localizer["Page.冻结状态"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_ItemMaster, width: 90).SetTitle(@Localizer["Page.料品"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_Wh, width: 220).SetTitle("存储地点"),
+                this.MakeGridHeader(x => x.BaseInventory_WhArea, width: 220).SetTitle("库区"),
+                this.MakeGridHeader(x => x.BaseInventory_WhLocation, width: 320).SetTitle(@Localizer["Page.库位"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_BatchNumber, width: 120).SetTitle(@Localizer["Page.批号"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_SerialNumber, width: 120).SetTitle(@Localizer["Page.序列号"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_Seiban, width: 120).SetTitle(@Localizer["Page.番号"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_Qty, width: 80).SetTitle(@Localizer["Page.数量"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_IsAbandoned, width: 90).SetTitle(@Localizer["Page.作废标记"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_ItemSourceType, width: 95).SetTitle(@Localizer["Page.料品来源类型"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_FrozenStatus, width: 90).SetTitle(@Localizer["Page.冻结状态"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };

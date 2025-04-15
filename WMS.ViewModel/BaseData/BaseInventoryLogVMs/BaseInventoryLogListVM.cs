@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
 {
@@ -33,18 +34,27 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
         {
             return new List<GridColumn<BaseInventoryLog_View>>{
                 
-                this.MakeGridHeader(x => x.BaseInventoryLog_OperationType).SetTitle(@Localizer["Page.业务操作"].Value),
-                this.MakeGridHeader(x => x.BaseInventoryLog_DocNo).SetTitle(@Localizer["Page.业务单据"].Value),
-                this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory).SetTitle(@Localizer["Page.来源库存信息"].Value),
-                this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory).SetTitle(@Localizer["Page.目标库存信息"].Value),
-                this.MakeGridHeader(x => x.BaseInventoryLog_Qty).SetTitle(@Localizer["Page.数量"].Value),
+                this.MakeGridHeader(x => x.BaseInventoryLog_OperationType, width: 160).SetTitle(@Localizer["Page.业务操作"].Value),
+                this.MakeGridHeader(x => x.BaseInventoryLog_DocNo, width: 120).SetTitle(@Localizer["Page.业务单据"].Value),
+                this.MakeGridHeaderParent("来源库存信息").SetChildren(
+                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory, width: 240).SetTitle("来源库存ID").SetHide(),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory_SerialNumber, width: 240).SetTitle(@Localizer["Page.库存信息"].Value),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory_LocationCode, width: 130).SetTitle("库位"),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceDiffQty, width: 80).SetTitle("数量变化")
+                ),
+                this.MakeGridHeaderParent("目标库存信息").SetChildren(
+                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory, width: 240).SetTitle("目标库存ID").SetHide(),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory_SerialNumber, width: 240).SetTitle(@Localizer["Page.库存信息"].Value),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory_LocationCode, width: 130).SetTitle("库位"),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetDiffQty, width: 80).SetTitle("数量变化")
+                ),
                 this.MakeGridHeader(x => x.BaseInventoryLog_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.BaseInventoryLog_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.BaseInventoryLog_CreateTime, width: 135).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 //this.MakeGridHeader(x => x.BaseInventoryLog_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.BaseInventoryLog_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                this.MakeGridHeader(x => x.BaseInventoryLog_CreateBy, width: 80).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 //this.MakeGridHeader(x => x.BaseInventoryLog_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeaderAction(width: 80)
             };
         }
 
@@ -53,23 +63,28 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
         public override IOrderedQueryable<BaseInventoryLog_View> GetSearchQuery()
         {
             var query = DC.Set<BaseInventoryLog>()
-                
-                .CheckEqual(Searcher.OperationType, x=>x.OperationType)
-                .CheckContain(Searcher.DocNo, x=>x.DocNo)
-                .CheckEqual(Searcher.Qty, x=>x.Qty)
+
+                .CheckEqual(Searcher.OperationType, x => x.OperationType)
+                .CheckContain(Searcher.DocNo, x => x.DocNo)
+                //.CheckEqual(Searcher.Qty, x=>x.Qty)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
-                .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
-                .CheckContain(Searcher.UpdateBy, x=>x.UpdateBy)
+                .CheckContain(Searcher.CreateBy, x => x.CreateBy)
+                .CheckContain(Searcher.UpdateBy, x => x.UpdateBy)
                 .Select(x => new BaseInventoryLog_View
                 {
-				    ID = x.ID,
-                    
+                    ID = x.ID,
+
                     BaseInventoryLog_OperationType = x.OperationType,
                     BaseInventoryLog_DocNo = x.DocNo,
-                    BaseInventoryLog_SourceInventory = x.SourceInventory.BatchNumber,
-                    BaseInventoryLog_TargetInventory = x.TargetInventory.BatchNumber,
-                    BaseInventoryLog_Qty = x.Qty,
+                    BaseInventoryLog_SourceInventory = x.SourceInventoryId.ToString(),
+                    BaseInventoryLog_SourceInventory_SerialNumber = Common.AddInventoryDialog(x.SourceInventory),
+                    BaseInventoryLog_SourceInventory_LocationCode = Common.AddLocationDialog(x.SourceInventory.WhLocation),
+                    BaseInventoryLog_TargetInventory = x.TargetInventoryId.ToString(),
+                    BaseInventoryLog_TargetInventory_SerialNumber = Common.AddInventoryDialog(x.TargetInventory),
+                    BaseInventoryLog_TargetInventory_LocationCode = Common.AddLocationDialog(x.TargetInventory.WhLocation),
+                    BaseInventoryLog_SourceDiffQty = x.SourceDiffQty,
+                    BaseInventoryLog_TargetDiffQty = x.TargetDiffQty,
                     BaseInventoryLog_Memo = x.Memo,
                     BaseInventoryLog_CreateTime = x.CreateTime,
                     //BaseInventoryLog_UpdateTime = x.UpdateTime,
@@ -88,8 +103,13 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
         public OperationTypeEnum? BaseInventoryLog_OperationType { get; set; }
         public string BaseInventoryLog_DocNo { get; set; }
         public string BaseInventoryLog_SourceInventory { get; set; }
+        public string BaseInventoryLog_SourceInventory_LocationCode { get; set; }
+        public string BaseInventoryLog_SourceInventory_SerialNumber { get; set; }
         public string BaseInventoryLog_TargetInventory { get; set; }
-        public decimal? BaseInventoryLog_Qty { get; set; }
+        public string BaseInventoryLog_TargetInventory_LocationCode { get; set; }
+        public string BaseInventoryLog_TargetInventory_SerialNumber { get; set; }
+        public decimal? BaseInventoryLog_SourceDiffQty { get; set; }
+        public decimal? BaseInventoryLog_TargetDiffQty { get; set; }
         public string BaseInventoryLog_Memo { get; set; }
         public DateTime? BaseInventoryLog_CreateTime { get; set; }
         public DateTime? BaseInventoryLog_UpdateTime { get; set; }

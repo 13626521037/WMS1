@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model;
 
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeLineVMs
@@ -51,7 +52,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryUnfreezeLineVMs
                 {
                     ID = x.ID,
                     BaseInventory_BatchNumber = x.BaseInventory.BatchNumber,
-                    BaseInventory_SerialNumber = x.BaseInventory.SerialNumber,
+                    BaseInventory_SerialNumber = Common.AddInventoryDialog(x.BaseInventory),
                     BaseInventory_ItemMaster_Code = x.BaseInventory.ItemMaster.Code,
                     Qty = x.Qty,
                     Memo = x.Memo
