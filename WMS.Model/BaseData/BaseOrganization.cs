@@ -60,7 +60,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseItemMaster._ProductionOrg")]
         [InverseProperty("ProductionOrg")]
         public List<BaseItemMaster> BaseItemMaster_ProductionOrg { get; set; }
-
-	}
+        [Display(Name = "_Model._BaseSupplier._Organization")]
+        [InverseProperty("Organization")]
+        public List<BaseSupplier> BaseSupplier_Organization { get; set; }
+    }
 
 }

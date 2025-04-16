@@ -1626,6 +1626,9 @@
 <data name="_Model._BaseOrganization._BaseItemMaster_ProductionOrg" xml:space="preserve">
 <value>料品</value>
 </data>
+<data name="_Model._BaseOrganization._BaseSupplier_Organization" xml:space="preserve">
+<value>供应商</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>单位</value>
 </data>
@@ -2418,11 +2421,14 @@
 <data name="_Model._BaseInventoryLog._TargetInventory" xml:space="preserve">
 <value>目标库存信息</value>
 </data>
-<data name="_Model._BaseInventoryLog._Qty" xml:space="preserve">
-<value>数量</value>
+<data name="_Model._BaseInventoryLog._SourceDiffQty" xml:space="preserve">
+<value>来源数量变化</value>
 </data>
 <data name="_Model._BaseInventoryLog._Memo" xml:space="preserve">
 <value>备注</value>
+</data>
+<data name="_Model._BaseInventoryLog._TargetDiffQty" xml:space="preserve">
+<value>目标数量变化</value>
 </data>
 <data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
 <value>ID</value>
@@ -2534,6 +2540,96 @@
 </data>
 <data name="_Model._InventoryAdjustDirect._UpdateBy" xml:space="preserve">
 <value>修改人</value>
+</data>
+<data name="_Model._PurchaseReceivement._CreatePerson" xml:space="preserve">
+<value>ERP提交人</value>
+</data>
+<data name="_Model._PurchaseReceivement._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._PurchaseReceivement._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._PurchaseReceivement._SubmitDate" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseReceivement._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._PurchaseReceivement._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._PurchaseReceivement._Supplier" xml:space="preserve">
+<value>供应商</value>
+</data>
+<data name="_Model._PurchaseReceivement._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._PurchaseReceivement._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._PurchaseReceivement._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PurchaseReceivement._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseReceivement._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PurchaseReceivement._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PurchaseReceivement._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._PurchaseReceivement._IsValid" xml:space="preserve">
+<value>是否有效</value>
+</data>
+<data name="_Model.BaseSupplier" xml:space="preserve">
+<value>供应商</value>
+</data>
+<data name="_Model._BaseSupplier._Code" xml:space="preserve">
+<value>供应商编码</value>
+</data>
+<data name="_Model._BaseSupplier._Name" xml:space="preserve">
+<value>供应商名称</value>
+</data>
+<data name="_Model._BaseSupplier._ShortName" xml:space="preserve">
+<value>供应商简称</value>
+</data>
+<data name="_Model._BaseSupplier._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._BaseSupplier._IsEffective" xml:space="preserve">
+<value>是否生效</value>
+</data>
+<data name="_Model._BaseSupplier._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseSupplier._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._BaseSupplier._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._BaseSupplier._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseSupplier._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseSupplier._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseSupplier._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseSupplier._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._BaseSupplier._IsValid" xml:space="preserve">
+<value>是否有效</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
@@ -2928,6 +3024,39 @@
 <data name="_Enum._OperationTypeEnum._InventoryUnfreezeCreate" xml:space="preserve">
 <value>库存解冻单创建</value>
 </data>
+<data name="_Enum._PurchaseReceivementInspectStatusEnum._NotInspect" xml:space="preserve">
+<value>未检验</value>
+</data>
+<data name="_Enum._PurchaseReceivementInspectStatusEnum._ParInspected" xml:space="preserve">
+<value>部分检验</value>
+</data>
+<data name="_Enum._PurchaseReceivementInspectStatusEnum._AllInspected" xml:space="preserve">
+<value>已检验</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._NotReceive" xml:space="preserve">
+<value>未收货</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._PartReceive" xml:space="preserve">
+<value>部分收货</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._AllReceive" xml:space="preserve">
+<value>全部收货</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._PartInWh" xml:space="preserve">
+<value>部分入库</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._AllInWh" xml:space="preserve">
+<value>全部入库</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineInspectStatusEnum._NotInspect" xml:space="preserve">
+<value>未检验</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineInspectStatusEnum._ParInspected" xml:space="preserve">
+<value>部分检验</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineInspectStatusEnum._AllInspected" xml:space="preserve">
+<value>已检验</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
 </data>
@@ -3237,24 +3366,6 @@
 <data name="_Page.BaseData.BaseSequenceRecords.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
-<data name="_Page.BaseData.BaseInventoryLog.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.Index" xml:space="preserve">
-<value>库存流水（日志）列表</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
 <data name="_Page.BaseData.BaseSysPara.Create" xml:space="preserve">
 <value>新增</value>
 </data>
@@ -3307,6 +3418,42 @@
 <value>导入</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryAdjustDirect.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Index" xml:space="preserve">
+<value>库存流水（日志）列表</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Index" xml:space="preserve">
+<value>供应商列表</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
 <data name="Page.详情" xml:space="preserve">
@@ -3528,12 +3675,6 @@
 <data name="Page.流水值" xml:space="preserve">
 <value>流水值</value>
 </data>
-<data name="Page.来源库存信息" xml:space="preserve">
-<value>来源库存信息</value>
-</data>
-<data name="Page.目标库存信息" xml:space="preserve">
-<value>目标库存信息</value>
-</data>
 <data name="Page.原库存信息" xml:space="preserve">
 <value>原库存信息</value>
 </data>
@@ -3548,6 +3689,30 @@
 </data>
 <data name="Page.差异数量" xml:space="preserve">
 <value>差异数量</value>
+</data>
+<data name="Page.来源库存信息" xml:space="preserve">
+<value>来源库存信息</value>
+</data>
+<data name="Page.目标库存信息" xml:space="preserve">
+<value>目标库存信息</value>
+</data>
+<data name="Page.来源数量变化" xml:space="preserve">
+<value>来源数量变化</value>
+</data>
+<data name="Page.目标数量变化" xml:space="preserve">
+<value>目标数量变化</value>
+</data>
+<data name="Page.供应商编码" xml:space="preserve">
+<value>供应商编码</value>
+</data>
+<data name="Page.供应商名称" xml:space="preserve">
+<value>供应商名称</value>
+</data>
+<data name="Page.供应商简称" xml:space="preserve">
+<value>供应商简称</value>
+</data>
+<data name="_Model._BaseOrganization._PurchaseReceivement_Organization" xml:space="preserve">
+<value>采购组织</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
@@ -3578,6 +3743,9 @@
 </data>
 <data name="_Model.InventoryAdjustDirect" xml:space="preserve">
 <value>库存调整直接</value>
+</data>
+<data name="_Model.PurchaseReceivement" xml:space="preserve">
+<value>买方接收</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -3630,9 +3798,6 @@
 <data name="_Group.BaseSequenceRecords" xml:space="preserve">
 <value>碱基序列记录</value>
 </data>
-<data name="_Group.BaseInventoryLog" xml:space="preserve">
-<value>基本库存日志</value>
-</data>
 <data name="_Group.BaseSysPara" xml:space="preserve">
 <value>basesyspara</value>
 </data>
@@ -3641,5 +3806,11 @@
 </data>
 <data name="_Group.InventoryAdjustDirect" xml:space="preserve">
 <value>库存调整直接</value>
+</data>
+<data name="_Group.BaseInventoryLog" xml:space="preserve">
+<value>基本库存日志</value>
+</data>
+<data name="_Group.BaseSupplier" xml:space="preserve">
+<value>基础供应商</value>
 </data>
 </root>

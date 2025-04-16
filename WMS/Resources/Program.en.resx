@@ -1620,6 +1620,9 @@
 <data name="_Model._BaseOrganization._BaseItemMaster_ProductionOrg" xml:space="preserve">
 <value>Raw materials</value>
 </data>
+<data name="_Model._BaseOrganization._BaseSupplier_Organization" xml:space="preserve">
+<value>supplier</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>unit</value>
 </data>
@@ -2412,11 +2415,14 @@
 <data name="_Model._BaseInventoryLog._TargetInventory" xml:space="preserve">
 <value>Target inventory information</value>
 </data>
-<data name="_Model._BaseInventoryLog._Qty" xml:space="preserve">
-<value>quantity</value>
+<data name="_Model._BaseInventoryLog._SourceDiffQty" xml:space="preserve">
+<value>Change in the number of sources</value>
 </data>
 <data name="_Model._BaseInventoryLog._Memo" xml:space="preserve">
 <value>notes</value>
+</data>
+<data name="_Model._BaseInventoryLog._TargetDiffQty" xml:space="preserve">
+<value>Target quantity change</value>
 </data>
 <data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
 <value>id</value>
@@ -2528,6 +2534,96 @@
 </data>
 <data name="_Model._InventoryAdjustDirect._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
+</data>
+<data name="_Model._PurchaseReceivement._CreatePerson" xml:space="preserve">
+<value>ERP submitter</value>
+</data>
+<data name="_Model._PurchaseReceivement._Organization" xml:space="preserve">
+<value>organization</value>
+</data>
+<data name="_Model._PurchaseReceivement._BusinessDate" xml:space="preserve">
+<value>Business Date</value>
+</data>
+<data name="_Model._PurchaseReceivement._SubmitDate" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PurchaseReceivement._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._PurchaseReceivement._DocType" xml:space="preserve">
+<value>Document type</value>
+</data>
+<data name="_Model._PurchaseReceivement._Supplier" xml:space="preserve">
+<value>supplier</value>
+</data>
+<data name="_Model._PurchaseReceivement._SourceSystemId" xml:space="preserve">
+<value>Source system primary key</value>
+</data>
+<data name="_Model._PurchaseReceivement._LastUpdateTime" xml:space="preserve">
+<value>last-modified</value>
+</data>
+<data name="_Model._PurchaseReceivement._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._PurchaseReceivement._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PurchaseReceivement._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._PurchaseReceivement._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._PurchaseReceivement._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._PurchaseReceivement._IsValid" xml:space="preserve">
+<value>Valid or not</value>
+</data>
+<data name="_Model.BaseSupplier" xml:space="preserve">
+<value>supplier</value>
+</data>
+<data name="_Model._BaseSupplier._Code" xml:space="preserve">
+<value>supplier code</value>
+</data>
+<data name="_Model._BaseSupplier._Name" xml:space="preserve">
+<value>Supplier Name</value>
+</data>
+<data name="_Model._BaseSupplier._ShortName" xml:space="preserve">
+<value>Supplier abbreviation</value>
+</data>
+<data name="_Model._BaseSupplier._Organization" xml:space="preserve">
+<value>organization</value>
+</data>
+<data name="_Model._BaseSupplier._IsEffective" xml:space="preserve">
+<value>Is it effective</value>
+</data>
+<data name="_Model._BaseSupplier._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._BaseSupplier._SourceSystemId" xml:space="preserve">
+<value>Source system primary key</value>
+</data>
+<data name="_Model._BaseSupplier._LastUpdateTime" xml:space="preserve">
+<value>last-modified</value>
+</data>
+<data name="_Model._BaseSupplier._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._BaseSupplier._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._BaseSupplier._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._BaseSupplier._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._BaseSupplier._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._BaseSupplier._IsValid" xml:space="preserve">
+<value>Valid or not</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>ordinary</value>
@@ -2922,6 +3018,39 @@
 <data name="_Enum._OperationTypeEnum._InventoryUnfreezeCreate" xml:space="preserve">
 <value>Create inventory thawing order</value>
 </data>
+<data name="_Enum._PurchaseReceivementInspectStatusEnum._NotInspect" xml:space="preserve">
+<value>Unchecked</value>
+</data>
+<data name="_Enum._PurchaseReceivementInspectStatusEnum._ParInspected" xml:space="preserve">
+<value>Partial inspection</value>
+</data>
+<data name="_Enum._PurchaseReceivementInspectStatusEnum._AllInspected" xml:space="preserve">
+<value>Verified</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._NotReceive" xml:space="preserve">
+<value>Not received goods</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._PartReceive" xml:space="preserve">
+<value>Partial receipt of goods</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._AllReceive" xml:space="preserve">
+<value>All received goods</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._PartInWh" xml:space="preserve">
+<value>Partial storage</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineStatusEnum._AllInWh" xml:space="preserve">
+<value>All stored in the warehouse</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineInspectStatusEnum._NotInspect" xml:space="preserve">
+<value>Unchecked</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineInspectStatusEnum._ParInspected" xml:space="preserve">
+<value>Partial inspection</value>
+</data>
+<data name="_Enum._PurchaseReceivementLineInspectStatusEnum._AllInspected" xml:space="preserve">
+<value>Verified</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>newly added</value>
 </data>
@@ -3231,24 +3360,6 @@
 <data name="_Page.BaseData.BaseSequenceRecords.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
-<data name="_Page.BaseData.BaseInventoryLog.Create" xml:space="preserve">
-<value>newly added</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.Edit" xml:space="preserve">
-<value>modify</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.Index" xml:space="preserve">
-<value>Inventory flow (log) list</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.Details" xml:space="preserve">
-<value>details</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.Import" xml:space="preserve">
-<value>import</value>
-</data>
-<data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
-</data>
 <data name="_Page.BaseData.BaseSysPara.Create" xml:space="preserve">
 <value>newly added</value>
 </data>
@@ -3301,6 +3412,42 @@
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryAdjustDirect.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Index" xml:space="preserve">
+<value>Inventory flow (log) list</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Index" xml:space="preserve">
+<value>Supplier List</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.BaseData.BaseSupplier.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
 <data name="Page.详情" xml:space="preserve">
@@ -3522,12 +3669,6 @@
 <data name="Page.流水值" xml:space="preserve">
 <value>Flow value</value>
 </data>
-<data name="Page.来源库存信息" xml:space="preserve">
-<value>Source inventory information</value>
-</data>
-<data name="Page.目标库存信息" xml:space="preserve">
-<value>Target inventory information</value>
-</data>
 <data name="Page.原库存信息" xml:space="preserve">
 <value>Original inventory information</value>
 </data>
@@ -3542,6 +3683,30 @@
 </data>
 <data name="Page.差异数量" xml:space="preserve">
 <value>Difference quantity</value>
+</data>
+<data name="Page.来源库存信息" xml:space="preserve">
+<value>Source inventory information</value>
+</data>
+<data name="Page.目标库存信息" xml:space="preserve">
+<value>Target inventory information</value>
+</data>
+<data name="Page.来源数量变化" xml:space="preserve">
+<value>Change in the number of sources</value>
+</data>
+<data name="Page.目标数量变化" xml:space="preserve">
+<value>Target quantity change</value>
+</data>
+<data name="Page.供应商编码" xml:space="preserve">
+<value>supplier code</value>
+</data>
+<data name="Page.供应商名称" xml:space="preserve">
+<value>Supplier Name</value>
+</data>
+<data name="Page.供应商简称" xml:space="preserve">
+<value>Supplier abbreviation</value>
+</data>
+<data name="_Model._BaseOrganization._PurchaseReceivement_Organization" xml:space="preserve">
+<value>PurchaseReceivement_Organization</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
@@ -3572,6 +3737,9 @@
 </data>
 <data name="_Model.InventoryAdjustDirect" xml:space="preserve">
 <value>InventoryAdjustDirect</value>
+</data>
+<data name="_Model.PurchaseReceivement" xml:space="preserve">
+<value>PurchaseReceivement</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -3624,9 +3792,6 @@
 <data name="_Group.BaseSequenceRecords" xml:space="preserve">
 <value>BaseSequenceRecords</value>
 </data>
-<data name="_Group.BaseInventoryLog" xml:space="preserve">
-<value>BaseInventoryLog</value>
-</data>
 <data name="_Group.BaseSysPara" xml:space="preserve">
 <value>BaseSysPara</value>
 </data>
@@ -3635,5 +3800,11 @@
 </data>
 <data name="_Group.InventoryAdjustDirect" xml:space="preserve">
 <value>InventoryAdjustDirect</value>
+</data>
+<data name="_Group.BaseInventoryLog" xml:space="preserve">
+<value>BaseInventoryLog</value>
+</data>
+<data name="_Group.BaseSupplier" xml:space="preserve">
+<value>BaseSupplier</value>
 </data>
 </root>

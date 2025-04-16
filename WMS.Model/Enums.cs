@@ -299,6 +299,38 @@ namespace WMS.Model
         InventoryUnfreezeCreate
     }
 
+    public enum PurchaseReceivementInspectStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseReceivementInspectStatusEnum._NotInspect")]
+        NotInspect,
+        [Display(Name = "_Enum._PurchaseReceivementInspectStatusEnum._ParInspected")]
+        ParInspected,
+        [Display(Name = "_Enum._PurchaseReceivementInspectStatusEnum._AllInspected")]
+        AllInspected
+    }
+    public enum PurchaseReceivementLineStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseReceivementLineStatusEnum._NotReceive")]
+        NotReceive,
+        [Display(Name = "_Enum._PurchaseReceivementLineStatusEnum._PartReceive")]
+        PartReceive,
+        [Display(Name = "_Enum._PurchaseReceivementLineStatusEnum._AllReceive")]
+        AllReceive,
+        [Display(Name = "_Enum._PurchaseReceivementLineStatusEnum._PartInWh")]
+        PartInWh,
+        [Display(Name = "_Enum._PurchaseReceivementLineStatusEnum._AllInWh")]
+        AllInWh
+    }
+    public enum PurchaseReceivementLineInspectStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseReceivementLineInspectStatusEnum._NotInspect")]
+        NotInspect,
+        [Display(Name = "_Enum._PurchaseReceivementLineInspectStatusEnum._ParInspected")]
+        ParInspected,
+        [Display(Name = "_Enum._PurchaseReceivementLineInspectStatusEnum._AllInspected")]
+        AllInspected
+    }
+
     public class RefDicNameAttribute : Attribute
     {
         public string Name { get; set; }
