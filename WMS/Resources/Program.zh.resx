@@ -1491,6 +1491,9 @@
 <data name="_Model._FrameworkUser._BaseUserWhRelation_User" xml:space="preserve">
 <value>用户存储地点对照关系</value>
 </data>
+<data name="_Model._FrameworkUser._PurchaseReceivementLine_Inspector" xml:space="preserve">
+<value>采购收货单行</value>
+</data>
 <data name="_Model.BaseExternal" xml:space="preserve">
 <value>外部数据基类</value>
 </data>
@@ -1626,6 +1629,9 @@
 <data name="_Model._BaseOrganization._BaseItemMaster_ProductionOrg" xml:space="preserve">
 <value>料品</value>
 </data>
+<data name="_Model._BaseOrganization._PurchaseReceivement_Organization" xml:space="preserve">
+<value>采购收货单</value>
+</data>
 <data name="_Model._BaseOrganization._BaseSupplier_Organization" xml:space="preserve">
 <value>供应商</value>
 </data>
@@ -1730,6 +1736,9 @@
 </data>
 <data name="_Model._BaseWareHouse._BaseUserWhRelation_Wh" xml:space="preserve">
 <value>用户存储地点对照关系</value>
+</data>
+<data name="_Model._BaseWareHouse._PurchaseReceivementLine_WareHouse" xml:space="preserve">
+<value>采购收货单行</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
@@ -1991,6 +2000,9 @@
 </data>
 <data name="_Model._BaseItemMaster._BaseInventory_ItemMaster" xml:space="preserve">
 <value>库存信息</value>
+</data>
+<data name="_Model._BaseItemMaster._PurchaseReceivementLine_ItemMaster" xml:space="preserve">
+<value>采购收货单行</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -2541,6 +2553,9 @@
 <data name="_Model._InventoryAdjustDirect._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
+<data name="_Model.PurchaseReceivement" xml:space="preserve">
+<value>采购收货单</value>
+</data>
 <data name="_Model._PurchaseReceivement._CreatePerson" xml:space="preserve">
 <value>ERP提交人</value>
 </data>
@@ -2561,6 +2576,18 @@
 </data>
 <data name="_Model._PurchaseReceivement._Supplier" xml:space="preserve">
 <value>供应商</value>
+</data>
+<data name="_Model._PurchaseReceivement._BizType" xml:space="preserve">
+<value>业务类型</value>
+</data>
+<data name="_Model._PurchaseReceivement._InspectStatus" xml:space="preserve">
+<value>检验状态</value>
+</data>
+<data name="_Model._PurchaseReceivement._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._PurchaseReceivement._Memo" xml:space="preserve">
+<value>备注</value>
 </data>
 <data name="_Model._PurchaseReceivement._SourceSystemId" xml:space="preserve">
 <value>来源系统主键</value>
@@ -2585,6 +2612,9 @@
 </data>
 <data name="_Model._PurchaseReceivement._IsValid" xml:space="preserve">
 <value>是否有效</value>
+</data>
+<data name="_Model._PurchaseReceivement._PurchaseReceivementLine_PurchaseReceivement" xml:space="preserve">
+<value>采购收货单行</value>
 </data>
 <data name="_Model.BaseSupplier" xml:space="preserve">
 <value>供应商</value>
@@ -2629,6 +2659,96 @@
 <value>修改人</value>
 </data>
 <data name="_Model._BaseSupplier._IsValid" xml:space="preserve">
+<value>是否有效</value>
+</data>
+<data name="_Model._BaseSupplier._PurchaseReceivement_Supplier" xml:space="preserve">
+<value>采购收货单</value>
+</data>
+<data name="_Model.PurchaseReceivementLine" xml:space="preserve">
+<value>采购收货单行</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._PurchaseReceivement" xml:space="preserve">
+<value>采购收货单</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._QualifiedQty" xml:space="preserve">
+<value>合格数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UnqualifiedRejectQty" xml:space="preserve">
+<value>不合格数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UnqualifiedAcceptQty" xml:space="preserve">
+<value>不合格接收数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ConcessionAcceptQty" xml:space="preserve">
+<value>让步接收数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ToBeReceiveQty" xml:space="preserve">
+<value>待收货数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ToBeInspectQty" xml:space="preserve">
+<value>待检验数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ToBeInWhQty" xml:space="preserve">
+<value>待入库数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._InspectQty" xml:space="preserve">
+<value>已检验数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ReceiveQty" xml:space="preserve">
+<value>已收货数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._InWhQty" xml:space="preserve">
+<value>已入库数量</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UnqualifiedRejectDeal" xml:space="preserve">
+<value>不合格退料处理方式</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UnqualifiedAcceptDeal" xml:space="preserve">
+<value>不合格接收处理方式</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._WareHouse" xml:space="preserve">
+<value>存储地点</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._InspectStatus" xml:space="preserve">
+<value>检验状态</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._Inspector" xml:space="preserve">
+<value>检验员</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._IsValid" xml:space="preserve">
 <value>是否有效</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -3057,6 +3177,42 @@
 <data name="_Enum._PurchaseReceivementLineInspectStatusEnum._AllInspected" xml:space="preserve">
 <value>已检验</value>
 </data>
+<data name="_Enum._BizTypeEnum._PM005" xml:space="preserve">
+<value>标准收货</value>
+</data>
+<data name="_Enum._BizTypeEnum._PM055" xml:space="preserve">
+<value>委外收货</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._NotReceive" xml:space="preserve">
+<value>未收货</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._PartReceive" xml:space="preserve">
+<value>部分收货</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._AllReceive" xml:space="preserve">
+<value>全部收货</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._PartInWh" xml:space="preserve">
+<value>部分入库</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._AllInWh" xml:space="preserve">
+<value>全部入库</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._Rework" xml:space="preserve">
+<value>返工</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._ItemWaste" xml:space="preserve">
+<value>料废</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._PreProcessWasteByUs" xml:space="preserve">
+<value>前工序（本公司）工废</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._ThisProcessWaste" xml:space="preserve">
+<value>本工序工废</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._PreProcessWasteBySupplier" xml:space="preserve">
+<value>前工序（外协）工废</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
 </data>
@@ -3456,6 +3612,24 @@
 <data name="_Page.BaseData.BaseSupplier.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Index" xml:space="preserve">
+<value>采购收货单列表</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -3711,8 +3885,62 @@
 <data name="Page.供应商简称" xml:space="preserve">
 <value>供应商简称</value>
 </data>
-<data name="_Model._BaseOrganization._PurchaseReceivement_Organization" xml:space="preserve">
-<value>采购组织</value>
+<data name="Page.ERP提交人" xml:space="preserve">
+<value>ERP提交人</value>
+</data>
+<data name="Page.业务日期" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="Page.供应商" xml:space="preserve">
+<value>供应商</value>
+</data>
+<data name="Page.业务类型" xml:space="preserve">
+<value>业务类型</value>
+</data>
+<data name="Page.检验状态" xml:space="preserve">
+<value>检验状态</value>
+</data>
+<data name="Page.状态" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="Page.合格数量" xml:space="preserve">
+<value>合格数量</value>
+</data>
+<data name="Page.不合格数量" xml:space="preserve">
+<value>不合格数量</value>
+</data>
+<data name="Page.不合格接收数量" xml:space="preserve">
+<value>不合格接收数量</value>
+</data>
+<data name="Page.让步接收数量" xml:space="preserve">
+<value>让步接收数量</value>
+</data>
+<data name="Page.待收货数量" xml:space="preserve">
+<value>待收货数量</value>
+</data>
+<data name="Page.待检验数量" xml:space="preserve">
+<value>待检验数量</value>
+</data>
+<data name="Page.待入库数量" xml:space="preserve">
+<value>待入库数量</value>
+</data>
+<data name="Page.已检验数量" xml:space="preserve">
+<value>已检验数量</value>
+</data>
+<data name="Page.已收货数量" xml:space="preserve">
+<value>已收货数量</value>
+</data>
+<data name="Page.已入库数量" xml:space="preserve">
+<value>已入库数量</value>
+</data>
+<data name="Page.不合格退料处理方式" xml:space="preserve">
+<value>不合格退料处理方式</value>
+</data>
+<data name="Page.不合格接收处理方式" xml:space="preserve">
+<value>不合格接收处理方式</value>
+</data>
+<data name="Page.检验员" xml:space="preserve">
+<value>检验员</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
@@ -3744,7 +3972,7 @@
 <data name="_Model.InventoryAdjustDirect" xml:space="preserve">
 <value>库存调整直接</value>
 </data>
-<data name="_Model.PurchaseReceivement" xml:space="preserve">
+<data name="_Model._PurchaseReceivement._PurchaseReceivement" xml:space="preserve">
 <value>买方接收</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
@@ -3812,5 +4040,8 @@
 </data>
 <data name="_Group.BaseSupplier" xml:space="preserve">
 <value>基础供应商</value>
+</data>
+<data name="_Group.PurchaseReceivement" xml:space="preserve">
+<value>买方接收</value>
 </data>
 </root>

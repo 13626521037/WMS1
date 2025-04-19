@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
+using WMS.Model.PurchaseManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -49,7 +50,9 @@ namespace WMS.Model.BaseData
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("备注")]
         public string Memo { get; set; }
-
-	}
+        [Display(Name = "_Model._PurchaseReceivement._Supplier")]
+        [InverseProperty("Supplier")]
+        public List<PurchaseReceivement> PurchaseReceivement_Supplier { get; set; }
+    }
 
 }

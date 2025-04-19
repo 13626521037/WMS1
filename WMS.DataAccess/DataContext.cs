@@ -13,6 +13,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
+using WMS.Model.PurchaseManagement;
 
 namespace WMS.DataAccess
 {
@@ -53,6 +54,13 @@ namespace WMS.DataAccess
 
         public DbSet<InventorySplit> InventorySplits { get; set; }
         public DbSet<InventoryAdjustDirect> InventoryAdjustDirects { get; set; }
+        #endregion
+
+        #region 采购管理
+
+        public DbSet<PurchaseReceivement> PurchaseReceivements { get; set; }
+        public DbSet<PurchaseReceivementLine> PurchaseReceivementLines { get; set; }
+
         #endregion
 
         public DataContext(CS cs)

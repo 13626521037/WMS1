@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using NetBox.Extensions;
 using NPOI.SS.Formula.Functions;
 using System;
@@ -61,6 +62,17 @@ namespace WMS.ViewModel
         }
 
         /// <summary>
+        /// 根据ID获取来源系统ID
+        /// </summary>
+        /// <param name="vm"></param>
+        /// <returns></returns>
+        public static string GetSourceSystemIdById<T>(this BaseCRUDVM<T> vm, Guid id) where T : BaseExternal, new()
+        {
+            T entity = vm.DC.Set<T>().AsNoTracking().Where(x => x.ID == id && x.IsValid).FirstOrDefault();
+            return entity?.SourceSystemId;
+        }
+
+        /// <summary>
         /// 根据来源系统ID获取实体
         /// </summary>
         /// <typeparam name="T"></typeparam>
@@ -70,6 +82,20 @@ namespace WMS.ViewModel
         public static T GetEntityBySourceSystemId<T>(this BaseCRUDVM<T> vm, string sourceSystemId) where T : BaseExternal, new()
         {
             T entity = vm.DC.Set<T>().AsNoTracking().Where(x => x.SourceSystemId == sourceSystemId && x.IsValid).FirstOrDefault();
+
+            return entity;
+        }
+
+        /// <summary>
+        /// 根据ID获取实体
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="id">ID</param>
+        /// <returns></returns>
+        public static T GetEntityById<T>(this BaseCRUDVM<T> vm, Guid id) where T : BaseExternal, new()
+        {
+            T entity = vm.DC.Set<T>().AsNoTracking().Where(x => x.ID == id && x.IsValid).FirstOrDefault();
 
             return entity;
         }
@@ -116,11 +142,56 @@ namespace WMS.ViewModel
         }
 
         /// <summary>
+        /// 将来源系统ID属性值转化为本系统ID属性
+        /// </summary>
+        /// <typeparam name="T1"></typeparam>
+        /// <typeparam name="T2"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="entity">实体</param>
+        /// <param name="attr">实体属性（如：OrgId-本系统ID, Org-本系统实体, SyncOrg-来源系统ID。3个属性必须满足这个格式（以Org为核心，增加前缀和后缀）。此实例参数传entity.Org即可）</param>
+        /// <param name="attrName">属性名称（如：OrgId-本系统ID, Org-本系统实体, SyncOrg-来源系统ID。3个属性必须满足这个格式（以Org为核心，增加前缀和后缀）。Org即可）</param>
+        /// <returns></returns>
+        public static string SSIdAttrToId<T1, T2, T3>(this BaseCRUDVM<T1> vm, T2 entity, T3 attr, string attrName) where T1 : BasePoco, new() where T3 : BaseExternal, new()
+        {
+            try
+            {
+                // ERP系统ID
+                var syncProperty = entity.GetType().GetProperty("Sync" + attrName);
+                if (syncProperty == null)
+                {
+                    return $"数据转换出错，未找到Sync{attrName}属性";
+                }
+                var syncValue = (string)syncProperty.GetValue(entity);
+
+                // 获取实体
+                var thisEntity = vm.DC.Set<T3>().AsNoTracking().Where(x => x.SourceSystemId == syncValue && x.IsValid).FirstOrDefault();
+                if (thisEntity == null)
+                {
+                    return $"数据转换出错，未找到{syncValue}实体";
+                }
+
+                // 本系统ID
+                var thisProperty = entity.GetType().GetProperty(attrName + "Id");
+                if (thisProperty == null)
+                {
+                    return $"数据转换出错，未找到{attrName}Id属性";
+                }
+                thisProperty.SetValue(entity, thisEntity.ID);
+
+                return "";
+            }
+            catch (Exception ex)
+            {
+                return ex.Message;
+            }
+        }
+
+        /// <summary>
         /// 创建一条库存流水记录
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="vm"></param>
-        public static bool CreateInvLog<T>(this BaseCRUDVM<T> vm, OperationTypeEnum operationType, string DocNo, Guid? sourceInventoryId, Guid? targetInventoryId, decimal? sourceDiffQty, decimal? targetDiffQty, string memo ="") where T : TopBasePoco, new()
+        public static bool CreateInvLog<T>(this BaseCRUDVM<T> vm, OperationTypeEnum operationType, string DocNo, Guid? sourceInventoryId, Guid? targetInventoryId, decimal? sourceDiffQty, decimal? targetDiffQty, string memo = "") where T : TopBasePoco, new()
         {
             if (!vm.MSD.IsValid)
             {
@@ -131,7 +202,7 @@ namespace WMS.ViewModel
                 vm.MSD.AddModelError("", "库存流水记录创建失败，单据号不能为空");
                 return false;
             }
-            if(sourceInventoryId == null && targetInventoryId == null)
+            if (sourceInventoryId == null && targetInventoryId == null)
             {
                 vm.MSD.AddModelError("", "库存流水记录创建失败，来源库存信息和目标库存信息不能同时为空");
                 return false;

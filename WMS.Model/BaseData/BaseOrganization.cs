@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
+using WMS.Model.PurchaseManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -60,6 +61,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseItemMaster._ProductionOrg")]
         [InverseProperty("ProductionOrg")]
         public List<BaseItemMaster> BaseItemMaster_ProductionOrg { get; set; }
+        [Display(Name = "_Model._PurchaseReceivement._Organization")]
+        [InverseProperty("Organization")]
+        public List<PurchaseReceivement> PurchaseReceivement_Organization { get; set; }
         [Display(Name = "_Model._BaseSupplier._Organization")]
         [InverseProperty("Organization")]
         public List<BaseSupplier> BaseSupplier_Organization { get; set; }

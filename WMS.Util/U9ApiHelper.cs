@@ -1,6 +1,7 @@
 ﻿using Aliyun.OSS;
 using Newtonsoft.Json;
 using WMS.Model.BaseData;
+using WMS.Model.PurchaseManagement;
 
 namespace WMS.Util
 {
@@ -273,6 +274,28 @@ namespace WMS.Util
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<BaseSupplier>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncSupplier.svc"), paras);
         }
+
+        #endregion
+
+        #region 采购管理
+
+        /// <summary>
+        /// 获取采购收货单
+        /// </summary>
+        /// <param name="docNo">收货单号</param>
+        /// <returns></returns>
+        public U9Return<PurchaseReceivement> GetPurchaseReceivement(string docNo)
+        {
+            GetPurchaseReceivementPara para = new GetPurchaseReceivementPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<PurchaseReceivement>  ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetPurchaseReceivement.svc"), paras);
+            return ret;
+        }
+
         #endregion
     }
 }

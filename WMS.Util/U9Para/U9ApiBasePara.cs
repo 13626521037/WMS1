@@ -42,7 +42,7 @@ namespace WMS.Util
         public U9ApiContext()
         {
             CultureName = "zh-CN";
-            UserCode = "admin";
+            UserCode = "G2WMS_API";
         }
     }
 }

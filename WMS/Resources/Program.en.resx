@@ -1485,6 +1485,9 @@
 <data name="_Model._FrameworkUser._BaseUserWhRelation_User" xml:space="preserve">
 <value>User storage location comparison relationship</value>
 </data>
+<data name="_Model._FrameworkUser._PurchaseReceivementLine_Inspector" xml:space="preserve">
+<value>Purchase Receipt Line</value>
+</data>
 <data name="_Model.BaseExternal" xml:space="preserve">
 <value>External Data Base Class</value>
 </data>
@@ -1620,6 +1623,9 @@
 <data name="_Model._BaseOrganization._BaseItemMaster_ProductionOrg" xml:space="preserve">
 <value>Raw materials</value>
 </data>
+<data name="_Model._BaseOrganization._PurchaseReceivement_Organization" xml:space="preserve">
+<value>Purchase Receipt</value>
+</data>
 <data name="_Model._BaseOrganization._BaseSupplier_Organization" xml:space="preserve">
 <value>supplier</value>
 </data>
@@ -1724,6 +1730,9 @@
 </data>
 <data name="_Model._BaseWareHouse._BaseUserWhRelation_Wh" xml:space="preserve">
 <value>User storage location comparison relationship</value>
+</data>
+<data name="_Model._BaseWareHouse._PurchaseReceivementLine_WareHouse" xml:space="preserve">
+<value>Purchase Receipt Line</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>Warehouse area</value>
@@ -1985,6 +1994,9 @@
 </data>
 <data name="_Model._BaseItemMaster._BaseInventory_ItemMaster" xml:space="preserve">
 <value>Inventory information</value>
+</data>
+<data name="_Model._BaseItemMaster._PurchaseReceivementLine_ItemMaster" xml:space="preserve">
+<value>Purchase Receipt Line</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
@@ -2535,6 +2547,9 @@
 <data name="_Model._InventoryAdjustDirect._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
+<data name="_Model.PurchaseReceivement" xml:space="preserve">
+<value>Purchase Receipt</value>
+</data>
 <data name="_Model._PurchaseReceivement._CreatePerson" xml:space="preserve">
 <value>ERP submitter</value>
 </data>
@@ -2555,6 +2570,18 @@
 </data>
 <data name="_Model._PurchaseReceivement._Supplier" xml:space="preserve">
 <value>supplier</value>
+</data>
+<data name="_Model._PurchaseReceivement._BizType" xml:space="preserve">
+<value>Business type</value>
+</data>
+<data name="_Model._PurchaseReceivement._InspectStatus" xml:space="preserve">
+<value>inspection status</value>
+</data>
+<data name="_Model._PurchaseReceivement._Status" xml:space="preserve">
+<value>state</value>
+</data>
+<data name="_Model._PurchaseReceivement._Memo" xml:space="preserve">
+<value>notes</value>
 </data>
 <data name="_Model._PurchaseReceivement._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -2579,6 +2606,9 @@
 </data>
 <data name="_Model._PurchaseReceivement._IsValid" xml:space="preserve">
 <value>Valid or not</value>
+</data>
+<data name="_Model._PurchaseReceivement._PurchaseReceivementLine_PurchaseReceivement" xml:space="preserve">
+<value>Purchase Receipt Line</value>
 </data>
 <data name="_Model.BaseSupplier" xml:space="preserve">
 <value>supplier</value>
@@ -2623,6 +2653,96 @@
 <value>Modified By</value>
 </data>
 <data name="_Model._BaseSupplier._IsValid" xml:space="preserve">
+<value>Valid or not</value>
+</data>
+<data name="_Model._BaseSupplier._PurchaseReceivement_Supplier" xml:space="preserve">
+<value>Purchase Receipt</value>
+</data>
+<data name="_Model.PurchaseReceivementLine" xml:space="preserve">
+<value>Purchase Receipt Line</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._PurchaseReceivement" xml:space="preserve">
+<value>Purchase Receipt</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._DocLineNo" xml:space="preserve">
+<value>Line number</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ItemMaster" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._QualifiedQty" xml:space="preserve">
+<value>Qualified quantity</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UnqualifiedRejectQty" xml:space="preserve">
+<value>Unqualified quantity</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UnqualifiedAcceptQty" xml:space="preserve">
+<value>Unqualified acceptance quantity</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ConcessionAcceptQty" xml:space="preserve">
+<value>Concession acceptance quantity</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ToBeReceiveQty" xml:space="preserve">
+<value>Quantity to be received</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ToBeInspectQty" xml:space="preserve">
+<value>Quantity to be inspected</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ToBeInWhQty" xml:space="preserve">
+<value>Quantity to be stocked</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._InspectQty" xml:space="preserve">
+<value>Verified quantity</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ReceiveQty" xml:space="preserve">
+<value>Received quantity</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._InWhQty" xml:space="preserve">
+<value>Quantity already in stock</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UnqualifiedRejectDeal" xml:space="preserve">
+<value>Unqualified material return handling method</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UnqualifiedAcceptDeal" xml:space="preserve">
+<value>Handling method for non-conforming acceptance</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._WareHouse" xml:space="preserve">
+<value>storage location</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._Status" xml:space="preserve">
+<value>state</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._InspectStatus" xml:space="preserve">
+<value>inspection status</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._Inspector" xml:space="preserve">
+<value>inspector</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._SourceSystemId" xml:space="preserve">
+<value>Source system primary key</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._LastUpdateTime" xml:space="preserve">
+<value>last-modified</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._IsValid" xml:space="preserve">
 <value>Valid or not</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -3051,6 +3171,42 @@
 <data name="_Enum._PurchaseReceivementLineInspectStatusEnum._AllInspected" xml:space="preserve">
 <value>Verified</value>
 </data>
+<data name="_Enum._BizTypeEnum._PM005" xml:space="preserve">
+<value>Standard Receipt</value>
+</data>
+<data name="_Enum._BizTypeEnum._PM055" xml:space="preserve">
+<value>Outsourced receipt of goods</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._NotReceive" xml:space="preserve">
+<value>Not received goods</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._PartReceive" xml:space="preserve">
+<value>Partial receipt of goods</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._AllReceive" xml:space="preserve">
+<value>All received goods</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._PartInWh" xml:space="preserve">
+<value>Partial storage</value>
+</data>
+<data name="_Enum._PurchaseReceivementStatusEnum._AllInWh" xml:space="preserve">
+<value>All stored in the warehouse</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._Rework" xml:space="preserve">
+<value>rework</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._ItemWaste" xml:space="preserve">
+<value>Material waste</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._PreProcessWasteByUs" xml:space="preserve">
+<value>Pre process (our company) waste</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._ThisProcessWaste" xml:space="preserve">
+<value>Waste generated in this process</value>
+</data>
+<data name="_Enum._QCRejectDealEnum._PreProcessWasteBySupplier" xml:space="preserve">
+<value>Pre process (outsourced) waste</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>newly added</value>
 </data>
@@ -3450,6 +3606,24 @@
 <data name="_Page.BaseData.BaseSupplier.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Index" xml:space="preserve">
+<value>Purchase Receipt List</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReceivement.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -3705,8 +3879,62 @@
 <data name="Page.供应商简称" xml:space="preserve">
 <value>Supplier abbreviation</value>
 </data>
-<data name="_Model._BaseOrganization._PurchaseReceivement_Organization" xml:space="preserve">
-<value>PurchaseReceivement_Organization</value>
+<data name="Page.ERP提交人" xml:space="preserve">
+<value>ERP submitter</value>
+</data>
+<data name="Page.业务日期" xml:space="preserve">
+<value>Business Date</value>
+</data>
+<data name="Page.供应商" xml:space="preserve">
+<value>supplier</value>
+</data>
+<data name="Page.业务类型" xml:space="preserve">
+<value>Business type</value>
+</data>
+<data name="Page.检验状态" xml:space="preserve">
+<value>inspection status</value>
+</data>
+<data name="Page.状态" xml:space="preserve">
+<value>state</value>
+</data>
+<data name="Page.合格数量" xml:space="preserve">
+<value>Qualified quantity</value>
+</data>
+<data name="Page.不合格数量" xml:space="preserve">
+<value>Unqualified quantity</value>
+</data>
+<data name="Page.不合格接收数量" xml:space="preserve">
+<value>Unqualified acceptance quantity</value>
+</data>
+<data name="Page.让步接收数量" xml:space="preserve">
+<value>Concession acceptance quantity</value>
+</data>
+<data name="Page.待收货数量" xml:space="preserve">
+<value>Quantity to be received</value>
+</data>
+<data name="Page.待检验数量" xml:space="preserve">
+<value>Quantity to be inspected</value>
+</data>
+<data name="Page.待入库数量" xml:space="preserve">
+<value>Quantity to be stocked</value>
+</data>
+<data name="Page.已检验数量" xml:space="preserve">
+<value>Verified quantity</value>
+</data>
+<data name="Page.已收货数量" xml:space="preserve">
+<value>Received quantity</value>
+</data>
+<data name="Page.已入库数量" xml:space="preserve">
+<value>Quantity already in stock</value>
+</data>
+<data name="Page.不合格退料处理方式" xml:space="preserve">
+<value>Unqualified material return handling method</value>
+</data>
+<data name="Page.不合格接收处理方式" xml:space="preserve">
+<value>Handling method for non-conforming acceptance</value>
+</data>
+<data name="Page.检验员" xml:space="preserve">
+<value>inspector</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
@@ -3738,7 +3966,7 @@
 <data name="_Model.InventoryAdjustDirect" xml:space="preserve">
 <value>InventoryAdjustDirect</value>
 </data>
-<data name="_Model.PurchaseReceivement" xml:space="preserve">
+<data name="_Model._PurchaseReceivement._PurchaseReceivement" xml:space="preserve">
 <value>PurchaseReceivement</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
@@ -3806,5 +4034,8 @@
 </data>
 <data name="_Group.BaseSupplier" xml:space="preserve">
 <value>BaseSupplier</value>
+</data>
+<data name="_Group.PurchaseReceivement" xml:space="preserve">
+<value>PurchaseReceivement</value>
 </data>
 </root>
