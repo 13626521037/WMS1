@@ -126,6 +126,38 @@ namespace WalkingTec.Mvvm.Admin.Api
             return Content(JsonSerializer.Serialize(token), "application/json");
         }
 
+        [AllowAnonymous]
+        [HttpPost("[action]")]
+        public async Task<IActionResult> LoginU9(SimpleLogin loginInfo)
+        {
+            var user = Wtm.DoLogin(loginInfo.Account, loginInfo.Password, loginInfo.Tenant);
+            if (user == null)
+            {
+                ModelState.AddModelError(" ", Localizer["Sys.LoginFailed"]);
+                return BadRequest(ModelState.GetErrorJson());
+            }
+
+            //其他属性可以通过user.Attributes["aaa"] = "bbb"方式赋值
+
+            Wtm.LoginUserInfo = user;
+            var authService = HttpContext.RequestServices.GetService(typeof(ITokenService)) as ITokenService;
+            var token = await authService.IssueTokenAsync(Wtm.LoginUserInfo);
+            return Content(JsonSerializer.Serialize(token), "application/json");
+        }
+
+        [AllowAnonymous]
+        [HttpPost("[action]")]
+        public IActionResult GetUserWh(string code)
+        {
+            // 获取用户所有可以登录的存储地点
+            var userwhs = DC.Set<BaseUserWhRelation>()
+                .CheckEqual(code, x => x.UserId)
+                .AsNoTracking()
+                .Select(p => new { p.Wh.ID, p.Wh.Code, p.Wh.Name })
+                .ToList();
+            return Ok(userwhs);
+        }
+
         [Public]
         [HttpGet("[action]")]
         public async Task<IActionResult> LoginRemote([FromQuery] string _remotetoken)

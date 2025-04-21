@@ -141,5 +141,15 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 return null;
             }
         }
+
+        /// <summary>
+        /// 判断单据是否存在
+        /// </summary>
+        /// <param name="sourceSystemId">来源系统单据ID</param>
+        /// <returns></returns>
+        public bool IsDocExist(string sourceSystemId)
+        {
+            return DC.Set<PurchaseReceivement>().Any(x => x.SourceSystemId == sourceSystemId);
+        }
     }
 }

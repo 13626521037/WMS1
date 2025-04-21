@@ -207,5 +207,22 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("单据是否存在")]
+        [HttpPost("IsDocExist")]
+        public IActionResult IsDocExist(string id)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseReceivementApiVM vm = Wtm.CreateVM<PurchaseReceivementApiVM>();
+            if (!vm.IsDocExist(id))
+            {
+                rr.SetFail("Doc not exist");
+            }
+            else
+            {
+                rr.SetSuccess("Doc exist");
+            }
+            return Ok(rr);
+        }
     }
 }
