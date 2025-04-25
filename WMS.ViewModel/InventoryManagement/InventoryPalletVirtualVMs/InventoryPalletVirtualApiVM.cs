@@ -287,7 +287,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
 
         public string Code { get; set; }
 
-        public FrozenStatusEnum? Status { get; set; }
+        public string Status { get; set; }
 
         public string LocationID { get; set; }
 
@@ -299,18 +299,21 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
 
         public string Memo { get; set; }
 
+        public string CreateTime { get; set; }
+
         public List<InventoryPalletVirtualLineReturn> Lines { get; set; }
 
         public InventoryPalletVirtualReturn(InventoryPalletVirtual inventoryPallet, bool initLines = true)
         {
             ID = inventoryPallet?.ID;
             Code = inventoryPallet?.Code;
-            Status = inventoryPallet?.Status;
+            Status = inventoryPallet?.Status.GetEnumDisplayName();
             LocationID = inventoryPallet?.LocationId.ToString();
             LocationCode = inventoryPallet?.Location?.Code;
             LocationName = inventoryPallet?.Location?.Name;
             SysVersion = inventoryPallet?.SysVersion;
             Memo = inventoryPallet?.Memo;
+            CreateTime = inventoryPallet?.CreateTime?.ToString("yyyy-MM-dd HH:mm:ss");
             Lines = new List<InventoryPalletVirtualLineReturn>();
             if (initLines && inventoryPallet?.InventoryPalletVirtualLine_InventoryPallet != null && inventoryPallet.InventoryPalletVirtualLine_InventoryPallet.Count > 0)
             {

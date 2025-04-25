@@ -287,6 +287,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
     /// </summary>
     public class BaseInventoryReturn
     {
+        public Guid? ID { get; set; }
+
         public Guid? ItemID { get; set; }
 
         public string ItemCode { get; set; }
@@ -299,7 +301,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
 
         public decimal? Qty { get; set; }
 
-        public FrozenStatusEnum? FrozenStatus { get; set; }
+        public string FrozenStatus { get; set; }
 
         public Guid? LocationID { get; set; }
 
@@ -320,13 +322,14 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         public string WhName { get; set; }
         public BaseInventoryReturn(BaseInventory inventory)
         {
+            ID = inventory?.ID;
             ItemID = inventory?.ItemMaster.ID;
             ItemCode = inventory?.ItemMaster.Code;
             ItemName = inventory?.ItemMaster.Name;
             ItemSPECS = inventory?.ItemMaster.SPECS;
             ItemMateriaModel = inventory?.ItemMaster.MateriaModel;
             Qty = inventory?.Qty;
-            FrozenStatus = inventory?.FrozenStatus;
+            FrozenStatus = inventory?.FrozenStatus.GetEnumDisplayName();
             LocationID = inventory?.WhLocation.ID;
             LocationCode = inventory?.WhLocation.Code;
             LocationName = inventory?.WhLocation.Name;

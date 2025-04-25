@@ -78,7 +78,7 @@ namespace WalkingTec.Mvvm.Admin.Api
                 try
                 {
                     Guid.TryParse(loginInfo.WhId, out whid);
-                    wh = DC.Set<BaseWareHouse>().Where(x => x.ID == whid).AsNoTracking().FirstOrDefault();
+                    wh = DC.Set<BaseWareHouse>().Include(x => x.Organization).Where(x => x.ID == whid).AsNoTracking().FirstOrDefault();
 
                     if (wh == null)
                     {
@@ -123,7 +123,7 @@ namespace WalkingTec.Mvvm.Admin.Api
             Wtm.LoginUserInfo = user;
             var authService = HttpContext.RequestServices.GetService(typeof(ITokenService)) as ITokenService;
             var token = await authService.IssueTokenAsync(Wtm.LoginUserInfo);
-            return Content(JsonSerializer.Serialize(token), "application/json");
+            return Content(JsonSerializer.Serialize(new { Token = token, WhName = wh.Name, OrgName = wh.Organization.Name, UserName = userEntity.Name }), "application/json");
         }
 
         [AllowAnonymous]
@@ -153,7 +153,7 @@ namespace WalkingTec.Mvvm.Admin.Api
             var userwhs = DC.Set<BaseUserWhRelation>()
                 .CheckEqual(code, x => x.UserId)
                 .AsNoTracking()
-                .Select(p => new { p.Wh.ID, p.Wh.Code, p.Wh.Name })
+                .Select(p => new { ID = p.Wh.ID, Code = p.Wh.Code, Name = p.Wh.Name, OrgName = p.Wh.Organization.Name })
                 .ToList();
             return Ok(userwhs);
         }
