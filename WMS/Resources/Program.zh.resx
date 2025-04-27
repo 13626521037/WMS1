@@ -2004,6 +2004,9 @@
 <data name="_Model._BaseItemMaster._PurchaseReceivementLine_ItemMaster" xml:space="preserve">
 <value>采购收货单行</value>
 </data>
+<data name="_Model._BaseItemMaster._BaseBarCode_Item" xml:space="preserve">
+<value>条码表</value>
+</data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
 </data>
@@ -2610,9 +2613,6 @@
 <data name="_Model._PurchaseReceivement._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
-<data name="_Model._PurchaseReceivement._IsValid" xml:space="preserve">
-<value>是否有效</value>
-</data>
 <data name="_Model._PurchaseReceivement._PurchaseReceivementLine_PurchaseReceivement" xml:space="preserve">
 <value>采购收货单行</value>
 </data>
@@ -2750,6 +2750,117 @@
 </data>
 <data name="_Model._PurchaseReceivementLine._IsValid" xml:space="preserve">
 <value>是否有效</value>
+</data>
+<data name="_Model.BaseDocExternal" xml:space="preserve">
+<value>外部数据单据基类</value>
+</data>
+<data name="_Model._BaseDocExternal._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._BaseDocExternal._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._BaseDocExternal._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseDocExternal._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseDocExternal._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseDocExternal._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseDocExternal._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.BaseBarCode" xml:space="preserve">
+<value>条码表</value>
+</data>
+<data name="_Model._BaseBarCode._DocNo" xml:space="preserve">
+<value>来源单据号</value>
+</data>
+<data name="_Model._BaseBarCode._Code" xml:space="preserve">
+<value>条码</value>
+</data>
+<data name="_Model._BaseBarCode._Item" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._BaseBarCode._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._BaseBarCode._CustomerCode" xml:space="preserve">
+<value>客户编码</value>
+</data>
+<data name="_Model._BaseBarCode._CustomerName" xml:space="preserve">
+<value>客户名称</value>
+</data>
+<data name="_Model._BaseBarCode._CustomerNameFirstLetter" xml:space="preserve">
+<value>客户首字母拼音</value>
+</data>
+<data name="_Model._BaseBarCode._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields1" xml:space="preserve">
+<value>扩展字段1</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields2" xml:space="preserve">
+<value>扩展字段2</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields3" xml:space="preserve">
+<value>扩展字段3</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields4" xml:space="preserve">
+<value>扩展字段4</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields5" xml:space="preserve">
+<value>扩展字段5</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields6" xml:space="preserve">
+<value>扩展字段6</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields7" xml:space="preserve">
+<value>扩展字段7</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields8" xml:space="preserve">
+<value>扩展字段8</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields9" xml:space="preserve">
+<value>扩展字段9</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields10" xml:space="preserve">
+<value>扩展字段10</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields11" xml:space="preserve">
+<value>扩展字段11</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields12" xml:space="preserve">
+<value>扩展字段12</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields13" xml:space="preserve">
+<value>扩展字段13</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields14" xml:space="preserve">
+<value>扩展字段14</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields15" xml:space="preserve">
+<value>扩展字段15</value>
+</data>
+<data name="_Model._BaseBarCode._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseBarCode._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseBarCode._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseBarCode._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseBarCode._UpdateBy" xml:space="preserve">
+<value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
@@ -3630,6 +3741,24 @@
 <data name="_Page.PurchaseManagement.PurchaseReceivement.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.BaseData.BaseBarCode.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.Index" xml:space="preserve">
+<value>条码表列表</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -3942,6 +4071,66 @@
 <data name="Page.检验员" xml:space="preserve">
 <value>检验员</value>
 </data>
+<data name="Page.来源单据号" xml:space="preserve">
+<value>来源单据号</value>
+</data>
+<data name="Page.条码" xml:space="preserve">
+<value>条码</value>
+</data>
+<data name="Page.客户编码" xml:space="preserve">
+<value>客户编码</value>
+</data>
+<data name="Page.客户名称" xml:space="preserve">
+<value>客户名称</value>
+</data>
+<data name="Page.客户首字母拼音" xml:space="preserve">
+<value>客户首字母拼音</value>
+</data>
+<data name="Page.扩展字段1" xml:space="preserve">
+<value>扩展字段1</value>
+</data>
+<data name="Page.扩展字段2" xml:space="preserve">
+<value>扩展字段2</value>
+</data>
+<data name="Page.扩展字段3" xml:space="preserve">
+<value>扩展字段3</value>
+</data>
+<data name="Page.扩展字段4" xml:space="preserve">
+<value>扩展字段4</value>
+</data>
+<data name="Page.扩展字段5" xml:space="preserve">
+<value>扩展字段5</value>
+</data>
+<data name="Page.扩展字段6" xml:space="preserve">
+<value>扩展字段6</value>
+</data>
+<data name="Page.扩展字段7" xml:space="preserve">
+<value>扩展字段7</value>
+</data>
+<data name="Page.扩展字段8" xml:space="preserve">
+<value>扩展字段8</value>
+</data>
+<data name="Page.扩展字段9" xml:space="preserve">
+<value>扩展字段9</value>
+</data>
+<data name="Page.扩展字段10" xml:space="preserve">
+<value>扩展字段10</value>
+</data>
+<data name="Page.扩展字段11" xml:space="preserve">
+<value>扩展字段11</value>
+</data>
+<data name="Page.扩展字段12" xml:space="preserve">
+<value>扩展字段12</value>
+</data>
+<data name="Page.扩展字段13" xml:space="preserve">
+<value>扩展字段13</value>
+</data>
+<data name="Page.扩展字段14" xml:space="preserve">
+<value>扩展字段14</value>
+</data>
+<data name="Page.扩展字段15" xml:space="preserve">
+<value>扩展字段15</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
 </data>
@@ -4043,5 +4232,8 @@
 </data>
 <data name="_Group.PurchaseReceivement" xml:space="preserve">
 <value>买方接收</value>
+</data>
+<data name="_Group.BaseBarCode" xml:space="preserve">
+<value>基本条形码</value>
 </data>
 </root>

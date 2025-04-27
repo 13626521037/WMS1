@@ -1998,6 +1998,9 @@
 <data name="_Model._BaseItemMaster._PurchaseReceivementLine_ItemMaster" xml:space="preserve">
 <value>Purchase Receipt Line</value>
 </data>
+<data name="_Model._BaseItemMaster._BaseBarCode_Item" xml:space="preserve">
+<value>Barcode table</value>
+</data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
 </data>
@@ -2434,7 +2437,7 @@
 <value>notes</value>
 </data>
 <data name="_Model._BaseInventoryLog._TargetDiffQty" xml:space="preserve">
-<value>Target quantity change</value>
+<value>Change in target quantity</value>
 </data>
 <data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
 <value>id</value>
@@ -2604,9 +2607,6 @@
 <data name="_Model._PurchaseReceivement._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
-<data name="_Model._PurchaseReceivement._IsValid" xml:space="preserve">
-<value>Valid or not</value>
-</data>
 <data name="_Model._PurchaseReceivement._PurchaseReceivementLine_PurchaseReceivement" xml:space="preserve">
 <value>Purchase Receipt Line</value>
 </data>
@@ -2744,6 +2744,117 @@
 </data>
 <data name="_Model._PurchaseReceivementLine._IsValid" xml:space="preserve">
 <value>Valid or not</value>
+</data>
+<data name="_Model.BaseDocExternal" xml:space="preserve">
+<value>External data document base class</value>
+</data>
+<data name="_Model._BaseDocExternal._SourceSystemId" xml:space="preserve">
+<value>Source system primary key</value>
+</data>
+<data name="_Model._BaseDocExternal._LastUpdateTime" xml:space="preserve">
+<value>last-modified</value>
+</data>
+<data name="_Model._BaseDocExternal._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._BaseDocExternal._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._BaseDocExternal._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._BaseDocExternal._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._BaseDocExternal._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.BaseBarCode" xml:space="preserve">
+<value>Barcode table</value>
+</data>
+<data name="_Model._BaseBarCode._DocNo" xml:space="preserve">
+<value>Source document number</value>
+</data>
+<data name="_Model._BaseBarCode._Code" xml:space="preserve">
+<value>bar code</value>
+</data>
+<data name="_Model._BaseBarCode._Item" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._BaseBarCode._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._BaseBarCode._CustomerCode" xml:space="preserve">
+<value>customer code</value>
+</data>
+<data name="_Model._BaseBarCode._CustomerName" xml:space="preserve">
+<value>Customer Name</value>
+</data>
+<data name="_Model._BaseBarCode._CustomerNameFirstLetter" xml:space="preserve">
+<value>Customer Initial Pinyin</value>
+</data>
+<data name="_Model._BaseBarCode._Seiban" xml:space="preserve">
+<value>designation</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields1" xml:space="preserve">
+<value>Extended Field 1</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields2" xml:space="preserve">
+<value>Extended Field 2</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields3" xml:space="preserve">
+<value>Extended Field 3</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields4" xml:space="preserve">
+<value>Extended Field 4</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields5" xml:space="preserve">
+<value>Extended Field 5</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields6" xml:space="preserve">
+<value>Extended Field 6</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields7" xml:space="preserve">
+<value>Extended Field 7</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields8" xml:space="preserve">
+<value>Extended Field 8</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields9" xml:space="preserve">
+<value>Extended Field 9</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields10" xml:space="preserve">
+<value>Extended Field 10</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields11" xml:space="preserve">
+<value>Extended Field 11</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields12" xml:space="preserve">
+<value>Extended Field 12</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields13" xml:space="preserve">
+<value>Extended Field 13</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields14" xml:space="preserve">
+<value>Extended Field 14</value>
+</data>
+<data name="_Model._BaseBarCode._ExtendedFields15" xml:space="preserve">
+<value>Extended Field 15</value>
+</data>
+<data name="_Model._BaseBarCode._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._BaseBarCode._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._BaseBarCode._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._BaseBarCode._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._BaseBarCode._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>ordinary</value>
@@ -3624,6 +3735,24 @@
 <data name="_Page.PurchaseManagement.PurchaseReceivement.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.BaseData.BaseBarCode.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.Index" xml:space="preserve">
+<value>Barcode List</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.BaseData.BaseBarCode.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -3868,7 +3997,7 @@
 <value>Change in the number of sources</value>
 </data>
 <data name="Page.目标数量变化" xml:space="preserve">
-<value>Target quantity change</value>
+<value>Change in target quantity</value>
 </data>
 <data name="Page.供应商编码" xml:space="preserve">
 <value>supplier code</value>
@@ -3935,6 +4064,66 @@
 </data>
 <data name="Page.检验员" xml:space="preserve">
 <value>inspector</value>
+</data>
+<data name="Page.来源单据号" xml:space="preserve">
+<value>Source document number</value>
+</data>
+<data name="Page.条码" xml:space="preserve">
+<value>bar code</value>
+</data>
+<data name="Page.客户编码" xml:space="preserve">
+<value>customer code</value>
+</data>
+<data name="Page.客户名称" xml:space="preserve">
+<value>Customer Name</value>
+</data>
+<data name="Page.客户首字母拼音" xml:space="preserve">
+<value>Customer Initial Pinyin</value>
+</data>
+<data name="Page.扩展字段1" xml:space="preserve">
+<value>Extended Field 1</value>
+</data>
+<data name="Page.扩展字段2" xml:space="preserve">
+<value>Extended Field 2</value>
+</data>
+<data name="Page.扩展字段3" xml:space="preserve">
+<value>Extended Field 3</value>
+</data>
+<data name="Page.扩展字段4" xml:space="preserve">
+<value>Extended Field 4</value>
+</data>
+<data name="Page.扩展字段5" xml:space="preserve">
+<value>Extended Field 5</value>
+</data>
+<data name="Page.扩展字段6" xml:space="preserve">
+<value>Extended Field 6</value>
+</data>
+<data name="Page.扩展字段7" xml:space="preserve">
+<value>Extended Field 7</value>
+</data>
+<data name="Page.扩展字段8" xml:space="preserve">
+<value>Extended Field 8</value>
+</data>
+<data name="Page.扩展字段9" xml:space="preserve">
+<value>Extended Field 9</value>
+</data>
+<data name="Page.扩展字段10" xml:space="preserve">
+<value>Extended Field 10</value>
+</data>
+<data name="Page.扩展字段11" xml:space="preserve">
+<value>Extended Field 11</value>
+</data>
+<data name="Page.扩展字段12" xml:space="preserve">
+<value>Extended Field 12</value>
+</data>
+<data name="Page.扩展字段13" xml:space="preserve">
+<value>Extended Field 13</value>
+</data>
+<data name="Page.扩展字段14" xml:space="preserve">
+<value>Extended Field 14</value>
+</data>
+<data name="Page.扩展字段15" xml:space="preserve">
+<value>Extended Field 15</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
@@ -4037,5 +4226,8 @@
 </data>
 <data name="_Group.PurchaseReceivement" xml:space="preserve">
 <value>PurchaseReceivement</value>
+</data>
+<data name="_Group.BaseBarCode" xml:space="preserve">
+<value>BaseBarCode</value>
 </data>
 </root>

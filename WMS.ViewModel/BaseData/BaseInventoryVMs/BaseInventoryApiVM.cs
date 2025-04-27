@@ -14,6 +14,7 @@ using Elsa;
 using WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs;
 using System.IO;
 using WMS.Model.InventoryManagement;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.BaseData.BaseInventoryVMs
@@ -119,8 +120,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
             {
                 ItemMasterId = item.ID,
                 WhLocationId = location.ID,
-                BatchNumber = DateTime.Now.ToString("yyyyMMddHHmmssfff"),   // 乱写的，后面要按实际的生产规则来
-                SerialNumber = GetSerialNumber(),   // 乱写的，后面要按实际的生产规则来
+                BatchNumber = DateTime.Now.ToString("yyyyMMdd"),
+                SerialNumber = GetSerialNumber(),
                 Seiban = "",
                 Qty = qty,
                 IsAbandoned = isAbandoned,
@@ -250,9 +251,18 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
             return null;
         }
 
+        /// <summary>
+        /// 获取一个随机的13位序列号
+        /// </summary>
+        /// <returns></returns>
         public string GetSerialNumber()
         {
-            return Guid.NewGuid().ToString();
+            string sn = Common.GetRandom13();
+            while (DC.Set<BaseInventory>().Any(x => x.SerialNumber == sn))
+            {
+                sn = Common.GetRandom13();
+            }
+            return sn;
         }
     }
 
@@ -320,6 +330,9 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         public string WhCode { get; set; }
 
         public string WhName { get; set; }
+
+        public string SerialNumber { get; set; }
+
         public BaseInventoryReturn(BaseInventory inventory)
         {
             ID = inventory?.ID;
@@ -339,6 +352,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
             WhID = inventory?.WhLocation.WhArea.WareHouse.ID;
             WhCode = inventory?.WhLocation.WhArea.WareHouse.Code;
             WhName = inventory?.WhLocation.WhArea.WareHouse.Name;
+            SerialNumber = inventory?.SerialNumber;
         }
     }
 }

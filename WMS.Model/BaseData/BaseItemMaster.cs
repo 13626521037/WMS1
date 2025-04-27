@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
+using WMS.Model.PurchaseManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -116,6 +117,11 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseInventory._ItemMaster")]
         [InverseProperty("ItemMaster")]
         public List<BaseInventory> BaseInventory_ItemMaster { get; set; }
+        [InverseProperty("ItemMaster")]
+        public List<PurchaseReceivementLine> PurchaseReceivementLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._BaseBarCode._Item")]
+        [InverseProperty("Item")]
+        public List<BaseBarCode> BaseBarCode_Item { get; set; }
 
         /// <summary>
         /// 组织ID

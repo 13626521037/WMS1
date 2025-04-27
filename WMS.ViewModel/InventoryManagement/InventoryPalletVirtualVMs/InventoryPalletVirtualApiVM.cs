@@ -172,7 +172,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                        .FirstOrDefault();   // 库存信息
                     if (inventory == null)
                     {
-                        MSD.AddModelError("", $"第{i}行，库存信息不存在，请检查");
+                        MSD.AddModelError("", $"第{i}行，库存信息{line.BaseInventoryId}不存在，请检查");
                         return;
                     }
                     if (inventory.WhLocation.AreaType != Model.WhLocationEnum.Normal)

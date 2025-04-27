@@ -22,7 +22,7 @@
    <ProjectReference Include="..\WMS.Model\WMS.Model.csproj" />
     <ProjectReference Include="..\WMS.DataAccess\WMS.DataAccess.csproj" />
     <ProjectReference Include="..\WMS.ViewModel\WMS.ViewModel.csproj" />
- </ItemGroup >
+ </ItemGroup>
 </Project>
 
 

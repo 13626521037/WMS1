@@ -53,5 +53,54 @@ namespace WMS.Util
                 return "";
             return AddDetailDialog("/BaseData/BaseWhLocation/Details", location.ID.ToString(), "库位信息", location.Code, 800);
         }
+
+        /// <summary>
+        /// 获取随机13位字符串
+        /// </summary>
+        /// <returns></returns>
+        public static string GetRandom13()
+        {
+            // 从2001.09.09 09:46:40 到 2286.11.21 01:46:39 的时间戳为13位。从1000000000000到9999999999999。只要时间在这个范围内，生成的随机数就不会重复。
+            Thread.Sleep(1);    // 等待1毫秒，保证时间戳不重复
+            string text = ((long)(DateTime.Now - new DateTime(1970, 1, 1, 0, 0, 0, 0)).TotalMilliseconds).ToString();
+            text += text;   // 加上两次，保证长度超过18位
+            text = text.Substring(text.Length - 18, 18);    // 截取最后18位
+
+            string text2 = "";
+            for (int num = text.Length - 1; num >= 0; num--)    // 将18位的数字反向重新排列（如果最后一位为0，则自动加1毫秒）
+            {
+                if(num != text.Length - 1 || text[num] != '0')
+                {
+                    text2 += text[num];
+                }
+                else
+                {
+                    text2 += "1";   // 此处无需等待1毫秒。因为是13位+13位取后18位，只改了最后一位，前面被截断的时间戳毫秒数仍是0。所以即使下一毫秒正好再取数，也是不会重复的。
+                }
+                // text2 = ((num != text.Length - 1 || text[num] != '0') ? (text2 + text[num]) : (text2 + "5"));
+            }
+
+            string text3 = text2.Substring(text2.Length - 1, 1);    // 取最后一位
+            string text4 = text2.Substring(text2.Length - 2, 1);    // 取倒数第二位
+            string text5 = text2.Substring(2, 1);   // 取第三位
+            string text6 = text2.Substring(3, 1);   // 取第四位
+            text2 = text2.Substring(0, 2) + text3 + text4 + text2.Substring(4, text2.Length - 6) + text6 + text5;   // 对text2进行顺序打乱，避免用户破解随机码含义
+            long seed = long.Parse(text2);
+            return 3 + NumberBaseConversionFrom10(seed, 35);    // 转换为36进制（0-9，A-Z）。从1000000000000到9999999999999对应的36进制数范围为118RF2EI4YH5到ACHTAO56ETVE。均在36进制数12位范围内。最后在前面加上3，保证长度为13位。（原因：原来要求取12位，后改为13位，直接加一位固定数比较方便）
+        }
+
+        private static string NumberBaseConversionFrom10(long seed, int numberBase)
+        {
+            string result = "";
+            long num = seed % numberBase;
+            if (seed > 0)
+            {
+                seed /= numberBase;
+                result = NumberBaseConversionFrom10(seed, numberBase);
+                result = ((num < 10) ? (result + num) : (result + (char)(55 + num)));
+            }
+
+            return result;
+        }
     }
 }
