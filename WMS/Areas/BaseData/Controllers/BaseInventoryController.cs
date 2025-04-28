@@ -9,6 +9,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
+using NPOI.SS.Formula.Functions;
 
 namespace WMS.BaseData.Controllers
 {
@@ -50,6 +51,8 @@ namespace WMS.BaseData.Controllers
         {
 
             var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseInventoryVMs.BaseInventoryVM>(id);
+            string code = $"2@{vm.Entity.ItemMaster.Code}@{(int)vm.Entity.Qty}@{vm.Entity.SerialNumber}";    // 注意：这里的2是写死的，要改为正确的类型★★★.............................
+            ViewBag.code = code;
             return PartialView(vm);
         }
 
@@ -97,7 +100,23 @@ namespace WMS.BaseData.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+        [ActionDescription("二维码")]
+        public IActionResult QrCode(string id)
+        {
+            var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseInventoryVMs.BaseInventoryVM>(id);
+            if (vm.Entity != null)
+            {
+                string code = $"2@{vm.Entity.ItemMaster.Code}@{(int)vm.Entity.Qty}@{vm.Entity.SerialNumber}";    // 注意：这里的2是写死的，要改为正确的类型★★★.............................
+                ViewBag.code = code;
+                return PartialView();
+            }
+            else
+            {
+                ViewBag.code = "";
+                return PartialView();
+            }
+        }
     }
 }
 

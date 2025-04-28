@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.BaseData.BaseInventoryVMs
 {
@@ -25,6 +26,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 //this.MakeAction("BaseInventory","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 this.MakeAction("BaseInventory","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("BaseInventory","BaseInventoryExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                //this.MakeAction("BaseInventory", "QrCode", "二维码", "二维码", GridActionParameterTypesEnum.SingleId, "BaseData", 300).SetHideOnToolBar().SetShowInRow(),   // 统一显示在详情里了
             };
         }
  
@@ -41,6 +43,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 this.MakeGridHeader(x => x.BaseInventory_SerialNumber, width: 120).SetTitle(@Localizer["Page.序列号"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_Seiban, width: 120).SetTitle(@Localizer["Page.番号"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_Qty, width: 80).SetTitle(@Localizer["Page.数量"].Value),
+                this.MakeGridHeader(x => x.BarCode, width: 235),
                 this.MakeGridHeader(x => x.BaseInventory_IsAbandoned, width: 90).SetTitle(@Localizer["Page.作废标记"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_ItemSourceType, width: 95).SetTitle(@Localizer["Page.料品来源类型"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_FrozenStatus, width: 90).SetTitle(@Localizer["Page.冻结状态"].Value),
@@ -75,7 +78,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     BaseInventory_ItemMaster = x.ItemMaster.Code,
                     BaseInventory_Wh = x.WhLocation.WhArea.WareHouse.Code.CodeCombinName(x.WhLocation.WhArea.WareHouse.Name),
                     BaseInventory_WhArea = x.WhLocation.WhArea.Code.CodeCombinName(x.WhLocation.WhArea.Name),
-                    BaseInventory_WhLocation = x.WhLocation.Code.CodeCombinName(x.WhLocation.Name),
+                    BaseInventory_WhLocation = Common.AddLocationDialog(x.WhLocation), //x.WhLocation.Code.CodeCombinName(x.WhLocation.Name),
                     BaseInventory_BatchNumber = x.BatchNumber,
                     BaseInventory_SerialNumber = x.SerialNumber,
                     BaseInventory_Seiban = x.Seiban,
@@ -83,6 +86,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     BaseInventory_IsAbandoned = x.IsAbandoned,
                     BaseInventory_ItemSourceType = x.ItemSourceType,
                     BaseInventory_FrozenStatus = x.FrozenStatus,
+                    BarCode = $"2@{x.ItemMaster.Code}@{(int)x.Qty}@{x.SerialNumber}"
                 })
                 .OrderBy(x => x.ID);
             return query;
@@ -105,6 +109,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         public ItemSourceTypeEnum? BaseInventory_ItemSourceType { get; set; }
         public FrozenStatusEnum? BaseInventory_FrozenStatus { get; set; }
 
+        [Display(Name = "条码")]
+        public string BarCode { get; set; }
     }
 
 }

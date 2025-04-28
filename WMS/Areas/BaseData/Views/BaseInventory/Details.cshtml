@@ -16,15 +16,33 @@
             <wt:display field="Entity.IsAbandoned" />
             <wt:display field="Entity.ItemSourceType" />
             <wt:display field="Entity.FrozenStatus" />
+            <wt:display field="Entity.SerialNumber" />
+            <wt:display field="Entity.BatchNumber" />
+            <wt:display field="Entity.Seiban" />
             <wt:display field="Entity.CreateTime" />
             <wt:display field="Entity.CreateBy" />
             <wt:display field="Entity.UpdateTime" />
             <wt:display field="Entity.UpdateBy" />
         </wt:row>
-        <wt:row items-per-row="ItemsPerRowEnum.Two">
-            <wt:display field="Entity.SerialNumber" />
-            <wt:display field="Entity.BatchNumber" />
-            <wt:display field="Entity.Seiban" />
+        <wt:row items-per-row="ItemsPerRowEnum.One">
+            <script src="qrcode.min.js"></script>
+            <div style="text-align: center;">
+                <canvas id="qrcode"></canvas>
+                <br />
+                <span id="qrcode-text">@ViewBag.code</span>
+            </div>
+            <script>
+                const text = "@ViewBag.code";  // 要编码的内容
+                const canvas = document.getElementById('qrcode');  // 获取 canvas 元素
+
+                QRCode.toCanvas(canvas, text, function(error) {
+                    if (error) {
+                        console.error(error);
+                    } else {
+                        console.log("QR Code successfully generated!");
+                    }
+                });
+            </script>
         </wt:row>
 
         <wt:container align="AlignEnum.Right">
