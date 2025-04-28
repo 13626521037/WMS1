@@ -65,10 +65,16 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         /// <param name="docNo"></param>
         /// <param name="docLineNo"></param>
         /// <param name="orgCode"></param>
+        /// <param name="sourceType"></param>
         /// <returns></returns>
-        public string CreateBarCode(bool onlyCode ,string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "")
+        public string CreateBarCode(bool onlyCode ,string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3)
         {
             MSD.Clear();
+            if (sourceType != 3 && sourceType != 1)
+            {
+                MSD.AddModelError("", "来源类型参数错误");
+                return "";
+            }
             if (string.IsNullOrEmpty(docNo) && string.IsNullOrEmpty(orgCode))
             {
                 MSD.AddModelError("", "单据编号或组织编码参数不能同时为空");
@@ -116,7 +122,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 {
                     DocNo = docNo,
                     Code = barCode,
-                    Sn = $"2@{itemCode}@{(int)qty}@{barCode}",
+                    Sn = $"{sourceType}@{itemCode}@{(int)qty}@{barCode}",
                     Qty = qty,
                     ItemId = itemMaster.ID,
                 };

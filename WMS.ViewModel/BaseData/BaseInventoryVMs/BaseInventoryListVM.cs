@@ -86,7 +86,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     BaseInventory_IsAbandoned = x.IsAbandoned,
                     BaseInventory_ItemSourceType = x.ItemSourceType,
                     BaseInventory_FrozenStatus = x.FrozenStatus,
-                    BarCode = $"2@{x.ItemMaster.Code}@{(int)x.Qty}@{x.SerialNumber}"
+                    BarCode = $"{(int)x.ItemSourceType}@{x.ItemMaster.Code}@{(int)x.Qty}@{x.SerialNumber}"
                 })
                 .OrderBy(x => x.ID);
             return query;

@@ -51,7 +51,7 @@ namespace WMS.BaseData.Controllers
         {
 
             var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseInventoryVMs.BaseInventoryVM>(id);
-            string code = $"2@{vm.Entity.ItemMaster.Code}@{(int)vm.Entity.Qty}@{vm.Entity.SerialNumber}";    // 注意：这里的2是写死的，要改为正确的类型★★★.............................
+            string code = $"{(int)vm.Entity.ItemSourceType}@{vm.Entity.ItemMaster.Code}@{(int)vm.Entity.Qty}@{vm.Entity.SerialNumber}";    // 注意：这里的2是写死的，要改为正确的类型★★★.............................
             ViewBag.code = code;
             return PartialView(vm);
         }
@@ -107,7 +107,7 @@ namespace WMS.BaseData.Controllers
             var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseInventoryVMs.BaseInventoryVM>(id);
             if (vm.Entity != null)
             {
-                string code = $"2@{vm.Entity.ItemMaster.Code}@{(int)vm.Entity.Qty}@{vm.Entity.SerialNumber}";    // 注意：这里的2是写死的，要改为正确的类型★★★.............................
+                string code = $"{(int)vm.Entity.ItemSourceType}@{vm.Entity.ItemMaster.Code}@{(int)vm.Entity.Qty}@{vm.Entity.SerialNumber}";    // 注意：这里的2是写死的，要改为正确的类型★★★.............................
                 ViewBag.code = code;
                 return PartialView();
             }

@@ -174,11 +174,11 @@ namespace WMS.Controllers
         [ActionDescription("创建一个条码")]
         [HttpPost("CreateBarCode")]
         [Public]
-        public ActionResult CreateBarCode(bool onlyCode ,string itemCode, decimal qty, string docNo, int doLineNo, string orgCode)
+        public ActionResult CreateBarCode(bool onlyCode ,string itemCode, decimal qty, string docNo, int doLineNo, string orgCode, int sourceType)  // sourceType: 1-外购；3-自制
         {
             ReturnResult<string> rr = new ReturnResult<string>();
             var vm = Wtm.CreateVM<BaseBarCodeVM>();
-            string code = vm.CreateBarCode(onlyCode, itemCode, qty, docNo, doLineNo, orgCode);
+            string code = vm.CreateBarCode(onlyCode, itemCode, qty, docNo, doLineNo, orgCode, sourceType);
             if (ModelState.IsValid)
             {
                 rr.Entity = code;
