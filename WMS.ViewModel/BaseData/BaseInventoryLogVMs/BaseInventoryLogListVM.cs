@@ -13,7 +13,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
 {
     public partial class BaseInventoryLogListVM : BasePagedListVM<BaseInventoryLog_View, BaseInventoryLogSearcher>
     {
-        
+
         protected override List<GridAction> InitGridAction()
         {
             return new List<GridAction>
@@ -28,26 +28,26 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
                 this.MakeAction("BaseInventoryLog","BaseInventoryLogExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
- 
+
 
         protected override IEnumerable<IGridColumn<BaseInventoryLog_View>> InitGridHeader()
         {
             return new List<GridColumn<BaseInventoryLog_View>>{
-                
+
                 this.MakeGridHeader(x => x.BaseInventoryLog_OperationType, width: 160).SetTitle(@Localizer["Page.业务操作"].Value),
                 this.MakeGridHeader(x => x.BaseInventoryLog_DocNo, width: 120).SetTitle(@Localizer["Page.业务单据"].Value),
-                this.MakeGridHeaderParent("来源库存信息").SetChildren(
-                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory, width: 240).SetTitle("来源库存ID").SetHide(),
-                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory_SerialNumber, width: 240).SetTitle(@Localizer["Page.库存信息"].Value),
-                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory_LocationCode, width: 130).SetTitle("库位"),
-                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceDiffQty, width: 80).SetTitle("数量变化")
-                ),
-                this.MakeGridHeaderParent("目标库存信息").SetChildren(
-                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory, width: 240).SetTitle("目标库存ID").SetHide(),
-                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory_SerialNumber, width: 240).SetTitle(@Localizer["Page.库存信息"].Value),
-                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory_LocationCode, width: 130).SetTitle("库位"),
-                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetDiffQty, width: 80).SetTitle("数量变化")
-                ),
+                //this.MakeGridHeaderParent("来源库存信息").SetChildren(
+                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory, width: 240).SetTitle("<div style='color:#f18511'>来源库存ID</div>").SetHide(),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory_SerialNumber, width: 240).SetTitle("<div style='color:#f18511'>[来源] 库存信息</div>"),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceInventory_LocationCode, width: 130).SetTitle("<div style='color:#f18511'>[来源] 库位</div>"),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_SourceDiffQty, width: 110).SetTitle("<div style='color:#f18511'>[来源] 数量变化</div>"),
+                //),
+                //this.MakeGridHeaderParent("目标库存信息").SetChildren(
+                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory, width: 240).SetTitle("<div style='color:#009688'>目标库存ID</div>").SetHide(),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory_SerialNumber, width: 240).SetTitle("<div style='color:#009688'>[目标] 库存信息</div>"),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetInventory_LocationCode, width: 130).SetTitle("<div style='color:#009688'>[目标] 库位</div>"),
+                    this.MakeGridHeader(x => x.BaseInventoryLog_TargetDiffQty, width: 110).SetTitle("<div style='color:#009688'>[目标] 数量变化</div>"),
+                //),
                 this.MakeGridHeader(x => x.BaseInventoryLog_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
                 this.MakeGridHeader(x => x.BaseInventoryLog_CreateTime, width: 135).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 //this.MakeGridHeader(x => x.BaseInventoryLog_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
@@ -58,7 +58,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
             };
         }
 
-        
+
 
         public override IOrderedQueryable<BaseInventoryLog_View> GetSearchQuery()
         {
@@ -95,11 +95,11 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
             return query;
         }
 
-        
+
     }
-    public class BaseInventoryLog_View: BaseInventoryLog
+    public class BaseInventoryLog_View : BaseInventoryLog
     {
-        
+
         public OperationTypeEnum? BaseInventoryLog_OperationType { get; set; }
         public string BaseInventoryLog_DocNo { get; set; }
         public string BaseInventoryLog_SourceInventory { get; set; }
