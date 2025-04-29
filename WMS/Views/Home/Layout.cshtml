@@ -46,6 +46,11 @@
                 <input type="button" id="nav_qrcode_btn" class="layui-btn layui-btn-sm" style="margin-left: 10px;height: 28px;margin-bottom: 2px;" value="生成二维码" />
             </li>
             <li class="layui-nav-item layui-hide-xs" lay-unselect>
+                <a href="javascript:;" id="nav_history_btn">
+                    <i class="layui-icon layui-icon-time" />
+                </a>
+            </li>
+            <li class="layui-nav-item layui-hide-xs" lay-unselect>
                 <a href="javascript:;" layadmin-event="theme">
                     <i class="layui-icon layui-icon-theme"></i>
                 </a>
@@ -226,8 +231,9 @@
     <div class="layadmin-body-shade" layadmin-event="shade"></div>
     <script src="qrcode.min.js"></script>
     <script>
-        var is_qrcode_valid = true;
-        $('#nav_qrcode_btn').click(function () {
+        var is_qrcode_valid = true; // 当二维码已展示时，禁止再次生成
+        // 二维码生成按钮
+        $('#nav_qrcode_btn').click(function (e) {
             if (!is_qrcode_valid) {
                 return;
             }
@@ -236,12 +242,15 @@
                 layer.msg('请输入二维码内容');
                 return;
             }
-            var content = '<div style="text-align: center;">'
-                + '<canvas id="qrcode"><\/canvas>'
-                + '<br \/><span style="font-size: 14px;">' + input + '<\/span>'
-                + '<br \/><span style="font-size: 12px;color: #999;">默认显示1分钟，点击关闭<\/span>'
-                + '<\/div>';
-                
+            var content =
+                `<div style="text-align: center;">
+                    <canvas id="qrcode"></canvas>
+                    <br />
+                    <span style="font-size: 14px;">${input}</span>
+                    <br />
+                    <span style="font-size: 12px;color: #999;">默认显示1分钟，点击关闭</span>
+                </div>`;
+
             var tipInstance = layer.tips(content, '#nav_qrcode_input', {
                 tips: 3,
                 time: 60 * 1000,    // 一分钟自动关闭
@@ -269,12 +278,80 @@
 
             $(document).on('click', function(e) {
                 // 排除触发元素本身，防止刚显示就关闭
-                console.log(e.target.id);
-                if(e.target.id != 'nav_qrcode_btn') {
-                    layer.close(tipInstance);
-                    $(document).off('click');
-                }
+                console.log('全局监听事件，关闭二维码');
+                layer.close(tipInstance);
+                $(document).off('click');
+            });
+            e.stopPropagation();    // 防止事件冒泡。否则会进入上面的document的click事件中，造成二维码刚显示就关闭
+            saveQrcode(input);   // 保存二维码
+        });
+
+        // 将二维码保存到本地存储
+        function saveQrcode(code) {
+            if (code) {
+                // 获取现有历史记录或创建新数组
+                const history = JSON.parse(localStorage.getItem('qrCodeHistory')) || [];
+
+                // 添加时间戳
+                const record = {
+                    code: code,
+                    timestamp: new Date().toLocaleString()
+                };
+
+                // 添加到历史记录数组开头
+                history.unshift(record);
+
+                // 保存回本地存储（限制最多保存50条记录）
+                localStorage.setItem('qrCodeHistory', JSON.stringify(history.slice(0, 50)));
+            }
+        }
+
+        // 显示历史记录
+        function showQrcodeHistory() {
+            const history = JSON.parse(localStorage.getItem('qrCodeHistory')) || [];
+
+            if (history.length > 0) {
+                return history.map(item =>  // 都加 class="history-qrcode-item" 为了点击事件能正确判定来源是历史记录
+                    `<li class="history-qrcode-item" style="cursor: pointer;background-color: #f2f2f2;padding: 5px;border-radius: 7px;margin-bottom: 10px;" onclick="historyQrcodeClick(event, '${item.code}')">
+                        <div class="history-qrcode-item" style="padding-top: 5px;">
+                            <span class="history-qrcode-item" style="font-size: 12px;color: #333;">${item.code}</span>
+                        </div>
+                        <div class="history-qrcode-item" style="text-align: right;padding-bottom: 5px;">
+                            <span class="history-qrcode-item" style="font-size: 12px;color: #333;">${item.timestamp}</span>
+                        </div>
+                    </li>`
+                ).join('');
+            } else {
+                return '<div class="history-item">暂无历史记录</div>';
+            }
+        }
+
+        // 显示历史记录
+        $("#nav_history_btn").on('click', function() {
+            var qrHistory = '<div style="padding: 16px;">'
+                + '<ul id="history_qrcode_list">'
+                + showQrcodeHistory()
+                + '</ul>'
+                + '</div>';
+            layer.open({
+                type: 1,
+                offset: 'r',
+                title: "二维码历史记录",
+                anim: '0', // 从右往左
+                area: ['320px', '100%'],
+                shade: 0.1,
+                shadeClose: true,
+                id: 'ID-demo-layer-direction-r',
+                content: qrHistory
             });
         });
+
+        // 历史记录点击事件
+        function historyQrcodeClick(event, code) {
+            event.stopPropagation();
+            layer.closeAll();
+            $('#nav_qrcode_input').val(code);
+            $('#nav_qrcode_btn').click();
+        }
     </script>
 </div>
