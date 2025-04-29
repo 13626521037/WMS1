@@ -333,6 +333,10 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
 
         public string SerialNumber { get; set; }
 
+        public string BatchNumber { get; set; }
+
+        public string Seiban { get; set; }
+
         public BaseInventoryReturn(BaseInventory inventory)
         {
             ID = inventory?.ID;
@@ -353,6 +357,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
             WhCode = inventory?.WhLocation.WhArea.WareHouse.Code;
             WhName = inventory?.WhLocation.WhArea.WareHouse.Name;
             SerialNumber = inventory?.SerialNumber;
+            BatchNumber = inventory?.BatchNumber;
+            Seiban = inventory?.Seiban;
         }
     }
 }

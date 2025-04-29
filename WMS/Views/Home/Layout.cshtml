@@ -39,7 +39,12 @@
             </li>
         </ul>
         <ul class="layui-nav layui-layout-right" lay-filter="layadmin-layout-right">
-
+            <li class="layui-nav-item layui-hide-xs" lay-unselect>
+                <input type="text" id="nav_qrcode_input" class="layui-input" style="margin-top:11px;width:300px;" placeholder="二维码内容" />
+            </li>
+            <li class="layui-nav-item layui-hide-xs" lay-unselect>
+                <input type="button" id="nav_qrcode_btn" class="layui-btn layui-btn-sm" style="margin-left: 10px;height: 28px;margin-bottom: 2px;" value="生成二维码" />
+            </li>
             <li class="layui-nav-item layui-hide-xs" lay-unselect>
                 <a href="javascript:;" layadmin-event="theme">
                     <i class="layui-icon layui-icon-theme"></i>
@@ -65,7 +70,7 @@
             </li>
             @if (tenants.Count() > 0)
             {
-                var current = Model?.Wtm?.LoginUserInfo?.CurrentTenant ==Model?.Wtm?.LoginUserInfo?.TenantCode ? Model.Localizer["_Admin.TenantHost"] : tenants.Where(x=>x.Value.ToString() == Model?.Wtm?.LoginUserInfo?.CurrentTenant).Select(x=>x.Text).SingleOrDefault();
+                var current = Model?.Wtm?.LoginUserInfo?.CurrentTenant == Model?.Wtm?.LoginUserInfo?.TenantCode ? Model.Localizer["_Admin.TenantHost"] : tenants.Where(x => x.Value.ToString() == Model?.Wtm?.LoginUserInfo?.CurrentTenant).Select(x => x.Text).SingleOrDefault();
                 <li class="layui-nav-item" lay-unselect>
                     <a href="javascript:;">
                         <cite>@current</cite>
@@ -102,11 +107,11 @@
                         {
                             <dd>
                                 <wt:linkbutton url="~/_CodeGen/Index" target="ButtonTargetEnum.newwindow" is-link="true" text="@Model.Localizer["Sys.CodeGen"]"
-                                       window-title="@Model.Localizer["Sys.CodeGen"]" />
+                                               window-title="@Model.Localizer["Sys.CodeGen"]" />
                             </dd>
                             <dd>
                                 <wt:linkbutton url="~/swagger" target="ButtonTargetEnum.newwindow" is-link="true" text="@Model.Localizer["Sys.ApiDoc"]"
-                                       window-title="@Model.Localizer["Sys.ApiDoc"]" />
+                                               window-title="@Model.Localizer["Sys.ApiDoc"]" />
                             </dd>
                         }
                     }
@@ -124,7 +129,10 @@
                     lay-done="layui.element.render('nav', 'layadmin-system-side-menu');layui.event.call(this, layui.setter.MOD_NAME, 'hash({*})', layui.router());" id="TPL_layout">
 
                 <div class="layui-logo" lay-href="">
-                  <span><img src="~/layuiadmin/style/res/logo.png" style="margin-right:5px" />WTM</span>
+                  <span style="font-weight:bold;">
+                        @* <img src="~/layuiadmin/style/res/logo.png" style="margin-right:5px" /> *@
+                      台邦集团&nbsp;G2WMS
+                  </span>
                 </div>
 
                 <ul class="layui-nav layui-nav-tree" lay-shrink="all" id="LAY-system-side-menu" lay-filter="layadmin-system-side-menu">
@@ -216,4 +224,57 @@
 
     <!-- 辅助元素，一般用于移动设备下遮罩 -->
     <div class="layadmin-body-shade" layadmin-event="shade"></div>
+    <script src="qrcode.min.js"></script>
+    <script>
+        var is_qrcode_valid = true;
+        $('#nav_qrcode_btn').click(function () {
+            if (!is_qrcode_valid) {
+                return;
+            }
+            var input = $('#nav_qrcode_input').val();
+            if (input == '') {
+                layer.msg('请输入二维码内容');
+                return;
+            }
+            var content = '<div style="text-align: center;">'
+                + '<canvas id="qrcode"><\/canvas>'
+                + '<br \/><span style="font-size: 14px;">' + input + '<\/span>'
+                + '<br \/><span style="font-size: 12px;color: #999;">默认显示1分钟，点击关闭<\/span>'
+                + '<\/div>';
+                
+            var tipInstance = layer.tips(content, '#nav_qrcode_input', {
+                tips: 3,
+                time: 60 * 1000,    // 一分钟自动关闭
+                maxWidth: 300,
+                success: function() {
+                    const text = input;  // 要编码的内容
+                    const canvas = document.getElementById('qrcode');  // 获取 canvas 元素
+                    is_qrcode_valid = false;
+                    // $('nav_qrcode_btn').attr('disabled', 'disabled');
+
+                    QRCode.toCanvas(canvas, text, function(error) {
+                        if (error) {
+                            console.error(error);
+                        } else {
+                            console.log("QR Code successfully generated!");
+                        }
+                    });
+                },
+                end: function() {
+                    $(document).off('click');
+                    is_qrcode_valid = true;
+                    // $('nav_qrcode_btn').removeAttr('disabled');
+                }
+            });
+
+            $(document).on('click', function(e) {
+                // 排除触发元素本身，防止刚显示就关闭
+                console.log(e.target.id);
+                if(e.target.id != 'nav_qrcode_btn') {
+                    layer.close(tipInstance);
+                    $(document).off('click');
+                }
+            });
+        });
+    </script>
 </div>
