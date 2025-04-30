@@ -231,6 +231,10 @@
     <div class="layadmin-body-shade" layadmin-event="shade"></div>
     <script src="qrcode.min.js"></script>
     <script>
+        // 二维码内容框自动选中内容
+        $('#nav_qrcode_input').on('focus', function(){
+            this.select();
+        });
         var is_qrcode_valid = true; // 当二维码已展示时，禁止再次生成
         // 二维码生成按钮
         $('#nav_qrcode_btn').click(function (e) {

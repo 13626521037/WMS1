@@ -187,7 +187,7 @@ namespace WMS.Controllers
         [HttpPost("GetDoc")]
         public IActionResult GetDoc(string docNo)
         {
-            ReturnResult<PurchaseReceivement> rr = new ReturnResult<PurchaseReceivement>();
+            ReturnResult<PurchaseReceivementReturn> rr = new ReturnResult<PurchaseReceivementReturn>();
             if (!ModelState.IsValid)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());

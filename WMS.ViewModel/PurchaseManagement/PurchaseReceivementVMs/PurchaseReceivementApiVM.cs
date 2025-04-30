@@ -48,7 +48,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         /// 获取单据
         /// </summary>
         /// <param name="docNo">单据编号</param>
-        public PurchaseReceivement GetDoc(string docNo)
+        public PurchaseReceivementReturn GetDoc(string docNo)
         {
             if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
             {
@@ -67,8 +67,12 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
 
             PurchaseReceivement doc = DC.Set<PurchaseReceivement>()
                 .Where(x => x.DocNo == docNo)
+                .Include(x => x.Organization)
+                .Include(x => x.Supplier)
                 .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
                 .ThenInclude(x => x.WareHouse)
+                .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                .ThenInclude(x => x.ItemMaster)
                 .AsNoTracking().FirstOrDefault();
             if (doc != null)    // 单据在本系统中存在
             {
@@ -80,7 +84,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     MSD.AddModelError("", $"单据{docNo}的存储地点为{line.WareHouse.Code}，与当前登录用户的存储地点{loginWh.Code}不匹配");
                     return null;
                 }
-                return doc;
+                return new PurchaseReceivementReturn(doc);
             }
             // 本系统不存在时，尝试从ERP获取
             string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
@@ -133,7 +137,21 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 {
                     return null;
                 }
-                return u9Return.Entity;
+                doc = DC.Set<PurchaseReceivement>()
+                    .Where(x => x.DocNo == docNo)
+                    .Include(x => x.Organization)
+                    .Include(x => x.Supplier)
+                    .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                    .ThenInclude(x => x.WareHouse)
+                    .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                    .ThenInclude(x => x.ItemMaster)
+                    .AsNoTracking().FirstOrDefault();   // 要重新获取，否则有些外键实体会为null
+                if (doc == null)
+                {
+                    MSD.AddModelError("", "单据已同步，但未能正常显示。请尝试退出后重试");    // 不会出现这种情况
+                    return null;
+                }
+                return new PurchaseReceivementReturn(doc);
             }
             else
             {
