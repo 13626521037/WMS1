@@ -303,8 +303,8 @@ namespace WMS.Model
     {
         [Display(Name = "_Enum._PurchaseReceivementInspectStatusEnum._NotInspect")]
         NotInspect = 0,
-        [Display(Name = "_Enum._PurchaseReceivementInspectStatusEnum._ParInspected")]
-        ParInspected = 1,
+        [Display(Name = "_Enum._PurchaseReceivementInspectStatusEnum._PartInspected")]
+        PartInspected = 1,
         [Display(Name = "_Enum._PurchaseReceivementInspectStatusEnum._AllInspected")]
         AllInspected = 2
     }
@@ -325,8 +325,8 @@ namespace WMS.Model
     {
         [Display(Name = "_Enum._PurchaseReceivementLineInspectStatusEnum._NotInspect")]
         NotInspect = 0,
-        [Display(Name = "_Enum._PurchaseReceivementLineInspectStatusEnum._ParInspected")]
-        ParInspected = 1,
+        [Display(Name = "_Enum._PurchaseReceivementLineInspectStatusEnum._PartInspected")]
+        PartInspected = 1,
         [Display(Name = "_Enum._PurchaseReceivementLineInspectStatusEnum._AllInspected")]
         AllInspected = 2
     }

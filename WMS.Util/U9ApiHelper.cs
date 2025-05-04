@@ -296,6 +296,21 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 保存检验数据
+        /// </summary>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        public U9Return SaveInspectionData(PurchaseReceivement data)
+        {
+            SaveInspectionDataPara para = new SaveInspectionDataPara(data);
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+
+            string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
+            U9Return<PurchaseReceivement> ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateRcvSubLine.svc"), paras);
+            return ret;
+        }
         #endregion
     }
 }

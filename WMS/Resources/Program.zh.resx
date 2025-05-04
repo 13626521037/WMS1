@@ -3258,7 +3258,7 @@
 <data name="_Enum._PurchaseReceivementInspectStatusEnum._NotInspect" xml:space="preserve">
 <value>未检验</value>
 </data>
-<data name="_Enum._PurchaseReceivementInspectStatusEnum._ParInspected" xml:space="preserve">
+<data name="_Enum._PurchaseReceivementInspectStatusEnum._PartInspected" xml:space="preserve">
 <value>部分检验</value>
 </data>
 <data name="_Enum._PurchaseReceivementInspectStatusEnum._AllInspected" xml:space="preserve">
@@ -3282,7 +3282,7 @@
 <data name="_Enum._PurchaseReceivementLineInspectStatusEnum._NotInspect" xml:space="preserve">
 <value>未检验</value>
 </data>
-<data name="_Enum._PurchaseReceivementLineInspectStatusEnum._ParInspected" xml:space="preserve">
+<data name="_Enum._PurchaseReceivementLineInspectStatusEnum._PartInspected" xml:space="preserve">
 <value>部分检验</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineInspectStatusEnum._AllInspected" xml:space="preserve">

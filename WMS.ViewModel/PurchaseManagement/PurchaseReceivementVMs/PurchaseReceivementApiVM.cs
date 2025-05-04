@@ -116,7 +116,6 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     }
                     line.Status = Model.PurchaseReceivementLineStatusEnum.NotReceive;
                     line.InspectStatus = Model.PurchaseReceivementLineInspectStatusEnum.NotInspect;
-                    line.Qty = 0;
                     line.QualifiedQty = 0;
                     line.UnqualifiedRejectQty = 0;
                     line.UnqualifiedAcceptQty = 0;
@@ -168,6 +167,160 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         public bool IsDocExist(string sourceSystemId)
         {
             return DC.Set<PurchaseReceivement>().Any(x => x.SourceSystemId == sourceSystemId);
+        }
+
+        /// <summary>
+        /// 保存检验数据
+        /// </summary>
+        /// <param name="data"></param>
+        public void SaveInspectionData(ReceivementSaveInspectionDataPara data)
+        {
+            #region 验证数据有效性
+            if (data == null)
+            {
+                MSD.AddModelError("", "参数不能为空");
+                return;
+            }
+            if (data.Lines == null || data.Lines.Count == 0)
+            {
+                MSD.AddModelError("", "参数行数据不能为空");
+                return;
+            }
+            PurchaseReceivement doc = DC.Set<PurchaseReceivement>().AsNoTracking().Include(x => x.PurchaseReceivementLine_PurchaseReceivement).Where(x => x.ID == data.ID).FirstOrDefault();
+            if (doc == null)
+            {
+                MSD.AddModelError("", "单据不存在");
+                return;
+            }
+            if (doc.Status != Model.PurchaseReceivementStatusEnum.NotReceive)
+            {
+                MSD.AddModelError("", "单据已发生收货业务，无法进行检验");  // 正常不会出现这种情况
+                return;
+            }
+            if (doc.InspectStatus == Model.PurchaseReceivementInspectStatusEnum.AllInspected)   // 已全部检验
+            {
+                MSD.AddModelError("", "单据已检验，无法再次检验");
+                return;
+            }
+            foreach (var dataLine in data.Lines)
+            {
+                var line = doc.PurchaseReceivementLine_PurchaseReceivement.Find(x => x.ID == dataLine.ID);
+                if (line == null)
+                {
+                    MSD.AddModelError("", $"行数据“{dataLine.ID}”不存在");
+                    return;
+                }
+                if (line.Status != Model.PurchaseReceivementLineStatusEnum.NotReceive)
+                {
+                    MSD.AddModelError("", $"行“{line.DocLineNo}”已发生收货业务，无法进行检验");  // 正常不会出现这种情况
+                    return;
+                }
+                if(line.InspectStatus == Model.PurchaseReceivementLineInspectStatusEnum.AllInspected)
+                {
+                    MSD.AddModelError("", $"行“{line.DocLineNo}”已检验，无法再次检验");
+                    return;
+                }
+                decimal qty = (dataLine.QualifiedQty ?? 0) + (dataLine.UnqualifiedRejectQty ?? 0) + (dataLine.UnqualifiedAcceptQty ?? 0) + (dataLine.ConcessionAcceptQty ?? 0);
+                if (line.Qty != qty)
+                {
+                    MSD.AddModelError("", $"行“{line.DocLineNo}”数量{line.Qty}与检验数据{qty}不匹配");
+                    return;
+                }
+                if (dataLine.UnqualifiedAcceptQty > 0)
+                {
+                    if (dataLine.UnqualifiedAcceptDeal == null)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收数量大于0，不合格接收处理方式不能为空");
+                        return;
+                    }
+                    if(dataLine.UnqualifiedAcceptDeal != 2 && dataLine.UnqualifiedAcceptDeal != 3 && dataLine.UnqualifiedAcceptDeal != 5)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收处理方式参数不正确");
+                        return;
+                    }
+                }
+                else
+                {
+                    if (dataLine.UnqualifiedAcceptDeal != null)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收数量为0，不合格接收处理方式参数不应有值");
+                        return;
+                    }
+                }
+                if (dataLine.UnqualifiedRejectQty > 0)
+                {
+                    if (dataLine.UnqualifiedRejectDeal == null)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收数量大于0，不合格拒收原因不能为空");
+                        return;
+                    }
+                    if (dataLine.UnqualifiedRejectDeal != 1 && dataLine.UnqualifiedRejectDeal != 4)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收原因参数不正确");
+                        return;
+                    }
+                }
+                else
+                {
+                    if (dataLine.UnqualifiedRejectDeal != null)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收数量为0，不合格拒收原因参数不应有值");
+                        return;
+                    }
+                }
+                line.QualifiedQty = dataLine.QualifiedQty;
+                line.UnqualifiedRejectQty = dataLine.UnqualifiedRejectQty;
+                line.UnqualifiedAcceptQty = dataLine.UnqualifiedAcceptQty;
+                line.ConcessionAcceptQty = dataLine.ConcessionAcceptQty;
+                line.UnqualifiedAcceptDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedAcceptDeal;
+                line.UnqualifiedRejectDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedRejectDeal;
+                line.InspectStatus = Model.PurchaseReceivementLineInspectStatusEnum.AllInspected;
+            }
+            // 判断是否全部行均已检验，并更新单据检验状态
+            bool hasNotInspectLine = doc.PurchaseReceivementLine_PurchaseReceivement.Any(x => x.InspectStatus != Model.PurchaseReceivementLineInspectStatusEnum.AllInspected);
+            if (hasNotInspectLine)
+            {
+                doc.InspectStatus = Model.PurchaseReceivementInspectStatusEnum.PartInspected;
+            }
+            else
+            {
+                doc.InspectStatus = Model.PurchaseReceivementInspectStatusEnum.AllInspected;
+            }
+            #endregion
+
+            #region 保存数据，并过账ERP
+            using (var trans = DC.BeginTransaction())
+            {
+                Entity = doc;
+                DoEdit(true);
+                //DC.SaveChanges();
+                if (!MSD.IsValid)
+                {
+                    trans.Rollback();
+                    return;
+                }
+                if (!hasNotInspectLine)
+                {
+                    // 过账ERP
+                    string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                    string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode);
+                    U9Return u9Return = apiHelper.SaveInspectionData(doc);
+                    if (u9Return.Success)
+                    {
+                        trans.Commit();
+                    }
+                    else
+                    {
+                        MSD.AddModelError("", u9Return.Msg);
+                    }
+                }
+                else
+                {
+                    trans.Commit();
+                }
+            }
+            #endregion
         }
     }
 }

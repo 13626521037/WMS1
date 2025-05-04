@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,8 +22,32 @@ namespace WMS.Util
         /// </summary>
         public string lastUpdateTime { get; set; }
 
+        public string guid { get; set; }
+
+        public string wms_user { get; set; }
+
         public U9ApiBasePara()
         {
+            lastUpdateTime = "";
+            guid = "";
+            wms_user = "";
+        }
+
+        public void InitGuid()
+        {
+            guid = "";
+            string str = JsonConvert.SerializeObject(this);
+            guid = Common.GetSHA256Hash(str);
+        }
+
+        /// <summary>
+        /// 作为参数时，必须使用此方法序列化（自动生成guid）
+        /// </summary>
+        /// <returns></returns>
+        public string ToJson()
+        {
+            InitGuid();
+            return JsonConvert.SerializeObject(this);
         }
     }
 
@@ -43,6 +68,8 @@ namespace WMS.Util
         {
             CultureName = "zh-CN";
             UserCode = "G2WMS_API";
+            EntCode = "";
+            OrgCode = "";
         }
     }
 }
