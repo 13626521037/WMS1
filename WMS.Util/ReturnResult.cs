@@ -35,7 +35,7 @@ namespace WMS.Util
         public void SetSuccess(string msg)
         {
             Success = true;
-            Msg = "[G2WMS] " + msg;
+            Msg = msg.StartsWith("U9:") || msg.StartsWith("[U9]") ? msg : "[G2WMS] " + msg;
         }
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace WMS.Util
         public void SetFail(string msg)
         {
             Success = false;
-            Msg = "[G2WMS] " + msg;
+            Msg = msg.StartsWith("U9:") || msg.StartsWith("[U9]") ? msg :"[G2WMS] " + msg;
         }
 
         /// <summary>

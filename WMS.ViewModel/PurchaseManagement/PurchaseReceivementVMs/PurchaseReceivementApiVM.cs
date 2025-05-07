@@ -186,7 +186,12 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 MSD.AddModelError("", "参数行数据不能为空");
                 return;
             }
-            PurchaseReceivement doc = DC.Set<PurchaseReceivement>().AsNoTracking().Include(x => x.PurchaseReceivementLine_PurchaseReceivement).Where(x => x.ID == data.ID).FirstOrDefault();
+            PurchaseReceivement doc = DC.Set<PurchaseReceivement>().AsNoTracking()
+                .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                .Include(x => x.Organization)
+                .Where(x => x.ID == data.ID)
+                .FirstOrDefault();
+            BaseOrganization org = doc.Organization;
             if (doc == null)
             {
                 MSD.AddModelError("", "单据不存在");
@@ -238,6 +243,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收处理方式参数不正确");
                         return;
                     }
+                    line.UnqualifiedAcceptDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedAcceptDeal;
                 }
                 else
                 {
@@ -259,6 +265,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收原因参数不正确");
                         return;
                     }
+                    line.UnqualifiedRejectDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedRejectDeal;
                 }
                 else
                 {
@@ -272,9 +279,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 line.UnqualifiedRejectQty = dataLine.UnqualifiedRejectQty;
                 line.UnqualifiedAcceptQty = dataLine.UnqualifiedAcceptQty;
                 line.ConcessionAcceptQty = dataLine.ConcessionAcceptQty;
-                line.UnqualifiedAcceptDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedAcceptDeal;
-                line.UnqualifiedRejectDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedRejectDeal;
                 line.InspectStatus = Model.PurchaseReceivementLineInspectStatusEnum.AllInspected;
+                line.ToBeReceiveQty = line.QualifiedQty + line.UnqualifiedAcceptQty + line.ConcessionAcceptQty - line.ReceiveQty;   // 待收货数量
             }
             // 判断是否全部行均已检验，并更新单据检验状态
             bool hasNotInspectLine = doc.PurchaseReceivementLine_PurchaseReceivement.Any(x => x.InspectStatus != Model.PurchaseReceivementLineInspectStatusEnum.AllInspected);
@@ -304,7 +310,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     // 过账ERP
                     string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                     string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode);
+                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, org.Code, LoginUserInfo.Name);
                     U9Return u9Return = apiHelper.SaveInspectionData(doc);
                     if (u9Return.Success)
                     {
@@ -313,6 +319,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     else
                     {
                         MSD.AddModelError("", u9Return.Msg);
+                        return;
                     }
                 }
                 else

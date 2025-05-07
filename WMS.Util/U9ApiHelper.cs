@@ -26,6 +26,26 @@ namespace WMS.Util
         public string OrgCode { get; set; }
 
         /// <summary>
+        /// 用户中文名称
+        /// </summary>
+        public string WmsUser { get; set; }
+
+        /// <summary>
+        /// 构造函数
+        /// </summary>
+        /// <param name="u9Url">U9地址</param>
+        /// <param name="entCode">账套</param>
+        /// <param name="orgCode">组织</param>
+        /// <param name="wmsUser">当前用户</param>
+        public U9ApiHelper(string u9Url, string entCode, string orgCode, string wmsUser)
+        {
+            U9Url = u9Url;
+            EntCode = entCode;
+            OrgCode = orgCode;
+            WmsUser = wmsUser;
+        }
+
+        /// <summary>
         /// 构造函数
         /// </summary>
         /// <param name="u9Url">U9地址</param>
@@ -36,6 +56,7 @@ namespace WMS.Util
             U9Url = u9Url;
             EntCode = entCode;
             OrgCode = orgCode;
+            WmsUser = "";
         }
 
         /// <summary>
@@ -48,6 +69,7 @@ namespace WMS.Util
             U9Url = u9Url;
             EntCode = entCode;
             OrgCode = "0300";
+            WmsUser = "";
         }
 
         /// <summary>
@@ -306,6 +328,8 @@ namespace WMS.Util
             SaveInspectionDataPara para = new SaveInspectionDataPara(data);
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+            para.inspector = WmsUser;
 
             string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
             U9Return<PurchaseReceivement> ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateRcvSubLine.svc"), paras);
