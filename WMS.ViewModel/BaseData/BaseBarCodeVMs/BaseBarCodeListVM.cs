@@ -33,34 +33,34 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         {
             return new List<GridColumn<BaseBarCode_View>>{
                 
-                this.MakeGridHeader(x => x.BaseBarCode_DocNo).SetTitle(@Localizer["Page.来源单据号"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_Code).SetTitle(@Localizer["Page.条码"].Value),
-                this.MakeGridHeader(x => x.Sn),
-                this.MakeGridHeader(x => x.BaseBarCode_Item).SetTitle(@Localizer["Page.料品"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_Qty).SetTitle(@Localizer["Page.数量"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_CustomerCode).SetTitle(@Localizer["Page.客户编码"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_CustomerName).SetTitle(@Localizer["Page.客户名称"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_CustomerNameFirstLetter).SetTitle(@Localizer["Page.客户首字母拼音"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_Seiban).SetTitle(@Localizer["Page.番号"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields1).SetTitle(@Localizer["Page.扩展字段1"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields2).SetTitle(@Localizer["Page.扩展字段2"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields3).SetTitle(@Localizer["Page.扩展字段3"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields4).SetTitle(@Localizer["Page.扩展字段4"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields5).SetTitle(@Localizer["Page.扩展字段5"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields6).SetTitle(@Localizer["Page.扩展字段6"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields7).SetTitle(@Localizer["Page.扩展字段7"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields8).SetTitle(@Localizer["Page.扩展字段8"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields9).SetTitle(@Localizer["Page.扩展字段9"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields10).SetTitle(@Localizer["Page.扩展字段10"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields11).SetTitle(@Localizer["Page.扩展字段11"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields12).SetTitle(@Localizer["Page.扩展字段12"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields13).SetTitle(@Localizer["Page.扩展字段13"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields14).SetTitle(@Localizer["Page.扩展字段14"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields15).SetTitle(@Localizer["Page.扩展字段15"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_DocNo, width: 110).SetTitle(@Localizer["Page.来源单据号"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_Code, width: 230).SetTitle(@Localizer["Page.条码"].Value),
+                this.MakeGridHeader(x => x.Sn, width: 110),
+                this.MakeGridHeader(x => x.BaseBarCode_Item, width: 85).SetTitle(@Localizer["Page.料品"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_Qty, width: 65).SetTitle(@Localizer["Page.数量"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_CustomerCode, width: 110).SetTitle(@Localizer["Page.客户编码"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_CustomerName, width: 110).SetTitle(@Localizer["Page.客户名称"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_CustomerNameFirstLetter, width: 110).SetTitle(@Localizer["Page.客户首字母拼音"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields1, width: 110).SetTitle(@Localizer["Page.扩展字段1"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields2, width: 110).SetTitle(@Localizer["Page.扩展字段2"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields3, width: 110).SetTitle(@Localizer["Page.扩展字段3"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields4, width: 110).SetTitle(@Localizer["Page.扩展字段4"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields5, width: 110).SetTitle(@Localizer["Page.扩展字段5"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields6, width: 110).SetTitle(@Localizer["Page.扩展字段6"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields7, width: 110).SetTitle(@Localizer["Page.扩展字段7"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields8, width: 110).SetTitle(@Localizer["Page.扩展字段8"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields9, width: 110).SetTitle(@Localizer["Page.扩展字段9"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields10, width: 110).SetTitle(@Localizer["Page.扩展字段10"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields11, width: 110).SetTitle(@Localizer["Page.扩展字段11"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields12, width: 110).SetTitle(@Localizer["Page.扩展字段12"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields13, width: 110).SetTitle(@Localizer["Page.扩展字段13"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields14, width: 110).SetTitle(@Localizer["Page.扩展字段14"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields15, width: 110).SetTitle(@Localizer["Page.扩展字段15"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_CreateTime, width: 110).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_CreateBy, width: 110).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                //this.MakeGridHeader(x => x.BaseBarCode_UpdateTime, width: 110).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                //this.MakeGridHeader(x => x.BaseBarCode_UpdateBy, width: 110).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -72,26 +72,25 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         {
             var query = DC.Set<BaseBarCode>()
                 
-                .CheckContain(Searcher.DocNo, x=>x.DocNo)
-                .CheckContain(Searcher.Code, x=>x.Code)
-                .CheckEqual(Searcher.ItemId, x=>x.ItemId)
+                .CheckEqual(Searcher.DocNo, x=>x.DocNo)
+                .CheckEqual(Searcher.Code, x=>x.Code)
+                .CheckEqual(Searcher.ItemCode, x=>x.Item.Code)
                 .CheckEqual(Searcher.Qty, x=>x.Qty)
                 .CheckContain(Searcher.CustomerCode, x=>x.CustomerCode)
                 .CheckContain(Searcher.CustomerName, x=>x.CustomerName)
                 .CheckContain(Searcher.CustomerNameFirstLetter, x=>x.CustomerNameFirstLetter)
                 .CheckContain(Searcher.Seiban, x=>x.Seiban)
-                .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
-                .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
-                .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
-                .CheckContain(Searcher.UpdateBy, x=>x.UpdateBy)
+                //.CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
+                //.CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
+                //.CheckContain(Searcher.CreateBy, x=>x.CreateBy)
+                //.CheckContain(Searcher.UpdateBy, x=>x.UpdateBy)
                 .Select(x => new BaseBarCode_View
                 {
 				    ID = x.ID,
-                    
                     BaseBarCode_DocNo = x.DocNo,
                     BaseBarCode_Code = x.Code,
                     Sn = x.Sn,
-                    BaseBarCode_Item = x.Item.SourceSystemId,
+                    BaseBarCode_Item = x.Item.Code,
                     BaseBarCode_Qty = x.Qty,
                     BaseBarCode_CustomerCode = x.CustomerCode,
                     BaseBarCode_CustomerName = x.CustomerName,

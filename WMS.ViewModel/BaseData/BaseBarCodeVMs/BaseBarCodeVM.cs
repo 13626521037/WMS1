@@ -108,7 +108,8 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 Entity = new BaseBarCode
                 {
                     DocNo = docNo,
-                    Code = barCode,
+                    Code = barCode, // 需组合物料...................
+                    Sn = barCode,
                     Qty = qty,
                     // 从U9接口返回的信息..................................
                 };
@@ -121,8 +122,8 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 Entity = new BaseBarCode
                 {
                     DocNo = docNo,
-                    Code = barCode,
-                    Sn = $"{sourceType}@{itemCode}@{(int)qty}@{barCode}",
+                    Code = $"{sourceType}@{itemCode}@{(int)qty}@{barCode}",
+                    Sn = barCode,
                     Qty = qty,
                     ItemId = itemMaster.ID,
                 };
@@ -134,12 +135,46 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             // 返回条码
             if (MSD.IsValid)
             {
-                return onlyCode ? barCode : Entity.Sn;
+                return onlyCode ? Entity.Code : Entity.Sn;
             }
             else
             {
                 return "";
             }
+        }
+
+        /// <summary>
+        /// 获取一个未使用但已存在的条码
+        /// </summary>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        public BaseBarCode GetUnusedExistingBarcode(string code)
+        {
+            if (string.IsNullOrEmpty(code))
+            {
+                MSD.AddModelError("", "条码不能为空");
+                return null;
+            }
+            string[] arr = code.Split('@');
+            if (arr.Length!= 4)
+            {
+                MSD.AddModelError("", "条码格式错误");
+                return null;
+            }
+            // 判断条码是否已被使用
+            if (DC.Set<BaseInventory>().Any(x => x.SerialNumber == arr[3]))
+            {
+                MSD.AddModelError("", "此条码已被使用");
+                return null;
+            }
+            // 判断条码是否已存在
+            BaseBarCode barCode = DC.Set<BaseBarCode>().Include(x => x.Item).AsNoTracking().Where(x => x.Code == code).FirstOrDefault();
+            if (barCode == null)
+            {
+                MSD.AddModelError("", "条码不存在");
+                return null;
+            }
+            return barCode;
         }
     }
 }

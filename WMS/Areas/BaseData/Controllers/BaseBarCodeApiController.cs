@@ -190,5 +190,24 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
         }
+        
+        [ActionDescription("获取一个未使用但已存在的条码")]
+        [HttpPost("GetUnusedExistingBarcode")]
+        public ActionResult GetUnusedExistingBarcode(string code)
+        {
+            ReturnResult<BaseBarCode> rr = new ReturnResult<BaseBarCode>();
+            var vm = Wtm.CreateVM<BaseBarCodeVM>();
+            var barCode = vm.GetUnusedExistingBarcode(code);
+            if (ModelState.IsValid)
+            {
+                rr.Entity = barCode;
+                return Ok(rr);
+            }
+            else
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
     }
 }

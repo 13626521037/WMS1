@@ -19,7 +19,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         [Display(Name = "_Model._BaseBarCode._Code")]
         public string Code { get; set; }
         [Display(Name = "_Model._BaseBarCode._Item")]
-        public Guid? ItemId { get; set; }
+        public string ItemCode { get; set; }
         public List<ComboSelectListItem> AllItems { get; set; }
         [Display(Name = "_Model._BaseBarCode._Qty")]
         public decimal? Qty { get; set; }
