@@ -89,6 +89,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryAdjustDirect._NewInv")]
         [InverseProperty("NewInv")]
         public List<InventoryAdjustDirect> InventoryAdjustDirect_NewInv { get; set; }
+        [Display(Name = "_Model._BaseDocInventoryRelation._Inventory")]
+        [InverseProperty("Inventory")]
+        public List<BaseDocInventoryRelation> BaseDocInventoryRelation_Inventory { get; set; }
     }
 
 }

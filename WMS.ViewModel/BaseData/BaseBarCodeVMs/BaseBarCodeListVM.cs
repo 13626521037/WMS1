@@ -33,6 +33,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         {
             return new List<GridColumn<BaseBarCode_View>>{
                 
+                this.MakeGridHeader(x => x.ID, width: 250).SetHide(),
                 this.MakeGridHeader(x => x.BaseBarCode_DocNo, width: 110).SetTitle(@Localizer["Page.来源单据号"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_Code, width: 230).SetTitle(@Localizer["Page.条码"].Value),
                 this.MakeGridHeader(x => x.Sn, width: 110),

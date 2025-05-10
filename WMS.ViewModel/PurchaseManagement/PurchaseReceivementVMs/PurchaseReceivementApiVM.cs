@@ -12,12 +12,17 @@ using NPOI.SS.Formula.Functions;
 using WMS.Util;
 using Elsa;
 using WMS.ViewModel.BaseData.BaseWareHouseVMs;
+using NetTopologySuite.Index.HPRtree;
+using WMS.Model;
+using WMS.DataAccess;
+using EFCore.BulkExtensions;
 
 
 namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
 {
     public partial class PurchaseReceivementApiVM : BaseCRUDVM<PurchaseReceivement>
     {
+        #region 系统标准方法
 
         public PurchaseReceivementApiVM()
         {
@@ -43,6 +48,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         {
             base.DoDelete();
         }
+
+        #endregion
 
         /// <summary>
         /// 获取单据
@@ -191,7 +198,6 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 .Include(x => x.Organization)
                 .Where(x => x.ID == data.ID)
                 .FirstOrDefault();
-            BaseOrganization org = doc.Organization;
             if (doc == null)
             {
                 MSD.AddModelError("", "单据不存在");
@@ -207,6 +213,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 MSD.AddModelError("", "单据已检验，无法再次检验");
                 return;
             }
+            BaseOrganization org = doc.Organization;
             foreach (var dataLine in data.Lines)
             {
                 var line = doc.PurchaseReceivementLine_PurchaseReceivement.Find(x => x.ID == dataLine.ID);
@@ -328,6 +335,222 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 }
             }
             #endregion
+        }
+
+        /// <summary>
+        /// 收货操作
+        /// </summary>
+        /// <param name="data"></param>
+        public void Receiving(ReceivementReceivingPara data)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            // 验证数据有效性
+            if (data == null)
+            {
+                MSD.AddModelError("", "参数不能为空");
+                return;
+            }
+            if (data.Lines == null || data.Lines.Count == 0)
+            {
+                MSD.AddModelError("", "参数行数据不能为空");
+                return;
+            }
+            using (var trans = DC.BeginTransaction())
+            {
+                PurchaseReceivement doc = DC.Set<PurchaseReceivement>()             //.AsNoTracking()
+                    .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                    .Where(x => x.ID == data.ID)
+                    .FirstOrDefault();
+                if (doc == null)
+                {
+                    MSD.AddModelError("", "单据不存在");
+                    return;
+                }
+                if (doc.Status != Model.PurchaseReceivementStatusEnum.NotReceive && doc.Status != Model.PurchaseReceivementStatusEnum.PartReceive)
+                {
+                    MSD.AddModelError("", "单据已完成收货业务，无法继续进行收货操作");
+                    return;
+                }
+                // 获取当前存储地点的待收库位
+                BaseWhLocation location = DC.Set<BaseWhLocation>()
+                    .Where(x => x.WhArea.WareHouseId == whid && x.AreaType == Model.WhLocationEnum.WaitForReceive)
+                    .AsNoTracking()
+                    .FirstOrDefault();
+                if (location == null)
+                {
+                    MSD.AddModelError("", "当前存储地点未配置待收库位，无法进行收货操作");
+                    return;
+                }
+                // 新增的库存信息集合（后面统一插入数据库）
+                List<BaseInventory> newInventoryList = new List<BaseInventory>();
+                Dictionary<string, (decimal, decimal)> barcodeOccupyQtyDict = new Dictionary<string, (decimal, decimal)>();  // 条码库存占用（第一个数字是库存数量，第二个数字是本次占用数量）
+                                                                                                                             // 循环收货行参数
+                foreach (var dataLine in data.Lines)
+                {
+                    var line = doc.PurchaseReceivementLine_PurchaseReceivement.Find(x => x.ID == dataLine.ID);
+                    if (line == null)
+                    {
+                        MSD.AddModelError("", $"行数据“{dataLine.ID}”不存在");
+                        return;
+                    }
+                    if (line.Status != Model.PurchaseReceivementLineStatusEnum.NotReceive && line.Status != Model.PurchaseReceivementLineStatusEnum.PartReceive)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”已完成收货业务，无法进行收货操作");
+                        return;
+                    }
+                    if (line.ToBeReceiveQty <= 0)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”待收货数量为0，无需收货");
+                        return;
+                    }
+                    if (dataLine.SubLines == null || dataLine.SubLines.Count == 0)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”收货子行数据不能为空");
+                        return;
+                    }
+                    decimal receiveQty = 0; // 本次收货数量
+                                            // 循环收货子行参数
+                    foreach (var dataSubLine in dataLine.SubLines)
+                    {
+                        var barcode = DC.Set<BaseBarCode>().Where(x => x.ID == dataSubLine.BarcodeID).AsNoTracking().FirstOrDefault();
+                        if (barcode == null)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{dataSubLine.BarcodeID}”条码不存在");
+                            return;
+                        }
+                        if (barcode.ItemId != line.ItemMasterId)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{dataSubLine.BarcodeID}”条码与行物料不匹配");
+                            return;
+                        }
+                        // 使用字典对条码库存占用进行累加
+                        if (barcodeOccupyQtyDict.ContainsKey(barcode.Code))
+                        {
+                            if (barcodeOccupyQtyDict.TryGetValue(barcode.Code, out (decimal, decimal) v))
+                            {
+                                barcodeOccupyQtyDict[barcode.Code] = (v.Item1, v.Item2 + dataSubLine.BarcodeOccupyQty);
+                            }
+                        }
+                        else
+                        {
+                            // 判断条码是否已被使用
+                            if (DC.Set<BaseInventory>().Any(x => x.SerialNumber == barcode.Sn && x.Qty > 0))
+                            {
+                                MSD.AddModelError("", $"条码“{barcode.Code}”已被使用，请使用新条码");
+                                return;
+                            }
+
+                            barcodeOccupyQtyDict.Add(barcode.Code, ((decimal)barcode.Qty, dataSubLine.BarcodeOccupyQty));
+                        }
+                        if (barcode.Qty < barcodeOccupyQtyDict[barcode.Code].Item2)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”，“{barcode.Code}”条码数量“{barcode.Qty}”不能满足截止当前行{line.DocLineNo}的总需求数量“{barcodeOccupyQtyDict[barcode.Code].Item2}”");
+                            return;
+                        }
+                        receiveQty += dataSubLine.BarcodeOccupyQty;
+                        // 待收库位增加库存
+                        if (newInventoryList.Any(x => x.SerialNumber == barcode.Sn))
+                        {
+                            var inventory = newInventoryList.Find(x => x.SerialNumber == barcode.Sn);
+                            inventory.Qty += dataSubLine.BarcodeOccupyQty;
+                        }
+                        else
+                        {
+                            newInventoryList.Add(new BaseInventory
+                            {
+                                ID = Guid.NewGuid(),
+                                ItemMasterId = barcode.ItemId,
+                                WhLocationId = location.ID,
+                                BatchNumber = doc.DocNo,
+                                SerialNumber = barcode.Sn,
+                                Seiban = "",
+                                Qty = dataSubLine.BarcodeOccupyQty,
+                                IsAbandoned = false,
+                                ItemSourceType = ItemSourceTypeEnum.Buy,
+                                FrozenStatus = FrozenStatusEnum.Normal,
+                                CreateBy = LoginUserInfo.ITCode,
+                                CreateTime = DateTime.Now
+                            });
+                        }
+                    }
+                    // 验证所有条码均被完全使用
+                    foreach (var item in barcodeOccupyQtyDict)
+                    {
+                        if (item.Value.Item1 < item.Value.Item2)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”，“{item.Key}”条码数量“{item.Value.Item1}”不能满足总需求数量“{item.Value.Item2}”");
+                            return;
+                        }
+                        else if (item.Value.Item1 > item.Value.Item2)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”，“{item.Key}”条码数量“{item.Value.Item1}”，总需求数量“{item.Value.Item2}”，条码数量必须被完全收货");
+                            return;
+                        }
+                    }
+                    // 更新行已收货数量和待收货数量
+                    if (receiveQty > line.ToBeReceiveQty)   // 本次总收货数量大于待收货数量
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”，总收货数量“{receiveQty}”大于待收货数量“{line.ToBeReceiveQty}”");
+                    }
+                    else
+                    {
+                        line.ReceiveQty += receiveQty;
+                        line.ToBeReceiveQty -= receiveQty;
+                    }
+                    // 设置行状态
+                    if (line.ToBeReceiveQty == 0)
+                    {
+                        line.Status = Model.PurchaseReceivementLineStatusEnum.AllReceive;
+                    }
+                    else if (line.ReceiveQty == 0)
+                    {
+                        line.Status = Model.PurchaseReceivementLineStatusEnum.NotReceive;
+                    }
+                    else
+                    {
+                        line.Status = Model.PurchaseReceivementLineStatusEnum.PartReceive;
+                    }
+                }
+
+                // 设置单据状态
+                if (doc.PurchaseReceivementLine_PurchaseReceivement.All(x => x.Status == Model.PurchaseReceivementLineStatusEnum.AllReceive))   // 全部行已收货
+                {
+                    doc.Status = Model.PurchaseReceivementStatusEnum.AllReceive;
+                }
+                else if (doc.PurchaseReceivementLine_PurchaseReceivement.All(x => x.Status == Model.PurchaseReceivementLineStatusEnum.NotReceive))  // 全部行未收货（收货动作不会出现这种情况）
+                {
+                    doc.Status = Model.PurchaseReceivementStatusEnum.NotReceive;
+                }
+                else
+                {
+                    doc.Status = Model.PurchaseReceivementStatusEnum.PartReceive;
+                }
+
+                ((DataContext)DC).BulkInsert(newInventoryList);
+
+                foreach (var inventory in newInventoryList)
+                {
+                    // 创建库存流水
+                    if (!this.CreateInvLog(OperationTypeEnum.PurchaseReceivementReceive, doc.DocNo, null, inventory.ID, null, inventory.Qty))
+                    {
+                        return;
+                    }
+                    // 创建单据库存关联关系
+                    if (!this.CreateInvRelation(DocTypeEnum.PurchaseReceivement, inventory.ID, doc.ID, inventory.Qty))
+                    {
+                        return;
+                    }
+                };
+                
+                DC.SaveChanges();
+                trans.Commit();
+            }
         }
     }
 }

@@ -102,16 +102,18 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             // 从U9获取单据信息
             if (!string.IsNullOrEmpty(docNo))
             {
+                BaseItemMaster itemMaster = DC.Set<BaseItemMaster>().AsNoTracking().Where(x => x.Code == itemCode && x.Organization.Code == orgCode).FirstOrDefault();
                 // 访问U9接口（同时需要判定料号是否与单据的料号一致）........................................
 
                 // 构建条码信息
                 Entity = new BaseBarCode
                 {
                     DocNo = docNo,
-                    Code = barCode, // 需组合物料...................
+                    Code = $"{sourceType}@{itemCode}@{(int)qty}@{barCode}", // 需组合物料...................
                     Sn = barCode,
                     Qty = qty,
-                    // 从U9接口返回的信息..................................
+                    ItemId = itemMaster.ID,
+                    // 从U9接口返回的各种字段信息..................................
                 };
             }
             else

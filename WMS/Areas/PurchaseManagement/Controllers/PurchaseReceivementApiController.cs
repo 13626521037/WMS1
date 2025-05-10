@@ -76,5 +76,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("收货操作")]
+        [HttpPost("Receiving")]
+        public IActionResult Receiving(ReceivementReceivingPara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseReceivementApiVM vm = Wtm.CreateVM<PurchaseReceivementApiVM>();
+            vm.Receiving(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

@@ -2067,6 +2067,9 @@
 <data name="_Model._BaseInventory._InventorySplit_NewInv" xml:space="preserve">
 <value>Inventory splitting order</value>
 </data>
+<data name="_Model._BaseInventory._BaseDocInventoryRelation_Inventory" xml:space="preserve">
+<value>Document inventory association relationship</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>User storage location comparison relationship</value>
 </data>
@@ -2437,7 +2440,7 @@
 <value>notes</value>
 </data>
 <data name="_Model._BaseInventoryLog._TargetDiffQty" xml:space="preserve">
-<value>Change in target quantity</value>
+<value>Target quantity change</value>
 </data>
 <data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
 <value>id</value>
@@ -2778,6 +2781,9 @@
 <data name="_Model._BaseBarCode._Code" xml:space="preserve">
 <value>bar code</value>
 </data>
+<data name="_Model._BaseBarCode._Sn" xml:space="preserve">
+<value>Serial number</value>
+</data>
 <data name="_Model._BaseBarCode._Item" xml:space="preserve">
 <value>Raw materials</value>
 </data>
@@ -2854,6 +2860,39 @@
 <value>founder</value>
 </data>
 <data name="_Model._BaseBarCode._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.BaseDocInventoryRelation" xml:space="preserve">
+<value>Document inventory association relationship</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._DocType" xml:space="preserve">
+<value>Document type</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._Inventory" xml:space="preserve">
+<value>Inventory information</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._BusinessId" xml:space="preserve">
+<value>Business entity ID</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -3753,6 +3792,24 @@
 <data name="_Page.BaseData.BaseBarCode.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Index" xml:space="preserve">
+<value>List of Document Inventory Association Relationships</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -3997,7 +4054,7 @@
 <value>Change in the number of sources</value>
 </data>
 <data name="Page.目标数量变化" xml:space="preserve">
-<value>Change in target quantity</value>
+<value>Target quantity change</value>
 </data>
 <data name="Page.供应商编码" xml:space="preserve">
 <value>supplier code</value>
@@ -4071,6 +4128,9 @@
 <data name="Page.条码" xml:space="preserve">
 <value>bar code</value>
 </data>
+<data name="Page.序料号" xml:space="preserve">
+<value>Serial number</value>
+</data>
 <data name="Page.客户编码" xml:space="preserve">
 <value>customer code</value>
 </data>
@@ -4124,6 +4184,9 @@
 </data>
 <data name="Page.扩展字段15" xml:space="preserve">
 <value>Extended Field 15</value>
+</data>
+<data name="Page.业务实体ID" xml:space="preserve">
+<value>Business entity ID</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
@@ -4229,5 +4292,8 @@
 </data>
 <data name="_Group.BaseBarCode" xml:space="preserve">
 <value>BaseBarCode</value>
+</data>
+<data name="_Group.BaseDocInventoryRelation" xml:space="preserve">
+<value>BaseDocInventoryRelation</value>
 </data>
 </root>

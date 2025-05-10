@@ -2073,6 +2073,9 @@
 <data name="_Model._BaseInventory._InventorySplit_NewInv" xml:space="preserve">
 <value>库存拆分单</value>
 </data>
+<data name="_Model._BaseInventory._BaseDocInventoryRelation_Inventory" xml:space="preserve">
+<value>单据库存关联关系</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>用户存储地点对照关系</value>
 </data>
@@ -2784,6 +2787,9 @@
 <data name="_Model._BaseBarCode._Code" xml:space="preserve">
 <value>条码</value>
 </data>
+<data name="_Model._BaseBarCode._Sn" xml:space="preserve">
+<value>序料号</value>
+</data>
 <data name="_Model._BaseBarCode._Item" xml:space="preserve">
 <value>料品</value>
 </data>
@@ -2860,6 +2866,39 @@
 <value>创建人</value>
 </data>
 <data name="_Model._BaseBarCode._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.BaseDocInventoryRelation" xml:space="preserve">
+<value>单据库存关联关系</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._Inventory" xml:space="preserve">
+<value>库存信息</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._BusinessId" xml:space="preserve">
+<value>业务实体ID</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseDocInventoryRelation._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -3759,6 +3798,24 @@
 <data name="_Page.BaseData.BaseBarCode.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Index" xml:space="preserve">
+<value>单据库存关联关系列表</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseDocInventoryRelation.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -4077,6 +4134,9 @@
 <data name="Page.条码" xml:space="preserve">
 <value>条码</value>
 </data>
+<data name="Page.序料号" xml:space="preserve">
+<value>序料号</value>
+</data>
 <data name="Page.客户编码" xml:space="preserve">
 <value>客户编码</value>
 </data>
@@ -4130,6 +4190,9 @@
 </data>
 <data name="Page.扩展字段15" xml:space="preserve">
 <value>扩展字段15</value>
+</data>
+<data name="Page.业务实体ID" xml:space="preserve">
+<value>业务实体ID</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
@@ -4235,5 +4298,8 @@
 </data>
 <data name="_Group.BaseBarCode" xml:space="preserve">
 <value>基本条形码</value>
+</data>
+<data name="_Group.BaseDocInventoryRelation" xml:space="preserve">
+<value>基本库存关系</value>
 </data>
 </root>

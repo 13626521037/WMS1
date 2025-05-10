@@ -11,6 +11,7 @@ using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
+using WMS.ViewModel.BaseData.BaseDocInventoryRelationVMs;
 using WMS.ViewModel.BaseData.BaseInventoryLogVMs;
 
 namespace WMS.ViewModel
@@ -191,6 +192,14 @@ namespace WMS.ViewModel
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="vm"></param>
+        /// <param name="operationType">业务操作类型</param>
+        /// <param name="DocNo">业务单据号</param>
+        /// <param name="sourceInventoryId">来源库存信息ID</param>
+        /// <param name="targetInventoryId">目标库存信息ID</param>
+        /// <param name="sourceDiffQty">来源数量变化。正数增加，负数减少</param>
+        /// <param name="targetDiffQty">目标数量变化。正数增加，负数减少</param>
+        /// <param name="memo">备注</param>
+        /// <returns></returns>
         public static bool CreateInvLog<T>(this BaseCRUDVM<T> vm, OperationTypeEnum operationType, string DocNo, Guid? sourceInventoryId, Guid? targetInventoryId, decimal? sourceDiffQty, decimal? targetDiffQty, string memo = "") where T : TopBasePoco, new()
         {
             if (!vm.MSD.IsValid)
@@ -218,6 +227,57 @@ namespace WMS.ViewModel
             BaseInventoryLogVM logVM = vm.Wtm.CreateVM<BaseInventoryLogVM>();
             logVM.Entity = log;
             logVM.DoAdd();
+            if (vm.MSD.IsValid)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 创建一条单据库存关联关系
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="docType">单据类型</param>
+        /// <param name="invId">库存信息ID</param>
+        /// <param name="businessId">业务实体ID</param>
+        /// <param name="Qty">数量</param>
+        /// <param name="memo">备注</param>
+        /// <returns></returns>
+        public static bool CreateInvRelation<T>(this BaseCRUDVM<T> vm, DocTypeEnum docType, Guid invId, Guid businessId, decimal? Qty, string memo = "") where T : TopBasePoco, new()
+        {
+            if (!vm.MSD.IsValid)
+            {
+                return false;
+            }
+            if (invId == Guid.Empty)
+            {
+                vm.MSD.AddModelError("", "单据库存关联关系创建失败，库存信息ID不能为空");
+                return false;
+            }
+            if (businessId == Guid.Empty)
+            {
+                vm.MSD.AddModelError("", "单据库存关联关系创建失败，业务实体ID不能为空");
+                return false;
+            }
+            if (Qty == 0)
+            {
+                vm.MSD.AddModelError("", "单据库存关联关系创建失败，数量不能为0");
+                return false;
+            }
+            BaseDocInventoryRelation relation = new BaseDocInventoryRelation();
+            relation.DocType = docType;
+            relation.InventoryId = invId;
+            relation.BusinessId = businessId;
+            relation.Qty = Qty;
+            relation.Memo = memo;
+            BaseDocInventoryRelationVM relationVM = vm.Wtm.CreateVM<BaseDocInventoryRelationVM>();
+            relationVM.Entity = relation;
+            relationVM.DoAdd();
             if (vm.MSD.IsValid)
             {
                 return true;
