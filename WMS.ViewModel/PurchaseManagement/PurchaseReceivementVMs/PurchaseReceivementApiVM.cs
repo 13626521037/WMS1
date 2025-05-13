@@ -440,7 +440,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         else
                         {
                             // 判断条码是否已被使用
-                            if (DC.Set<BaseInventory>().Any(x => x.SerialNumber == barcode.Sn && x.Qty > 0))
+                            if (DC.Set<BaseInventory>().Any(x => x.SerialNumber == barcode.Sn && x.IsAbandoned == false))
                             {
                                 MSD.AddModelError("", $"条码“{barcode.Code}”已被使用，请使用新条码");
                                 return;
@@ -502,6 +502,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     {
                         line.ReceiveQty += receiveQty;
                         line.ToBeReceiveQty -= receiveQty;
+                        line.ToBeInWhQty = line.ReceiveQty - line.InWhQty;  // 待入库数量=已收货数量-已入库数量
                     }
                     // 设置行状态
                     if (line.ToBeReceiveQty == 0)
@@ -542,12 +543,115 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         return;
                     }
                     // 创建单据库存关联关系
-                    if (!this.CreateInvRelation(DocTypeEnum.PurchaseReceivement, inventory.ID, doc.ID, inventory.Qty))
+                    if (!this.CreateInvRelation(DocTypeEnum.PurchaseReceivement, inventory.ID, doc.ID, inventory.Qty))  // 采购收货单收货操作
                     {
                         return;
                     }
                 };
                 
+                DC.SaveChanges();
+                trans.Commit();
+            }
+        }
+
+        /// <summary>
+        /// 取消收货（只有整单取消收货，不允许行取消收货）
+        /// </summary>
+        /// <param name="lineIds">行ID集合</param>
+        public void CancelReceive(Guid? docId)
+        {
+            if (docId == null || docId == Guid.Empty)
+            {
+                MSD.AddModelError("", "参数不能为空");
+                return;
+            }
+            using (var trans = DC.BeginTransaction())
+            {
+                var doc = DC.Set<PurchaseReceivement>().Include(x => x.PurchaseReceivementLine_PurchaseReceivement).Where(x => x.ID == docId).FirstOrDefault();
+                if (doc == null)
+                {
+                    MSD.AddModelError("", "单据不存在");
+                    return;
+                }
+                if (doc.Status == Model.PurchaseReceivementStatusEnum.NotReceive)
+                {
+                    MSD.AddModelError("", "单据尚未进行收货业务，无法进行取消收货操作");
+                    return;
+                }
+                if (doc.Status == PurchaseReceivementStatusEnum.AllInWh || doc.Status == PurchaseReceivementStatusEnum.PartInWh)
+                {
+                    MSD.AddModelError("", "单据已入库，无法进行取消收货操作");
+                    return;
+                }
+                // 新增的库存信息集合（后面统一插入数据库）
+                //List<BaseInventory> newInventoryList = new List<BaseInventory>();
+                // 取消收货
+                foreach (var line in doc.PurchaseReceivementLine_PurchaseReceivement)
+                {
+                    if (line.Status == PurchaseReceivementLineStatusEnum.NotReceive)
+                    {
+                        //MSD.AddModelError("", $"行“{line.DocLineNo}”尚未进行收货业务，无法进行取消收货操作");
+                        //return;
+                        continue;
+                    }
+                    if (line.ReceiveQty <= 0)
+                    {
+                        //MSD.AddModelError("", $"行“{line.DocLineNo}”已收货数量为0，无需取消收货");
+                        //return;
+                        continue;
+                    }
+                    else if (line.Status == PurchaseReceivementLineStatusEnum.PartInWh || line.Status == PurchaseReceivementLineStatusEnum.AllInWh) // 不会出现。当前设置逻辑为必须一次性全部入库。单据头判断已经进行了过滤
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”已入库，无法进行取消收货操作");
+                        return;
+                    }
+                    if (line.InWhQty > 0)
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”已入库，无法进行取消收货操作2");
+                        return;
+                    }
+                    line.ToBeReceiveQty = line.ToBeReceiveQty + line.ToBeInWhQty;
+                    line.ReceiveQty = line.ReceiveQty - line.ToBeInWhQty;
+                    line.ToBeInWhQty = 0;
+                    line.Status = Model.PurchaseReceivementLineStatusEnum.NotReceive;
+                }
+                // 设置单据状态
+                if (doc.PurchaseReceivementLine_PurchaseReceivement.All(x => x.Status == Model.PurchaseReceivementLineStatusEnum.AllReceive))   // 全部行已收货（取消收货动作不会出现这种情况）
+                {
+                    doc.Status = Model.PurchaseReceivementStatusEnum.AllReceive;
+                }
+                else if (doc.PurchaseReceivementLine_PurchaseReceivement.All(x => x.Status == Model.PurchaseReceivementLineStatusEnum.NotReceive))  // 全部行未收货
+                {
+                    doc.Status = Model.PurchaseReceivementStatusEnum.NotReceive;
+                }
+                else
+                {
+                    doc.Status = Model.PurchaseReceivementStatusEnum.PartReceive;
+                }
+                // 查询单据库存关联关系
+                var invRelations = DC.Set<BaseDocInventoryRelation>()
+                    .Where(x => x.BusinessId == doc.ID && x.DocType == DocTypeEnum.PurchaseReceivement).ToList();
+
+                foreach (var relation in invRelations)
+                {
+                    var inventory = DC.Set<BaseInventory>().Where(y => y.ID == relation.InventoryId).FirstOrDefault();
+                    if (inventory == null || inventory.IsAbandoned == true)
+                    {
+                        continue;
+                    }
+                    // 创建库存流水
+                    if (!this.CreateInvLog(OperationTypeEnum.PurchaseReceivementReceiveCancel, doc.DocNo, relation.InventoryId, null, -inventory.Qty, null))
+                    {
+                        return;
+                    }
+                    // 待收库位的库存信息清零
+                    inventory.Qty = 0;
+                    inventory.IsAbandoned = true;
+                    inventory.UpdateBy = LoginUserInfo.ITCode;
+                    inventory.UpdateTime = DateTime.Now;
+                    // 删除单据库存关联关系
+                    DC.DeleteEntity(relation);
+                };
                 DC.SaveChanges();
                 trans.Commit();
             }

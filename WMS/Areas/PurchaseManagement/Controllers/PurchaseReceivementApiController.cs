@@ -90,5 +90,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("取消收货操作")]
+        [HttpPost("CancelReceive")]
+        public IActionResult CancelReceive(string id)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseReceivementApiVM vm = Wtm.CreateVM<PurchaseReceivementApiVM>();
+            vm.CancelReceive(Guid.Parse(id));
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

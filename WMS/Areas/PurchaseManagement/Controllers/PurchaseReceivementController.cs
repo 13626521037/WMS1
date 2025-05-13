@@ -9,6 +9,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs;
+using WMS.Util;
 
 namespace WMS.PurchaseManagement.Controllers
 {
@@ -98,7 +99,21 @@ namespace WMS.PurchaseManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+        [ActionDescription("取消收货操作")]
+        public IActionResult CancelReceive(string id)
+        {
+            PurchaseReceivementApiVM vm = Wtm.CreateVM<PurchaseReceivementApiVM>();
+            vm.CancelReceive(Guid.Parse(id));
+            if (!ModelState.IsValid)
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGridRow(CurrentWindowId);
+            }
+        }
     }
 }
 
