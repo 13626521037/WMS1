@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs;
 using WMS.Util;
+using Newtonsoft.Json;
 
 namespace WMS.PurchaseManagement.Controllers
 {
@@ -113,6 +114,59 @@ namespace WMS.PurchaseManagement.Controllers
             {
                 return FFResult().CloseDialog().RefreshGridRow(CurrentWindowId);
             }
+        }
+
+        [ActionDescription("帮助")]
+        [AllRights]
+        public IActionResult Help()
+        {
+            List<Help> data = new List<Help>
+            {
+                new Help
+                {
+                    Title = "检验操作",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "在PDA端进行检验操作" },
+                        new HelpContent{ Text = "允许只对部分行进行检验操作" },
+                        new HelpContent{ Text = "单行必须一次性检验完毕，不允许分多次检验" },
+                        new HelpContent{ Text = "所有行全部检验完成后，U9单据会同步完成检验" },
+                        new HelpContent
+                        {
+                            Text = "检验操作不可逆（U9检验后无法逆向操作）。请根据实际情况，按下面的步骤进行逆向操作",
+                            Contents = new List<HelpContent>
+                            {
+                                new HelpContent {Text = "如果全部行均已检验完成（U9已过账），请删除WMS系统单据后，再将U9收货单删除。并在U9端重新创建“收货单”"},
+                                new HelpContent {Text = "如果只是部分行已检验完成（U9未过账），请删除WMS系统单据后，重新扫描收货单二维码进行操作" },
+                            }
+                        }
+                    },
+                },
+                new Help
+                {
+                    Title = "收货操作",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "在PDA端进行收货操作" },
+                        new HelpContent{ Text = "允许只对部分行进行收货操作" },
+                        new HelpContent{ Text = "允许对行进行部分收货操作" },
+                        new HelpContent{ Text = "扫描的条码必须全部收货，不允许对条码进行部分收货" },
+                        new HelpContent{ Text = "如果多行存在相同的料号，收货扫条码时会按行号顺序自动进行关联" },
+                    }
+                },
+                new Help
+                {
+                    Title = "取消收货操作",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "在网页端进行取消收货操作" },
+                        new HelpContent{ Text = "操作条件：本单据未做审核操作（即本单所有关联的条码均未上架）" }
+                    }
+                }
+            };
+            TempData["help"] = JsonConvert.SerializeObject(data);    // 存入TempData，用于传递参数。下面的RedirectToAction无法传递复杂对象
+            return RedirectToAction("Help", "Home", new { Area = "" });
+            //return PartialView("/Home/Help");
         }
     }
 }

@@ -25,7 +25,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 //this.MakeAction("PurchaseReceivement","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("PurchaseReceivement","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("PurchaseReceivement","PurchaseReceivementExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PurchaseManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
-                this.MakeAction("PurchaseReceivement", "CancelReceive", "取消收货", "取消收货", GridActionParameterTypesEnum.SingleId, "PurchaseManagement").SetPromptMessage("操作不可逆，确认取消收货吗？")
+                this.MakeAction("PurchaseReceivement", "CancelReceive", "取消收货", "取消收货", GridActionParameterTypesEnum.SingleId, "PurchaseManagement").SetPromptMessage("操作不可逆，确认取消收货吗？"),
+                this.MakeAction("PurchaseReceivement", "Help", "", "帮助", GridActionParameterTypesEnum.NoId, "PurchaseManagement", dialogWidth: 1000).SetButtonClass("layui-bg-orange").SetIconCls("layui-icon layui-icon-help")
             };
         }
  

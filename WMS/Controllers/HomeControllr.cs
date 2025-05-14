@@ -10,10 +10,12 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Newtonsoft.Json;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Auth;
 using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Mvc;
+using WMS.Model;
 
 namespace WMS.Controllers
 {
@@ -37,6 +39,14 @@ namespace WMS.Controllers
         public IActionResult FrontPage()
         {
             return PartialView();
+        }
+
+        [AllRights]
+        [ActionDescription("帮助")]
+        public IActionResult Help()
+        {
+            List<Help> data = JsonConvert.DeserializeObject<List<Help>>(TempData["help"] as string);
+            return PartialView(data);
         }
 
         public IActionResult GetActionChart()
