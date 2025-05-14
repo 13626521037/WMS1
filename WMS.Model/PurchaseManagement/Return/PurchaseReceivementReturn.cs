@@ -41,6 +41,8 @@ namespace WMS.Model.PurchaseManagement
 
         public string WareHouseName { get; set; }
 
+        public int? SumQty { get; set; }
+
         public List<PurchaseReceivementReturnLine> Lines { get; set; }
 
         public PurchaseReceivementReturn(PurchaseReceivement receive)
@@ -87,6 +89,11 @@ namespace WMS.Model.PurchaseManagement
                     }
                 }
             }
+        }
+
+        public PurchaseReceivementReturn()
+        {
+
         }
     }
 

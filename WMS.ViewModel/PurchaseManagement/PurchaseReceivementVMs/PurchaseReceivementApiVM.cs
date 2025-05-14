@@ -16,6 +16,7 @@ using NetTopologySuite.Index.HPRtree;
 using WMS.Model;
 using WMS.DataAccess;
 using EFCore.BulkExtensions;
+using System.Linq.Expressions;
 
 
 namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
@@ -50,6 +51,65 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         }
 
         #endregion
+
+        /// <summary>
+        /// 获取单据列表
+        /// </summary>
+        /// <param name="type">0-待收货，1-待检验</param>
+        /// <returns></returns>
+        public List<PurchaseReceivementReturn> GetList(int type = 0)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            if (whid == Guid.Empty)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录2");
+                return null;
+            }
+            if (type != 0 && type != 1)
+            {
+                MSD.AddModelError("", "参数错误");
+                return null;
+            }
+            List<PurchaseReceivementReturn> list = new List<PurchaseReceivementReturn>();
+            Expression<Func<PurchaseReceivement, bool>> queryable;
+            if (type == 0)  // 待收货（未全部收货）
+            {
+                queryable = x => x.Status == PurchaseReceivementStatusEnum.NotReceive 
+                    || x.Status == PurchaseReceivementStatusEnum.PartReceive;
+            }
+            else    // 待检验（已全部收货，且未全部检验）
+            {
+                queryable = x => (x.InspectStatus == PurchaseReceivementInspectStatusEnum.NotInspect 
+                    || x.InspectStatus == PurchaseReceivementInspectStatusEnum.PartInspected) 
+                    && x.Status == PurchaseReceivementStatusEnum.AllReceive;
+            }
+            list = DC.Set<PurchaseReceivement>()
+               .Where(queryable)
+               .Where(x => x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid))
+               .AsNoTracking()
+               .Select(x => new PurchaseReceivementReturn
+               {
+                   ID = x.ID,
+                   DocNo = x.DocNo,
+                   DocType = x.DocType,
+                   Status = x.Status.GetEnumDisplayName(),
+                   BusinessDate = ((DateTime)x.BusinessDate).ToString("yyyy-MM-dd"),
+                   Supplier = x.Supplier.Name,
+                   SumQty = (int)(x.PurchaseReceivementLine_PurchaseReceivement.Sum(y => y.Qty) ?? 0),
+               }).ToList();
+            if(list.Count > 50)
+            {
+                // 只返回前50条
+                list = list.Take(50).ToList();
+            }
+            return list;
+        }
 
         /// <summary>
         /// 获取单据
@@ -227,7 +287,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     MSD.AddModelError("", $"行“{line.DocLineNo}”已发生收货业务，无法进行检验");  // 正常不会出现这种情况
                     return;
                 }
-                if(line.InspectStatus == Model.PurchaseReceivementLineInspectStatusEnum.AllInspected)
+                if (line.InspectStatus == Model.PurchaseReceivementLineInspectStatusEnum.AllInspected)
                 {
                     MSD.AddModelError("", $"行“{line.DocLineNo}”已检验，无法再次检验");
                     return;
@@ -245,7 +305,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收数量大于0，不合格接收处理方式不能为空");
                         return;
                     }
-                    if(dataLine.UnqualifiedAcceptDeal != 2 && dataLine.UnqualifiedAcceptDeal != 3 && dataLine.UnqualifiedAcceptDeal != 5)
+                    if (dataLine.UnqualifiedAcceptDeal != 2 && dataLine.UnqualifiedAcceptDeal != 3 && dataLine.UnqualifiedAcceptDeal != 5)
                     {
                         MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收处理方式参数不正确");
                         return;
@@ -547,8 +607,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     {
                         return;
                     }
-                };
-                
+                }
+
                 DC.SaveChanges();
                 trans.Commit();
             }
@@ -651,7 +711,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     inventory.UpdateTime = DateTime.Now;
                     // 删除单据库存关联关系
                     DC.DeleteEntity(relation);
-                };
+                }
                 DC.SaveChanges();
                 trans.Commit();
             }

@@ -10,6 +10,7 @@ using WMS.Model.PurchaseManagement;
 using WMS.Model.BaseData;
 using WMS.Model;
 using WMS.Util;
+using Newtonsoft.Json;
 
 
 namespace WMS.Controllers
@@ -21,6 +22,26 @@ namespace WMS.Controllers
     [Route("api/PurchaseReceivement")]
     public partial class PurchaseReceivementApiController : BaseApiController
     {
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList(int type)
+        {
+            ReturnResult<List<PurchaseReceivementReturn>> rr = new ReturnResult<List<PurchaseReceivementReturn>>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            PurchaseReceivementApiVM vm = Wtm.CreateVM<PurchaseReceivementApiVM>();
+            rr.Entity = vm.GetList(type);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
         [ActionDescription("扫码获取单据")]
         [HttpPost("GetDoc")]
         public IActionResult GetDoc(string docNo)
