@@ -34,7 +34,15 @@ namespace WMS.PurchaseManagement.Controllers
             return PartialView(vm);
         }
 
-        
+        [ActionDescription("Sys.Delete")]
+        public ActionResult Delete(string id)
+        {
+            var vm = Wtm.CreateVM<PurchaseReceivementVM>(id);
+            vm.PurchaseReceivementLinePurchaseReceivementList.Searcher.PurchaseReceivementId = id;
+            return PartialView(vm);
+        }
+
+
         [ActionDescription("_Page.PurchaseManagement.PurchaseReceivement.Index", IsPage = true)]
         public ActionResult Index(string id)
         {

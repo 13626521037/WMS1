@@ -47,6 +47,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
 
         public override void DoDelete()
         {
+            if (Entity.Status != PurchaseReceivementStatusEnum.NotReceive)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许删除");
+                return;
+            }
             base.DoDelete();
         }
 
@@ -78,20 +83,21 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
             }
             List<PurchaseReceivementReturn> list = new List<PurchaseReceivementReturn>();
             Expression<Func<PurchaseReceivement, bool>> queryable;
-            if (type == 0)  // 待收货（未全部收货）
+            if (type == 0)  // 待收货（未全部收货）。需匹配登录用户的存储地点
             {
-                queryable = x => x.Status == PurchaseReceivementStatusEnum.NotReceive 
-                    || x.Status == PurchaseReceivementStatusEnum.PartReceive;
+                queryable = x => (x.Status == PurchaseReceivementStatusEnum.NotReceive 
+                    || x.Status == PurchaseReceivementStatusEnum.PartReceive)
+                    && x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid)
+                    && x.InspectStatus == PurchaseReceivementInspectStatusEnum.AllInspected;
             }
-            else    // 待检验（已全部收货，且未全部检验）
+            else    // 待检验（未全部检验）。无需匹配登录用户的存储地点，可任意检验
             {
-                queryable = x => (x.InspectStatus == PurchaseReceivementInspectStatusEnum.NotInspect 
-                    || x.InspectStatus == PurchaseReceivementInspectStatusEnum.PartInspected) 
-                    && x.Status == PurchaseReceivementStatusEnum.AllReceive;
+                queryable = x => (x.InspectStatus == PurchaseReceivementInspectStatusEnum.NotInspect
+                    || x.InspectStatus == PurchaseReceivementInspectStatusEnum.PartInspected);
+                    //&& x.Status == PurchaseReceivementStatusEnum.AllReceive;
             }
             list = DC.Set<PurchaseReceivement>()
                .Where(queryable)
-               .Where(x => x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid))
                .AsNoTracking()
                .Select(x => new PurchaseReceivementReturn
                {
@@ -99,6 +105,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                    DocNo = x.DocNo,
                    DocType = x.DocType,
                    Status = x.Status.GetEnumDisplayName(),
+                   InspectStatus = x.InspectStatus.GetEnumDisplayName(),
                    BusinessDate = ((DateTime)x.BusinessDate).ToString("yyyy-MM-dd"),
                    Supplier = x.Supplier.Name,
                    SumQty = (int)(x.PurchaseReceivementLine_PurchaseReceivement.Sum(y => y.Qty) ?? 0),
