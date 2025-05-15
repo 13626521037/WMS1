@@ -120,7 +120,7 @@ namespace WMS.PurchaseManagement.Controllers
             }
             else
             {
-                return FFResult().CloseDialog().RefreshGridRow(CurrentWindowId);
+                return FFResult().RefreshGridRow(CurrentWindowId);
             }
         }
 

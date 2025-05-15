@@ -20,12 +20,12 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 //this.MakeAction("PurchaseReceivement","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 //this.MakeAction("PurchaseReceivement","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
                 this.MakeAction("PurchaseReceivement","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("PurchaseReceivement", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "PurchaseManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeStandardAction("PurchaseReceivement", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "PurchaseManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger").SetBindVisiableColName("IsDeleteable"),
                 //this.MakeStandardAction("PurchaseReceivement", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "PurchaseManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 //this.MakeAction("PurchaseReceivement","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("PurchaseReceivement","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("PurchaseReceivement","PurchaseReceivementExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PurchaseManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
-                this.MakeAction("PurchaseReceivement", "CancelReceive", "取消收货", "取消收货", GridActionParameterTypesEnum.SingleId, "PurchaseManagement").SetPromptMessage("操作不可逆，确认取消收货吗？"),
+                this.MakeAction("PurchaseReceivement", "CancelReceive", "取消收货", "取消收货", GridActionParameterTypesEnum.SingleId, "PurchaseManagement").SetPromptMessage("操作不可逆，确认取消收货吗？").SetBindVisiableColName("IsCancelReceiveable").SetShowInRow().SetHideOnToolBar(),
                 this.MakeAction("PurchaseReceivement", "Help", "", "帮助", GridActionParameterTypesEnum.NoId, "PurchaseManagement", dialogWidth: 1000).SetButtonClass("layui-bg-orange").SetIconCls("layui-icon layui-icon-help")
             };
         }
@@ -52,7 +52,23 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 //this.MakeGridHeader(x => x.PurchaseReceivement_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.PurchaseReceivement_CreateBy, width: 75).SetTitle("同步人"),
                 //this.MakeGridHeader(x => x.PurchaseReceivement_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
-
+                this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.PurchaseReceivement_Status != PurchaseReceivementStatusEnum.NotReceive)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
+                this.MakeGridHeader(x => "IsCancelReceiveable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.PurchaseReceivement_Status == PurchaseReceivementStatusEnum.PartReceive 
+                        || a.PurchaseReceivement_Status == PurchaseReceivementStatusEnum.AllReceive)
+                    {
+                        return "true";
+                    }
+                    return "false";
+                }),
                 this.MakeGridHeaderAction(width: 200)
             };
         }
