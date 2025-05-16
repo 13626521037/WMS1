@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WalkingTec.Mvvm.Core;
+using WMS.Model.BaseData;
 
 namespace WMS.Model.PurchaseManagement
 {
@@ -76,6 +77,7 @@ namespace WMS.Model.PurchaseManagement
                             ItemID = line.ItemMaster.ID,
                             ItemCode = line.ItemMaster.Code,
                             ItemName = line.ItemMaster.Name,
+                            SPECS = line.ItemMaster.SPECS,
                             InspectStatus = line.InspectStatus.GetEnumDisplayName(),
                             InspectStatusValue = (int)line.InspectStatus,
                             Qty = line.Qty,
@@ -95,6 +97,33 @@ namespace WMS.Model.PurchaseManagement
         {
 
         }
+
+        /// <summary>
+        /// 设置子行数据
+        /// </summary>
+        /// <param name="relations"></param>
+        public void SetSubLines(List<BaseDocInventoryRelation> relations)
+        {
+            foreach (var line in Lines)
+            {
+                line.SubLines = new List<PurchaseReceivementReturnSubLine>();
+                var matchs = relations.FindAll(x => x.BusinessLineId == line.ID);
+                if (matchs != null && matchs.Count > 0)
+                {
+                    foreach (var match in matchs)
+                    {
+                        line.SubLines.Add(new PurchaseReceivementReturnSubLine
+                        {
+                            InvID = match.Inventory.ID,
+                            BarCode = $"{(int)match.Inventory.ItemSourceType}@{line.ItemCode}@{(int)match.Inventory.Qty}@{match.Inventory.SerialNumber}",
+                            SN = match.Inventory.SerialNumber,
+                            TotalQty = (decimal)match.Inventory.Qty,    // 待收库位的库存信息必定是全收的，所以这里直接用待收库存的数量
+                            OccupyQty = (decimal)match.Qty
+                        });
+                    }
+                }
+            }
+        }
     }
 
     public class PurchaseReceivementReturnLine
@@ -108,6 +137,8 @@ namespace WMS.Model.PurchaseManagement
         public string ItemCode { get; set; }
 
         public string ItemName { get; set; }
+
+        public string SPECS { get; set; }
 
         public string InspectStatus { get; set; }
 
@@ -126,5 +157,20 @@ namespace WMS.Model.PurchaseManagement
         public int? UnqualifiedRejectDeal { get; set; }
 
         public int? UnqualifiedAcceptDeal { get; set; }
+
+        public List<PurchaseReceivementReturnSubLine> SubLines { get; set; }
+    }
+
+    public class PurchaseReceivementReturnSubLine
+    {
+        public Guid InvID { get; set; }
+
+        public string BarCode { get; set; }
+
+        public string SN { get; set; }
+
+        public decimal TotalQty { get; set; }
+
+        public decimal OccupyQty { get; set; }
     }
 }

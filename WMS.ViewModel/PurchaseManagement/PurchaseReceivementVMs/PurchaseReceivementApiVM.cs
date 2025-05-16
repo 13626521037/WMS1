@@ -119,7 +119,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         }
 
         /// <summary>
-        /// 获取单据
+        /// 获取单据（检验）
         /// </summary>
         /// <param name="docNo">单据编号</param>
         public PurchaseReceivementReturn GetDoc(string docNo)
@@ -156,6 +156,16 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 {
                     // 存在行存储地点不匹配，返回错误信息
                     MSD.AddModelError("", $"单据{docNo}的存储地点为{line.WareHouse.Code}，与当前登录用户的存储地点{loginWh.Code}不匹配");
+                    return null;
+                }
+                if (doc.InspectStatus == PurchaseReceivementInspectStatusEnum.AllInspected) // 已全部检验，不允许再次检验
+                {
+                    MSD.AddModelError("", $"单据{docNo}已全部检验");
+                    return null;
+                }
+                if (doc.Status != PurchaseReceivementStatusEnum.NotReceive) // 只有未收货状态下才允许检验（冗余判断。上面的判断已包含此情况）
+                {
+                    MSD.AddModelError("", $"当前单据状态“{doc.Status.GetEnumDisplayName()}”不允许检验");
                     return null;
                 }
                 return new PurchaseReceivementReturn(doc);
@@ -234,6 +244,135 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         }
 
         /// <summary>
+        /// 获取单据（收货）
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public PurchaseReceivementReturn GetDocForReceive(string docNo)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            var whVm = Wtm.CreateVM<BaseWareHouseVM>();
+            BaseWareHouse loginWh = whVm.GetEntityById(whid);
+            if (loginWh == null)
+            {
+                MSD.AddModelError("", "存储地点信息无效，请尝试重新登录");
+                return null;
+            }
+
+            PurchaseReceivement doc = DC.Set<PurchaseReceivement>()
+                .Where(x => x.DocNo == docNo)
+                .Include(x => x.Organization)
+                .Include(x => x.Supplier)
+                .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                .ThenInclude(x => x.WareHouse)
+                .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                .ThenInclude(x => x.ItemMaster)
+                .AsNoTracking().FirstOrDefault();
+            if (doc != null)    // 单据在本系统中存在
+            {
+                // 判断行存储地点释放匹配当前登录用户的存储地点
+                PurchaseReceivementLine line = doc.PurchaseReceivementLine_PurchaseReceivement.Find(x => x.WareHouseId != whid);
+                if (line != null)
+                {
+                    // 存在行存储地点不匹配，返回错误信息
+                    MSD.AddModelError("", $"单据{docNo}的存储地点为{line.WareHouse.Code}，与当前登录用户的存储地点{loginWh.Code}不匹配");
+                    return null;
+                }
+                if (doc.InspectStatus != PurchaseReceivementInspectStatusEnum.AllInspected)
+                {
+                    MSD.AddModelError("", $"单据{docNo}的检验状态为{doc.InspectStatus.GetEnumDisplayName()}，无法进行收货");
+                    return null;
+                }
+                if (doc.Status != PurchaseReceivementStatusEnum.NotReceive && doc.Status != PurchaseReceivementStatusEnum.PartReceive)
+                {
+                    MSD.AddModelError("", $"单据{docNo}的状态为{doc.Status.GetEnumDisplayName()}，无法进行收货");
+                    return null;
+                }
+                PurchaseReceivementReturn result = new PurchaseReceivementReturn(doc);
+                return result;
+            }
+            else
+            {
+                MSD.AddModelError("", "单据不存在");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 获取单据（审核）
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public PurchaseReceivementReturn GetDocForApprove(string docNo)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            var whVm = Wtm.CreateVM<BaseWareHouseVM>();
+            BaseWareHouse loginWh = whVm.GetEntityById(whid);
+            if (loginWh == null)
+            {
+                MSD.AddModelError("", "存储地点信息无效，请尝试重新登录");
+                return null;
+            }
+
+            PurchaseReceivement doc = DC.Set<PurchaseReceivement>()
+                .Where(x => x.DocNo == docNo)
+                .Include(x => x.Organization)
+                .Include(x => x.Supplier)
+                .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                .ThenInclude(x => x.WareHouse)
+                .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                .ThenInclude(x => x.ItemMaster)
+                .AsNoTracking().FirstOrDefault();
+            if (doc != null)    // 单据在本系统中存在
+            {
+                // 判断行存储地点释放匹配当前登录用户的存储地点
+                PurchaseReceivementLine line = doc.PurchaseReceivementLine_PurchaseReceivement.Find(x => x.WareHouseId != whid);
+                if (line != null)
+                {
+                    // 存在行存储地点不匹配，返回错误信息
+                    MSD.AddModelError("", $"单据{docNo}的存储地点为{line.WareHouse.Code}，与当前登录用户的存储地点{loginWh.Code}不匹配");
+                    return null;
+                }
+                //if (doc.InspectStatus != PurchaseReceivementInspectStatusEnum.AllInspected)
+                //{
+                //    MSD.AddModelError("", $"单据{docNo}的检验状态为{doc.InspectStatus.GetEnumDisplayName()}，无法进行审核");
+                //    return null;
+                //}
+                if (doc.Status != PurchaseReceivementStatusEnum.AllReceive)
+                {
+                    MSD.AddModelError("", $"单据{docNo}的状态为{doc.Status.GetEnumDisplayName()}，无法进行审核");
+                    return null;
+                }
+                PurchaseReceivementReturn result = new PurchaseReceivementReturn(doc);
+                // 获取单据库存关联关系数据
+                var relations = DC.Set<BaseDocInventoryRelation>()
+                    .AsNoTracking()
+                    .Include(x => x.Inventory)
+                    .Where(x => x.BusinessId == doc.ID)
+                    .ToList();
+                result.SetSubLines(relations);
+                return result;
+            }
+            else
+            {
+                MSD.AddModelError("", "单据不存在");
+                return null;
+            }
+        }
+
+        /// <summary>
         /// 判断单据是否存在
         /// </summary>
         /// <param name="sourceSystemId">来源系统单据ID</param>
@@ -305,48 +444,51 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     MSD.AddModelError("", $"行“{line.DocLineNo}”数量{line.Qty}与检验数据{qty}不匹配");
                     return;
                 }
-                if (dataLine.UnqualifiedAcceptQty > 0)
+                if (doc.DocType.Contains("委外"))
                 {
-                    if (dataLine.UnqualifiedAcceptDeal == null)
+                    if (dataLine.UnqualifiedAcceptQty > 0)
                     {
-                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收数量大于0，不合格接收处理方式不能为空");
-                        return;
+                        if (dataLine.UnqualifiedAcceptDeal == null)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收数量大于0，不合格接收处理方式不能为空");
+                            return;
+                        }
+                        if (dataLine.UnqualifiedAcceptDeal != 2 && dataLine.UnqualifiedAcceptDeal != 3 && dataLine.UnqualifiedAcceptDeal != 5)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收处理方式参数不正确");
+                            return;
+                        }
+                        line.UnqualifiedAcceptDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedAcceptDeal;
                     }
-                    if (dataLine.UnqualifiedAcceptDeal != 2 && dataLine.UnqualifiedAcceptDeal != 3 && dataLine.UnqualifiedAcceptDeal != 5)
+                    else
                     {
-                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收处理方式参数不正确");
-                        return;
+                        if (dataLine.UnqualifiedAcceptDeal != null)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收数量为0，不合格接收处理方式参数不应有值");
+                            return;
+                        }
                     }
-                    line.UnqualifiedAcceptDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedAcceptDeal;
-                }
-                else
-                {
-                    if (dataLine.UnqualifiedAcceptDeal != null)
+                    if (dataLine.UnqualifiedRejectQty > 0)
                     {
-                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格接收数量为0，不合格接收处理方式参数不应有值");
-                        return;
+                        if (dataLine.UnqualifiedRejectDeal == null)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收数量大于0，不合格拒收原因不能为空");
+                            return;
+                        }
+                        if (dataLine.UnqualifiedRejectDeal != 1 && dataLine.UnqualifiedRejectDeal != 4)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收原因参数不正确");
+                            return;
+                        }
+                        line.UnqualifiedRejectDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedRejectDeal;
                     }
-                }
-                if (dataLine.UnqualifiedRejectQty > 0)
-                {
-                    if (dataLine.UnqualifiedRejectDeal == null)
+                    else
                     {
-                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收数量大于0，不合格拒收原因不能为空");
-                        return;
-                    }
-                    if (dataLine.UnqualifiedRejectDeal != 1 && dataLine.UnqualifiedRejectDeal != 4)
-                    {
-                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收原因参数不正确");
-                        return;
-                    }
-                    line.UnqualifiedRejectDeal = (Model.QCRejectDealEnum)dataLine.UnqualifiedRejectDeal;
-                }
-                else
-                {
-                    if (dataLine.UnqualifiedRejectDeal != null)
-                    {
-                        MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收数量为0，不合格拒收原因参数不应有值");
-                        return;
+                        if (dataLine.UnqualifiedRejectDeal != null)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”不合格拒收数量为0，不合格拒收原因参数不应有值");
+                            return;
+                        }
                     }
                 }
                 line.QualifiedQty = dataLine.QualifiedQty;
@@ -444,6 +586,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     MSD.AddModelError("", "单据已完成收货业务，无法继续进行收货操作");
                     return;
                 }
+                if (doc.InspectStatus != PurchaseReceivementInspectStatusEnum.AllInspected)
+                {
+                    MSD.AddModelError("", "单据未完成检验，无法进行收货操作");
+                    return;
+                }
                 // 获取当前存储地点的待收库位
                 BaseWhLocation location = DC.Set<BaseWhLocation>()
                     .Where(x => x.WhArea.WareHouseId == whid && x.AreaType == Model.WhLocationEnum.WaitForReceive)
@@ -457,7 +604,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 // 新增的库存信息集合（后面统一插入数据库）
                 List<BaseInventory> newInventoryList = new List<BaseInventory>();
                 Dictionary<string, (decimal, decimal)> barcodeOccupyQtyDict = new Dictionary<string, (decimal, decimal)>();  // 条码库存占用（第一个数字是库存数量，第二个数字是本次占用数量）
-                                                                                                                             // 循环收货行参数
+                List<(Guid, Guid, decimal)> lineIdToInvIdDict = new List<(Guid, Guid, decimal)>();  // 行ID与库存ID的对应关系（第一个Guid是行ID，第二个Guid是库存ID，第三个数字是本次收货数量）
+                // 循环收货行参数
                 foreach (var dataLine in data.Lines)
                 {
                     var line = doc.PurchaseReceivementLine_PurchaseReceivement.Find(x => x.ID == dataLine.ID);
@@ -526,6 +674,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         {
                             var inventory = newInventoryList.Find(x => x.SerialNumber == barcode.Sn);
                             inventory.Qty += dataSubLine.BarcodeOccupyQty;
+                            lineIdToInvIdDict.Add((line.ID, inventory.ID, dataSubLine.BarcodeOccupyQty));
                         }
                         else
                         {
@@ -544,6 +693,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                                 CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = DateTime.Now
                             });
+                            lineIdToInvIdDict.Add((line.ID, newInventoryList.Last().ID, dataSubLine.BarcodeOccupyQty));
                         }
                     }
                     // 验证所有条码均被完全使用
@@ -609,8 +759,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     {
                         return;
                     }
+                }
+                foreach (var item in lineIdToInvIdDict)
+                {
                     // 创建单据库存关联关系
-                    if (!this.CreateInvRelation(DocTypeEnum.PurchaseReceivement, inventory.ID, doc.ID, inventory.Qty))  // 采购收货单收货操作
+                    if (!this.CreateInvRelation(DocTypeEnum.PurchaseReceivement, item.Item2, doc.ID, item.Item1, item.Item3))  // 采购收货单收货操作
                     {
                         return;
                     }
@@ -624,7 +777,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         /// <summary>
         /// 取消收货（只有整单取消收货，不允许行取消收货）
         /// </summary>
-        /// <param name="lineIds">行ID集合</param>
+        /// <param name="docId"></param>
         public void CancelReceive(Guid? docId)
         {
             if (docId == null || docId == Guid.Empty)
@@ -723,5 +876,113 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 trans.Commit();
             }
         }
+
+        /// <summary>
+        /// 审核并上架
+        /// </summary>
+        /// <param name="docId"></param>
+        //public void ApproveAndPutaway(Guid? docId)
+        //{
+        //    if (docId == null || docId == Guid.Empty)
+        //    {
+        //        MSD.AddModelError("", "参数不能为空");
+        //        return;
+        //    }
+        //    using (var trans = DC.BeginTransaction())
+        //    {
+        //        var doc = DC.Set<PurchaseReceivement>().Include(x => x.PurchaseReceivementLine_PurchaseReceivement).Where(x => x.ID == docId).FirstOrDefault();
+        //        if (doc == null)
+        //        {
+        //            MSD.AddModelError("", "单据不存在");
+        //            return;
+        //        }
+        //        if (doc.Status != Model.PurchaseReceivementStatusEnum.AllReceive)
+        //        {
+        //            MSD.AddModelError("", "单据尚未全部收货，无法进行审核并上架操作");
+        //            return;
+        //        }
+        //        if (doc.Status == PurchaseReceivementStatusEnum.AllInWh || doc.Status == PurchaseReceivementStatusEnum.PartInWh)
+        //        {
+        //            MSD.AddModelError("", "单据已入库，无法进行审核并上架操作");
+        //            return;
+        //        }
+        //        // 新增的库存信息集合（后面统一插入数据库）
+        //        List<BaseInventory> newInventoryList = new List<BaseInventory>();
+        //        // 审核并上架
+        //        foreach (var line in doc.PurchaseReceivementLine_PurchaseReceivement)
+        //        {
+        //            if (line.Status != Model.PurchaseReceivementLineStatusEnum.AllReceive)
+        //            {
+        //                MSD.AddModelError("", $"行“{line.DocLineNo}”尚未全部收货，无法进行审核并上架操作");
+        //                return;
+        //            }
+        //            if (line.InWhQty > 0)
+        //            {
+        //                MSD.AddModelError("", $"行“{line.DocLineNo}”已入库，无法进行审核并上架操作");
+        //                return;
+        //            }
+        //            if (line.ReceiveQty <= 0)
+        //            {
+        //                MSD.AddModelError("", $"行“{line.DocLineNo}”已收货数量为0，无需上架");
+        //                return;
+        //            }
+        //            line.InWhQty = line.ReceiveQty;
+        //            line.Status = Model.PurchaseReceivementLineStatusEnum.AllInWh;
+        //            // 新增库存信息
+        //            foreach (var subLine in line.PurchaseReceivementLineSub_PurchaseReceivement)
+        //            {
+        //                var barcode = DC.Set<BaseBarCode>().Where(x => x.ID == subLine.BarcodeID).AsNoTracking().FirstOrDefault();
+        //                if (barcode == null)
+        //                {
+        //                    MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{subLine.BarcodeID}”条码不存在");
+        //                    return;
+        //                }
+        //                if (subLine.BarcodeOccupyQty <= 0)
+        //                {
+        //                    MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{subLine.BarcodeID}”条码数量为0，无需上架");
+        //                    return;
+        //                }
+        //                // 判断条码是否已被使用
+        //                if (DC.Set<BaseInventory>().Any(x => x.SerialNumber == barcode.Sn && x.IsAbandoned == false))
+        //                {
+        //                    MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{subLine.BarcodeID}”条码“{barcode.Code}”已被使用，请使用新条码");
+        //                    return;
+        //                }
+        //                newInventoryList.Add(new BaseInventory
+        //                {
+        //                    ID = Guid.NewGuid(),
+        //                    ItemMasterId = barcode.ItemId,
+        //                    WhLocationId = doc.ToLocationId,
+        //                    BatchNumber = doc.DocNo,
+        //                    SerialNumber = barcode.Sn,
+        //                    Seiban = "",
+        //                    Qty = subLine.BarcodeOccupyQty,
+        //                    IsAbandoned = false,
+        //                    ItemSourceType = ItemSourceTypeEnum.Buy,
+        //                    FrozenStatus = FrozenStatusEnum.Normal,
+        //                    CreateBy = LoginUserInfo.ITCode,
+        //                    CreateTime = DateTime.Now
+        //                });
+        //            }
+        //        }
+        //        // 设置单据状态
+        //        doc.Status = Model.PurchaseReceivementStatusEnum.AllInWh;
+        //        // 创建库存流水
+        //        foreach (var inventory in newInventoryList)
+        //        {
+        //            if (!this.CreateInvLog(OperationTypeEnum.PurchaseReceivementPutaway, doc.DocNo, null, inventory.ID, null, inventory.Qty))
+        //            {
+        //                return;
+        //            }
+        //            // 创建单据库存关联关系
+        //            if (!this.CreateInvRelation(DocTypeEnum.PurchaseReceivement, inventory.ID, doc.ID, inventory.Qty))  // 采购收货单上架操作
+        //            {
+        //                return;
+        //            }
+        //        }
+        //        DC.SaveChanges();
+        //        trans.Commit();
+        //    }
+        //}
     }
 }

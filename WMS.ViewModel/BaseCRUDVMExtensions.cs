@@ -248,7 +248,7 @@ namespace WMS.ViewModel
         /// <param name="Qty">数量</param>
         /// <param name="memo">备注</param>
         /// <returns></returns>
-        public static bool CreateInvRelation<T>(this BaseCRUDVM<T> vm, DocTypeEnum docType, Guid invId, Guid businessId, decimal? Qty, string memo = "") where T : TopBasePoco, new()
+        public static bool CreateInvRelation<T>(this BaseCRUDVM<T> vm, DocTypeEnum docType, Guid invId, Guid businessId, Guid? businessLineId, decimal? Qty, string memo = "") where T : TopBasePoco, new()
         {
             if (!vm.MSD.IsValid)
             {
@@ -273,6 +273,7 @@ namespace WMS.ViewModel
             relation.DocType = docType;
             relation.InventoryId = invId;
             relation.BusinessId = businessId;
+            relation.BusinessLineId = businessLineId;
             relation.Qty = Qty;
             relation.Memo = memo;
             BaseDocInventoryRelationVM relationVM = vm.Wtm.CreateVM<BaseDocInventoryRelationVM>();

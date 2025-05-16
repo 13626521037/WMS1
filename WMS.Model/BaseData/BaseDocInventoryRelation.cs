@@ -33,6 +33,9 @@ namespace WMS.Model.BaseData
         [Comment("业务实体ID")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public Guid? BusinessId { get; set; }
+        [Display(Name = "业务实体行ID")]
+        [Comment("业务实体行ID")]
+        public Guid? BusinessLineId { get; set; }
         [Display(Name = "_Model._BaseDocInventoryRelation._Qty")]
         [Comment("数量")]
         [Required(ErrorMessage = "Validate.{0}required")]

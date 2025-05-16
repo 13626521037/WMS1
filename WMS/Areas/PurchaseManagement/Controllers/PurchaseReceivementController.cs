@@ -156,6 +156,7 @@ namespace WMS.PurchaseManagement.Controllers
                     Contents = new List<HelpContent>
                     {
                         new HelpContent{ Text = "在PDA端进行收货操作" },
+                        new HelpContent{ Text = "所有行全部检验完成后，才允许进行收货操作" },
                         new HelpContent{ Text = "允许只对部分行进行收货操作" },
                         new HelpContent{ Text = "允许对行进行部分收货操作" },
                         new HelpContent{ Text = "扫描的条码必须全部收货，不允许对条码进行部分收货" },
