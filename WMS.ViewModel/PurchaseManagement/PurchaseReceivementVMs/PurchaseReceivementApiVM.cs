@@ -641,7 +641,12 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         }
                         if (barcode.ItemId != line.ItemMasterId)
                         {
-                            MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{dataSubLine.BarcodeID}”条码与行物料不匹配");
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{barcode.Code}”条码与行物料不匹配");
+                            return;
+                        }
+                        if (barcode.DocNo != doc.DocNo)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{barcode.Code}”条码与单据不匹配");
                             return;
                         }
                         // 使用字典对条码库存占用进行累加

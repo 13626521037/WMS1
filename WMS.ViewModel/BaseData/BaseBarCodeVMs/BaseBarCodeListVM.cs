@@ -117,7 +117,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                     BaseBarCode_CreateBy = x.CreateBy,
                     BaseBarCode_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 

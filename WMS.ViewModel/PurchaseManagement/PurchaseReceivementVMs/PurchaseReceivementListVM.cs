@@ -117,7 +117,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     PurchaseReceivement_CreateBy = x.CreateBy,
                     PurchaseReceivement_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 
