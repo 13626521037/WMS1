@@ -701,20 +701,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                             lineIdToInvIdDict.Add((line.ID, newInventoryList.Last().ID, dataSubLine.BarcodeOccupyQty));
                         }
                     }
-                    // 验证所有条码均被完全使用
-                    foreach (var item in barcodeOccupyQtyDict)
-                    {
-                        if (item.Value.Item1 < item.Value.Item2)
-                        {
-                            MSD.AddModelError("", $"行“{line.DocLineNo}”，“{item.Key}”条码数量“{item.Value.Item1}”不能满足总需求数量“{item.Value.Item2}”");
-                            return;
-                        }
-                        else if (item.Value.Item1 > item.Value.Item2)
-                        {
-                            MSD.AddModelError("", $"行“{line.DocLineNo}”，“{item.Key}”条码数量“{item.Value.Item1}”，总需求数量“{item.Value.Item2}”，条码数量必须被完全收货");
-                            return;
-                        }
-                    }
+                    
                     // 更新行已收货数量和待收货数量
                     if (receiveQty > line.ToBeReceiveQty)   // 本次总收货数量大于待收货数量
                     {
@@ -738,6 +725,20 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     else
                     {
                         line.Status = Model.PurchaseReceivementLineStatusEnum.PartReceive;
+                    }
+                }
+                // 验证所有条码均被完全使用
+                foreach (var item in barcodeOccupyQtyDict)
+                {
+                    if (item.Value.Item1 < item.Value.Item2)
+                    {
+                        MSD.AddModelError("", $"“{item.Key}”条码数量“{item.Value.Item1}”不能满足总需求数量“{item.Value.Item2}”");
+                        return;
+                    }
+                    else if (item.Value.Item1 > item.Value.Item2)
+                    {
+                        MSD.AddModelError("", $"“{item.Key}”条码数量“{item.Value.Item1}”，总需求数量“{item.Value.Item2}”，条码数量必须被完全收货");
+                        return;
                     }
                 }
 
@@ -862,6 +863,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     var inventory = DC.Set<BaseInventory>().Where(y => y.ID == relation.InventoryId).FirstOrDefault();
                     if (inventory == null || inventory.IsAbandoned == true)
                     {
+                        // 删除单据库存关联关系
+                        DC.DeleteEntity(relation);
                         continue;
                     }
                     // 创建库存流水
