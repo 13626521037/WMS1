@@ -175,5 +175,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("审核单据")]
+        [HttpPost("ApproveAndPutaway")]
+        public IActionResult ApproveAndPutaway(ReceivementApprovePara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseReceivementApiVM vm = Wtm.CreateVM<PurchaseReceivementApiVM>();
+            vm.ApproveAndPutaway(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

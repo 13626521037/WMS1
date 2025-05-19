@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -85,6 +86,12 @@ namespace WMS.Model.PurchaseManagement
                             UnqualifiedRejectQty = line.UnqualifiedRejectQty,
                             UnqualifiedAcceptQty = line.UnqualifiedAcceptQty,
                             ConcessionAcceptQty = line.ConcessionAcceptQty,
+                            ToBeReceiveQty = line.ToBeReceiveQty,
+                            ToBeInspectQty = line.ToBeInspectQty,
+                            ToBeInWhQty = line.ToBeInWhQty,
+                            InspectQty = line.InspectQty,
+                            ReceiveQty = line.ReceiveQty,
+                            InWhQty = line.InWhQty,
                             UnqualifiedRejectDeal = line.UnqualifiedRejectDeal == null ? null :(int)line.UnqualifiedRejectDeal,
                             UnqualifiedAcceptDeal = line.UnqualifiedAcceptDeal == null ? null : (int)line.UnqualifiedAcceptDeal
                         });
@@ -153,6 +160,18 @@ namespace WMS.Model.PurchaseManagement
         public decimal? UnqualifiedAcceptQty { get; set; }
 
         public decimal? ConcessionAcceptQty { get; set; }
+
+        public decimal? ToBeReceiveQty { get; set; }
+
+        public decimal? ToBeInspectQty { get; set; }
+
+        public decimal? ToBeInWhQty { get; set; }
+        
+        public decimal? InspectQty { get; set; }
+
+        public decimal? ReceiveQty { get; set; }
+
+        public decimal? InWhQty { get; set; }
 
         public int? UnqualifiedRejectDeal { get; set; }
 

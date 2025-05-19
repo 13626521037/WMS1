@@ -335,6 +335,20 @@ namespace WMS.Util
             U9Return<PurchaseReceivement> ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateRcvSubLine.svc"), paras);
             return ret;
         }
+
+        public U9Return ApproveRcv(string docNo)
+        {
+            ApproveRcvPara para = new ApproveRcvPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+            para.docNo = docNo;
+
+            string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
+            U9Return<PurchaseReceivement> ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IApproveRcv.svc"), paras);
+            return ret;
+        }
+
         #endregion
     }
 }

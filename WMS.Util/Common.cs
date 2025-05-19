@@ -118,5 +118,39 @@ namespace WMS.Util
                 return BitConverter.ToString(hash).Replace("-", "").ToLower();
             }
         }
+
+        /// <summary>
+        /// 根据条码获取SN
+        /// </summary>
+        /// <param name="barcode">条码</param>
+        /// <returns></returns>
+        public static string GetSN(string barcode)
+        {
+            string[] arr = barcode.Split('@');
+            if (arr.Length != 4)
+            {
+                return "";
+            }
+            return arr[3];
+        }
+
+        /// <summary>
+        /// 根据条码获取SN（批量）。中间如果存在错误条码，则跳过，不影响整体结果
+        /// </summary>
+        /// <param name="barcodes">条码集合</param>
+        /// <returns></returns>
+        public static List<string> GetSNs(List<string> barcodes)
+        {
+            List<string> result = new List<string>();
+            foreach (string barcode in barcodes)
+            {
+                string sn = GetSN(barcode);
+                if (!string.IsNullOrEmpty(sn))
+                {
+                    result.Add(sn);
+                }
+            }
+            return result;
+        }
     }
 }

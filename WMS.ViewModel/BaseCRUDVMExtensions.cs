@@ -308,5 +308,37 @@ namespace WMS.ViewModel
             }
             return true;
         }
+
+        /// <summary>
+        /// 复制一条库存信息（主要用于将临时库位的库存复制到正式库位）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="sourceInventory"></param>
+        /// <returns></returns>
+        public static BaseInventory CopyInventory<T>(this BaseCRUDVM<T> vm, BaseInventory sourceInventory, Guid LocationId) where T : TopBasePoco, new()
+        {
+            if (sourceInventory == null)
+            {
+                return null;
+            }
+            BaseInventory targetInventory = new BaseInventory
+            {
+                ID = Guid.NewGuid(),
+                ItemMasterId = sourceInventory.ItemMasterId,
+                WhLocationId = LocationId,
+                BatchNumber = sourceInventory.BatchNumber,
+                SerialNumber = sourceInventory.SerialNumber,
+                Seiban = sourceInventory.Seiban,
+                Qty = sourceInventory.Qty,
+                IsAbandoned = false,
+                ItemSourceType = sourceInventory.ItemSourceType,
+                FrozenStatus = sourceInventory.FrozenStatus,
+                CreateTime = DateTime.Now,
+                CreateBy = vm.LoginUserInfo.ITCode,
+            };
+
+            return targetInventory;
+        }
     }
 }
