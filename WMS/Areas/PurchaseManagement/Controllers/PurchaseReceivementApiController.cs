@@ -129,7 +129,7 @@ namespace WMS.Controllers
             }
             else
             {
-                rr.SetSuccess("Doc exist");
+                rr.SetSuccess(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);
         }

@@ -379,7 +379,24 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         /// <returns></returns>
         public bool IsDocExist(string sourceSystemId)
         {
-            return DC.Set<PurchaseReceivement>().Any(x => x.SourceSystemId == sourceSystemId);
+            var rcv = DC.Set<PurchaseReceivement>().Where(x => x.SourceSystemId == sourceSystemId).AsNoTracking().FirstOrDefault();
+            if (rcv == null)
+            {
+                return false;
+            }
+            else
+            {
+                if(rcv.Status == PurchaseReceivementStatusEnum.NotReceive)
+                {
+                    MSD.AddModelError("", $"G2WMS中已存在此单据，请先删除G2WMS中的单据，再进行操作");
+                    return true;
+                }
+                else
+                {
+                    MSD.AddModelError("", $"G2WMS中已存在此单据，且已有收货记录，U9单据禁止手动操作");
+                    return true;
+                }
+            }
         }
 
         /// <summary>
@@ -513,6 +530,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
             #region 保存数据，并过账ERP
             using (var trans = DC.BeginTransaction())
             {
+                if (!doc.PurchaseReceivementLine_PurchaseReceivement.Any(x => x.UnqualifiedRejectQty != x.Qty))     // 不存在“拒收数量”不等于“数量”的行，即所有行的数量均不合格拒收
+                {
+                    doc.PurchaseReceivementLine_PurchaseReceivement.ForEach(x => x.Status = Model.PurchaseReceivementLineStatusEnum.AllInWh);   // 全部行状态设置为已入库
+                    doc.Status = Model.PurchaseReceivementStatusEnum.AllInWh;   // 单据状态设置为已入库
+                }
                 Entity = doc;
                 DoEdit(true);
                 //DC.SaveChanges();
@@ -739,6 +761,16 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     {
                         MSD.AddModelError("", $"“{item.Key}”条码数量“{item.Value.Item1}”，总需求数量“{item.Value.Item2}”，条码数量必须被完全收货");
                         return;
+                    }
+                }
+                // 整行拒收的自动设置为已收货
+                foreach(var line in doc.PurchaseReceivementLine_PurchaseReceivement)
+                {
+                    if (line.Status == Model.PurchaseReceivementLineStatusEnum.NotReceive 
+                        && line.InspectStatus == PurchaseReceivementLineInspectStatusEnum.AllInspected
+                        && line.ToBeReceiveQty == 0)
+                    {
+                        line.Status = Model.PurchaseReceivementLineStatusEnum.AllReceive;
                     }
                 }
 
