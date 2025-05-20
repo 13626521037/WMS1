@@ -143,5 +143,40 @@ namespace WMS.Areas.BaseData.Controllers
             rr.Entity = locs;
             return Ok(rr);
         }
+
+        /// <summary>
+        /// 通过编码获取库位信息
+        /// </summary>
+        /// <param name="code">库位编码</param>
+        /// <returns></returns>
+        [HttpPost("GetLocationByCode")]
+        [ActionDescription("通过编码获取库位信息")]
+        public ActionResult GetLocationByCode(string code)
+        {
+            ReturnResult<BaseWhLocation> rr = new ReturnResult<BaseWhLocation>();
+            if (string.IsNullOrEmpty(code))
+            {
+                rr.SetFail("库位编码不能为空");
+                return Ok(rr);
+            }
+            BaseWhLocation location = DC.Set<BaseWhLocation>()
+                .Where(x => x.Code.ToLower().Equals(code.ToLower()))
+                .AsNoTracking()
+                .FirstOrDefault();
+            if (location == null)
+            {
+                rr.SetFail("库位不存在");
+                return Ok(rr);
+            }
+            if (location.IsEffective != Model.EffectiveEnum.Effective)
+            {
+                rr.SetFail("库位已失效");
+            }
+            else
+            {
+                rr.Entity = location;
+            }
+            return Ok(rr);
+        }
     }
 }

@@ -1010,6 +1010,16 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         MSD.AddModelError("", $"库位“{item.LocationID}”不存在");
                         return;
                     }
+                    if (location.IsEffective == EffectiveEnum.Ineffective)
+                    {
+                        MSD.AddModelError("", $"库位“{location.Code}”已失效，不能进行上架操作");
+                        return;
+                    }
+                    if (location.Locked == true)
+                    {
+                        MSD.AddModelError("", $"库位“{location.Code}”已被盘点锁定，不能进行上架操作");
+                        return;
+                    }
                     if (location.AreaType != WhLocationEnum.Normal)
                     {
                         MSD.AddModelError("", $"库位“{location.Code}”不是正常库位，不能进行上架操作");
