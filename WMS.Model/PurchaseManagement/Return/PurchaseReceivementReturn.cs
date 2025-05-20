@@ -45,6 +45,8 @@ namespace WMS.Model.PurchaseManagement
 
         public int? SumQty { get; set; }
 
+        public DateTime? CreateTime { get; set; }
+
         public List<PurchaseReceivementReturnLine> Lines { get; set; }
 
         public PurchaseReceivementReturn(PurchaseReceivement receive)
@@ -63,6 +65,7 @@ namespace WMS.Model.PurchaseManagement
                 Supplier = receive.Supplier.Name;
                 Memo = receive.Memo;
                 CreatePerson = receive.CreatePerson;
+                CreateTime = receive.CreateTime;
                 Lines = new List<PurchaseReceivementReturnLine>();
                 if (receive.PurchaseReceivementLine_PurchaseReceivement != null && receive.PurchaseReceivementLine_PurchaseReceivement.Count > 0)
                 {

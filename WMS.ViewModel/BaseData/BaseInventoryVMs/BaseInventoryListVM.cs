@@ -38,7 +38,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 this.MakeGridHeader(x => x.BaseInventory_ItemMaster, width: 90).SetTitle(@Localizer["Page.料品"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_Wh, width: 220).SetTitle("存储地点"),
                 this.MakeGridHeader(x => x.BaseInventory_WhArea, width: 220).SetTitle("库区"),
-                this.MakeGridHeader(x => x.BaseInventory_WhLocation, width: 320).SetTitle(@Localizer["Page.库位"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_WhLocation, width: 150).SetTitle(@Localizer["Page.库位"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_BatchNumber, width: 120).SetTitle(@Localizer["Page.批号"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_SerialNumber, width: 120).SetTitle(@Localizer["Page.序列号"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_Seiban, width: 120).SetTitle(@Localizer["Page.番号"].Value),
@@ -69,6 +69,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 .CheckContain(Searcher.Seiban, x=>x.Seiban)
                 .CheckEqual(Searcher.Qty, x=>x.Qty)
                 .CheckEqual(Searcher.IsAbandoned, x=>x.IsAbandoned)
+                .Where(x => Searcher.HideZero == true ? x.Qty > 0 : true)
                 .CheckEqual(Searcher.ItemSourceType, x=>x.ItemSourceType)
                 .CheckEqual(Searcher.FrozenStatus, x=>x.FrozenStatus)
                 .Select(x => new BaseInventory_View

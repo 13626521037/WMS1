@@ -60,7 +60,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         /// <summary>
         /// 获取单据列表
         /// </summary>
-        /// <param name="type">0-待收货，1-待检验</param>
+        /// <param name="type">0-待收货，1-待检验，2-待审核</param>
         /// <returns></returns>
         public List<PurchaseReceivementReturn> GetList(int type = 0)
         {
@@ -76,7 +76,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                 MSD.AddModelError("", "登录信息已过期，请重新登录2");
                 return null;
             }
-            if (type != 0 && type != 1)
+            if (type != 0 && type != 1 && type != 2)
             {
                 MSD.AddModelError("", "参数错误");
                 return null;
@@ -90,26 +90,30 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     && x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid)
                     && x.InspectStatus == PurchaseReceivementInspectStatusEnum.AllInspected;
             }
-            else    // 待检验（未全部检验）。无需匹配登录用户的存储地点，可任意检验
+            else if (type == 1)    // 待检验（未全部检验）。无需匹配登录用户的存储地点，可任意检验
             {
                 queryable = x => (x.InspectStatus == PurchaseReceivementInspectStatusEnum.NotInspect
                     || x.InspectStatus == PurchaseReceivementInspectStatusEnum.PartInspected);
                     //&& x.Status == PurchaseReceivementStatusEnum.AllReceive;
             }
-            list = DC.Set<PurchaseReceivement>()
-               .Where(queryable)
-               .AsNoTracking()
-               .Select(x => new PurchaseReceivementReturn
-               {
-                   ID = x.ID,
-                   DocNo = x.DocNo,
-                   DocType = x.DocType,
-                   Status = x.Status.GetEnumDisplayName(),
-                   InspectStatus = x.InspectStatus.GetEnumDisplayName(),
-                   BusinessDate = ((DateTime)x.BusinessDate).ToString("yyyy-MM-dd"),
-                   Supplier = x.Supplier.Name,
-                   SumQty = (int)(x.PurchaseReceivementLine_PurchaseReceivement.Sum(y => y.Qty) ?? 0),
-               }).ToList();
+            else
+            {
+                queryable = x => x.Status == PurchaseReceivementStatusEnum.AllReceive && x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid);
+            }
+                list = DC.Set<PurchaseReceivement>()
+                   .Where(queryable)
+                   .AsNoTracking()
+                   .Select(x => new PurchaseReceivementReturn
+                   {
+                       ID = x.ID,
+                       DocNo = x.DocNo,
+                       DocType = x.DocType,
+                       Status = x.Status.GetEnumDisplayName(),
+                       InspectStatus = x.InspectStatus.GetEnumDisplayName(),
+                       BusinessDate = ((DateTime)x.BusinessDate).ToString("yyyy-MM-dd"),
+                       Supplier = x.Supplier.Name,
+                       SumQty = (int)(x.PurchaseReceivementLine_PurchaseReceivement.Sum(y => y.Qty) ?? 0),
+                   }).OrderByDescending(x => x.CreateTime).ToList();
             if(list.Count > 50)
             {
                 // 只返回前50条

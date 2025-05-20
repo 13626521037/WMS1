@@ -42,6 +42,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         public ItemSourceTypeEnum? ItemSourceType { get; set; }
         [Display(Name = "_Model._BaseInventory._FrozenStatus")]
         public FrozenStatusEnum? FrozenStatus { get; set; }
+        [Display(Name = "隐藏零库存")]
+        public bool? HideZero { get; set; }
 
         protected override void InitVM()
         {
