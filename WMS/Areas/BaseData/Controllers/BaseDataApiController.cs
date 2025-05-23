@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Mvc;
 using WMS.Model.BaseData;
 using WMS.Util;
+using WMS.ViewModel.BaseData.BaseSysParaVMs;
 
 namespace WMS.Areas.BaseData.Controllers
 {
@@ -175,6 +176,30 @@ namespace WMS.Areas.BaseData.Controllers
             else
             {
                 rr.Entity = location;
+            }
+            return Ok(rr);
+        }
+
+        /// <summary>
+        /// 获取APP配置信息
+        /// </summary>
+        /// <returns></returns>
+        [Public]
+        [HttpPost("GetAppConfig")]
+        [ActionDescription("获取APP配置信息")]
+        public ActionResult GetAppConfig()
+        {
+            ReturnResult<object> rr = new ReturnResult<object>();
+            var vm = Wtm.CreateVM<BaseSysParaVM>();
+            string Address = vm.GetParaValue("AppAddress");
+            string Version = vm.GetParaValue("AppVersion");
+            if (string.IsNullOrEmpty(Address) || string.IsNullOrEmpty(Version))
+            {
+                rr.SetFail("系统配置信息错误。请联系管理员检查参数AppAddress、AppVersion");
+            }
+            else
+            {
+                rr.Entity = new { Address, Version };
             }
             return Ok(rr);
         }

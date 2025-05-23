@@ -85,7 +85,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
             Expression<Func<PurchaseReceivement, bool>> queryable;
             if (type == 0)  // 待收货（未全部收货）。需匹配登录用户的存储地点
             {
-                queryable = x => (x.Status == PurchaseReceivementStatusEnum.NotReceive 
+                queryable = x => (x.Status == PurchaseReceivementStatusEnum.NotReceive
                     || x.Status == PurchaseReceivementStatusEnum.PartReceive)
                     && x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid)
                     && x.InspectStatus == PurchaseReceivementInspectStatusEnum.AllInspected;
@@ -94,27 +94,28 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
             {
                 queryable = x => (x.InspectStatus == PurchaseReceivementInspectStatusEnum.NotInspect
                     || x.InspectStatus == PurchaseReceivementInspectStatusEnum.PartInspected);
-                    //&& x.Status == PurchaseReceivementStatusEnum.AllReceive;
+                //&& x.Status == PurchaseReceivementStatusEnum.AllReceive;
             }
             else
             {
                 queryable = x => x.Status == PurchaseReceivementStatusEnum.AllReceive && x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid);
             }
-                list = DC.Set<PurchaseReceivement>()
-                   .Where(queryable)
-                   .AsNoTracking()
-                   .Select(x => new PurchaseReceivementReturn
-                   {
-                       ID = x.ID,
-                       DocNo = x.DocNo,
-                       DocType = x.DocType,
-                       Status = x.Status.GetEnumDisplayName(),
-                       InspectStatus = x.InspectStatus.GetEnumDisplayName(),
-                       BusinessDate = ((DateTime)x.BusinessDate).ToString("yyyy-MM-dd"),
-                       Supplier = x.Supplier.Name,
-                       SumQty = (int)(x.PurchaseReceivementLine_PurchaseReceivement.Sum(y => y.Qty) ?? 0),
-                   }).OrderByDescending(x => x.CreateTime).ToList();
-            if(list.Count > 50)
+            list = DC.Set<PurchaseReceivement>()
+               .Where(queryable)
+               .AsNoTracking()
+               .Select(x => new PurchaseReceivementReturn
+               {
+                   ID = x.ID,
+                   DocNo = x.DocNo,
+                   DocType = x.DocType,
+                   Status = x.Status.GetEnumDisplayName(),
+                   InspectStatus = x.InspectStatus.GetEnumDisplayName(),
+                   BusinessDate = ((DateTime)x.BusinessDate).ToString("yyyy-MM-dd"),
+                   Supplier = x.Supplier.Name,
+                   SumQty = (int)(x.PurchaseReceivementLine_PurchaseReceivement.Sum(y => y.Qty) ?? 0),
+                   CreateTime = x.CreateTime
+               }).OrderByDescending(x => x.CreateTime).ToList();
+            if (list.Count > 50)
             {
                 // 只返回前50条
                 list = list.Take(50).ToList();
@@ -390,7 +391,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
             }
             else
             {
-                if(rcv.Status == PurchaseReceivementStatusEnum.NotReceive)
+                if (rcv.Status == PurchaseReceivementStatusEnum.NotReceive)
                 {
                     MSD.AddModelError("", $"G2WMS中已存在此单据，请先删除G2WMS中的单据，再进行操作");
                     return true;
@@ -727,7 +728,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                             lineIdToInvIdDict.Add((line.ID, newInventoryList.Last().ID, dataSubLine.BarcodeOccupyQty));
                         }
                     }
-                    
+
                     // 更新行已收货数量和待收货数量
                     if (receiveQty > line.ToBeReceiveQty)   // 本次总收货数量大于待收货数量
                     {
@@ -768,9 +769,9 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     }
                 }
                 // 整行拒收的自动设置为已收货
-                foreach(var line in doc.PurchaseReceivementLine_PurchaseReceivement)
+                foreach (var line in doc.PurchaseReceivementLine_PurchaseReceivement)
                 {
-                    if (line.Status == Model.PurchaseReceivementLineStatusEnum.NotReceive 
+                    if (line.Status == Model.PurchaseReceivementLineStatusEnum.NotReceive
                         && line.InspectStatus == PurchaseReceivementLineInspectStatusEnum.AllInspected
                         && line.ToBeReceiveQty == 0)
                     {
