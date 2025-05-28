@@ -28,6 +28,17 @@ namespace WMS.Util
         }
 
         /// <summary>
+        /// 添加详情的提示窗
+        /// </summary>
+        /// <param name="content"></param>
+        /// <returns></returns>
+        public static string AddMsgDialog(string url, string dialogTitle, string content, int dialogWidth = 800, int dialogHeight = 400)
+        {
+            // 有url，内容传url，否则传content
+            return $"<span style='text-decoration: underline;cursor: pointer;' onclick='ShowUrlMsg(&quot;{dialogTitle}&quot;,&quot;{url}&quot;,{dialogWidth},{dialogHeight})'>{content}</span>";
+        }
+
+        /// <summary>
         /// 添加库存信息详情弹窗
         /// </summary>
         /// <param name="url"></param>
@@ -53,6 +64,18 @@ namespace WMS.Util
             if (location == null)
                 return "";
             return AddDetailDialog("/BaseData/BaseWhLocation/Details", location.ID.ToString(), "库位信息", location.Code, 800);
+        }
+
+        /// <summary>
+        /// 添加二维码弹窗
+        /// </summary>
+        /// <param name="barcode"></param>
+        /// <returns></returns>
+        public static string AddBarCodeDialog(string barcode)
+        {
+            if (barcode == null)
+                return "";
+            return AddMsgDialog("/Home/ShowBarCode?code=" + barcode, "二维码", barcode, 400, 300);
         }
 
         /// <summary>

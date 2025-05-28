@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json;
+using NPOI.SS.Formula.Functions;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Auth;
 using WalkingTec.Mvvm.Core.Extensions;
@@ -169,6 +170,13 @@ namespace WMS.Controllers
             }, 1800);
 
             return rv;
+        }
+
+        [AllRights]
+        public IActionResult ShowBarCode(string code)
+        {
+            ViewBag.code = code;
+            return PartialView();
         }
 
         public class github

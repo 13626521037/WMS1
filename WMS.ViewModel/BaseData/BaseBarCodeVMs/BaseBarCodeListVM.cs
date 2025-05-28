@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
 {
@@ -35,8 +36,8 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 
                 this.MakeGridHeader(x => x.ID, width: 250).SetHide(),
                 this.MakeGridHeader(x => x.BaseBarCode_DocNo, width: 110).SetTitle(@Localizer["Page.来源单据号"].Value),
-                this.MakeGridHeader(x => x.BaseBarCode_Code, width: 230).SetTitle(@Localizer["Page.条码"].Value),
-                this.MakeGridHeader(x => x.Sn, width: 110),
+                this.MakeGridHeader(x => x.BaseBarCode_Code, width: 250).SetTitle(@Localizer["Page.条码"].Value),
+                this.MakeGridHeader(x => x.Sn, width: 120),
                 this.MakeGridHeader(x => x.BaseBarCode_Item, width: 85).SetTitle(@Localizer["Page.料品"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_Qty, width: 65).SetTitle(@Localizer["Page.数量"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_CustomerCode, width: 110).SetTitle(@Localizer["Page.客户编码"].Value),
@@ -89,7 +90,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 {
 				    ID = x.ID,
                     BaseBarCode_DocNo = x.DocNo,
-                    BaseBarCode_Code = x.Code,
+                    BaseBarCode_Code = Common.AddBarCodeDialog(x.Code),
                     Sn = x.Sn,
                     BaseBarCode_Item = x.Item.Code,
                     BaseBarCode_Qty = x.Qty,
