@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model;
+using WMS.Model.BaseData;
 
 namespace WMS.ViewModel._Admin.FrameworkUserVMs
 {
@@ -33,15 +34,15 @@ namespace WMS.ViewModel._Admin.FrameworkUserVMs
         {
             return new List<GridColumn<FrameworkUser_View>>{
                 
-                this.MakeGridHeader(x => x.FrameworkUser_ITCode).SetTitle(@Localizer["Sys.Account"].Value),
-                this.MakeGridHeader(x => x.FrameworkUser_Name).SetTitle(@Localizer["_Admin.Name"].Value),
-                this.MakeGridHeader(x => x.WarehouseId),
-                this.MakeGridHeader(x => x.FrameworkUser_Gender).SetTitle(@Localizer["_Admin.Gender"].Value),
-                this.MakeGridHeader(x => x.FrameworkUser_CellPhone).SetTitle(@Localizer["_Admin.CellPhone"].Value),
+                this.MakeGridHeader(x => x.FrameworkUser_ITCode, width: 120).SetTitle(@Localizer["Sys.Account"].Value),
+                this.MakeGridHeader(x => x.FrameworkUser_Name, width: 150).SetTitle(@Localizer["_Admin.Name"].Value),
+                this.MakeGridHeader(x => x.WarehouseName, width: 200),
+                this.MakeGridHeader(x => x.FrameworkUser_Gender, width: 80).SetTitle(@Localizer["_Admin.Gender"].Value),
+                this.MakeGridHeader(x => x.FrameworkUser_CellPhone, width: 120).SetTitle(@Localizer["_Admin.CellPhone"].Value),
                 this.MakeGridHeader(x => x.FrameworkUser_Role).SetTitle(@Localizer["_Admin.Role"].Value),
-                this.MakeGridHeader(x => x.FrameworkUser_Group).SetTitle(@Localizer["_Admin.Group"].Value),
-                this.MakeGridHeader(x => x.FrameworkUser_IsValid).SetTitle(@Localizer["_Admin.IsValid"].Value),
-                this.MakeGridHeader(x => x.FrameworkUser_Photo).SetTitle(@Localizer["_Admin.Photo"].Value).SetFormat(FrameworkUser_PhotoFormat),
+                //this.MakeGridHeader(x => x.FrameworkUser_Group).SetTitle(@Localizer["_Admin.Group"].Value),
+                this.MakeGridHeader(x => x.FrameworkUser_IsValid, width: 80).SetTitle(@Localizer["_Admin.IsValid"].Value),
+                //this.MakeGridHeader(x => x.FrameworkUser_Photo).SetTitle(@Localizer["_Admin.Photo"].Value).SetFormat(FrameworkUser_PhotoFormat),
 
                 this.MakeGridHeaderAction(width: 240)
             };
@@ -80,6 +81,7 @@ namespace WMS.ViewModel._Admin.FrameworkUserVMs
                     FrameworkUser_IsValid = x.IsValid,
                     FrameworkUser_Photo = x.PhotoId,
                     WarehouseId = x.WarehouseId,
+                    WarehouseName = DC.Set<BaseWareHouse>().Where(y => y.ID == x.WarehouseId).Select(y0=>y0.Name).FirstOrDefault(),
                 })
                 .OrderBy(x => x.ID);
             return query;
@@ -98,6 +100,8 @@ namespace WMS.ViewModel._Admin.FrameworkUserVMs
         public string FrameworkUser_Group { get; set; }
         public bool? FrameworkUser_IsValid { get; set; }
         public Guid? FrameworkUser_Photo { get; set; }
+        [Display(Name = "最后登录存储地点")]
+        public string WarehouseName { get; set; }
 
     }
 

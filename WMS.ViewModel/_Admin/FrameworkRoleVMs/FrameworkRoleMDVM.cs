@@ -13,6 +13,8 @@ namespace WalkingTec.Mvvm.Mvc.Admin.ViewModels.FrameworkRoleVMs
     {
         public FrameworkMenuListVM ListVM { get; set; }
 
+        public List<FrameworkUser> Users;
+
         public FrameworkRoleMDVM()
         {
             ListVM = new FrameworkMenuListVM();
@@ -62,5 +64,10 @@ namespace WalkingTec.Mvvm.Mvc.Admin.ViewModels.FrameworkRoleVMs
             return true;
         }
 
+        public void SetUsers()
+        {
+            var userCodes = DC.Set<FrameworkUserRole>().Where(x => x.RoleCode == Entity.RoleCode).Select(x => x.UserCode).ToList();
+            Users = DC.Set<FrameworkUser>().Where(x => userCodes.Contains(x.ITCode)).ToList();
+        }
     }
 }

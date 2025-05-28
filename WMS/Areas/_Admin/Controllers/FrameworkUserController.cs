@@ -85,6 +85,7 @@ namespace WMS._Admin.Controllers
             }
 
             var vm = Wtm.CreateVM<WMS.ViewModel._Admin.FrameworkUserVMs.FrameworkUserVM>(id);
+            vm.SetWhDetail();
             return PartialView(vm);
         }
 

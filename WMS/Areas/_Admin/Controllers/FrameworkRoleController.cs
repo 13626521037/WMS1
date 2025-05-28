@@ -206,6 +206,7 @@ namespace WalkingTec.Mvvm.Mvc.Admin.Controllers
         {
             var role = Wtm.CreateVM<FrameworkRoleMDVM>(id);
             role.ListVM.SearcherMode = ListVMSearchModeEnum.Custom1;
+            role.SetUsers();
             return PartialView(role);
         }
 

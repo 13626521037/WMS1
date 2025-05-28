@@ -8,6 +8,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using Microsoft.EntityFrameworkCore;
 
 using WMS.Model;
+using WMS.Model.BaseData;
 namespace WMS.ViewModel._Admin.FrameworkUserVMs
 {
     public partial class FrameworkUserVM : BaseCRUDVM<FrameworkUser>
@@ -21,8 +22,18 @@ namespace WMS.ViewModel._Admin.FrameworkUserVMs
 
         public FrameworkUserVM()
         {
-            
+            SetInclude(x => x.BaseUserWhRelation_User);
+        }
 
+        public void SetWhDetail()
+        {
+            if (Entity.BaseUserWhRelation_User != null && Entity.BaseUserWhRelation_User.Count > 0)
+            {
+                foreach (var item in Entity.BaseUserWhRelation_User)
+                {
+                    item.Wh = DC.Set<BaseWareHouse>().Find(item.WhId);
+                }
+            }
         }
 
         protected override void InitVM()
