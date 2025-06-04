@@ -122,6 +122,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseBarCode._Item")]
         [InverseProperty("Item")]
         public List<BaseBarCode> BaseBarCode_Item { get; set; }
+        [Display(Name = "_Model._PurchaseReturnLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<PurchaseReturnLine> PurchaseReturnLine_ItemMaster { get; set; }
 
         /// <summary>
         /// 组织ID

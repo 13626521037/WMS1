@@ -67,6 +67,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseSupplier._Organization")]
         [InverseProperty("Organization")]
         public List<BaseSupplier> BaseSupplier_Organization { get; set; }
+        [Display(Name = "_Model._PurchaseReturn._Organization")]
+        [InverseProperty("Organization")]
+        public List<PurchaseReturn> PurchaseReturn_Organization { get; set; }
     }
 
 }

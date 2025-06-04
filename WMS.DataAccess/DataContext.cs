@@ -63,6 +63,9 @@ namespace WMS.DataAccess
         public DbSet<PurchaseReceivement> PurchaseReceivements { get; set; }
         public DbSet<PurchaseReceivementLine> PurchaseReceivementLines { get; set; }
 
+        public DbSet<PurchaseReturn> PurchaseReturns { get; set; }
+        public DbSet<PurchaseReturnLine> PurchaseReturnLines { get; set; }
+
         #endregion
 
         public DataContext(CS cs)

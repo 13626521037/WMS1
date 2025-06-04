@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
+using WMS.Model.PurchaseManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -64,7 +65,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseUserWhRelation._Wh")]
         [InverseProperty("Wh")]
         public List<BaseUserWhRelation> BaseUserWhRelation_Wh { get; set; }
-
+        [Display(Name = "_Model._PurchaseReceivementLine._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<PurchaseReceivementLine> PurchaseReceivementLine_WareHouse { get; set; }
+        [Display(Name = "_Model._PurchaseReturnLine._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<PurchaseReturnLine> PurchaseReturnLine_WareHouse { get; set; }
         /// <summary>
         /// U9同步时传递的组织ID
         /// </summary>

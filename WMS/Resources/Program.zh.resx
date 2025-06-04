@@ -1635,6 +1635,9 @@
 <data name="_Model._BaseOrganization._BaseSupplier_Organization" xml:space="preserve">
 <value>供应商</value>
 </data>
+<data name="_Model._BaseOrganization._PurchaseReturn_Organization" xml:space="preserve">
+<value>采购退料单</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>单位</value>
 </data>
@@ -1739,6 +1742,9 @@
 </data>
 <data name="_Model._BaseWareHouse._PurchaseReceivementLine_WareHouse" xml:space="preserve">
 <value>采购收货单行</value>
+</data>
+<data name="_Model._BaseWareHouse._PurchaseReturnLine_WareHouse" xml:space="preserve">
+<value>采购退料单行</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
@@ -2006,6 +2012,9 @@
 </data>
 <data name="_Model._BaseItemMaster._BaseBarCode_Item" xml:space="preserve">
 <value>条码表</value>
+</data>
+<data name="_Model._BaseItemMaster._PurchaseReturnLine_ItemMaster" xml:space="preserve">
+<value>采购退料单行</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -2667,6 +2676,9 @@
 <data name="_Model._BaseSupplier._PurchaseReceivement_Supplier" xml:space="preserve">
 <value>采购收货单</value>
 </data>
+<data name="_Model._BaseSupplier._PurchaseReturn_Supplier" xml:space="preserve">
+<value>采购退料单</value>
+</data>
 <data name="_Model.PurchaseReceivementLine" xml:space="preserve">
 <value>采购收货单行</value>
 </data>
@@ -2886,6 +2898,9 @@
 <data name="_Model._BaseDocInventoryRelation._Memo" xml:space="preserve">
 <value>备注</value>
 </data>
+<data name="_Model._BaseDocInventoryRelation._BusinessLineId" xml:space="preserve">
+<value>业务实体行ID</value>
+</data>
 <data name="_Model._BaseDocInventoryRelation._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -2899,6 +2914,114 @@
 <value>创建人</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.PurchaseReturn" xml:space="preserve">
+<value>采购退料单</value>
+</data>
+<data name="_Model._PurchaseReturn._LastUpdatePerson" xml:space="preserve">
+<value>最后修改人</value>
+</data>
+<data name="_Model._PurchaseReturn._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._PurchaseReturn._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._PurchaseReturn._CreateDate" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseReturn._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._PurchaseReturn._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._PurchaseReturn._Supplier" xml:space="preserve">
+<value>供应商</value>
+</data>
+<data name="_Model._PurchaseReturn._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._PurchaseReturn._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._PurchaseReturn._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._PurchaseReturn._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._PurchaseReturn._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PurchaseReturn._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseReturn._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PurchaseReturn._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PurchaseReturn._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._PurchaseReturn._PurchaseReturnLine_PurchaseReturn" xml:space="preserve">
+<value>采购退料单行</value>
+</data>
+<data name="_Model.PurchaseReturnLine" xml:space="preserve">
+<value>采购退料单行</value>
+</data>
+<data name="_Model._PurchaseReturnLine._PurchaseReturn" xml:space="preserve">
+<value>采购退料单</value>
+</data>
+<data name="_Model._PurchaseReturnLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._PurchaseReturnLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ToBeOffQty" xml:space="preserve">
+<value>待下架数量</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ToBeShipQty" xml:space="preserve">
+<value>待出货数量</value>
+</data>
+<data name="_Model._PurchaseReturnLine._OffQty" xml:space="preserve">
+<value>已下架数量</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ShippedQty" xml:space="preserve">
+<value>已出货数量</value>
+</data>
+<data name="_Model._PurchaseReturnLine._WareHouse" xml:space="preserve">
+<value>存储地点</value>
+</data>
+<data name="_Model._PurchaseReturnLine._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._PurchaseReturnLine._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._PurchaseReturnLine._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PurchaseReturnLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseReturnLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PurchaseReturnLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PurchaseReturnLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -3363,6 +3486,36 @@
 <data name="_Enum._QCRejectDealEnum._PreProcessWasteBySupplier" xml:space="preserve">
 <value>前工序（外协）工废</value>
 </data>
+<data name="_Enum._PurchaseReturnStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._PurchaseReturnStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._PurchaseReturnStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._PurchaseReturnStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._PurchaseReturnStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
 </data>
@@ -3816,6 +3969,24 @@
 <data name="_Page.BaseData.BaseDocInventoryRelation.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Index" xml:space="preserve">
+<value>采购退料单列表</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -4194,6 +4365,21 @@
 <data name="Page.业务实体ID" xml:space="preserve">
 <value>业务实体ID</value>
 </data>
+<data name="Page.最后修改人" xml:space="preserve">
+<value>最后修改人</value>
+</data>
+<data name="Page.待下架数量" xml:space="preserve">
+<value>待下架数量</value>
+</data>
+<data name="Page.待出货数量" xml:space="preserve">
+<value>待出货数量</value>
+</data>
+<data name="Page.已下架数量" xml:space="preserve">
+<value>已下架数量</value>
+</data>
+<data name="Page.已出货数量" xml:space="preserve">
+<value>已出货数量</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
 </data>
@@ -4226,6 +4412,9 @@
 </data>
 <data name="_Model._PurchaseReceivement._PurchaseReceivement" xml:space="preserve">
 <value>买方接收</value>
+</data>
+<data name="_Model._PurchaseReturn._PurchaseReturn" xml:space="preserve">
+<value>购买者返回</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -4301,5 +4490,8 @@
 </data>
 <data name="_Group.BaseDocInventoryRelation" xml:space="preserve">
 <value>基本库存关系</value>
+</data>
+<data name="_Group.PurchaseReturn" xml:space="preserve">
+<value>购买者返回</value>
 </data>
 </root>

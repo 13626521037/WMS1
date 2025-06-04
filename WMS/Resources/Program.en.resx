@@ -1462,7 +1462,7 @@
 <value>full name</value>
 </data>
 <data name="_Model._FrameworkUser._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._FrameworkUser._Photo" xml:space="preserve">
 <value>photo</value>
@@ -1552,7 +1552,7 @@
 <value>founder</value>
 </data>
 <data name="_Model._BaseDepartment._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>Modified by</value>
 </data>
 <data name="_Model._BaseDepartment._IsValid" xml:space="preserve">
 <value>Valid or not</value>
@@ -1628,6 +1628,9 @@
 </data>
 <data name="_Model._BaseOrganization._BaseSupplier_Organization" xml:space="preserve">
 <value>supplier</value>
+</data>
+<data name="_Model._BaseOrganization._PurchaseReturn_Organization" xml:space="preserve">
+<value>Purchase Return Order</value>
 </data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>unit</value>
@@ -1714,7 +1717,7 @@
 <value>Change time</value>
 </data>
 <data name="_Model._BaseWareHouse._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseWareHouse._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
@@ -1733,6 +1736,9 @@
 </data>
 <data name="_Model._BaseWareHouse._PurchaseReceivementLine_WareHouse" xml:space="preserve">
 <value>Purchase Receipt Line</value>
+</data>
+<data name="_Model._BaseWareHouse._PurchaseReturnLine_WareHouse" xml:space="preserve">
+<value>Purchase Return Material Line</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>Warehouse area</value>
@@ -1852,7 +1858,7 @@
 <value>Change time</value>
 </data>
 <data name="_Model._BaseItemCategory._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseItemCategory._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
@@ -2001,6 +2007,9 @@
 <data name="_Model._BaseItemMaster._BaseBarCode_Item" xml:space="preserve">
 <value>Barcode table</value>
 </data>
+<data name="_Model._BaseItemMaster._PurchaseReturnLine_ItemMaster" xml:space="preserve">
+<value>Purchase Return Material Line</value>
+</data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
 </data>
@@ -2020,7 +2029,7 @@
 <value>designation</value>
 </data>
 <data name="_Model._BaseInventory._Qty" xml:space="preserve">
-<value>quantity</value>
+<value>number</value>
 </data>
 <data name="_Model._BaseInventory._IsAbandoned" xml:space="preserve">
 <value>Invalid mark</value>
@@ -2077,7 +2086,7 @@
 <value>user</value>
 </data>
 <data name="_Model._BaseUserWhRelation._Wh" xml:space="preserve">
-<value>storage location</value>
+<value>Storage location</value>
 </data>
 <data name="_Model._BaseUserWhRelation._Memo" xml:space="preserve">
 <value>notes</value>
@@ -2146,7 +2155,7 @@
 <value>Inventory information</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>remarks</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._ID" xml:space="preserve">
 <value>id</value>
@@ -2227,7 +2236,7 @@
 <value>Inventory unfreezing order</value>
 </data>
 <data name="_Model._InventoryUnfreeze._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>Odd Numbers</value>
 </data>
 <data name="_Model._InventoryUnfreeze._Reason" xml:space="preserve">
 <value>Reason for thawing</value>
@@ -2362,7 +2371,7 @@
 <value>founder</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>Modified by</value>
 </data>
 <data name="_Model.BaseSequenceRecords" xml:space="preserve">
 <value>Batch Flow Record Form</value>
@@ -2470,7 +2479,7 @@
 <value>Parameter values</value>
 </data>
 <data name="_Model._BaseSysPara._Memo" xml:space="preserve">
-<value>notes</value>
+<value>remarks</value>
 </data>
 <data name="_Model._BaseSysPara._ID" xml:space="preserve">
 <value>id</value>
@@ -2605,7 +2614,7 @@
 <value>Change time</value>
 </data>
 <data name="_Model._PurchaseReceivement._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._PurchaseReceivement._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
@@ -2660,6 +2669,9 @@
 </data>
 <data name="_Model._BaseSupplier._PurchaseReceivement_Supplier" xml:space="preserve">
 <value>Purchase Receipt</value>
+</data>
+<data name="_Model._BaseSupplier._PurchaseReturn_Supplier" xml:space="preserve">
+<value>Purchase Return Order</value>
 </data>
 <data name="_Model.PurchaseReceivementLine" xml:space="preserve">
 <value>Purchase Receipt Line</value>
@@ -2743,7 +2755,7 @@
 <value>founder</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>Modified by</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._IsValid" xml:space="preserve">
 <value>Valid or not</value>
@@ -2857,7 +2869,7 @@
 <value>Change time</value>
 </data>
 <data name="_Model._BaseBarCode._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseBarCode._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
@@ -2880,6 +2892,9 @@
 <data name="_Model._BaseDocInventoryRelation._Memo" xml:space="preserve">
 <value>notes</value>
 </data>
+<data name="_Model._BaseDocInventoryRelation._BusinessLineId" xml:space="preserve">
+<value>Business entity line ID</value>
+</data>
 <data name="_Model._BaseDocInventoryRelation._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -2893,6 +2908,114 @@
 <value>founder</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.PurchaseReturn" xml:space="preserve">
+<value>Purchase Return Order</value>
+</data>
+<data name="_Model._PurchaseReturn._LastUpdatePerson" xml:space="preserve">
+<value>Last modified by</value>
+</data>
+<data name="_Model._PurchaseReturn._Organization" xml:space="preserve">
+<value>organization</value>
+</data>
+<data name="_Model._PurchaseReturn._BusinessDate" xml:space="preserve">
+<value>Business Date</value>
+</data>
+<data name="_Model._PurchaseReturn._CreateDate" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PurchaseReturn._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._PurchaseReturn._DocType" xml:space="preserve">
+<value>Document type</value>
+</data>
+<data name="_Model._PurchaseReturn._Supplier" xml:space="preserve">
+<value>supplier</value>
+</data>
+<data name="_Model._PurchaseReturn._Status" xml:space="preserve">
+<value>state</value>
+</data>
+<data name="_Model._PurchaseReturn._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._PurchaseReturn._SourceSystemId" xml:space="preserve">
+<value>Source system primary key</value>
+</data>
+<data name="_Model._PurchaseReturn._LastUpdateTime" xml:space="preserve">
+<value>last-modified</value>
+</data>
+<data name="_Model._PurchaseReturn._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._PurchaseReturn._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PurchaseReturn._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._PurchaseReturn._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._PurchaseReturn._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._PurchaseReturn._PurchaseReturnLine_PurchaseReturn" xml:space="preserve">
+<value>Purchase Return Material Line</value>
+</data>
+<data name="_Model.PurchaseReturnLine" xml:space="preserve">
+<value>Purchase Return Material Line</value>
+</data>
+<data name="_Model._PurchaseReturnLine._PurchaseReturn" xml:space="preserve">
+<value>Purchase Return Order</value>
+</data>
+<data name="_Model._PurchaseReturnLine._DocLineNo" xml:space="preserve">
+<value>Line number</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ItemMaster" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._PurchaseReturnLine._Qty" xml:space="preserve">
+<value>number</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ToBeOffQty" xml:space="preserve">
+<value>Quantity to be taken down</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ToBeShipQty" xml:space="preserve">
+<value>Quantity to be shipped</value>
+</data>
+<data name="_Model._PurchaseReturnLine._OffQty" xml:space="preserve">
+<value>Number of items taken down</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ShippedQty" xml:space="preserve">
+<value>Quantity already shipped</value>
+</data>
+<data name="_Model._PurchaseReturnLine._WareHouse" xml:space="preserve">
+<value>storage location</value>
+</data>
+<data name="_Model._PurchaseReturnLine._Status" xml:space="preserve">
+<value>state</value>
+</data>
+<data name="_Model._PurchaseReturnLine._SourceSystemId" xml:space="preserve">
+<value>Source system primary key</value>
+</data>
+<data name="_Model._PurchaseReturnLine._LastUpdateTime" xml:space="preserve">
+<value>last-modified</value>
+</data>
+<data name="_Model._PurchaseReturnLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._PurchaseReturnLine._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PurchaseReturnLine._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._PurchaseReturnLine._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._PurchaseReturnLine._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -3037,7 +3160,7 @@
 <value>Production return materials</value>
 </data>
 <data name="_Enum._DocTypeEnum._ProductionRcvRpt" xml:space="preserve">
-<value>Production warehousing</value>
+<value>Production and warehousing</value>
 </data>
 <data name="_Enum._DocTypeEnum._InventoryOtherShip" xml:space="preserve">
 <value>Other outbound orders</value>
@@ -3357,6 +3480,36 @@
 <data name="_Enum._QCRejectDealEnum._PreProcessWasteBySupplier" xml:space="preserve">
 <value>Pre process (outsourced) waste</value>
 </data>
+<data name="_Enum._PurchaseReturnStatusEnum._InWh" xml:space="preserve">
+<value>In the library</value>
+</data>
+<data name="_Enum._PurchaseReturnStatusEnum._PartOff" xml:space="preserve">
+<value>Partially delisted</value>
+</data>
+<data name="_Enum._PurchaseReturnStatusEnum._AllOff" xml:space="preserve">
+<value>All taken down</value>
+</data>
+<data name="_Enum._PurchaseReturnStatusEnum._PartShipped" xml:space="preserve">
+<value>Partial shipment</value>
+</data>
+<data name="_Enum._PurchaseReturnStatusEnum._AllShipped" xml:space="preserve">
+<value>All shipments</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._InWh" xml:space="preserve">
+<value>In the library</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._PartOff" xml:space="preserve">
+<value>Partially delisted</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._AllOff" xml:space="preserve">
+<value>All taken down</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._PartShipped" xml:space="preserve">
+<value>Partial shipment</value>
+</data>
+<data name="_Enum._PurchaseReturnLineStatusEnum._AllShipped" xml:space="preserve">
+<value>All shipments</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>newly added</value>
 </data>
@@ -3364,7 +3517,7 @@
 <value>modify</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Index" xml:space="preserve">
-<value>User Management</value>
+<value>user management </value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Password" xml:space="preserve">
 <value>Change Password</value>
@@ -3484,7 +3637,7 @@
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseWhLocation.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseAnalysisType.Create" xml:space="preserve">
 <value>newly added</value>
@@ -3556,7 +3709,7 @@
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseInventory.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseItemMaster.Create" xml:space="preserve">
 <value>newly added</value>
@@ -3574,7 +3727,7 @@
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseItemMaster.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryPalletVirtual.Create" xml:space="preserve">
 <value>newly added</value>
@@ -3682,7 +3835,7 @@
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseSysPara.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventorySplit.Create" xml:space="preserve">
 <value>newly added</value>
@@ -3790,7 +3943,7 @@
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseBarCode.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseDocInventoryRelation.Create" xml:space="preserve">
 <value>newly added</value>
@@ -3808,6 +3961,24 @@
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseDocInventoryRelation.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Index" xml:space="preserve">
+<value>List of Purchase Return Orders</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseReturn.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
 <data name="Page.详情" xml:space="preserve">
@@ -3835,7 +4006,7 @@
 <value>last-modified</value>
 </data>
 <data name="Page.部门编码" xml:space="preserve">
-<value>Department Code</value>
+<value>Department code</value>
 </data>
 <data name="Page.部门名称" xml:space="preserve">
 <value>Department Name</value>
@@ -4006,7 +4177,7 @@
 <value>Segment Type</value>
 </data>
 <data name="Page.段值" xml:space="preserve">
-<value>Segment</value>
+<value>Segment value</value>
 </data>
 <data name="Page.流水号位数" xml:space="preserve">
 <value>Number of digits in the serial number</value>
@@ -4024,7 +4195,7 @@
 <value>Batch rule definition main table</value>
 </data>
 <data name="Page.段标识" xml:space="preserve">
-<value>segment identifier</value>
+<value>Segment identification</value>
 </data>
 <data name="Page.流水值" xml:space="preserve">
 <value>Flow value</value>
@@ -4188,6 +4359,21 @@
 <data name="Page.业务实体ID" xml:space="preserve">
 <value>Business entity ID</value>
 </data>
+<data name="Page.最后修改人" xml:space="preserve">
+<value>Last modified by</value>
+</data>
+<data name="Page.待下架数量" xml:space="preserve">
+<value>Quantity to be taken down</value>
+</data>
+<data name="Page.待出货数量" xml:space="preserve">
+<value>Quantity to be shipped</value>
+</data>
+<data name="Page.已下架数量" xml:space="preserve">
+<value>Number of items taken down</value>
+</data>
+<data name="Page.已出货数量" xml:space="preserve">
+<value>Quantity already shipped</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
 </data>
@@ -4220,6 +4406,9 @@
 </data>
 <data name="_Model._PurchaseReceivement._PurchaseReceivement" xml:space="preserve">
 <value>PurchaseReceivement</value>
+</data>
+<data name="_Model._PurchaseReturn._PurchaseReturn" xml:space="preserve">
+<value>PurchaseReturn</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -4295,5 +4484,8 @@
 </data>
 <data name="_Group.BaseDocInventoryRelation" xml:space="preserve">
 <value>BaseDocInventoryRelation</value>
+</data>
+<data name="_Group.PurchaseReturn" xml:space="preserve">
+<value>PurchaseReturn</value>
 </data>
 </root>

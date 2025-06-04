@@ -363,6 +363,32 @@ namespace WMS.Model
         [Display(Name = "_Enum._QCRejectDealEnum._PreProcessWasteBySupplier")]
         PreProcessWasteBySupplier = 5
     }
+    public enum PurchaseReturnStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseReturnStatusEnum._InWh")]
+        InWh,
+        [Display(Name = "_Enum._PurchaseReturnStatusEnum._PartOff")]
+        PartOff,
+        [Display(Name = "_Enum._PurchaseReturnStatusEnum._AllOff")]
+        AllOff,
+        [Display(Name = "_Enum._PurchaseReturnStatusEnum._PartShipped")]
+        PartShipped,
+        [Display(Name = "_Enum._PurchaseReturnStatusEnum._AllShipped")]
+        AllShipped
+    }
+    public enum PurchaseReturnLineStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseReturnLineStatusEnum._InWh")]
+        InWh,
+        [Display(Name = "_Enum._PurchaseReturnLineStatusEnum._PartOff")]
+        PartOff,
+        [Display(Name = "_Enum._PurchaseReturnLineStatusEnum._AllOff")]
+        AllOff,
+        [Display(Name = "_Enum._PurchaseReturnLineStatusEnum._PartShipped")]
+        PartShipped,
+        [Display(Name = "_Enum._PurchaseReturnLineStatusEnum._AllShipped")]
+        AllShipped
+    }
 
     public class RefDicNameAttribute : Attribute
     {

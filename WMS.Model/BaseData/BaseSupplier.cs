@@ -53,6 +53,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PurchaseReceivement._Supplier")]
         [InverseProperty("Supplier")]
         public List<PurchaseReceivement> PurchaseReceivement_Supplier { get; set; }
+        [Display(Name = "_Model._PurchaseReturn._Supplier")]
+        [InverseProperty("Supplier")]
+        public List<PurchaseReturn> PurchaseReturn_Supplier { get; set; }
     }
 
 }
