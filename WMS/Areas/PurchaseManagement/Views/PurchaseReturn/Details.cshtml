@@ -1,35 +1,34 @@
-﻿
-@model WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs.PurchaseReturnVM
+﻿@model WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs.PurchaseReturnVM
 @using WalkingTec.Mvvm.Core.Extensions;
 @inject IStringLocalizer<Program> Localizer;
 
 <wt:container>
-  <wt:form vm="@Model"  >
-    <wt:row  items-per-row="ItemsPerRowEnum.Three">
-      <wt:display field="Entity.DocNo" disabled="true"/>
-      <wt:display field="Entity.DocType" disabled="true"/>
-      <wt:display field="Entity.Organization.SourceSystemId" disabled="true" label-text="@Localizer["Page.组织"].Value"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Three">
-      <wt:display field="Entity.Supplier.SourceSystemId" disabled="true" label-text="@Localizer["Page.供应商"].Value"/>
-      <wt:display field="Entity.Status" disabled="true"/>
-      <wt:display field="Entity.BusinessDate" disabled="true"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Three">
-      <wt:display field="Entity.CreateDate" disabled="true"/>
-      <wt:display field="Entity.LastUpdatePerson" disabled="true"/>
-      <wt:display field="Entity.Memo" disabled="true"/>
-    </wt:row>
+    <wt:form vm="@Model">
+        <wt:row items-per-row="ItemsPerRowEnum.Three">
+            <wt:display field="Entity.DocNo" />
+            <wt:display field="Entity.DocType" />
+            <wt:display field="Entity.Organization.SourceSystemId" label-text="@Localizer["Page.组织"].Value" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Three">
+            <wt:display field="Entity.Supplier.SourceSystemId" label-text="@Localizer["Page.供应商"].Value" />
+            <wt:display field="Entity.Status" />
+            <wt:display field="Entity.BusinessDate" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Three">
+            <wt:display field="Entity.CreateDate" />
+            <wt:display field="Entity.LastUpdatePerson" />
+            <wt:display field="Entity.Memo" />
+        </wt:row>
 
-    <wt:container id="g6306642526">
-      <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400"  vm="PurchaseReturnLinePurchaseReturnList" disabled="true" label-text="@Localizer["Page.采购退料单"].Value" hide-label="true"/>
-    </wt:container>
+        <wt:container id="g6306642526">
+            <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="PurchaseReturnLinePurchaseReturnList" disabled="true" label-text="@Localizer["Page.采购退料单"].Value" hide-label="true" />
+        </wt:container>
 
-    <wt:container align="AlignEnum.Right">
-      <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>
-    </wt:container>
+        <wt:container align="AlignEnum.Right">
+            <wt:closebutton text="@Localizer["Sys.Close"].Value" />
+        </wt:container>
 
-  </wt:form>
+    </wt:form>
 
 </wt:container>
 

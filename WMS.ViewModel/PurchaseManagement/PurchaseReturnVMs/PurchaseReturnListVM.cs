@@ -19,8 +19,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
             {
                 //this.MakeAction("PurchaseReturn","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 //this.MakeAction("PurchaseReturn","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("PurchaseReturn","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("PurchaseReturn", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "PurchaseManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeAction("PurchaseReturn","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeStandardAction("PurchaseReturn", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "PurchaseManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 //this.MakeStandardAction("PurchaseReturn", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "PurchaseManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 //this.MakeAction("PurchaseReturn","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("PurchaseReturn","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
@@ -38,7 +38,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 this.MakeGridHeader(x => x.PurchaseReturn_Organization, width: 165).SetTitle(@Localizer["Page.组织"].Value),
                 this.MakeGridHeader(x => x.PurchaseReturn_Supplier, width: 300).SetTitle(@Localizer["Page.供应商"].Value),
                 this.MakeGridHeader(x => x.PurchaseReturn_Status, width: 65).SetTitle(@Localizer["Page.状态"].Value),
-                this.MakeGridHeader(x => x.PurchaseReturn_Memo, width: 100).SetTitle(@Localizer["_Admin.Remark"].Value),
+                this.MakeGridHeader(x => x.PurchaseReturn_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
                 this.MakeGridHeader(x => x.PurchaseReturn_LastUpdatePerson, width: 75).SetTitle("ERP修改人"),
                 this.MakeGridHeader(x => x.PurchaseReturn_CreateDate).SetTitle("ERP创建时间").SetHide(),
                 this.MakeGridHeader(x => x.PurchaseReturn_SourceSystemId, width: 130).SetTitle(@Localizer["Page.来源系统主键"].Value).SetHide(),
@@ -48,7 +48,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 this.MakeGridHeader(x => x.PurchaseReturn_CreateBy, width: 75).SetTitle("同步人"),
                 //this.MakeGridHeader(x => x.PurchaseReturn_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeaderAction(width: 120)
             };
         }
 
@@ -71,12 +71,12 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
 				    ID = x.ID,
                     
                     PurchaseReturn_LastUpdatePerson = x.LastUpdatePerson,
-                    PurchaseReturn_Organization = x.Organization.SourceSystemId,
+                    PurchaseReturn_Organization = x.Organization.Code.CodeCombinName(x.Organization.Name),
                     PurchaseReturn_BusinessDate = x.BusinessDate,
                     PurchaseReturn_CreateDate = x.CreateDate,
                     PurchaseReturn_DocNo = x.DocNo,
                     PurchaseReturn_DocType = x.DocType,
-                    PurchaseReturn_Supplier = x.Supplier.SourceSystemId,
+                    PurchaseReturn_Supplier = x.Supplier.Code.CodeCombinName(x.Supplier.Name),
                     PurchaseReturn_Status = x.Status,
                     PurchaseReturn_Memo = x.Memo,
                     PurchaseReturn_SourceSystemId = x.SourceSystemId,

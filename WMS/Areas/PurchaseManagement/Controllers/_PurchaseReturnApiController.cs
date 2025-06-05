@@ -12,6 +12,7 @@ using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
 using WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.PurchaseManagement.Controllers
 {
@@ -26,16 +27,16 @@ namespace WMS.PurchaseManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-                
+
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../PurchaseReturn/Create", vm);
                 }
@@ -48,7 +49,7 @@ namespace WMS.PurchaseManagement.Controllers
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -56,7 +57,7 @@ namespace WMS.PurchaseManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -64,7 +65,7 @@ namespace WMS.PurchaseManagement.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../PurchaseReturn/Edit", vm);
                 }
@@ -75,8 +76,28 @@ namespace WMS.PurchaseManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+
+        #region Delete
+
+        [ActionDescription("Sys.Delete")]
+        [HttpPost]
+        public ActionResult Delete(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<PurchaseReturnVM>(id);
+            vm.DoDelete();
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid();
+            }
+        }
+
+        #endregion
 
 
         #region BatchEdit
@@ -116,11 +137,11 @@ namespace WMS.PurchaseManagement.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -139,10 +160,10 @@ namespace WMS.PurchaseManagement.Controllers
 
 
 
-        
+
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
@@ -152,14 +173,14 @@ namespace WMS.PurchaseManagement.Controllers
 
         public ActionResult Select_GetPurchaseReturnByBaseOrganization(List<string> id)
         {
-            var rv = DC.Set<PurchaseReturn>().CheckIDs(id, x => x.OrganizationId).GetSelectListItems(Wtm,x=>x.SourceSystemId);
+            var rv = DC.Set<PurchaseReturn>().CheckIDs(id, x => x.OrganizationId).GetSelectListItems(Wtm, x => x.SourceSystemId);
             return JsonMore(rv);
         }
 
 
         public ActionResult GetBaseSuppliers()
         {
-            return JsonMore(DC.Set<BaseSupplier>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseSupplier>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseSupplierByBaseSupplierId(List<string> id)
         {
@@ -169,7 +190,7 @@ namespace WMS.PurchaseManagement.Controllers
 
         public ActionResult Select_GetPurchaseReturnByBaseSupplier(List<string> id)
         {
-            var rv = DC.Set<PurchaseReturn>().CheckIDs(id, x => x.SupplierId).GetSelectListItems(Wtm,x=>x.SourceSystemId);
+            var rv = DC.Set<PurchaseReturn>().CheckIDs(id, x => x.SupplierId).GetSelectListItems(Wtm, x => x.SourceSystemId);
             return JsonMore(rv);
         }
 

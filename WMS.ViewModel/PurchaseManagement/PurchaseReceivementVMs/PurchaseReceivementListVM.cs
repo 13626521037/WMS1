@@ -69,7 +69,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     }
                     return "false";
                 }),
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeaderAction(width: 120)
             };
         }
 

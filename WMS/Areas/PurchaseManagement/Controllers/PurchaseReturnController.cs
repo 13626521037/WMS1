@@ -32,7 +32,16 @@ namespace WMS.PurchaseManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
+        [ActionDescription("Sys.Delete")]
+        public ActionResult Delete(string id)
+        {
+            var vm = Wtm.CreateVM<PurchaseReturnVM>(id);
+            vm.PurchaseReturnLinePurchaseReturnList.Searcher.PurchaseReturnId = id;
+            return PartialView(vm);
+        }
+
+
         [ActionDescription("_Page.PurchaseManagement.PurchaseReturn.Index", IsPage = true)]
         public ActionResult Index(string id)
         {

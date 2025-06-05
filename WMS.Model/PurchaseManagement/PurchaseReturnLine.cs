@@ -68,6 +68,11 @@ namespace WMS.Model.PurchaseManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         public PurchaseReturnLineStatusEnum? Status { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncWareHouse { get; set; }
+
+        [NotMapped]
+        public string SyncItemMaster { get; set; }
+    }
 
 }

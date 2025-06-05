@@ -68,6 +68,11 @@ namespace WMS.Model.PurchaseManagement
         [InverseProperty("PurchaseReturn")]
         public List<PurchaseReturnLine> PurchaseReturnLine_PurchaseReturn { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncSupplier { get; set; }
+
+        [NotMapped]
+        public string SyncOrganization { get; set; }
+    }
 
 }
