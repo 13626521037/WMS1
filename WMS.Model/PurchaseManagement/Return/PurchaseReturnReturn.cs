@@ -7,6 +7,9 @@ using WalkingTec.Mvvm.Core;
 
 namespace WMS.Model.PurchaseManagement
 {
+    /// <summary>
+    /// 采购退货前端读取返回数据
+    /// </summary>
     public class PurchaseReturnReturn
     {
         public Guid ID { get; set; }
@@ -62,6 +65,7 @@ namespace WMS.Model.PurchaseManagement
                     returnLine.ToBeShipQty = line.ToBeShipQty;
                     returnLine.OffQty = line.OffQty;
                     returnLine.ShippedQty = line.ShippedQty;
+                    returnLine.WhId = line.WareHouseId;
                     returnLine.Status = line.Status.GetEnumDisplayName();
                     returnLine.StatusValue = (int)line.Status;
                     Lines.Add(returnLine);
@@ -75,6 +79,9 @@ namespace WMS.Model.PurchaseManagement
         }
     }
 
+    /// <summary>
+    /// 采购退货前端读取返回数据行
+    /// </summary>
     public class PurchaseReturnReturnLine
     {
         public Guid ID { get; set; }
@@ -99,8 +106,92 @@ namespace WMS.Model.PurchaseManagement
 
         public decimal? ShippedQty { get; set; }
 
+        public Guid? WhId { get; set; }
+
         public string Status { get; set; }
 
         public int? StatusValue { get; set; }
+
+        /// <summary>
+        /// 下架明细
+        /// </summary>
+        public List<PurchaseReturnReturnLineOffDetail> OffDetails { get; set; }
+
+        /// <summary>
+        /// 推荐库位明细
+        /// </summary>
+        public List<PurchaseReturnReturnLineSuggestLoc> SuggestLocs { get; set; }
+    }
+
+    /// <summary>
+    /// 采购退货前端读取返回数据行下架明细
+    /// </summary>
+    public class PurchaseReturnReturnLineOffDetail
+    {
+        /// <summary>
+        /// 目标库存信息ID
+        /// </summary>
+        public Guid? TartgetInvID { get; set; }
+
+        /// <summary>
+        /// 来源库存信息ID
+        /// </summary>
+        public Guid? SourceInvID { get; set; }
+
+        /// <summary>
+        /// 库位编码（目标库存信息ID有值时，代表目标库存；否则代表来源库存）
+        /// </summary>
+        public string LocCode { get; set; }
+
+        /// <summary>
+        /// 序列号
+        /// </summary>
+        public string Sn { get; set; }
+
+        /// <summary>
+        /// 批号
+        /// </summary>
+        public string Batch { get; set; }
+
+        /// <summary>
+        /// 来源总库存数
+        /// </summary>
+        public decimal SourceTotalQty { get; set; }
+
+        /// <summary>
+        /// 下架数量
+        /// </summary>
+        public decimal OffQty { get; set; }
+    }
+
+    /// <summary>
+    /// 采购退货前端读取返回数据行推荐库位
+    /// </summary>
+    public class PurchaseReturnReturnLineSuggestLoc
+    {
+        /// <summary>
+        /// 库区编码
+        /// </summary>
+        public string AreaCode { get; set; }
+
+        /// <summary>
+        /// 库位编码
+        /// </summary>
+        public string LocCode { get; set; }
+
+        /// <summary>
+        /// 序列号
+        /// </summary>
+        public string Sn { get; set; }
+
+        /// <summary>
+        /// 批号
+        /// </summary>
+        public string Batch { get; set; }
+
+        /// <summary>
+        /// 数量
+        /// </summary>
+        public decimal Qty { get; set; }
     }
 }

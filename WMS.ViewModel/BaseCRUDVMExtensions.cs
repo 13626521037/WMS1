@@ -340,5 +340,33 @@ namespace WMS.ViewModel
 
             return targetInventory;
         }
+
+        /// <summary>
+        /// 获取指定物料的库存信息（有效可使用，越早越靠前）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="itemMasterId"></param>
+        /// <returns></returns>
+        public static List<BaseInventory> GetItemInventory<T>(this BaseCRUDVM<T> vm, Guid? itemId, Guid? WhId) where T : TopBasePoco, new()
+        {
+            if (itemId == null || WhId == null || itemId == Guid.Empty || WhId == Guid.Empty)
+            {
+                return new List<BaseInventory>();
+            }
+            List<BaseInventory> invs = vm.DC.Set<BaseInventory>()
+                .Include(x => x.WhLocation.WhArea.WareHouse)
+                .AsNoTracking()
+                .Where(x => x.WhLocation.WhArea.WareHouseId == WhId
+                    && x.WhLocation.IsEffective == EffectiveEnum.Effective
+                    && x.WhLocation.WhArea.IsEffective == EffectiveEnum.Effective
+                    && x.WhLocation.WhArea.WareHouse.IsEffective == EffectiveEnum.Effective
+                    && x.IsAbandoned == false
+                    && x.Qty > 0
+                    && x.FrozenStatus == FrozenStatusEnum.Normal
+                    && x.ItemMasterId == itemId)
+                .OrderBy(x => x.CreateTime).ToList();
+            return invs;
+        }
     }
 }

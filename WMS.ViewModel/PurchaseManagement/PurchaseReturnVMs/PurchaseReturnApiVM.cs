@@ -243,5 +243,42 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 }
             }
         }
+
+        /// <summary>
+        /// 获取已下架明细（根据返回前端的单据格式）
+        /// </summary>
+        /// <param name="doc"></param>
+        public void GetOffDetails(PurchaseReturnReturn doc)
+        {
+            // 稍后在做，待产生了数据再做
+        }
+
+        /// <summary>
+        /// 获取推荐库位（根据返回前端的单据格式）
+        /// </summary>
+        /// <param name="doc"></param>
+        public void GetSuggestLocs(PurchaseReturnReturn doc)
+        {
+            foreach (var line in doc.Lines)
+            {
+                line.SuggestLocs = new List<PurchaseReturnReturnLineSuggestLoc>();
+                List<BaseInventory> invs = this.GetItemInventory(line.ItemID, line.WhId);
+                if (invs.Count > 0)
+                {
+                    invs = invs.OrderByDescending(x => x.CreateTime).ToList();  // 采购退货单需按创建时间倒序排列（越新的越可能是退货的物料）
+                    foreach (var inv in invs)
+                    {
+                        line.SuggestLocs.Add(new PurchaseReturnReturnLineSuggestLoc
+                        {
+                            AreaCode = inv.WhLocation.WhArea.Code,
+                            LocCode = inv.WhLocation.Code,
+                            Sn = inv.SerialNumber,
+                            Batch = inv.BatchNumber,
+                            Qty = (decimal)inv.Qty,
+                        });
+                    }
+                }
+            }
+        }
     }
 }

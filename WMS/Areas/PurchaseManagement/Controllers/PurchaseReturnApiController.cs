@@ -59,6 +59,10 @@ namespace WMS.Controllers
             }
             PurchaseReturnApiVM vm = Wtm.CreateVM<PurchaseReturnApiVM>();
             rr.Entity = vm.GetDoc(docNo);
+            if (rr.Entity != null)
+            {
+                vm.GetSuggestLocs(rr.Entity);   // 获取推荐库位
+            }
             if (!ModelState.IsValid)
             {
                 rr.Entity = null;
