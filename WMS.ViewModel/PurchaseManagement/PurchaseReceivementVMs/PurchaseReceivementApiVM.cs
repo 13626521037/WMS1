@@ -384,14 +384,14 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
         /// <returns></returns>
         public bool IsDocExist(string sourceSystemId)
         {
-            var rcv = DC.Set<PurchaseReceivement>().Where(x => x.SourceSystemId == sourceSystemId).AsNoTracking().FirstOrDefault();
-            if (rcv == null)
+            var entity = DC.Set<PurchaseReceivement>().Where(x => x.SourceSystemId == sourceSystemId).AsNoTracking().FirstOrDefault();
+            if (entity == null)
             {
                 return false;
             }
             else
             {
-                if (rcv.Status == PurchaseReceivementStatusEnum.NotReceive)
+                if (entity.Status == PurchaseReceivementStatusEnum.NotReceive)
                 {
                     MSD.AddModelError("", $"G2WMS中已存在此单据，请先删除G2WMS中的单据，再进行操作");
                     return true;

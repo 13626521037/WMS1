@@ -27,6 +27,10 @@ namespace WMS.Model.PurchaseManagement
 
         public string Memo { get; set; }
 
+        public int? SumQty { get; set; }
+
+        public DateTime? CreateTime { get; set; }
+
         public List<PurchaseReturnReturnLine> Lines { get; set; }
 
         public PurchaseReturnReturn(PurchaseReturn purchaseReturn)
@@ -43,6 +47,7 @@ namespace WMS.Model.PurchaseManagement
                 Supplier = purchaseReturn.Supplier?.Name;
                 Memo = purchaseReturn.Memo;
                 Lines = new List<PurchaseReturnReturnLine>();
+                CreateTime = purchaseReturn.CreateTime;
                 foreach (var line in purchaseReturn.PurchaseReturnLine_PurchaseReturn)
                 {
                     PurchaseReturnReturnLine returnLine = new PurchaseReturnReturnLine();
@@ -62,6 +67,11 @@ namespace WMS.Model.PurchaseManagement
                     Lines.Add(returnLine);
                 }
             }
+        }
+
+        public PurchaseReturnReturn()
+        {
+
         }
     }
 
