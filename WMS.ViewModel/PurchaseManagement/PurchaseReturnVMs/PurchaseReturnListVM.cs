@@ -20,11 +20,12 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 //this.MakeAction("PurchaseReturn","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 //this.MakeAction("PurchaseReturn","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
                 this.MakeAction("PurchaseReturn","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("PurchaseReturn", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "PurchaseManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeStandardAction("PurchaseReturn", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "PurchaseManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger").SetBindVisiableColName("IsDeleteable"),
                 //this.MakeStandardAction("PurchaseReturn", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "PurchaseManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 //this.MakeAction("PurchaseReturn","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("PurchaseReturn","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("PurchaseReturn","PurchaseReturnExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PurchaseManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                this.MakeAction("PurchaseReturn", "CancelOff", "取消下架", "取消下架", GridActionParameterTypesEnum.SingleId, "PurchaseManagement").SetPromptMessage("操作不可逆，确认取消下架吗？").SetBindVisiableColName("IsCancelable").SetShowInRow().SetHideOnToolBar(),
             };
         }
  
@@ -47,8 +48,24 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 //this.MakeGridHeader(x => x.PurchaseReturn_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.PurchaseReturn_CreateBy, width: 75).SetTitle("同步人"),
                 //this.MakeGridHeader(x => x.PurchaseReturn_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
-
-                this.MakeGridHeaderAction(width: 120)
+                this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.PurchaseReturn_Status != PurchaseReturnStatusEnum.InWh)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
+                this.MakeGridHeader(x => "IsCancelable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.PurchaseReturn_Status == PurchaseReturnStatusEnum.PartOff
+                        || a.PurchaseReturn_Status == PurchaseReturnStatusEnum.AllOff)
+                    {
+                        return "true";
+                    }
+                    return "false";
+                }),
+                this.MakeGridHeaderAction(width: 180)
             };
         }
 

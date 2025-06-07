@@ -88,5 +88,33 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("下架操作")]
+        [HttpPost("SaveOffDetails")]
+        public IActionResult SaveOffDetails(PurchaseReturnDataPara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseReturnApiVM vm = Wtm.CreateVM<PurchaseReturnApiVM>();
+            vm.SaveOffDetails(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("取消下架操作")]
+        [HttpPost("CancelOff")]
+        public IActionResult CancelOff(string id)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseReturnApiVM vm = Wtm.CreateVM<PurchaseReturnApiVM>();
+            vm.CancelOff(Guid.Parse(id));
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

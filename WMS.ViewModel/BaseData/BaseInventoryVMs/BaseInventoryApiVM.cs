@@ -73,7 +73,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 return null;
             }
 
-            return new BaseInventoryReturn(data);
+            return new BaseInventoryReturn(data, false);
         }
 
         /// <summary>
@@ -200,7 +200,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                         MSD.AddModelError("", "此条码不在托盘内");
                         return null;
                     }
-                    return new InvOrPalletReturn() { RequestType = type, ActualType = actualType, Invs = new List<BaseInventoryReturn>() { new BaseInventoryReturn(data) } };
+                    return new InvOrPalletReturn() { RequestType = type, ActualType = actualType, Invs = new List<BaseInventoryReturn>() { new BaseInventoryReturn(data, false) } };
                 }
             }
             // 判断托盘条码
@@ -229,7 +229,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     InvOrPalletReturn result = new InvOrPalletReturn() { RequestType = type, ActualType = 4, Pallet = new InventoryPalletVirtualReturn(data, false), Invs = new List<BaseInventoryReturn>() };
                     foreach (var line in data.InventoryPalletVirtualLine_InventoryPallet)
                     {
-                        result.Invs.Add(new BaseInventoryReturn(line.BaseInventory));
+                        if (line.BaseInventory.Qty > 0) // 只返回库存大于0的行
+                            result.Invs.Add(new BaseInventoryReturn(line.BaseInventory, true));
                     }
                     return result;
                     //}
@@ -337,7 +338,12 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
 
         public string Seiban { get; set; }
 
-        public BaseInventoryReturn(BaseInventory inventory)
+        /// <summary>
+        /// 是否扫描托盘（代表是否扫描托盘码，而非库存是否在托盘内）
+        /// </summary>
+        public bool IsScanPallet { get; set; }
+
+        public BaseInventoryReturn(BaseInventory inventory, bool isScanPallet)
         {
             ID = inventory?.ID;
             ItemID = inventory?.ItemMaster.ID;
@@ -359,6 +365,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
             SerialNumber = inventory?.SerialNumber;
             BatchNumber = inventory?.BatchNumber;
             Seiban = inventory?.Seiban;
+            IsScanPallet = isScanPallet;
         }
     }
 }
