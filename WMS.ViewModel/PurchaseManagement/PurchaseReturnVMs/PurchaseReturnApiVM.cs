@@ -790,6 +790,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                     return;
                 }
                 string orgCode = doc.Organization.Code;
+                List<BaseDocInventoryRelation> invRelations = DC.Set<BaseDocInventoryRelation>()
+                    .Where(x => x.BusinessId == doc.ID && x.DocType == DocTypeEnum.PurchaseReturn).ToList();
                 // 审核操作
                 foreach (var line in doc.PurchaseReturnLine_PurchaseReturn)
                 {
@@ -798,6 +800,22 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                     line.ToBeShipQty = 0;
                     line.UpdateBy = LoginUserInfo.ITCode;
                     line.UpdateTime = DateTime.Now;
+
+                    var matchRelations = invRelations.FindAll(x => x.BusinessLineId == line.ID).ToList();
+                    foreach (var relation in matchRelations)
+                    {
+                        var inventory = DC.Set<BaseInventory>().Where(y => y.ID == relation.InventoryId).FirstOrDefault();
+                        if (inventory == null || inventory.IsAbandoned == true)
+                        {
+                            continue;
+                        }
+                        inventory.Qty = 0;
+                        inventory.IsAbandoned = true;
+                        inventory.UpdateBy = LoginUserInfo.ITCode;
+                        inventory.UpdateTime = DateTime.Now;
+                        // 创建库存流水
+                        this.CreateInvLog(OperationTypeEnum.PurchaseReturnApprove, doc.DocNo, inventory.ID, null, -inventory.Qty, null);
+                    }
                 }
                 doc.Status = PurchaseReturnStatusEnum.AllShipped;
                 doc.UpdateBy = LoginUserInfo.ITCode;
