@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WalkingTec.Mvvm.Core;
+using WMS.Model.BaseData;
 
 namespace WMS.Model.PurchaseManagement
 {
@@ -77,6 +78,7 @@ namespace WMS.Model.PurchaseManagement
         {
 
         }
+
     }
 
     /// <summary>
@@ -115,53 +117,12 @@ namespace WMS.Model.PurchaseManagement
         /// <summary>
         /// 下架明细
         /// </summary>
-        public List<PurchaseReturnReturnLineOffDetail> OffDetails { get; set; }
+        public List<PurchaseReturnReturnSubLine> SubLines { get; set; }
 
         /// <summary>
         /// 推荐库位明细
         /// </summary>
         public List<PurchaseReturnReturnLineSuggestLoc> SuggestLocs { get; set; }
-    }
-
-    /// <summary>
-    /// 采购退货前端读取返回数据行下架明细
-    /// </summary>
-    public class PurchaseReturnReturnLineOffDetail
-    {
-        /// <summary>
-        /// 目标库存信息ID
-        /// </summary>
-        public Guid? TartgetInvID { get; set; }
-
-        /// <summary>
-        /// 来源库存信息ID
-        /// </summary>
-        public Guid? SourceInvID { get; set; }
-
-        /// <summary>
-        /// 库位编码（目标库存信息ID有值时，代表目标库存；否则代表来源库存）
-        /// </summary>
-        public string LocCode { get; set; }
-
-        /// <summary>
-        /// 序列号
-        /// </summary>
-        public string Sn { get; set; }
-
-        /// <summary>
-        /// 批号
-        /// </summary>
-        public string Batch { get; set; }
-
-        /// <summary>
-        /// 来源总库存数
-        /// </summary>
-        public decimal SourceTotalQty { get; set; }
-
-        /// <summary>
-        /// 下架数量
-        /// </summary>
-        public decimal OffQty { get; set; }
     }
 
     /// <summary>
@@ -193,5 +154,26 @@ namespace WMS.Model.PurchaseManagement
         /// 数量
         /// </summary>
         public decimal Qty { get; set; }
+    }
+
+    /// <summary>
+    /// 采购退货单下架库存明细
+    /// </summary>
+    public class PurchaseReturnReturnSubLine
+    {
+        public Guid InvID { get; set; }
+
+        /// <summary>
+        /// 库位编码
+        /// </summary>
+        public string LocCode { get; set; }
+
+        public string Batch { get; set; }
+
+        public string SN { get; set; }
+
+        public decimal TotalQty { get; set; }
+
+        public decimal OccupyQty { get; set; }
     }
 }

@@ -608,6 +608,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     MSD.AddModelError("", "单据不存在");
                     return;
                 }
+                if (doc.PurchaseReceivementLine_PurchaseReceivement.Any(x => x.WareHouseId != whid))
+                {
+                    MSD.AddModelError("", "单据存储地点不匹配，可尝试重新选择登录存储地点");
+                    return;
+                }
                 if (doc.Status != Model.PurchaseReceivementStatusEnum.NotReceive && doc.Status != Model.PurchaseReceivementStatusEnum.PartReceive)
                 {
                     MSD.AddModelError("", "单据已完成收货业务，无法继续进行收货操作");

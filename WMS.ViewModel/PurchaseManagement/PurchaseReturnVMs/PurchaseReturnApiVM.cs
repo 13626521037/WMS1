@@ -15,6 +15,7 @@ using WMS.Model;
 using System.Linq.Expressions;
 using WMS.DataAccess;
 using EFCore.BulkExtensions;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 
 namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
@@ -223,6 +224,63 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
         }
 
         /// <summary>
+        /// 获取单据（审核）
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public PurchaseReturnReturn GetDocForApprove(string docNo)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            var whVm = Wtm.CreateVM<BaseWareHouseVM>();
+            BaseWareHouse loginWh = whVm.GetEntityById(whid);
+            if (loginWh == null)
+            {
+                MSD.AddModelError("", "存储地点信息无效，请尝试重新登录");
+                return null;
+            }
+
+            PurchaseReturn doc = DC.Set<PurchaseReturn>()
+                .Where(x => x.DocNo == docNo)
+                .Include(x => x.Organization)
+                .Include(x => x.Supplier)
+                .Include(x => x.PurchaseReturnLine_PurchaseReturn)
+                .ThenInclude(x => x.WareHouse)
+                .Include(x => x.PurchaseReturnLine_PurchaseReturn)
+                .ThenInclude(x => x.ItemMaster)
+                .AsNoTracking().FirstOrDefault();
+            if (doc != null)    // 单据在本系统中存在
+            {
+                // 判断行存储地点释放匹配当前登录用户的存储地点
+                PurchaseReturnLine line = doc.PurchaseReturnLine_PurchaseReturn.Find(x => x.WareHouseId != whid);
+                if (line != null)
+                {
+                    // 存在行存储地点不匹配，返回错误信息
+                    MSD.AddModelError("", $"单据{docNo}的存储地点为{line.WareHouse.Code}，与当前登录用户的存储地点{loginWh.Code}不匹配");
+                    return null;
+                }
+                if (doc.Status != PurchaseReturnStatusEnum.AllOff)
+                {
+                    MSD.AddModelError("", $"单据{docNo}的状态为{doc.Status.GetEnumDisplayName()}，无法进行审核");
+                    return null;
+                }
+                PurchaseReturnReturn result = new PurchaseReturnReturn(doc);
+                GetOffDetails(result);
+                return result;
+            }
+            else
+            {
+                MSD.AddModelError("", "单据不存在");
+                return null;
+            }
+        }
+
+        /// <summary>
         /// 判断单据是否存在
         /// </summary>
         /// <param name="sourceSystemId">来源系统单据ID</param>
@@ -256,6 +314,41 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
         public void GetOffDetails(PurchaseReturnReturn doc)
         {
             // 稍后在做，待产生了数据再做
+            var invRelations = DC.Set<BaseDocInventoryRelation>().AsNoTracking().Include(x => x.Inventory.WhLocation.WhArea.WareHouse)
+                .Where(x => x.BusinessId == doc.ID && x.DocType == DocTypeEnum.PurchaseReturn).ToList();
+            if (invRelations == null || invRelations.Count == 0)
+            {
+                return;
+            }
+            foreach (var line in doc.Lines)
+            {
+                line.SubLines = new List<PurchaseReturnReturnSubLine>();
+                invRelations.FindAll(x => x.BusinessLineId == line.ID).ForEach(x =>
+                {
+                    // 根据序列号查找原库存信息
+                    var originalInv = DC.Set<BaseInventory>()
+                        .Include(x => x.WhLocation)
+                        .Where(y => y.SerialNumber == x.Inventory.SerialNumber && y.IsAbandoned == false
+                            && y.WhLocation.WhArea.WareHouseId == x.Inventory.WhLocation.WhArea.WareHouseId && y.WhLocation.AreaType == WhLocationEnum.Normal)
+                        .AsNoTracking()
+                        .FirstOrDefault();
+                    if (originalInv == null)
+                    {
+                        MSD.AddModelError("", $"“{x.Inventory.SerialNumber}”原库存信息不存在，无法继续操作。请联系管理员"); // 正常不会出现
+                        return;
+                    }
+                    line.SubLines.Add(new PurchaseReturnReturnSubLine
+                    {
+                        // 最原始的库位，非当前实际所在的“待发库位”。仅做展示用，审核仅匹配序列号，与ID无关
+                        InvID = originalInv.ID,
+                        LocCode = originalInv.WhLocation.Code,
+                        Batch = originalInv.BatchNumber,
+                        SN = originalInv.SerialNumber,
+                        TotalQty = (decimal)originalInv.Qty + (decimal)x.Qty,   // TotalQty有啥用？
+                        OccupyQty = (decimal)x.Qty,
+                    });
+                });
+            }
         }
 
         /// <summary>
@@ -321,6 +414,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                     MSD.AddModelError("", "单据不存在");
                     return;
                 }
+                if (doc.PurchaseReturnLine_PurchaseReturn.Any(y => y.WareHouseId != whid))
+                {
+                    MSD.AddModelError("", "单据存储地点不匹配，可尝试重新选择登录存储地点");
+                    return;
+                }
                 if (doc.Status != PurchaseReturnStatusEnum.InWh && doc.Status != PurchaseReturnStatusEnum.PartOff)
                 {
                     MSD.AddModelError("", "单据已完成下架业务，无法继续进行下架操作");
@@ -378,6 +476,28 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                             {
                                 MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{dataSubLine.InvID}”库存信息不存在");
                                 return;
+                            }
+                            if (originalInv.FrozenStatus == FrozenStatusEnum.Freezed)
+                            {
+                                MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{originalInv.SerialNumber}”库存已冻结，无法进行下架操作");
+                                return;
+                            }
+                            var originalLoc = DC.Set<BaseWhLocation>()
+                                .Where(x => x.ID == originalInv.WhLocationId)
+                                .AsNoTracking()
+                                .FirstOrDefault();
+                            if (originalLoc != null)
+                            {
+                                if (originalLoc.AreaType != WhLocationEnum.Normal)
+                                {
+                                    MSD.AddModelError("", $"只允许从正常库位进行下架操作。行“{line.DocLineNo}”，下架明细中“{originalInv.SerialNumber}”所在的库位类型为“{originalLoc.AreaType.GetEnumDisplayName()}”，无法进行下架操作");
+                                    return;
+                                }
+                                if (originalLoc.Locked == true)
+                                {
+                                    MSD.AddModelError("", $"行“{line.DocLineNo}”，下架明细中“{originalInv.SerialNumber}”所在的库位已被盘点锁定，无法进行下架操作");
+                                    return;
+                                }
                             }
                             originalInvs.Add(originalInv);
                         }
@@ -599,7 +719,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                     // 根据序列号查找原库存信息
                     var originalInv = DC.Set<BaseInventory>()
                         .Where(x => x.SerialNumber == inventory.SerialNumber && x.IsAbandoned == false
-                            && x.WhLocation.WhArea.WareHouseId == location.WhArea.WareHouseId)
+                            && x.WhLocation.WhArea.WareHouseId == location.WhArea.WareHouseId && x.WhLocation.AreaType == WhLocationEnum.Normal)
                         .FirstOrDefault();
                     if (originalInv == null)
                     {
@@ -626,6 +746,77 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 }
                 DC.SaveChanges();
                 trans.Commit();
+            }
+        }
+
+        /// <summary>
+        /// 审核操作
+        /// </summary>
+        public void Approve(Guid? docId)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            if (whid == Guid.Empty)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录2");
+                return;
+            }
+            if (docId == null || docId == Guid.Empty)
+            {
+                MSD.AddModelError("", "参数不能为空");
+                return;
+            }
+            using (var trans = DC.BeginTransaction())
+            {
+                var doc = DC.Set<PurchaseReturn>().Include(x => x.PurchaseReturnLine_PurchaseReturn).Include(x => x.Organization).Where(x => x.ID == docId).FirstOrDefault();
+                if (doc == null)
+                {
+                    MSD.AddModelError("", "单据不存在");
+                    return;
+                }
+                if (doc.Status != PurchaseReturnStatusEnum.AllOff)
+                {
+                    MSD.AddModelError("", $"单据当前状态“{doc.Status.GetEnumDisplayName()}”不允许进行审核操作");
+                    return;
+                }
+                if (doc.Status == PurchaseReturnStatusEnum.PartShipped || doc.Status == PurchaseReturnStatusEnum.AllShipped)
+                {
+                    MSD.AddModelError("", "单据已出货，无法进行审核操作");
+                    return;
+                }
+                string orgCode = doc.Organization.Code;
+                // 审核操作
+                foreach (var line in doc.PurchaseReturnLine_PurchaseReturn)
+                {
+                    line.Status = PurchaseReturnLineStatusEnum.AllShipped;
+                    line.ShippedQty = line.OffQty;
+                    line.ToBeShipQty = 0;
+                    line.UpdateBy = LoginUserInfo.ITCode;
+                    line.UpdateTime = DateTime.Now;
+                }
+                doc.Status = PurchaseReturnStatusEnum.AllShipped;
+                doc.UpdateBy = LoginUserInfo.ITCode;
+                doc.UpdateTime = DateTime.Now;
+                DC.SaveChanges();
+                // 调用U9接口
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, orgCode, LoginUserInfo.Name);
+                U9Return u9Return = apiHelper.ApproveRcv(doc.DocNo);
+                if (u9Return.Success)
+                {
+                    trans.Commit();
+                }
+                else
+                {
+                    MSD.AddModelError("", u9Return.Msg);
+                    return;
+                }
             }
         }
     }
