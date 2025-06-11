@@ -9,6 +9,7 @@ using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -70,6 +71,27 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PurchaseReturn._Organization")]
         [InverseProperty("Organization")]
         public List<PurchaseReturn> PurchaseReturn_Organization { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutDirectDocType._Organization")]
+        [InverseProperty("Organization")]
+        public List<InventoryTransferOutDirectDocType> InventoryTransferOutDirectDocType_Organization { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutDirect._TransInOrganization")]
+        [InverseProperty("TransInOrganization")]
+        public List<InventoryTransferOutDirect> InventoryTransferOutDirect_TransInOrganization { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutDirect._TransOutOrganization")]
+        [InverseProperty("TransOutOrganization")]
+        public List<InventoryTransferOutDirect> InventoryTransferOutDirect_TransOutOrganization { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._Organization")]
+        [InverseProperty("Organization")]
+        public List<InventoryTransferOutManual> InventoryTransferOutManual_Organization { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._TransInOrganization")]
+        [InverseProperty("TransInOrganization")]
+        public List<InventoryTransferOutManual> InventoryTransferOutManual_TransInOrganization { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._TransOutOrganization")]
+        [InverseProperty("TransOutOrganization")]
+        public List<InventoryTransferOutManual> InventoryTransferOutManual_TransOutOrganization { get; set; }
+        [Display(Name = "_Model._InventoryTransferIn._TransInOrganization")]
+        [InverseProperty("TransInOrganization")]
+        public List<InventoryTransferIn> InventoryTransferIn_TransInOrganization { get; set; }
     }
 
 }

@@ -1494,6 +1494,12 @@
 <data name="_Model._FrameworkUser._PurchaseReceivementLine_Inspector" xml:space="preserve">
 <value>采购收货单行</value>
 </data>
+<data name="_Model._FrameworkUser._Knife_HandledBy" xml:space="preserve">
+<value>刀具</value>
+</data>
+<data name="_Model._FrameworkUser._CheckOut_HandledBy" xml:space="preserve">
+<value>领用单</value>
+</data>
 <data name="_Model.BaseExternal" xml:space="preserve">
 <value>外部数据基类</value>
 </data>
@@ -1638,6 +1644,24 @@
 <data name="_Model._BaseOrganization._PurchaseReturn_Organization" xml:space="preserve">
 <value>采购退料单</value>
 </data>
+<data name="_Model._BaseOrganization._InventoryTransferOutDirectDocType_Organization" xml:space="preserve">
+<value>直接调出单单据类型</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryTransferOutDirect_TransInOrganization" xml:space="preserve">
+<value>直接调出单</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryTransferOutDirect_TransOutOrganization" xml:space="preserve">
+<value>直接调出单</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryTransferOutManual_Organization" xml:space="preserve">
+<value>手动调出单</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryTransferOutManual_TransInOrganization" xml:space="preserve">
+<value>手动调出单</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryTransferIn_TransInOrganization" xml:space="preserve">
+<value>调入单</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>单位</value>
 </data>
@@ -1746,6 +1770,24 @@
 <data name="_Model._BaseWareHouse._PurchaseReturnLine_WareHouse" xml:space="preserve">
 <value>采购退料单行</value>
 </data>
+<data name="_Model._BaseWareHouse._InventoryTransferOutDirect_TransInWh" xml:space="preserve">
+<value>直接调出单</value>
+</data>
+<data name="_Model._BaseWareHouse._InventoryTransferOutDirect_TransOutWh" xml:space="preserve">
+<value>直接调出单</value>
+</data>
+<data name="_Model._BaseWareHouse._InventoryTransferOutManual_TranInWh" xml:space="preserve">
+<value>手动调出单</value>
+</data>
+<data name="_Model._BaseWareHouse._InventoryTransferOutManual_TransOutOrganization" xml:space="preserve">
+<value>手动调出单</value>
+</data>
+<data name="_Model._BaseWareHouse._InventoryTransferOutManual_TransOutWh" xml:space="preserve">
+<value>手动调出单</value>
+</data>
+<data name="_Model._BaseWareHouse._InventoryTransferIn_TransInWh" xml:space="preserve">
+<value>调入单</value>
+</data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
 </data>
@@ -1829,6 +1871,9 @@
 </data>
 <data name="_Model._BaseWhLocation._InventoryPalletVirtual_Location" xml:space="preserve">
 <value>组托单</value>
+</data>
+<data name="_Model._BaseWhLocation._Knife_WhLocation" xml:space="preserve">
+<value>刀具</value>
 </data>
 <data name="_Model.BaseItemCategory" xml:space="preserve">
 <value>料品分类</value>
@@ -2015,6 +2060,15 @@
 </data>
 <data name="_Model._BaseItemMaster._PurchaseReturnLine_ItemMaster" xml:space="preserve">
 <value>采购退料单行</value>
+</data>
+<data name="_Model._BaseItemMaster._InventoryTransferOutDirectLine_ItemMaster" xml:space="preserve">
+<value>直接调出单行</value>
+</data>
+<data name="_Model._BaseItemMaster._InventoryTransferOutManualLine_ItemMaster" xml:space="preserve">
+<value>手动调出单行</value>
+</data>
+<data name="_Model._BaseItemMaster._InventoryTransferInLine_ItemMaster" xml:space="preserve">
+<value>调入单行</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -3024,6 +3078,459 @@
 <data name="_Model._PurchaseReturnLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
+<data name="_Model.Knife" xml:space="preserve">
+<value>刀具</value>
+</data>
+<data name="_Model._Knife._CreatedDate" xml:space="preserve">
+<value>建档时间</value>
+</data>
+<data name="_Model._Knife._KnifeNo" xml:space="preserve">
+<value>刀号</value>
+</data>
+<data name="_Model._Knife._Status" xml:space="preserve">
+<value>刀具状态</value>
+</data>
+<data name="_Model._Knife._CurrentCheckOutBy" xml:space="preserve">
+<value>当前领用人</value>
+</data>
+<data name="_Model._Knife._HandledBy" xml:space="preserve">
+<value>经办人</value>
+</data>
+<data name="_Model._Knife._LastOperationDate" xml:space="preserve">
+<value>最近操作日期</value>
+</data>
+<data name="_Model._Knife._WhLocation" xml:space="preserve">
+<value>库位</value>
+</data>
+<data name="_Model._Knife._GrindCount" xml:space="preserve">
+<value>修磨次数</value>
+</data>
+<data name="_Model._Knife._InitialLife" xml:space="preserve">
+<value>初始寿命</value>
+</data>
+<data name="_Model._Knife._CurrentLife" xml:space="preserve">
+<value>当前寿命</value>
+</data>
+<data name="_Model._Knife._TotalUsedDays" xml:space="preserve">
+<value>累计使用天数</value>
+</data>
+<data name="_Model._Knife._RemainingUsedDays" xml:space="preserve">
+<value>剩余使用天数</value>
+</data>
+<data name="_Model._Knife._InitialAmount" xml:space="preserve">
+<value>初始金额</value>
+</data>
+<data name="_Model._Knife._CurrentAmount" xml:space="preserve">
+<value>当前金额</value>
+</data>
+<data name="_Model._Knife._TotalUsedAmount" xml:space="preserve">
+<value>累计使用金额</value>
+</data>
+<data name="_Model._Knife._RemainingUsedAmount" xml:space="preserve">
+<value>剩余可用金额</value>
+</data>
+<data name="_Model._Knife._ResidualTranferAmount" xml:space="preserve">
+<value>累计残余转入金额</value>
+</data>
+<data name="_Model._Knife._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._Knife._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._Knife._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._Knife._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._Knife._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventoryTransferOutDirectDocType" xml:space="preserve">
+<value>直接调出单单据类型</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._CreatePerson" xml:space="preserve">
+<value>ERP系统修改人</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._DocNo" xml:space="preserve">
+<value>单据编码</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._DocType" xml:space="preserve">
+<value>单据名称</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._IsValid" xml:space="preserve">
+<value>是否有效</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._InventoryTransferOutDirect_DocType" xml:space="preserve">
+<value>直接调出单</value>
+</data>
+<data name="_Model.InventoryTransferOutDirect" xml:space="preserve">
+<value>直接调出单</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._ErpID" xml:space="preserve">
+<value>ERP单据ID</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._TransInOrganization" xml:space="preserve">
+<value>调入组织</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._TransInWh" xml:space="preserve">
+<value>调入存储地点</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._TransOutWh" xml:space="preserve">
+<value>调出存储地点</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._TransOutOrganization" xml:space="preserve">
+<value>调出组织</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._InventoryTransferOutDirectLine_InventoryTransferOutDirect" xml:space="preserve">
+<value>直接调出单行</value>
+</data>
+<data name="_Model.InventoryTransferOutDirectLine" xml:space="preserve">
+<value>直接调出单行</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._InventoryTransferOutDirect" xml:space="preserve">
+<value>直接调出单</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._ErpID" xml:space="preserve">
+<value>ERP行ID</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._SerialNumber" xml:space="preserve">
+<value>序列号</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._TransInQty" xml:space="preserve">
+<value>调入数量</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventoryTransferOutManual" xml:space="preserve">
+<value>手动调出单</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._CreatePerson" xml:space="preserve">
+<value>ERP系统提交人</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._SubmitDate" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._TransInOrganization" xml:space="preserve">
+<value>调入组织</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._TranInWh" xml:space="preserve">
+<value>调入存储地点</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._TransOutOrganization" xml:space="preserve">
+<value>调出组织</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._TransOutWh" xml:space="preserve">
+<value>调出存储地点</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._InventoryTransferOutManualLine_InventoryTransferOutManual" xml:space="preserve">
+<value>手动调出单行</value>
+</data>
+<data name="_Model.InventoryTransferOutManualLine" xml:space="preserve">
+<value>手动调出单行</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._InventoryTransferOutManual" xml:space="preserve">
+<value>手动调出单</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._NewDocLineNo" xml:space="preserve">
+<value>新行号</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._ToBeOffQty" xml:space="preserve">
+<value>待下架数量</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._ToBeShipQty" xml:space="preserve">
+<value>待出货数量</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._OffQty" xml:space="preserve">
+<value>已下架数量</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._ShippedQty" xml:space="preserve">
+<value>已出货数量</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._TransInQty" xml:space="preserve">
+<value>调入数量</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryTransferOutManualLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventoryTransferIn" xml:space="preserve">
+<value>调入单</value>
+</data>
+<data name="_Model._InventoryTransferIn._ErpID" xml:space="preserve">
+<value>ERP单据ID</value>
+</data>
+<data name="_Model._InventoryTransferIn._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._InventoryTransferIn._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._InventoryTransferIn._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventoryTransferIn._TransInOrganization" xml:space="preserve">
+<value>调入组织</value>
+</data>
+<data name="_Model._InventoryTransferIn._TransInWh" xml:space="preserve">
+<value>调入存储地点</value>
+</data>
+<data name="_Model._InventoryTransferIn._TransferOut" xml:space="preserve">
+<value>调出单</value>
+</data>
+<data name="_Model._InventoryTransferIn._TransferOutType" xml:space="preserve">
+<value>调出单类型</value>
+</data>
+<data name="_Model._InventoryTransferIn._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._InventoryTransferIn._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryTransferIn._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryTransferIn._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryTransferIn._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryTransferIn._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryTransferIn._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryTransferIn._InventoryTransferInLine_InventoryTransferIn" xml:space="preserve">
+<value>调入单行</value>
+</data>
+<data name="_Model.CheckOut" xml:space="preserve">
+<value>领用单</value>
+</data>
+<data name="_Model._CheckOut._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._CheckOut._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._CheckOut._CheckOutBy" xml:space="preserve">
+<value>领用人</value>
+</data>
+<data name="_Model._CheckOut._HandledBy" xml:space="preserve">
+<value>经办人</value>
+</data>
+<data name="_Model._CheckOut._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._CheckOut._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._CheckOut._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._CheckOut._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._CheckOut._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventoryTransferInLine" xml:space="preserve">
+<value>调入单行</value>
+</data>
+<data name="_Model._InventoryTransferInLine._InventoryTransferIn" xml:space="preserve">
+<value>调入单</value>
+</data>
+<data name="_Model._InventoryTransferInLine._ErpID" xml:space="preserve">
+<value>ERP行ID</value>
+</data>
+<data name="_Model._InventoryTransferInLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._InventoryTransferInLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._InventoryTransferInLine._SerialNumber" xml:space="preserve">
+<value>序列号</value>
+</data>
+<data name="_Model._InventoryTransferInLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventoryTransferInLine._TransferOutLine" xml:space="preserve">
+<value>调出单行</value>
+</data>
+<data name="_Model._InventoryTransferInLine._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._InventoryTransferInLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryTransferInLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryTransferInLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryTransferInLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryTransferInLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryTransferInLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
 </data>
@@ -3516,6 +4023,153 @@
 <data name="_Enum._PurchaseReturnLineStatusEnum._AllShipped" xml:space="preserve">
 <value>全部出货</value>
 </data>
+<data name="_Enum._KnifeStatusEnum._InStock" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._KnifeStatusEnum._CheckOut" xml:space="preserve">
+<value>领用</value>
+</data>
+<data name="_Enum._KnifeStatusEnum._Transferring" xml:space="preserve">
+<value>调拨</value>
+</data>
+<data name="_Enum._KnifeStatusEnum._Scrapped" xml:space="preserve">
+<value>报废</value>
+</data>
+<data name="_Enum._KnifeStatusEnum._GrindRequested" xml:space="preserve">
+<value>修磨申请</value>
+</data>
+<data name="_Enum._KnifeStatusEnum._GrindingOut" xml:space="preserve">
+<value>修磨出库</value>
+</data>
+<data name="_Enum._KnifeScrapTypeEnum._NormalScrap" xml:space="preserve">
+<value>普通报废</value>
+</data>
+<data name="_Enum._KnifeScrapTypeEnum._DefectiveScrap" xml:space="preserve">
+<value>不良品报废</value>
+</data>
+<data name="_Enum._KnifeOrderStatusEnum._Open" xml:space="preserve">
+<value>开立</value>
+</data>
+<data name="_Enum._KnifeOrderStatusEnum._Approved" xml:space="preserve">
+<value>已审核</value>
+</data>
+<data name="_Enum._KnifeOrderStatusEnum._Close" xml:space="preserve">
+<value>关闭</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._Created" xml:space="preserve">
+<value>建档</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._CheckOut" xml:space="preserve">
+<value>领用</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._CheckIn" xml:space="preserve">
+<value>归还</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._Scrap" xml:space="preserve">
+<value>报废</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._TransferOut" xml:space="preserve">
+<value>调出</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._TransferIn" xml:space="preserve">
+<value>调入</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._GrindRequest" xml:space="preserve">
+<value>修磨申请</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._GrindOut" xml:space="preserve">
+<value>修磨出库</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._GrindingIn" xml:space="preserve">
+<value>修磨入库</value>
+</data>
+<data name="_Enum._KnifeCheckOutTypeEnum._NormalCheckOut" xml:space="preserve">
+<value>普通领用</value>
+</data>
+<data name="_Enum._KnifeCheckOutTypeEnum._CombinedCheckOut" xml:space="preserve">
+<value>组合领用</value>
+</data>
+<data name="_Enum._KnifeCheckInTypeEnum._NormalCheckIn" xml:space="preserve">
+<value>普通归还</value>
+</data>
+<data name="_Enum._KnifeCheckInTypeEnum._WrongPickupCheckIn" xml:space="preserve">
+<value>错领归还</value>
+</data>
+<data name="_Enum._KnifeCheckInTypeEnum._ScrapCheckIn" xml:space="preserve">
+<value>报废归还</value>
+</data>
+<data name="_Enum._KnifeCheckInTypeEnum._DefectiveCheckIn" xml:space="preserve">
+<value>不良品归还</value>
+</data>
+<data name="_Enum._KnifeCheckInTypeEnum._CombineCheckIn" xml:space="preserve">
+<value>组合归还</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualLineStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualLineStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualLineStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualLineStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._InventoryTransferOutManualLineStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
+</data>
+<data name="_Enum._InventoryTransferOutTypeEnum._Direct" xml:space="preserve">
+<value>直接调出</value>
+</data>
+<data name="_Enum._InventoryTransferOutTypeEnum._Manual" xml:space="preserve">
+<value>手动调出</value>
+</data>
+<data name="_Enum._InventoryTransferInStatusEnum._NotReceive" xml:space="preserve">
+<value>未收货</value>
+</data>
+<data name="_Enum._InventoryTransferInStatusEnum._PartReceive" xml:space="preserve">
+<value>部分收货</value>
+</data>
+<data name="_Enum._InventoryTransferInStatusEnum._AllReceive" xml:space="preserve">
+<value>全部收货</value>
+</data>
+<data name="_Enum._InventoryTransferInStatusEnum._PartInWh" xml:space="preserve">
+<value>部分入库</value>
+</data>
+<data name="_Enum._InventoryTransferInStatusEnum._AllInWh" xml:space="preserve">
+<value>全部入库</value>
+</data>
+<data name="_Enum._InventoryTransferInLineStatusEnum._NotReceive" xml:space="preserve">
+<value>未收货</value>
+</data>
+<data name="_Enum._InventoryTransferInLineStatusEnum._PartReceive" xml:space="preserve">
+<value>部分收货</value>
+</data>
+<data name="_Enum._InventoryTransferInLineStatusEnum._AllReceive" xml:space="preserve">
+<value>全部收货</value>
+</data>
+<data name="_Enum._InventoryTransferInLineStatusEnum._PartInWh" xml:space="preserve">
+<value>部分入库</value>
+</data>
+<data name="_Enum._InventoryTransferInLineStatusEnum._AllInWh" xml:space="preserve">
+<value>全部入库</value>
+</data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
 </data>
@@ -3987,6 +4641,78 @@
 <data name="_Page.PurchaseManagement.PurchaseReturn.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Index" xml:space="preserve">
+<value>直接调出单单据类型列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirect.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirect.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirect.Index" xml:space="preserve">
+<value>直接调出单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirect.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirect.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirect.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutManual.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutManual.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutManual.Index" xml:space="preserve">
+<value>手动调出单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutManual.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutManual.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutManual.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferIn.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferIn.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferIn.Index" xml:space="preserve">
+<value>调入单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferIn.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferIn.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferIn.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -4380,6 +5106,51 @@
 <data name="Page.已出货数量" xml:space="preserve">
 <value>已出货数量</value>
 </data>
+<data name="Page.ERP系统修改人" xml:space="preserve">
+<value>ERP系统修改人</value>
+</data>
+<data name="Page.单据编码" xml:space="preserve">
+<value>单据编码</value>
+</data>
+<data name="Page.单据名称" xml:space="preserve">
+<value>单据名称</value>
+</data>
+<data name="Page.ERP单据ID" xml:space="preserve">
+<value>ERP单据ID</value>
+</data>
+<data name="Page.调入组织" xml:space="preserve">
+<value>调入组织</value>
+</data>
+<data name="Page.调入存储地点" xml:space="preserve">
+<value>调入存储地点</value>
+</data>
+<data name="Page.调出存储地点" xml:space="preserve">
+<value>调出存储地点</value>
+</data>
+<data name="Page.调出组织" xml:space="preserve">
+<value>调出组织</value>
+</data>
+<data name="Page.ERP行ID" xml:space="preserve">
+<value>ERP行ID</value>
+</data>
+<data name="Page.调入数量" xml:space="preserve">
+<value>调入数量</value>
+</data>
+<data name="Page.ERP系统提交人" xml:space="preserve">
+<value>ERP系统提交人</value>
+</data>
+<data name="Page.新行号" xml:space="preserve">
+<value>新行号</value>
+</data>
+<data name="Page.调出单" xml:space="preserve">
+<value>调出单</value>
+</data>
+<data name="Page.调出单类型" xml:space="preserve">
+<value>调出单类型</value>
+</data>
+<data name="Page.调出单行" xml:space="preserve">
+<value>调出单行</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
 </data>
@@ -4415,6 +5186,15 @@
 </data>
 <data name="_Model._PurchaseReturn._PurchaseReturn" xml:space="preserve">
 <value>购买者返回</value>
+</data>
+<data name="_Model._InventoryTransferOutDirect._InventoryTransferOutDirect" xml:space="preserve">
+<value>库存直接转出</value>
+</data>
+<data name="_Model._InventoryTransferOutManual._InventoryTransferOutManual" xml:space="preserve">
+<value>库存转移手册</value>
+</data>
+<data name="_Model._InventoryTransferIn._InventoryTransferIn" xml:space="preserve">
+<value>库存转移</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -4493,5 +5273,17 @@
 </data>
 <data name="_Group.PurchaseReturn" xml:space="preserve">
 <value>购买者返回</value>
+</data>
+<data name="_Group.InventoryTransferOutDirectDocType" xml:space="preserve">
+<value>库存转移直接文档类型</value>
+</data>
+<data name="_Group.InventoryTransferOutDirect" xml:space="preserve">
+<value>库存直接转出</value>
+</data>
+<data name="_Group.InventoryTransferOutManual" xml:space="preserve">
+<value>库存转移手册</value>
+</data>
+<data name="_Group.InventoryTransferIn" xml:space="preserve">
+<value>库存转移</value>
 </data>
 </root>

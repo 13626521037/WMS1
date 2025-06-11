@@ -390,6 +390,66 @@ namespace WMS.Model
         AllShipped
     }
 
+    public enum InventoryTransferOutManualStatusEnum
+    {
+        [Display(Name = "_Enum._InventoryTransferOutManualStatusEnum._InWh")]
+        InWh,
+        [Display(Name = "_Enum._InventoryTransferOutManualStatusEnum._PartOff")]
+        PartOff,
+        [Display(Name = "_Enum._InventoryTransferOutManualStatusEnum._AllOff")]
+        AllOff,
+        [Display(Name = "_Enum._InventoryTransferOutManualStatusEnum._PartShipped")]
+        PartShipped,
+        [Display(Name = "_Enum._InventoryTransferOutManualStatusEnum._AllShipped")]
+        AllShipped
+    }
+    public enum InventoryTransferOutManualLineStatusEnum
+    {
+        [Display(Name = "_Enum._InventoryTransferOutManualLineStatusEnum._InWh")]
+        InWh,
+        [Display(Name = "_Enum._InventoryTransferOutManualLineStatusEnum._PartOff")]
+        PartOff,
+        [Display(Name = "_Enum._InventoryTransferOutManualLineStatusEnum._AllOff")]
+        AllOff,
+        [Display(Name = "_Enum._InventoryTransferOutManualLineStatusEnum._PartShipped")]
+        PartShipped,
+        [Display(Name = "_Enum._InventoryTransferOutManualLineStatusEnum._AllShipped")]
+        AllShipped
+    }
+    public enum InventoryTransferOutTypeEnum
+    {
+        [Display(Name = "_Enum._InventoryTransferOutTypeEnum._Direct")]
+        Direct,
+        [Display(Name = "_Enum._InventoryTransferOutTypeEnum._Manual")]
+        Manual
+    }
+    public enum InventoryTransferInStatusEnum
+    {
+        [Display(Name = "_Enum._InventoryTransferInStatusEnum._NotReceive")]
+        NotReceive,
+        [Display(Name = "_Enum._InventoryTransferInStatusEnum._PartReceive")]
+        PartReceive,
+        [Display(Name = "_Enum._InventoryTransferInStatusEnum._AllReceive")]
+        AllReceive,
+        [Display(Name = "_Enum._InventoryTransferInStatusEnum._PartInWh")]
+        PartInWh,
+        [Display(Name = "_Enum._InventoryTransferInStatusEnum._AllInWh")]
+        AllInWh
+    }
+    public enum InventoryTransferInLineStatusEnum
+    {
+        [Display(Name = "_Enum._InventoryTransferInLineStatusEnum._NotReceive")]
+        NotReceive,
+        [Display(Name = "_Enum._InventoryTransferInLineStatusEnum._PartReceive")]
+        PartReceive,
+        [Display(Name = "_Enum._InventoryTransferInLineStatusEnum._AllReceive")]
+        AllReceive,
+        [Display(Name = "_Enum._InventoryTransferInLineStatusEnum._PartInWh")]
+        PartInWh,
+        [Display(Name = "_Enum._InventoryTransferInLineStatusEnum._AllInWh")]
+        AllInWh
+    }
+
     public class RefDicNameAttribute : Attribute
     {
         public string Name { get; set; }

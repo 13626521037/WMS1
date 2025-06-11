@@ -1,0 +1,135 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using WalkingTec.Mvvm.Core;
+using WalkingTec.Mvvm.Core.Extensions;
+using WMS.Model.InventoryManagement;
+using WMS.Model;
+
+namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
+{
+    public partial class InventoryTransferOutManualListVM : BasePagedListVM<InventoryTransferOutManual_View, InventoryTransferOutManualSearcher>
+    {
+        
+        protected override List<GridAction> InitGridAction()
+        {
+            return new List<GridAction>
+            {
+                this.MakeAction("InventoryTransferOutManual","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                this.MakeAction("InventoryTransferOutManual","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("InventoryTransferOutManual","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeAction("InventoryTransferOutManual","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                this.MakeAction("InventoryTransferOutManual","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                this.MakeAction("InventoryTransferOutManual","InventoryTransferOutManualExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"InventoryManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+            };
+        }
+ 
+
+        protected override IEnumerable<IGridColumn<InventoryTransferOutManual_View>> InitGridHeader()
+        {
+            return new List<GridColumn<InventoryTransferOutManual_View>>{
+                
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreatePerson).SetTitle(@Localizer["Page.ERP系统提交人"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_Organization).SetTitle(@Localizer["Page.组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_BusinessDate).SetTitle(@Localizer["Page.业务日期"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_SubmitDate).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_DocNo).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransInOrganization).SetTitle(@Localizer["Page.调入组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TranInWh).SetTitle(@Localizer["Page.调入存储地点"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransOutOrganization).SetTitle(@Localizer["Page.调出组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransOutWh).SetTitle(@Localizer["Page.调出存储地点"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_Status).SetTitle(@Localizer["Page.状态"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+
+                this.MakeGridHeaderAction(width: 200)
+            };
+        }
+
+        
+
+        public override IOrderedQueryable<InventoryTransferOutManual_View> GetSearchQuery()
+        {
+            var query = DC.Set<InventoryTransferOutManual>()
+                
+                .CheckContain(Searcher.CreatePerson, x=>x.CreatePerson)
+                .CheckEqual(Searcher.OrganizationId, x=>x.OrganizationId)
+                .CheckBetween(Searcher.BusinessDate?.GetStartTime(), Searcher.BusinessDate?.GetEndTime(), x => x.BusinessDate, includeMax: false)
+                .CheckBetween(Searcher.SubmitDate?.GetStartTime(), Searcher.SubmitDate?.GetEndTime(), x => x.SubmitDate, includeMax: false)
+                .CheckContain(Searcher.DocNo, x=>x.DocNo)
+                .CheckContain(Searcher.DocType, x=>x.DocType)
+                .CheckEqual(Searcher.TransInOrganizationId, x=>x.TransInOrganizationId)
+                .CheckEqual(Searcher.TranInWhId, x=>x.TranInWhId)
+                .CheckEqual(Searcher.TransOutOrganizationId, x=>x.TransOutOrganizationId)
+                .CheckEqual(Searcher.TransOutWhId, x=>x.TransOutWhId)
+                .CheckEqual(Searcher.Status, x=>x.Status)
+                .CheckContain(Searcher.SourceSystemId, x=>x.SourceSystemId)
+                .CheckBetween(Searcher.LastUpdateTime?.GetStartTime(), Searcher.LastUpdateTime?.GetEndTime(), x => x.LastUpdateTime, includeMax: false)
+                .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
+                .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
+                .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
+                .CheckContain(Searcher.UpdateBy, x=>x.UpdateBy)
+                .Select(x => new InventoryTransferOutManual_View
+                {
+				    ID = x.ID,
+                    
+                    InventoryTransferOutManual_CreatePerson = x.CreatePerson,
+                    InventoryTransferOutManual_Organization = x.Organization.SourceSystemId,
+                    InventoryTransferOutManual_BusinessDate = x.BusinessDate,
+                    InventoryTransferOutManual_SubmitDate = x.SubmitDate,
+                    InventoryTransferOutManual_DocNo = x.DocNo,
+                    InventoryTransferOutManual_DocType = x.DocType,
+                    InventoryTransferOutManual_TransInOrganization = x.TransInOrganization.SourceSystemId,
+                    InventoryTransferOutManual_TranInWh = x.TranInWh.SourceSystemId,
+                    InventoryTransferOutManual_TransOutOrganization = x.TransOutOrganization.SourceSystemId,
+                    InventoryTransferOutManual_TransOutWh = x.TransOutWh.SourceSystemId,
+                    InventoryTransferOutManual_Status = x.Status,
+                    InventoryTransferOutManual_Memo = x.Memo,
+                    InventoryTransferOutManual_SourceSystemId = x.SourceSystemId,
+                    InventoryTransferOutManual_LastUpdateTime = x.LastUpdateTime,
+                    InventoryTransferOutManual_CreateTime = x.CreateTime,
+                    InventoryTransferOutManual_UpdateTime = x.UpdateTime,
+                    InventoryTransferOutManual_CreateBy = x.CreateBy,
+                    InventoryTransferOutManual_UpdateBy = x.UpdateBy,
+                })
+                .OrderBy(x => x.ID);
+            return query;
+        }
+
+        
+    }
+    public class InventoryTransferOutManual_View: InventoryTransferOutManual
+    {
+        
+        public string InventoryTransferOutManual_CreatePerson { get; set; }
+        public string InventoryTransferOutManual_Organization { get; set; }
+        public DateTime? InventoryTransferOutManual_BusinessDate { get; set; }
+        public DateTime? InventoryTransferOutManual_SubmitDate { get; set; }
+        public string InventoryTransferOutManual_DocNo { get; set; }
+        public string InventoryTransferOutManual_DocType { get; set; }
+        public string InventoryTransferOutManual_TransInOrganization { get; set; }
+        public string InventoryTransferOutManual_TranInWh { get; set; }
+        public string InventoryTransferOutManual_TransOutOrganization { get; set; }
+        public string InventoryTransferOutManual_TransOutWh { get; set; }
+        public InventoryTransferOutManualStatusEnum? InventoryTransferOutManual_Status { get; set; }
+        public string InventoryTransferOutManual_Memo { get; set; }
+        public string InventoryTransferOutManual_SourceSystemId { get; set; }
+        public DateTime? InventoryTransferOutManual_LastUpdateTime { get; set; }
+        public DateTime? InventoryTransferOutManual_CreateTime { get; set; }
+        public DateTime? InventoryTransferOutManual_UpdateTime { get; set; }
+        public string InventoryTransferOutManual_CreateBy { get; set; }
+        public string InventoryTransferOutManual_UpdateBy { get; set; }
+
+    }
+
+}

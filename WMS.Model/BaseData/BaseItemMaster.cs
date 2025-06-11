@@ -9,6 +9,7 @@ using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -125,6 +126,15 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PurchaseReturnLine._ItemMaster")]
         [InverseProperty("ItemMaster")]
         public List<PurchaseReturnLine> PurchaseReturnLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutDirectLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<InventoryTransferOutDirectLine> InventoryTransferOutDirectLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManualLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<InventoryTransferOutManualLine> InventoryTransferOutManualLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._InventoryTransferInLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<InventoryTransferInLine> InventoryTransferInLine_ItemMaster { get; set; }
 
         /// <summary>
         /// 组织ID

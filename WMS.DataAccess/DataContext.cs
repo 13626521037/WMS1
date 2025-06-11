@@ -56,6 +56,16 @@ namespace WMS.DataAccess
 
         public DbSet<InventorySplit> InventorySplits { get; set; }
         public DbSet<InventoryAdjustDirect> InventoryAdjustDirects { get; set; }
+
+        // 调入、调出
+        public DbSet<InventoryTransferOutDirectDocType> InventoryTransferOutDirectDocTypes { get; set; }
+        public DbSet<InventoryTransferOutDirect> InventoryTransferOutDirects { get; set; }
+        public DbSet<InventoryTransferOutDirectLine> InventoryTransferOutDirectLines { get; set; }
+        public DbSet<InventoryTransferOutManual> InventoryTransferOutManuals { get; set; }
+        public DbSet<InventoryTransferOutManualLine> InventoryTransferOutManualLines { get; set; }
+        public DbSet<InventoryTransferIn> InventoryTransferIns { get; set; }
+        public DbSet<InventoryTransferInLine> InventoryTransferInLines { get; set; }
+
         #endregion
 
         #region 采购管理
@@ -65,6 +75,11 @@ namespace WMS.DataAccess
 
         public DbSet<PurchaseReturn> PurchaseReturns { get; set; }
         public DbSet<PurchaseReturnLine> PurchaseReturnLines { get; set; }
+
+        #endregion
+
+        #region 刀具模块
+
 
         #endregion
 

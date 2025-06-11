@@ -9,6 +9,7 @@ using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -71,6 +72,21 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PurchaseReturnLine._WareHouse")]
         [InverseProperty("WareHouse")]
         public List<PurchaseReturnLine> PurchaseReturnLine_WareHouse { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutDirect._TransInWh")]
+        [InverseProperty("TransInWh")]
+        public List<InventoryTransferOutDirect> InventoryTransferOutDirect_TransInWh { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutDirect._TransOutWh")]
+        [InverseProperty("TransOutWh")]
+        public List<InventoryTransferOutDirect> InventoryTransferOutDirect_TransOutWh { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._TranInWh")]
+        [InverseProperty("TranInWh")]
+        public List<InventoryTransferOutManual> InventoryTransferOutManual_TranInWh { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._TransOutWh")]
+        [InverseProperty("TransOutWh")]
+        public List<InventoryTransferOutManual> InventoryTransferOutManual_TransOutWh { get; set; }
+        [Display(Name = "_Model._InventoryTransferIn._TransInWh")]
+        [InverseProperty("TransInWh")]
+        public List<InventoryTransferIn> InventoryTransferIn_TransInWh { get; set; }
         /// <summary>
         /// U9同步时传递的组织ID
         /// </summary>
