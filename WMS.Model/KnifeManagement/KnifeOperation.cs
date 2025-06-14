@@ -1,0 +1,79 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using WalkingTec.Mvvm.Core;
+using System.Text.Json.Serialization;
+using WMS.Model;
+using WMS.Model.KnifeManagement;
+using WMS.Model.BaseData;
+
+namespace WMS.Model.KnifeManagement
+{
+    /// <summary>
+    /// 刀具操作
+    /// </summary>
+	[Table("KnifeOperations")]
+
+    [Display(Name = "_Model.KnifeOperation")]
+    public class KnifeOperation : BasePoco
+    {
+        [Display(Name = "_Model._KnifeOperation._Knife")]
+        [Comment("刀具")]
+        public Knife Knife { get; set; }
+        [Display(Name = "_Model._KnifeOperation._Knife")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        [Comment("刀具")]
+        public Guid? KnifeId { get; set; }
+        [Display(Name = "_Model._KnifeOperation._OperationType")]
+        [Comment("刀具操作类型")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public KnifeOperationTypeEnum? OperationType { get; set; }
+        [Display(Name = "_Model._KnifeOperation._OperationTime")]
+        [Comment("操作时间")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public DateTime? OperationTime { get; set; }
+        [Display(Name = "_Model._KnifeOperation._OperationBy")]
+        [StringLength(999, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("操作人(改业务员)")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public string OperationBy { get; set; }
+        [Display(Name = "_Model._KnifeOperation._HandledBy")]
+        [Comment("经办人")]
+        [NotMapped]
+        public FrameworkUser HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeOperation._HandledBy")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        [Comment("经办人")]
+        public string HandledById { get; set; }
+        [Display(Name = "_Model._KnifeOperation._UsedDays")]
+        [Comment("使用天数")]
+        public decimal? UsedDays { get; set; }
+        [Display(Name = "_Model._KnifeOperation._RemainingDays")]
+        [Comment("剩余天数")]
+        public decimal? RemainingDays { get; set; }
+        [Display(Name = "_Model._KnifeOperation._UsedAmount")]
+        [Comment("使用金额")]
+        public decimal? UsedAmount { get; set; }
+        [Display(Name = "_Model._KnifeOperation._WhLocation")]
+        [Comment("库位")]
+        public BaseWhLocation WhLocation { get; set; }
+        [Display(Name = "_Model._KnifeOperation._WhLocation")]
+        [Comment("库位")]
+        public Guid? WhLocationId { get; set; }
+        [Display(Name = "_Model._KnifeOperation._GrindNum")]
+        [Comment("修磨次数")]
+        public decimal? GrindNum { get; set; }
+        [Display(Name = "_Model._KnifeOperation._GrindAmount")]
+        [Comment("修磨金额")]
+        public decimal? GrindAmount { get; set; }
+        [Display(Name = "_Model._KnifeOperation._DocNo")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("操作单号")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public string DocNo { get; set; }
+
+	}
+
+}

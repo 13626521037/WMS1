@@ -14,6 +14,7 @@ using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.Model.PurchaseManagement;
+using WMS.Model.KnifeManagement;
 
 namespace WMS.DataAccess
 {
@@ -79,7 +80,26 @@ namespace WMS.DataAccess
         #endregion
 
         #region 刀具模块
-
+        public DbSet<Knife> Knifes { get; set; }
+        public DbSet<KnifeCheckOut> KnifeCheckOuts { get; set; }
+        public DbSet<KnifeOperation> KnifeOperations { get; set; }
+        public DbSet<KnifeCheckOutLine> KnifeCheckOutLines { get; set; }
+        public DbSet<KnifeScrap> KnifeScraps { get; set; }
+        public DbSet<KnifeScrapLine> KnifeScrapLines { get; set; }
+        public DbSet<KnifeCheckIn> KnifeCheckIns { get; set; }
+        public DbSet<KnifeCheckInLine> KnifeCheckInLines { get; set; }
+        public DbSet<KnifeGrindRequest> KnifeGrindRequests { get; set; }
+        public DbSet<KnifeGrindRequestLine> KnifeGrindRequestLines { get; set; }
+        public DbSet<KnifeGrindOut> KnifeGrindOuts { get; set; }
+        public DbSet<KnifeGrindIn> KnifeGrindIns { get; set; }
+        public DbSet<KnifeGrindInLine> KnifeGrindInLines { get; set; }
+        public DbSet<KnifeCombine> KnifeCombines { get; set; }
+        public DbSet<KnifeCombineLine> KnifeCombineLines { get; set; }
+        public DbSet<KnifeTransferIn> KnifeTransferIns { get; set; }
+        public DbSet<KnifeGrindOutLine> KnifeGrindOutLines { get; set; }
+        public DbSet<KnifeTransferInLine> KnifeTransferInLines { get; set; }
+        public DbSet<KnifeTransferOut> KnifeTransferOuts { get; set; }
+        public DbSet<KnifeTransferOutLine> KnifeTransferOutLines { get; set; }
 
         #endregion
 

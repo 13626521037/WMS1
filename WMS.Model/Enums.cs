@@ -454,4 +454,85 @@ namespace WMS.Model
     {
         public string Name { get; set; }
     }
+
+    #region 刀具枚举
+    public enum KnifeStatusEnum
+    {
+        [Display(Name = "_Enum._KnifeStatusEnum._InStock")]
+        InStock,
+        [Display(Name = "_Enum._KnifeStatusEnum._CheckOut")]
+        CheckOut,
+        [Display(Name = "_Enum._KnifeStatusEnum._Transferring")]
+        Transferring,
+        [Display(Name = "_Enum._KnifeStatusEnum._Scrapped")]
+        Scrapped,
+        [Display(Name = "_Enum._KnifeStatusEnum._GrindRequested")]
+        GrindRequested,
+        [Display(Name = "_Enum._KnifeStatusEnum._GrindingOut")]
+        GrindingOut
+    }
+    public enum KnifeScrapTypeEnum
+    {
+        [Display(Name = "_Enum._KnifeScrapTypeEnum._NormalScrap")]
+        NormalScrap,
+        [Display(Name = "_Enum._KnifeScrapTypeEnum._DefectiveScrap")]
+        DefectiveScrap
+    }
+    public enum KnifeOrderStatusEnum
+    {
+        [Display(Name = "_Enum._KnifeOrderStatusEnum._Open")]
+        Open,
+        [Display(Name = "_Enum._KnifeOrderStatusEnum._Approved")]
+        Approved,
+        [Display(Name = "_Enum._KnifeOrderStatusEnum._Close")]
+        Close
+    }
+    public enum KnifeOperationTypeEnum
+    {
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._Created")]
+        Created,
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._CheckOut")]
+        CheckOut,
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._CheckIn")]
+        CheckIn,
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._Scrap")]
+        Scrap,
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._TransferOut")]
+        TransferOut,
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._TransferIn")]
+        TransferIn,
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._GrindRequest")]
+        GrindRequest,
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._GrindOut")]
+        GrindOut,
+        [Display(Name = "_Enum._KnifeOperationTypeEnum._GrindingIn")]
+        GrindingIn
+    }
+    public enum KnifeCheckOutTypeEnum
+    {
+        [Display(Name = "_Enum._KnifeCheckOutTypeEnum._NormalCheckOut")]
+        NormalCheckOut,
+        [Display(Name = "_Enum._KnifeCheckOutTypeEnum._CombinedCheckOut")]
+        CombinedCheckOut,
+        [Display(Name = "_Enum._KnifeCheckOutTypeEnum._CombinePartCheckOut")]
+        CombinePartCheckOut
+    }
+    public enum KnifeCheckInTypeEnum
+    {
+        [Display(Name = "_Enum._KnifeCheckInTypeEnum._NormalCheckIn")]
+        NormalCheckIn,
+        [Display(Name = "_Enum._KnifeCheckInTypeEnum._WrongPickupCheckIn")]
+        WrongPickupCheckIn,
+        [Display(Name = "_Enum._KnifeCheckInTypeEnum._ScrapCheckIn")]
+        ScrapCheckIn,
+        [Display(Name = "_Enum._KnifeCheckInTypeEnum._DefectiveCheckIn")]
+        DefectiveCheckIn,
+        [Display(Name = "_Enum._KnifeCheckInTypeEnum._CombineCheckIn")]
+        CombineCheckIn,
+        [Display(Name = "_Enum._KnifeCheckInTypeEnum._CombinePartCheckIn")]
+        CombinePartCheckIn
+    }
+    #endregion
+
+
 }
