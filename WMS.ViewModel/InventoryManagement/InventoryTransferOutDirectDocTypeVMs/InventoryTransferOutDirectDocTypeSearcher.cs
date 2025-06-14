@@ -20,10 +20,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs
         [Display(Name = "_Model._InventoryTransferOutDirectDocType._Organization")]
         public Guid? OrganizationId { get; set; }
         public List<ComboSelectListItem> AllOrganizations { get; set; }
-        [Display(Name = "_Model._InventoryTransferOutDirectDocType._DocNo")]
-        public string DocNo { get; set; }
-        [Display(Name = "_Model._InventoryTransferOutDirectDocType._DocType")]
-        public string DocType { get; set; }
+        [Display(Name = "编码")]
+        public string Code { get; set; }
+        [Display(Name = "名称")]
+        public string Name { get; set; }
         [Display(Name = "_Model._InventoryTransferOutDirectDocType._SourceSystemId")]
         public string SourceSystemId { get; set; }
         [Display(Name = "_Model._InventoryTransferOutDirectDocType._LastUpdateTime")]

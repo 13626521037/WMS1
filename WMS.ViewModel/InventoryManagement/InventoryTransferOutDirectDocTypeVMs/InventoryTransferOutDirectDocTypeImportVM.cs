@@ -19,10 +19,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs
         public ExcelPropety CreatePerson_Excel = ExcelPropety.CreateProperty<InventoryTransferOutDirectDocType>(x => x.CreatePerson);
         [Display(Name = "_Model._InventoryTransferOutDirectDocType._Organization")]
         public ExcelPropety Organization_Excel = ExcelPropety.CreateProperty<InventoryTransferOutDirectDocType>(x => x.OrganizationId);
-        [Display(Name = "_Model._InventoryTransferOutDirectDocType._DocNo")]
-        public ExcelPropety DocNo_Excel = ExcelPropety.CreateProperty<InventoryTransferOutDirectDocType>(x => x.DocNo);
-        [Display(Name = "_Model._InventoryTransferOutDirectDocType._DocType")]
-        public ExcelPropety DocType_Excel = ExcelPropety.CreateProperty<InventoryTransferOutDirectDocType>(x => x.DocType);
+        [Display(Name = "_Model._InventoryTransferOutDirectDocType._Code")]
+        public ExcelPropety Code_Excel = ExcelPropety.CreateProperty<InventoryTransferOutDirectDocType>(x => x.Code);
+        [Display(Name = "_Model._InventoryTransferOutDirectDocType._Name")]
+        public ExcelPropety Name_Excel = ExcelPropety.CreateProperty<InventoryTransferOutDirectDocType>(x => x.Name);
         [Display(Name = "_Model._InventoryTransferOutDirectDocType._Memo")]
         public ExcelPropety Memo_Excel = ExcelPropety.CreateProperty<InventoryTransferOutDirectDocType>(x => x.Memo);
         [Display(Name = "_Model._InventoryTransferOutDirectDocType._SourceSystemId")]

@@ -12,6 +12,7 @@ using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.InventoryManagement.Controllers
 {
@@ -26,16 +27,16 @@ namespace WMS.InventoryManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-                
+
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../InventoryTransferOutDirectDocType/Create", vm);
                 }
@@ -48,7 +49,7 @@ namespace WMS.InventoryManagement.Controllers
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -56,7 +57,7 @@ namespace WMS.InventoryManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -64,7 +65,7 @@ namespace WMS.InventoryManagement.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../InventoryTransferOutDirectDocType/Edit", vm);
                 }
@@ -75,8 +76,25 @@ namespace WMS.InventoryManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+        [ActionDescription("同步数据")]
+        [HttpPost]
+        public ActionResult SyncData(string Code)
+        {
+            InventoryTransferOutDirectDocTypeVM vm = Wtm.CreateVM<InventoryTransferOutDirectDocTypeVM>();
+            DateTime start = DateTime.Now;
+            vm.SyncData(Code);
+            if (ModelState.IsValid)
+            {
+                DateTime end = DateTime.Now;
+                return FFResult().CloseDialog().RefreshGrid()
+                    .Alert($"同步成功<br/>新增：{vm.InsertQty}条<br/>修改：{vm.UpdateQty}条<br/>删除（失效）：{vm.DeleteQty}条<br/>耗时：{(int)((end - start).TotalSeconds)}秒");
+            }
+            else
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
 
 
         #region BatchEdit
@@ -116,11 +134,11 @@ namespace WMS.InventoryManagement.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -139,10 +157,10 @@ namespace WMS.InventoryManagement.Controllers
 
 
 
-        
+
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
@@ -152,7 +170,7 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryTransferOutDirectDocTypeByBaseOrganization(List<string> id)
         {
-            var rv = DC.Set<InventoryTransferOutDirectDocType>().CheckIDs(id, x => x.OrganizationId).GetSelectListItems(Wtm,x=>x.SourceSystemId);
+            var rv = DC.Set<InventoryTransferOutDirectDocType>().CheckIDs(id, x => x.OrganizationId).GetSelectListItems(Wtm, x => x.SourceSystemId);
             return JsonMore(rv);
         }
 

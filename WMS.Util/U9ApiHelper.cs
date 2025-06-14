@@ -1,6 +1,7 @@
 ﻿using Aliyun.OSS;
 using Newtonsoft.Json;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 using WMS.Model.PurchaseManagement;
 
 namespace WMS.Util
@@ -364,6 +365,22 @@ namespace WMS.Util
             string paras = JsonConvert.SerializeObject(para);
             U9Return<PurchaseReturn> ret = GetData<PurchaseReturn>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetPurchaseReturnSV.svc"), paras);
             return ret;
+        }
+
+        /// <summary>
+        /// 获取调出单单据类型
+        /// </summary>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        public U9Return<List<InventoryTransferOutDirectDocType>> GetTransferOutDocTypes(string code)
+        {
+            GetTransferOutDocTypePara para = new GetTransferOutDocTypePara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<InventoryTransferOutDirectDocType>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncTransferOutDocType.svc"), paras);
         }
         #endregion
     }
