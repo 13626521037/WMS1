@@ -1602,6 +1602,9 @@
 <data name="_Model._BaseDepartment._BaseItemMaster_ProductionDept" xml:space="preserve">
 <value>料品</value>
 </data>
+<data name="_Model._BaseDepartment._BaseOperator_Department" xml:space="preserve">
+<value>业务员</value>
+</data>
 <data name="_Model.BaseOrganization" xml:space="preserve">
 <value>组织</value>
 </data>
@@ -3228,10 +3231,10 @@
 <data name="_Model._InventoryTransferOutDirectDocType._Organization" xml:space="preserve">
 <value>组织</value>
 </data>
-<data name="_Model._InventoryTransferOutDirectDocType._DocNo" xml:space="preserve">
+<data name="_Model._InventoryTransferOutDirectDocType._Code" xml:space="preserve">
 <value>单据编码</value>
 </data>
-<data name="_Model._InventoryTransferOutDirectDocType._DocType" xml:space="preserve">
+<data name="_Model._InventoryTransferOutDirectDocType._Name" xml:space="preserve">
 <value>单据名称</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._Memo" xml:space="preserve">
@@ -3650,6 +3653,9 @@
 </data>
 <data name="_Model._KnifeOperation._DocNo" xml:space="preserve">
 <value>操作单号</value>
+</data>
+<data name="_Model._KnifeOperation._RemainingAmount" xml:space="preserve">
+<value>剩余金额</value>
 </data>
 <data name="_Model._KnifeOperation._ID" xml:space="preserve">
 <value>ID</value>
@@ -4170,6 +4176,60 @@
 <data name="_Model._KnifeTransferOutLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
+<data name="_Model.BaseOperator" xml:space="preserve">
+<value>业务员</value>
+</data>
+<data name="_Model._BaseOperator._JobID" xml:space="preserve">
+<value>工号</value>
+</data>
+<data name="_Model._BaseOperator._OAAccount" xml:space="preserve">
+<value>OA账号</value>
+</data>
+<data name="_Model._BaseOperator._IDCard" xml:space="preserve">
+<value>磁卡信息</value>
+</data>
+<data name="_Model._BaseOperator._TempAuthCode" xml:space="preserve">
+<value>临时授权码</value>
+</data>
+<data name="_Model._BaseOperator._TACExpired" xml:space="preserve">
+<value>授权码失效时间</value>
+</data>
+<data name="_Model._BaseOperator._Department" xml:space="preserve">
+<value>部门</value>
+</data>
+<data name="_Model._BaseOperator._IsEffective" xml:space="preserve">
+<value>是否生效</value>
+</data>
+<data name="_Model._BaseOperator._Phone" xml:space="preserve">
+<value>联系方式</value>
+</data>
+<data name="_Model._BaseOperator._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseOperator._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._BaseOperator._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._BaseOperator._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseOperator._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseOperator._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseOperator._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseOperator._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._BaseOperator._IsValid" xml:space="preserve">
+<value>是否有效</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
 </data>
@@ -4358,6 +4418,36 @@
 </data>
 <data name="_Enum._DocTypeEnum._InventoryAdjustDirect" xml:space="preserve">
 <value>库存手动调整单</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeCheckOut" xml:space="preserve">
+<value>刀具领用</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeCheckIn" xml:space="preserve">
+<value>刀具归还</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeScrap" xml:space="preserve">
+<value>刀片报废</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeCombine" xml:space="preserve">
+<value>刀具组合</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeGrindRequest" xml:space="preserve">
+<value>刀具修磨申请</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeGrindOut" xml:space="preserve">
+<value>刀具修磨出库</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeGrindIn" xml:space="preserve">
+<value>刀具修磨入库</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeTransferOut" xml:space="preserve">
+<value>刀具调出</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeTransferIn" xml:space="preserve">
+<value>刀具调入</value>
+</data>
+<data name="_Enum._DocTypeEnum._KnifeNo" xml:space="preserve">
+<value>刀号</value>
 </data>
 <data name="_Enum._SegmentTypeEnum._Constant" xml:space="preserve">
 <value>常量</value>
@@ -5286,24 +5376,6 @@
 <data name="_Page.PurchaseManagement.PurchaseReturn.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
-<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Index" xml:space="preserve">
-<value>直接调出单单据类型列表</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirect.Create" xml:space="preserve">
 <value>新增</value>
 </data>
@@ -5356,6 +5428,42 @@
 <value>导入</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutManual.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Index" xml:space="preserve">
+<value>直接调出单单据类型列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.BaseData.BaseOperator.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseOperator.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseOperator.Index" xml:space="preserve">
+<value>业务员列表</value>
+</data>
+<data name="_Page.BaseData.BaseOperator.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseOperator.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseOperator.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
 <data name="Page.详情" xml:space="preserve">
@@ -5751,15 +5859,6 @@
 <data name="Page.已出货数量" xml:space="preserve">
 <value>已出货数量</value>
 </data>
-<data name="Page.ERP系统修改人" xml:space="preserve">
-<value>ERP系统修改人</value>
-</data>
-<data name="Page.单据编码" xml:space="preserve">
-<value>单据编码</value>
-</data>
-<data name="Page.单据名称" xml:space="preserve">
-<value>单据名称</value>
-</data>
 <data name="Page.ERP单据ID" xml:space="preserve">
 <value>ERP单据ID</value>
 </data>
@@ -5795,6 +5894,36 @@
 </data>
 <data name="Page.新行号" xml:space="preserve">
 <value>新行号</value>
+</data>
+<data name="Page.ERP系统修改人" xml:space="preserve">
+<value>ERP系统修改人</value>
+</data>
+<data name="Page.单据编码" xml:space="preserve">
+<value>单据编码</value>
+</data>
+<data name="Page.单据名称" xml:space="preserve">
+<value>单据名称</value>
+</data>
+<data name="Page.工号" xml:space="preserve">
+<value>工号</value>
+</data>
+<data name="Page.OA账号" xml:space="preserve">
+<value>OA账号</value>
+</data>
+<data name="Page.磁卡信息" xml:space="preserve">
+<value>磁卡信息</value>
+</data>
+<data name="Page.临时授权码" xml:space="preserve">
+<value>临时授权码</value>
+</data>
+<data name="Page.授权码失效时间" xml:space="preserve">
+<value>授权码失效时间</value>
+</data>
+<data name="Page.部门" xml:space="preserve">
+<value>部门</value>
+</data>
+<data name="Page.联系方式" xml:space="preserve">
+<value>联系方式</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
@@ -5919,9 +6048,6 @@
 <data name="_Group.PurchaseReturn" xml:space="preserve">
 <value>购买者返回</value>
 </data>
-<data name="_Group.InventoryTransferOutDirectDocType" xml:space="preserve">
-<value>库存转移直接文档类型</value>
-</data>
 <data name="_Group.InventoryTransferOutDirect" xml:space="preserve">
 <value>库存直接转出</value>
 </data>
@@ -5930,5 +6056,11 @@
 </data>
 <data name="_Group.InventoryTransferOutManual" xml:space="preserve">
 <value>库存转移手册</value>
+</data>
+<data name="_Group.InventoryTransferOutDirectDocType" xml:space="preserve">
+<value>库存转移直接文档类型</value>
+</data>
+<data name="_Group.BaseOperator" xml:space="preserve">
+<value>基站操作员</value>
 </data>
 </root>

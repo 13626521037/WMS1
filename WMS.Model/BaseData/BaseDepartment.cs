@@ -50,6 +50,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseItemMaster._ProductionDept")]
         [InverseProperty("ProductionDept")]
         public List<BaseItemMaster> BaseItemMaster_ProductionDept { get; set; }
+        [Display(Name = "_Model._BaseOperator._Department")]
+        [InverseProperty("Department")]
+        public List<BaseOperator> BaseOperator_Department { get; set; }
 
         #region 非数据库字段
 

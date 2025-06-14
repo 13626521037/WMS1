@@ -282,9 +282,6 @@ namespace WMS.Util
         /// <summary>
         /// 获取供应商信息
         /// </summary>
-        /// <param name="u9url"></param>
-        /// <param name="entCode"></param>
-        /// <param name="orgCode"></param>
         /// <param name="code">要获取的供应商编码</param>
         /// <returns></returns>
         public U9Return<List<BaseSupplier>> GetSuppliers(string code)
@@ -296,6 +293,22 @@ namespace WMS.Util
 
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<BaseSupplier>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncSupplier.svc"), paras);
+        }
+
+        /// <summary>
+        /// 获取业务员信息
+        /// </summary>
+        /// <param name="code">要获取的业务员编码</param>
+        /// <returns></returns>
+        public U9Return<List<BaseOperator>> GetOperators(string code)
+        {
+            GetOperatorsPara para = new GetOperatorsPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseOperator>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncOperator.svc"), paras);
         }
 
         #endregion

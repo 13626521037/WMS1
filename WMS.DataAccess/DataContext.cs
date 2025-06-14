@@ -43,6 +43,7 @@ namespace WMS.DataAccess
         public DbSet<BaseSequenceRecordsDetail> BaseSequenceRecordsDetails { get; set; }
         public DbSet<BaseBarCode> BaseBarCodes { get; set; }
         public DbSet<BaseDocInventoryRelation> BaseDocInventoryRelations { get; set; }
+        public DbSet<BaseOperator> BaseOperators { get; set; }
 
         #region 库存管理
 
