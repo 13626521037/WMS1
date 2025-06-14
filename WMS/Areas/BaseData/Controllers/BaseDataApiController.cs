@@ -38,6 +38,7 @@ namespace WMS.Areas.BaseData.Controllers
                     ID = x.ID,
                     Name = x.Name,
                     Code = x.Code,
+                    OrganizationId = x.OrganizationId,
                 })
                 .ToList();
             List<BaseWareHoustReturn> whrs = new List<BaseWareHoustReturn>();
@@ -47,6 +48,7 @@ namespace WMS.Areas.BaseData.Controllers
                 whr.ID = wh.ID;
                 whr.Name = wh.Name;
                 whr.Code = wh.Code;
+                whr.OrgId = wh.OrganizationId;
                 whrs.Add(whr);
             }
             rr.Entity = whrs;

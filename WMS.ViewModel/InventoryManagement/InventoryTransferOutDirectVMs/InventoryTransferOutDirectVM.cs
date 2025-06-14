@@ -17,18 +17,18 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
 {
     public partial class InventoryTransferOutDirectVM : BaseCRUDVM<InventoryTransferOutDirect>
     {
-        
+
         public List<string> InventoryManagementInventoryTransferOutDirectFTempSelected { get; set; }
         public InventoryTransferOutDirectLineInventoryTransferOutDirectDetailListVM InventoryTransferOutDirectLineInventoryTransferOutDirectList { get; set; }
 
         public InventoryTransferOutDirectVM()
         {
-            
-            SetInclude(x => x.DocType);
-            SetInclude(x => x.TransInOrganization);
-            SetInclude(x => x.TransInWh);
-            SetInclude(x => x.TransOutWh);
-            SetInclude(x => x.TransOutOrganization);
+
+            //SetInclude(x => x.DocType);
+            //SetInclude(x => x.TransInOrganization);
+            //SetInclude(x => x.TransInWh);
+            //SetInclude(x => x.TransOutWh);
+            //SetInclude(x => x.TransOutOrganization);
             InventoryTransferOutDirectLineInventoryTransferOutDirectList = new InventoryTransferOutDirectLineInventoryTransferOutDirectDetailListVM();
             InventoryTransferOutDirectLineInventoryTransferOutDirectList.DetailGridPrix = "Entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect";
 
@@ -36,7 +36,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
 
         protected override void InitVM()
         {
-            
+
             InventoryTransferOutDirectLineInventoryTransferOutDirectList.CopyContext(this);
 
         }
@@ -47,16 +47,16 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
 
         }
 
-        public override async Task DoAddAsync()        
+        public override async Task DoAddAsync()
         {
-            
+
             await base.DoAddAsync();
 
         }
 
         public override async Task DoEditAsync(bool updateAllFields = false)
         {
-            
+
             await base.DoEditAsync();
 
         }

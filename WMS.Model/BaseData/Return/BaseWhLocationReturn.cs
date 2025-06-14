@@ -6,14 +6,8 @@ using System.Threading.Tasks;
 
 namespace WMS.Model.BaseData
 {
-    public class BaseWhLocationReturn
+    public class BaseWhLocationReturn : BaseReturn
     {
-        public Guid ID { get; set; }
-
-        public string Code { get; set; }
-
-        public string Name { get; set; }
-
         public Guid? WhAreaId { get; set; }
     }
 }
