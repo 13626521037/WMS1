@@ -127,6 +127,7 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
                                     Entity = matchDept;
                                     Entity.Code = syncDept.Code;
                                     Entity.Name = syncDept.Name;
+                                    Entity.IsMFG = syncDept.IsMFG;
                                     Entity.LastUpdateTime = syncDept.LastUpdateTime;
                                     Entity.IsValid = true;
                                     Entity.IsEffective = syncDept.IsEffective;
@@ -134,6 +135,7 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
                                     FC.Clear();
                                     FC.Add("Entity.Code", syncDept.Code);
                                     FC.Add("Entity.Name", syncDept.Name);
+                                    FC.Add("Entity.IsMFG", syncDept.IsMFG);
                                     FC.Add("Entity.LastUpdateTime", syncDept.LastUpdateTime);
                                     FC.Add("Entity.IsValid", Entity.IsValid);
                                     FC.Add("Entity.IsEffective", syncDept.IsEffective);

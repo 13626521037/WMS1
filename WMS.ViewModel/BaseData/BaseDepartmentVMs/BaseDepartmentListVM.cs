@@ -37,6 +37,7 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
                 this.MakeGridHeader(x => x.BaseDepartment_Code).SetTitle(@Localizer["Page.部门编码"].Value),
                 this.MakeGridHeader(x => x.BaseDepartment_Name).SetTitle(@Localizer["Page.部门名称"].Value),
                 this.MakeGridHeader(x => x.BaseDepartment_Organization).SetTitle(@Localizer["Page.组织"].Value).SetWidth(280),
+                this.MakeGridHeader(x => x.BaseDepartment_IsMFG).SetTitle("生产相关"),
                 this.MakeGridHeader(x => x.BaseDepartment_IsEffective).SetTitle(@Localizer["Page.是否生效"].Value),
                 this.MakeGridHeader(x => x.BaseDepartment_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
                 this.MakeGridHeader(x => x.BaseDepartment_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
@@ -55,6 +56,7 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
 
                 .CheckContain(Searcher.Code, x => x.Code)
                 .CheckContain(Searcher.Name, x => x.Name)
+                .CheckEqual(Searcher.IsMFG, x => x.IsMFG)
                 .Where(x => x.Organization.Code.Contains(Searcher.Organization) || x.Organization.Name.Contains(Searcher.Organization))
                 .CheckEqual(Searcher.IsEffective, x => x.IsEffective)
                 .CheckContain(Searcher.SourceSystemId, x => x.SourceSystemId)
@@ -66,6 +68,7 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
                     BaseDepartment_Code = x.Code,
                     BaseDepartment_Name = x.Name,
                     BaseDepartment_Organization = x.Organization.Code.CodeCombinName(x.Organization.Name),
+                    BaseDepartment_IsMFG = x.IsMFG,
                     BaseDepartment_IsEffective = x.IsEffective,
                     BaseDepartment_Memo = x.Memo,
                     BaseDepartment_SourceSystemId = x.SourceSystemId,
@@ -83,6 +86,7 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
 
         public string BaseDepartment_Code { get; set; }
         public string BaseDepartment_Name { get; set; }
+        public bool? BaseDepartment_IsMFG { get; set; }
         public string BaseDepartment_Organization { get; set; }
         public EffectiveEnum? BaseDepartment_IsEffective { get; set; }
         public string BaseDepartment_Memo { get; set; }

@@ -27,6 +27,8 @@ namespace WMS.ViewModel.BaseData.BaseDepartmentVMs
         public string SourceSystemId { get; set; }
         [Display(Name = "_Model._BaseDepartment._LastUpdateTime")]
         public DateRange LastUpdateTime { get; set; }
+        [Display(Name = "生产相关")]
+        public bool? IsMFG { get; set; }
 
         protected override void InitVM()
         {
