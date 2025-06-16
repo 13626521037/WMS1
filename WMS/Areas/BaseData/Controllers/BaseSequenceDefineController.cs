@@ -107,7 +107,7 @@ namespace WMS.BaseData.Controllers
         public ActionResult GetSequence(Guid id)
         {
             var vm = Wtm.CreateVM<BaseSequenceDefineVM>();
-            string data = vm.GetSequence(id);
+            string data = vm.SetProperty("ItemCategory", "100001").GetSequence(id);
             if (ModelState.IsValid)
             {
                 return FFResult().Alert(data);

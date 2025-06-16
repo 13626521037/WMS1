@@ -21,6 +21,7 @@ namespace WMS.ViewModel.BaseData.BaseSequenceDefineVMs
         public BaseSequenceDefineLineSequenceDefineDetailListVM BaseSequenceDefineLineSequenceDefineList { get; set; }
         public BaseSequenceDefineLineSequenceDefineDetailListVM1 BaseSequenceDefineLineSequenceDefineList1 { get; set; }
         public BaseSequenceDefineLineSequenceDefineDetailListVM2 BaseSequenceDefineLineSequenceDefineList2 { get; set; }
+        private Dictionary<string, string> Dict { get; set; }
 
         public BaseSequenceDefineVM()
         {
@@ -31,7 +32,24 @@ namespace WMS.ViewModel.BaseData.BaseSequenceDefineVMs
             BaseSequenceDefineLineSequenceDefineList1.DetailGridPrix = "Entity.BaseSequenceDefineLine_SequenceDefine";
             BaseSequenceDefineLineSequenceDefineList2 = new BaseSequenceDefineLineSequenceDefineDetailListVM2();
             BaseSequenceDefineLineSequenceDefineList2.DetailGridPrix = "Entity.BaseSequenceDefineLine_SequenceDefine";
+            Dict = new Dictionary<string, string>
+            {
+                {"ItemCategory", ""},
+            };
+        }
 
+        /// <summary>
+        /// 设置属性值
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="value"></param>
+        public BaseSequenceDefineVM SetProperty(string name, string value)
+        {
+            if (Dict.ContainsKey(name))
+            {
+                Dict[name] = value;
+            }
+            return this;
         }
 
         protected override void InitVM()
@@ -120,7 +138,7 @@ namespace WMS.ViewModel.BaseData.BaseSequenceDefineVMs
                     line.PadChar = null;
                     line.DateFormat = null;
                 }
-                else if (line.SegmentType == SegmentTypeEnum.OrganizationCode)
+                else if (line.SegmentType == SegmentTypeEnum.OrganizationCode || line.SegmentType == SegmentTypeEnum.ItemCategory)
                 {
                     line.SegmentValue = null;
                     line.SerialLength = null;
@@ -226,6 +244,15 @@ namespace WMS.ViewModel.BaseData.BaseSequenceDefineVMs
                         return "";
                     }
                     SegmentFlag += org.Code;
+                }
+                else if (line.SegmentType == SegmentTypeEnum.ItemCategory)  // 料品大类
+                {
+                    if (string.IsNullOrEmpty(Dict["ItemCategory"]))
+                    {
+                        MSD.AddModelError("", "方法调用错误。此编码规则定义包含料品大类。请先调用“SetProperty”方法设置料品大类（ItemCategory）");
+                        return "";
+                    }
+                    SegmentFlag += Dict["ItemCategory"];
                 }
                 else if (line.SegmentType == SegmentTypeEnum.CurrentDate)   // 当前日期
                 {

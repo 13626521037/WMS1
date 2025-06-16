@@ -161,7 +161,10 @@ namespace WMS.Model
         [Display(Name = "_Enum._SegmentTypeEnum._CurrentDate")]
         CurrentDate = 2,
         [Display(Name = "_Enum._SegmentTypeEnum._Serial")]
-        Serial = 3
+        Serial = 3,
+        [Display(Name = "料品大类")]
+        //[Display(Name = "_Enum._SegmentTypeEnum._ItemCategory")]
+        ItemCategory = 4,
     }
     public enum DateFormatEnum
     {
