@@ -89,5 +89,19 @@ namespace WMS.Controllers
 
             return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
         }
+
+        [ActionDescription("创建WMS调出单")]
+        [HttpPost("CreateTransferOut")]
+        public ActionResult CreateTransferOut(InventoryTransferOutDirectCreatePara para)
+        {
+            ReturnResult rr = new ReturnResult();
+            InventoryTransferOutDirectApiVM vm = Wtm.CreateVM<InventoryTransferOutDirectApiVM>();
+            vm.CreateTransferOut(para);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

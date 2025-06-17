@@ -1,5 +1,6 @@
 ﻿using Aliyun.OSS;
 using Newtonsoft.Json;
+using NPOI.SS.Formula.Functions;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.Model.PurchaseManagement;
@@ -123,6 +124,63 @@ namespace WMS.Util
             catch (Exception ex)
             {
                 u9Return = new U9Return<T>
+                {
+                    Success = false,
+                    Msg = $"调用U9接口失败。{ex.Message}"
+                };
+            }
+            return u9Return;
+        }
+
+        /// <summary>
+        /// 通用提交ERP数据方法（无需返回实体）
+        /// </summary>
+        /// <param name="url"></param>
+        /// <param name="paras"></param>
+        /// <returns></returns>
+        private U9Return SubmitData(string url, string paras)
+        {
+            U9Return? u9Return;
+            try
+            {
+                ReturnResult<U9ApiBaseReturn> rr = NetHelper.Post<U9ApiBaseReturn>(url, paras, new List<KeyValuePair<string, string>>());
+                if (rr.Success)
+                {
+                    if (rr.Entity != null)
+                    {
+                        string str = rr.Entity.d;
+                        u9Return = JsonConvert.DeserializeObject<U9Return>(value: str);
+                        if (u9Return == null)
+                        {
+                            u9Return = new U9Return
+                            {
+                                Success = false,
+                                Msg = "U9返回数据格式转换错误"
+                            };
+                        }
+                    }
+                    else
+                    {
+                        u9Return = new U9Return()
+                        {
+                            Success = false,
+                            Msg = "U9正确返回，但数据为空"
+                        };
+                    }
+                }
+                else
+                {
+                    u9Return = new U9Return()
+                    {
+                        //Entity = null,
+                        Success = false,
+                        Msg = rr.Msg
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                u9Return = new U9Return
                 {
                     Success = false,
                     Msg = $"调用U9接口失败。{ex.Message}"
@@ -380,6 +438,10 @@ namespace WMS.Util
             return ret;
         }
 
+        #endregion
+
+        #region 库存管理
+
         /// <summary>
         /// 获取调出单单据类型
         /// </summary>
@@ -395,6 +457,24 @@ namespace WMS.Util
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<InventoryTransferOutDirectDocType>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncTransferOutDocType.svc"), paras);
         }
+
+        /// <summary>
+        /// 创建调出单
+        /// </summary>
+        /// <param name="data"></param>
+        /// <returns></returns>
+        public U9Return<CreateTransferOutResult> CreateTransferOut(InventoryTransferOutDirect data)
+        {
+            CreateTransferOutPara para = new CreateTransferOutPara(data);
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson();
+            U9Return<CreateTransferOutResult> ret = GetData<CreateTransferOutResult>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateTransferOut.svc"), paras);
+            return ret;
+        }
+
         #endregion
     }
 }

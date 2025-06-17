@@ -57,6 +57,11 @@ namespace WMS.Model.InventoryManagement
         [Comment("备注")]
         public string Memo { get; set; }
 
+        /// <summary>
+        /// 关联的库存信息，提交数据到ERP时需要用到
+        /// </summary>
+        [NotMapped]
+        public BaseInventory Inventory { get; set; }
 	}
 
 }

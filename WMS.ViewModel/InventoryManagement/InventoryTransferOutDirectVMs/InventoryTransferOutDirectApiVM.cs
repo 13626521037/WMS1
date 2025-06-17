@@ -7,12 +7,17 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
+using Microsoft.EntityFrameworkCore;
+using Elsa;
+using WMS.Model;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
 {
     public partial class InventoryTransferOutDirectApiVM : BaseCRUDVM<InventoryTransferOutDirect>
     {
+        #region 原生代码
 
         public InventoryTransferOutDirectApiVM()
         {
@@ -28,7 +33,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
         }
 
         public override void DoAdd()
-        {           
+        {
             base.DoAdd();
         }
 
@@ -40,6 +45,233 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
         public override void DoDelete()
         {
             base.DoDelete();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// 创建调出单
+        /// </summary>
+        /// <param name="para">前端创建单据的参数</param>
+        public void CreateTransferOut(InventoryTransferOutDirectCreatePara para)
+        {
+            MSD.Clear();
+
+            #region 表头数据有效性验证、获取对应实体
+
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            if (whid == Guid.Empty)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录2");
+                return;
+            }
+            BaseWareHouse outWh = DC.Set<BaseWareHouse>().Include(x => x.Organization).AsNoTracking().Where(x => x.ID == whid).FirstOrDefault();
+            if (outWh == null)
+            {
+                MSD.AddModelError("", "当前登录存储地点不存在");
+                return;
+            }
+
+            if (para == null)
+            {
+                MSD.AddModelError("", "参数不能为空");
+                return;
+            }
+            //if (para.TransferInOrgId == null || para.TransferInOrgId == Guid.Empty)
+            //{
+            //    MSD.AddModelError("", "调入组织不能为空");
+            //    return;
+            //}
+            if (para.TransferInWhId == null || para.TransferInWhId == Guid.Empty)
+            {
+                MSD.AddModelError("", "调入存储地点不能为空");
+                return;
+            }
+            if (para.DocTypeId == null || para.DocTypeId == Guid.Empty)
+            {
+                MSD.AddModelError("", "调出类型不能为空");
+                return;
+            }
+            if (para.Lines == null || para.Lines.Count == 0)
+            {
+                MSD.AddModelError("", "行数据不能为空");
+                return;
+            }
+            // 调入组织根据调入存储地点自动获取
+            //BaseOrganization inOrg = DC.Set<BaseOrganization>().AsNoTracking().Where(x => x.ID == para.TransferInOrgId).FirstOrDefault();
+            //if (inOrg == null)
+            //{
+            //    MSD.AddModelError("", "调入组织不存在");
+            //    return;
+            //}
+            BaseWareHouse inWh = DC.Set<BaseWareHouse>().Include(x => x.Organization).AsNoTracking().Where(x => x.ID == para.TransferInWhId).FirstOrDefault();
+            if (inWh == null)
+            {
+                MSD.AddModelError("", "调入存储地点不存在");
+                return;
+            }
+            InventoryTransferOutDirectDocType docType = DC.Set<InventoryTransferOutDirectDocType>().AsNoTracking().Where(x => x.ID == para.DocTypeId).FirstOrDefault();
+            if (docType == null)
+            {
+                MSD.AddModelError("", "调出类型不存在");
+                return;
+            }
+
+            #endregion
+
+            InventoryTransferOutDirect entity = new InventoryTransferOutDirect
+            {
+                BusinessDate = DateTime.Now,
+                DocTypeId = docType.ID,
+                DocType = docType,
+                TransInOrganizationId = inWh.Organization.ID,
+                TransInOrganization = inWh.Organization,
+                TransInWhId = inWh.ID,
+                TransInWh = inWh,
+                TransOutOrganizationId = outWh.Organization.ID,
+                TransOutOrganization = outWh.Organization,
+                TransOutWhId = outWh.ID,
+                TransOutWh = outWh,
+                Memo = para.Memo,
+                InventoryTransferOutDirectLine_InventoryTransferOutDirect = new List<InventoryTransferOutDirectLine>()
+            };
+
+            #region 行数据有效性验证
+
+            List<BaseInventory> invs = new List<BaseInventory>();
+            Dictionary<BaseInventory, decimal> invsQty = new Dictionary<BaseInventory, decimal>();  // 库存ID和数量的字典（记录库存流水时用）
+            foreach (var paraLine in para.Lines)
+            {
+                if (paraLine.InventoryId == null || paraLine.InventoryId == Guid.Empty)
+                {
+                    MSD.AddModelError("", "行数据中的库存ID不能为空");
+                    return;
+                }
+                BaseInventory inv = invs.Find(x => x.ID == paraLine.InventoryId);
+                if (inv != null)
+                {
+                    MSD.AddModelError("", $"同一条码({inv.SerialNumber})被多次扫描");
+                    return;
+                }
+                if (paraLine.Qty <= 0)
+                {
+                    MSD.AddModelError("", "行数据中的数量必须大于0");
+                    return;
+                }
+
+                inv = DC.Set<BaseInventory>().Include(x => x.ItemMaster).Where(x => x.ID == paraLine.InventoryId).FirstOrDefault();
+                invsQty.Add(inv, paraLine.Qty);
+                if (inv == null)
+                {
+                    MSD.AddModelError("", "库存不存在");
+                    return;
+                }
+                invs.Add(inv);
+                if (inv.Qty < paraLine.Qty)
+                {
+                    MSD.AddModelError("", $"库存数量不足，库存数量为{inv.Qty}，需要{paraLine.Qty}");
+                    return;
+                }
+                inv.Qty -= paraLine.Qty;    // 库存信息数量减少
+                InventoryTransferOutDirectLine line = new InventoryTransferOutDirectLine
+                {
+                    Inventory = inv,    // 非数据库字段
+                    Qty = paraLine.Qty,
+                    ItemMaster = inv.ItemMaster,
+                    ItemMasterId = inv.ItemMasterId,
+                    SerialNumber = inv.SerialNumber,
+                    TransInQty = 0,
+                };
+                entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect.Add(line);
+            }
+
+            #endregion
+
+            #region 保存数据
+
+            // 保存以后，所有的关联实体要跟踪一下，是否会被设为空
+            using(var tran = DC.Database.BeginTransaction())
+            {
+                // 新增WMS端的单据
+                Entity = entity;
+                DoAdd();
+                DC.SaveChanges();
+                if (!MSD.IsValid)
+                {
+                    return;
+                }
+                // 重新查找一遍，进行跟踪。后面要修改
+                entity = DC.Set<InventoryTransferOutDirect>()
+                    .Include(x => x.DocType)
+                    .Include(x => x.TransInOrganization)
+                    .Include(x => x.TransInWh)
+                    .Include(x => x.TransOutOrganization)
+                    .Include(x => x.TransOutWh)
+                    .Include(x => x.InventoryTransferOutDirectLine_InventoryTransferOutDirect)
+                    .ThenInclude(x => x.ItemMaster)
+                    //.Include(x => x.InventoryTransferOutDirectLine_InventoryTransferOutDirect)
+                    //.ThenInclude(x => x.Inventory)
+                    .Where(x => x.ID == Entity.ID)
+                    .FirstOrDefault();
+                // 库存信息重新匹配
+                foreach (var line in entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect)
+                {
+                    var inv = invs.Find(x => x.SerialNumber == line.SerialNumber);
+                    if (inv != null)
+                    {
+                        line.Inventory = inv;
+                    }
+                    else
+                    {
+                        MSD.AddModelError("", $"库存信息不匹配，无法完成操作");   // 正常不会出现
+                        return;
+                    }
+                }
+                // 调用U9接口过账
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, outWh.Organization.Code, LoginUserInfo.Name);
+                var u9Return = apiHelper.CreateTransferOut(entity);
+                if (u9Return.Success)
+                {
+                    entity.DocNo = u9Return.Entity.DocNo;
+                    entity.ErpID = u9Return.Entity.ID.ToString();
+                    if (u9Return.Entity.Lines != null 
+                        && entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect != null 
+                        && entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect.Count == u9Return.Entity.Lines.Count)
+                    {
+                        for (int i = 0; i < u9Return.Entity.Lines.Count; i++)
+                        {
+                            entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect[i].ErpID = u9Return.Entity.Lines[i].ID.ToString();
+                            entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect[i].DocLineNo = u9Return.Entity.Lines[i].DocLineNo;
+                        }
+                    }
+                    DC.SaveChanges();
+                    tran.Commit();
+                }
+                else
+                {
+                    MSD.AddModelError("", u9Return.Msg);
+                    return;
+                }
+            }
+
+            // 记录库存流水（遍历字典）——必须放在U9接口过账之后，不然没有单号
+            foreach (var inv in invsQty)
+            {
+                this.CreateInvLog(OperationTypeEnum.InventoryTransferOutDirectCreate, entity.DocNo, inv.Key.ID, null, -inv.Value, null);
+            }
+
+            // 无逆向操作，单据库存关联关系可以不做
+
+            #endregion
+
         }
     }
 }
