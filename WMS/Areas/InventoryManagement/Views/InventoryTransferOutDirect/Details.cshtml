@@ -1,41 +1,32 @@
-﻿
-@model WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs.InventoryTransferOutDirectVM
+﻿@model WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs.InventoryTransferOutDirectVM
 @using WalkingTec.Mvvm.Core.Extensions;
 @inject IStringLocalizer<Program> Localizer;
 
 <wt:container>
-  <wt:form vm="@Model"  >
-    <wt:row  items-per-row="ItemsPerRowEnum.Four">
-      <wt:display field="Entity.ErpID" disabled="true"/>
-      <wt:display field="Entity.BusinessDate" disabled="true"/>
-      <wt:display field="Entity.DocType.SourceSystemId" disabled="true" label-text="@Localizer["Page.单据类型"].Value"/>
-      <wt:display field="Entity.DocNo" disabled="true"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Four">
-      <wt:display field="Entity.TransInOrganization.SourceSystemId" disabled="true" label-text="@Localizer["Page.调入组织"].Value"/>
-      <wt:display field="Entity.TransInWh.SourceSystemId" disabled="true" label-text="@Localizer["Page.调入存储地点"].Value"/>
-      <wt:display field="Entity.TransOutWh.SourceSystemId" disabled="true" label-text="@Localizer["Page.调出存储地点"].Value"/>
-      <wt:display field="Entity.TransOutOrganization.SourceSystemId" disabled="true" label-text="@Localizer["Page.调出组织"].Value"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Four">
-      <wt:display field="Entity.Memo" disabled="true"/>
-      <wt:display field="Entity.CreateTime" disabled="true"/>
-      <wt:display field="Entity.UpdateTime" disabled="true"/>
-      <wt:display field="Entity.CreateBy" disabled="true"/>
-    </wt:row>
-    <wt:row  items-per-row="ItemsPerRowEnum.Four">
-      <wt:display field="Entity.UpdateBy" disabled="true"/>
-    </wt:row>
+    <wt:form vm="@Model">
+        <wt:row items-per-row="ItemsPerRowEnum.Three">
+            <wt:display field="Entity.DocNo" />
+            <wt:display field="Entity.DocType.Name" label-text="@Localizer["Page.单据类型"].Value" />
+            <wt:display field="Entity.BusinessDate" />
+            <wt:display field="Entity.TransInOrganization.Name" label-text="@Localizer["Page.调入组织"].Value" />
+            <wt:display field="Entity.TransInWh.Name" label-text="@Localizer["Page.调入存储地点"].Value" />
+            <wt:display field="Entity.TransOutOrganization.Name" label-text="@Localizer["Page.调出组织"].Value" />
+            <wt:display field="Entity.TransOutWh.Name" label-text="@Localizer["Page.调出存储地点"].Value" />
+            <wt:display field="Entity.CreateTime" />
+            <wt:display field="Entity.CreateBy" />
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.One">
+            <wt:display field="Entity.Memo" />
+        </wt:row>
+        <wt:container id="g9026758669">
+            <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryTransferOutDirectLineInventoryTransferOutDirectList" label-text="@Localizer["Page.直接调出单"].Value" hide-label="true" />
+        </wt:container>
 
-    <wt:container id="g9026758669">
-      <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400"  vm="InventoryTransferOutDirectLineInventoryTransferOutDirectList" disabled="true" label-text="@Localizer["Page.直接调出单"].Value" hide-label="true"/>
-    </wt:container>
+        <wt:container align="AlignEnum.Right">
+            <wt:closebutton text="@Localizer["Sys.Close"].Value" />
+        </wt:container>
 
-    <wt:container align="AlignEnum.Right">
-      <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>
-    </wt:container>
-
-  </wt:form>
+    </wt:form>
 
 </wt:container>
 

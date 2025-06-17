@@ -17,13 +17,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("InventoryTransferOutDirect","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("InventoryTransferOutDirect","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("InventoryTransferOutDirect","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("InventoryTransferOutDirect", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("InventoryTransferOutDirect", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("InventoryTransferOutDirect","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                this.MakeAction("InventoryTransferOutDirect","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                //this.MakeAction("InventoryTransferOutDirect","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                //this.MakeAction("InventoryTransferOutDirect","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("InventoryTransferOutDirect","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                //this.MakeStandardAction("InventoryTransferOutDirect", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeStandardAction("InventoryTransferOutDirect", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("InventoryTransferOutDirect","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("InventoryTransferOutDirect","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("InventoryTransferOutDirect","InventoryTransferOutDirectExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"InventoryManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
@@ -33,19 +33,17 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
         {
             return new List<GridColumn<InventoryTransferOutDirect_View>>{
                 
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_BusinessDate).SetTitle(@Localizer["Page.业务日期"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_TransInOrganization).SetTitle(@Localizer["Page.调入组织"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_TransInWh).SetTitle(@Localizer["Page.调入存储地点"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_TransOutWh).SetTitle(@Localizer["Page.调出存储地点"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_TransOutOrganization).SetTitle(@Localizer["Page.调出组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value).SetHide(),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_DocNo, width: 100).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_BusinessDate, width: 85).SetTitle(@Localizer["Page.业务日期"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_DocType, width: 100).SetTitle(@Localizer["Page.单据类型"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_TransInOrganization, width: 165).SetTitle(@Localizer["Page.调入组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_TransInWh, width: 165).SetTitle(@Localizer["Page.调入存储地点"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_TransOutOrganization, width: 165).SetTitle(@Localizer["Page.调出组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_TransOutWh, width: 165).SetTitle(@Localizer["Page.调出存储地点"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutDirect_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirect_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_CreateTime, width: 130).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirect_CreateBy, width: 75).SetTitle(@Localizer["_Admin.CreateBy"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -75,12 +73,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                     
                     InventoryTransferOutDirect_ErpID = x.ErpID,
                     InventoryTransferOutDirect_BusinessDate = x.BusinessDate,
-                    InventoryTransferOutDirect_DocType = x.DocType.SourceSystemId,
+                    InventoryTransferOutDirect_DocType = x.DocType.Name,
                     InventoryTransferOutDirect_DocNo = x.DocNo,
-                    InventoryTransferOutDirect_TransInOrganization = x.TransInOrganization.SourceSystemId,
-                    InventoryTransferOutDirect_TransInWh = x.TransInWh.SourceSystemId,
-                    InventoryTransferOutDirect_TransOutWh = x.TransOutWh.SourceSystemId,
-                    InventoryTransferOutDirect_TransOutOrganization = x.TransOutOrganization.SourceSystemId,
+                    InventoryTransferOutDirect_TransInOrganization = x.TransInOrganization.Code.CodeCombinName(x.TransInOrganization.Name),
+                    InventoryTransferOutDirect_TransInWh = x.TransInWh.Code.CodeCombinName(x.TransInWh.Name),
+                    InventoryTransferOutDirect_TransOutWh = x.TransOutWh.Code.CodeCombinName(x.TransOutWh.Name),
+                    InventoryTransferOutDirect_TransOutOrganization = x.TransOutOrganization.Code.CodeCombinName(x.TransOutOrganization.Name),
                     InventoryTransferOutDirect_Memo = x.Memo,
                     InventoryTransferOutDirect_CreateTime = x.CreateTime,
                     InventoryTransferOutDirect_UpdateTime = x.UpdateTime,

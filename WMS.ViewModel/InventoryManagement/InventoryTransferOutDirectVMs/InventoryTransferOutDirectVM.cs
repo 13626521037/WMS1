@@ -24,11 +24,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
         public InventoryTransferOutDirectVM()
         {
 
-            //SetInclude(x => x.DocType);
-            //SetInclude(x => x.TransInOrganization);
-            //SetInclude(x => x.TransInWh);
-            //SetInclude(x => x.TransOutWh);
-            //SetInclude(x => x.TransOutOrganization);
+            SetInclude(x => x.DocType);
+            SetInclude(x => x.TransInOrganization);
+            SetInclude(x => x.TransInWh);
+            SetInclude(x => x.TransOutWh);
+            SetInclude(x => x.TransOutOrganization);
             InventoryTransferOutDirectLineInventoryTransferOutDirectList = new InventoryTransferOutDirectLineInventoryTransferOutDirectDetailListVM();
             InventoryTransferOutDirectLineInventoryTransferOutDirectList.DetailGridPrix = "Entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect";
 

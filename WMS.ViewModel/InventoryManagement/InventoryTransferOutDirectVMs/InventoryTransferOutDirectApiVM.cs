@@ -127,7 +127,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
 
             InventoryTransferOutDirect entity = new InventoryTransferOutDirect
             {
-                BusinessDate = DateTime.Now,
+                BusinessDate = DateTime.Now.Date,
                 DocTypeId = docType.ID,
                 DocType = docType,
                 TransInOrganizationId = inWh.Organization.ID,

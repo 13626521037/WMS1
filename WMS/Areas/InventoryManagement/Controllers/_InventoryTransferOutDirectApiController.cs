@@ -11,6 +11,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
 using WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.InventoryManagement.Controllers
 {
@@ -141,11 +142,11 @@ namespace WMS.InventoryManagement.Controllers
         
         public ActionResult GetInventoryTransferOutDirectDocTypes()
         {
-            return JsonMore(DC.Set<InventoryTransferOutDirectDocType>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<InventoryTransferOutDirectDocType>().GetSelectListItems(Wtm, x => "【" + x.Organization.Code + "】" + x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetInventoryTransferOutDirectDocTypeByInventoryTransferOutDirectDocTypeId(List<string> id)
         {
-            var rv = DC.Set<InventoryTransferOutDirectDocType>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SourceSystemId);
+            var rv = DC.Set<InventoryTransferOutDirectDocType>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name));
             return JsonMore(rv);
         }
 
@@ -158,11 +159,11 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
-            var rv = DC.Set<BaseOrganization>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SourceSystemId);
+            var rv = DC.Set<BaseOrganization>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name));
             return JsonMore(rv);
         }
 
@@ -175,11 +176,11 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseWareHouseByBaseWareHouseId(List<string> id)
         {
-            var rv = DC.Set<BaseWareHouse>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SourceSystemId);
+            var rv = DC.Set<BaseWareHouse>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name));
             return JsonMore(rv);
         }
 
