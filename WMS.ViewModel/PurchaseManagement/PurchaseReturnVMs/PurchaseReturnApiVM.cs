@@ -16,6 +16,7 @@ using System.Linq.Expressions;
 using WMS.DataAccess;
 using EFCore.BulkExtensions;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using NPOI.SS.Formula;
 
 
 namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
@@ -471,7 +472,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                         BaseInventory originalInv = originalInvs.Find(x => x.ID == dataSubLine.InvID);  // 先从已缓存的库存信息中查找
                         if (originalInv == null)
                         {
-                            originalInv = DC.Set<BaseInventory>().Where(x => x.ID == dataSubLine.InvID).FirstOrDefault();
+                            originalInv = DC.Set<BaseInventory>().Where(x => x.ID == dataSubLine.InvID && x.IsAbandoned == false).FirstOrDefault();
                             if (originalInv == null)
                             {
                                 MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{dataSubLine.InvID}”库存信息不存在");
@@ -483,6 +484,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                                 return;
                             }
                             var originalLoc = DC.Set<BaseWhLocation>()
+                                .Include(x => x.WhArea)
                                 .Where(x => x.ID == originalInv.WhLocationId)
                                 .AsNoTracking()
                                 .FirstOrDefault();
@@ -496,6 +498,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                                 if (originalLoc.Locked == true)
                                 {
                                     MSD.AddModelError("", $"行“{line.DocLineNo}”，下架明细中“{originalInv.SerialNumber}”所在的库位已被盘点锁定，无法进行下架操作");
+                                    return;
+                                }
+                                if (originalLoc.WhArea.WareHouseId != whid)
+                                {
+                                    MSD.AddModelError("", $"下架明细中“{originalInv.SerialNumber}”所在的库位不属于当前登录的存储地点，无法进行下架操作");
                                     return;
                                 }
                             }

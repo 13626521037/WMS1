@@ -34,6 +34,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
         public string CreateBy { get; set; }
         [Display(Name = "_Model._BaseInventoryLog._UpdateBy")]
         public string UpdateBy { get; set; }
+        [Display(Name = "序列号")]
+        public string Sn { get; set; }
 
         protected override void InitVM()
         {

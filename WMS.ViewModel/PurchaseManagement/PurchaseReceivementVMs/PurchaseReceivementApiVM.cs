@@ -633,6 +633,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     MSD.AddModelError("", "当前存储地点未配置待收库位，无法进行收货操作");
                     return;
                 }
+                if (location.Locked == true)
+                {
+                    MSD.AddModelError("", "当前库位已被盘点锁定，无法进行收货操作");
+                    return;
+                }
                 // 新增的库存信息集合（后面统一插入数据库）
                 List<BaseInventory> newInventoryList = new List<BaseInventory>();
                 Dictionary<string, (decimal, decimal)> barcodeOccupyQtyDict = new Dictionary<string, (decimal, decimal)>();  // 条码库存占用（第一个数字是库存数量，第二个数字是本次占用数量）

@@ -165,11 +165,44 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                     return;
                 }
 
-                inv = DC.Set<BaseInventory>().Include(x => x.ItemMaster).Where(x => x.ID == paraLine.InventoryId).FirstOrDefault();
+                inv = DC.Set<BaseInventory>().Include(x => x.ItemMaster).Where(x => x.ID == paraLine.InventoryId && x.IsAbandoned == false).FirstOrDefault();
                 invsQty.Add(inv, paraLine.Qty);
                 if (inv == null)
                 {
                     MSD.AddModelError("", "库存不存在");
+                    return;
+                }
+                if (inv.FrozenStatus == FrozenStatusEnum.Freezed)
+                {
+                    MSD.AddModelError("", $"“{inv.ItemMaster.Code}({inv.SerialNumber}”)的库存已冻结，无法操作");
+                    return;
+                }
+                var loc = DC.Set<BaseWhLocation>()
+                    .Include(x => x.WhArea)
+                    .Where(x => x.ID == inv.WhLocationId)
+                    .AsNoTracking()
+                    .FirstOrDefault();
+                if (loc != null)
+                {
+                    if (loc.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"只允许从正常库位进行下架操作。下架明细中“{inv.SerialNumber}”所在的库位类型为“{loc.AreaType.GetEnumDisplayName()}”，无法进行下架操作");
+                        return;
+                    }
+                    if (loc.Locked == true)
+                    {
+                        MSD.AddModelError("", $"下架明细中“{inv.SerialNumber}”所在的库位已被盘点锁定，无法进行下架操作");
+                        return;
+                    }
+                    if (loc.WhArea.WareHouseId != whid)
+                    {
+                        MSD.AddModelError("", $"下架明细中“{inv.SerialNumber}”所在的库位不属于当前登录的存储地点，无法进行下架操作");
+                        return;
+                    }
+                }
+                else
+                {
+                    MSD.AddModelError("", $"“{inv.ItemMaster.Code}({inv.SerialNumber}”)的库位信息丢失");
                     return;
                 }
                 invs.Add(inv);

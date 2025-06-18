@@ -65,6 +65,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryLogVMs
             var query = DC.Set<BaseInventoryLog>()
 
                 .CheckEqual(Searcher.OperationType, x => x.OperationType)
+                .Where(x => x.SourceInventory.SerialNumber.Contains(Searcher.Sn) || x.TargetInventory.SerialNumber.Contains(Searcher.Sn))
                 .CheckContain(Searcher.DocNo, x => x.DocNo)
                 //.CheckEqual(Searcher.Qty, x=>x.Qty)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
