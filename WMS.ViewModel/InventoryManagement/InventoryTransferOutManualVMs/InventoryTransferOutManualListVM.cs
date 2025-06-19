@@ -40,7 +40,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_DocNo).SetTitle(@Localizer["Page.单号"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_TransInOrganization).SetTitle(@Localizer["Page.调入组织"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_TranInWh).SetTitle(@Localizer["Page.调入存储地点"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransInWh).SetTitle(@Localizer["Page.调入存储地点"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_TransOutOrganization).SetTitle(@Localizer["Page.调出组织"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_TransOutWh).SetTitle(@Localizer["Page.调出存储地点"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_Status).SetTitle(@Localizer["Page.状态"].Value),
@@ -69,7 +69,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                 .CheckContain(Searcher.DocNo, x=>x.DocNo)
                 .CheckContain(Searcher.DocType, x=>x.DocType)
                 .CheckEqual(Searcher.TransInOrganizationId, x=>x.TransInOrganizationId)
-                .CheckEqual(Searcher.TranInWhId, x=>x.TranInWhId)
+                .CheckEqual(Searcher.TransInWhId, x=>x.TransInWhId)
                 .CheckEqual(Searcher.TransOutOrganizationId, x=>x.TransOutOrganizationId)
                 .CheckEqual(Searcher.TransOutWhId, x=>x.TransOutWhId)
                 .CheckEqual(Searcher.Status, x=>x.Status)
@@ -90,7 +90,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                     InventoryTransferOutManual_DocNo = x.DocNo,
                     InventoryTransferOutManual_DocType = x.DocType,
                     InventoryTransferOutManual_TransInOrganization = x.TransInOrganization.SourceSystemId,
-                    InventoryTransferOutManual_TranInWh = x.TranInWh.SourceSystemId,
+                    InventoryTransferOutManual_TransInWh = x.TransInWh.SourceSystemId,
                     InventoryTransferOutManual_TransOutOrganization = x.TransOutOrganization.SourceSystemId,
                     InventoryTransferOutManual_TransOutWh = x.TransOutWh.SourceSystemId,
                     InventoryTransferOutManual_Status = x.Status,
@@ -118,7 +118,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         public string InventoryTransferOutManual_DocNo { get; set; }
         public string InventoryTransferOutManual_DocType { get; set; }
         public string InventoryTransferOutManual_TransInOrganization { get; set; }
-        public string InventoryTransferOutManual_TranInWh { get; set; }
+        public string InventoryTransferOutManual_TransInWh { get; set; }
         public string InventoryTransferOutManual_TransOutOrganization { get; set; }
         public string InventoryTransferOutManual_TransOutWh { get; set; }
         public InventoryTransferOutManualStatusEnum? InventoryTransferOutManual_Status { get; set; }

@@ -78,9 +78,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryTransferOutDirect._TransOutWh")]
         [InverseProperty("TransOutWh")]
         public List<InventoryTransferOutDirect> InventoryTransferOutDirect_TransOutWh { get; set; }
-        [Display(Name = "_Model._InventoryTransferOutManual._TranInWh")]
-        [InverseProperty("TranInWh")]
-        public List<InventoryTransferOutManual> InventoryTransferOutManual_TranInWh { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._TransInWh")]
+        [InverseProperty("TransInWh")]
+        public List<InventoryTransferOutManual> InventoryTransferOutManual_TransInWh { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManual._TransOutWh")]
         [InverseProperty("TransOutWh")]
         public List<InventoryTransferOutManual> InventoryTransferOutManual_TransOutWh { get; set; }

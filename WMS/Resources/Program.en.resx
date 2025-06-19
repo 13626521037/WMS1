@@ -1803,7 +1803,7 @@
 <data name="_Model._BaseWareHouse._InventoryTransferOutDirect_TransOutWh" xml:space="preserve">
 <value>Directly transfer out the order</value>
 </data>
-<data name="_Model._BaseWareHouse._InventoryTransferOutManual_TranInWh" xml:space="preserve">
+<data name="_Model._BaseWareHouse._InventoryTransferOutManual_TransInWh" xml:space="preserve">
 <value>Manually retrieve the order</value>
 </data>
 <data name="_Model._BaseWareHouse._InventoryTransferOutManual_TransOutWh" xml:space="preserve">
@@ -3375,7 +3375,7 @@
 <data name="_Model._InventoryTransferOutManual._TransInOrganization" xml:space="preserve">
 <value>Transfer to organization</value>
 </data>
-<data name="_Model._InventoryTransferOutManual._TranInWh" xml:space="preserve">
+<data name="_Model._InventoryTransferOutManual._TransInWh" xml:space="preserve">
 <value>Transfer to storage location</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._TransOutOrganization" xml:space="preserve">

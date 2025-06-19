@@ -48,8 +48,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         public string DocType { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManual._TransInOrganization")]
         public Guid? TransInOrganizationId { get; set; }
-        [Display(Name = "_Model._InventoryTransferOutManual._TranInWh")]
-        public Guid? TranInWhId { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._TransInWh")]
+        public Guid? TransInWhId { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManual._TransOutOrganization")]
         public Guid? TransOutOrganizationId { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManual._TransOutWh")]

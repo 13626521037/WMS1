@@ -170,7 +170,7 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryTransferOutManualByBaseWareHouse(List<string> id)
         {
-            var rv = DC.Set<InventoryTransferOutManual>().CheckIDs(id, x => x.TranInWhId).GetSelectListItems(Wtm,x=>x.SourceSystemId);
+            var rv = DC.Set<InventoryTransferOutManual>().CheckIDs(id, x => x.TransInWhId).GetSelectListItems(Wtm,x=>x.SourceSystemId);
             return JsonMore(rv);
         }
 

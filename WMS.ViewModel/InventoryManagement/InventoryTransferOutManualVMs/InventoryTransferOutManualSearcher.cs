@@ -31,9 +31,9 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         [Display(Name = "_Model._InventoryTransferOutManual._TransInOrganization")]
         public Guid? TransInOrganizationId { get; set; }
         public List<ComboSelectListItem> AllTransInOrganizations { get; set; }
-        [Display(Name = "_Model._InventoryTransferOutManual._TranInWh")]
-        public Guid? TranInWhId { get; set; }
-        public List<ComboSelectListItem> AllTranInWhs { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._TransInWh")]
+        public Guid? TransInWhId { get; set; }
+        public List<ComboSelectListItem> AllTransInWhs { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManual._TransOutOrganization")]
         public Guid? TransOutOrganizationId { get; set; }
         public List<ComboSelectListItem> AllTransOutOrganizations { get; set; }

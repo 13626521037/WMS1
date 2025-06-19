@@ -74,6 +74,9 @@ namespace WMS.Model.InventoryManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         public InventoryTransferOutManualLineStatusEnum? Status { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncItemMaster { get; set; }
+
+    }
 
 }

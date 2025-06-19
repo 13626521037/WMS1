@@ -29,8 +29,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         public ExcelPropety DocType_Excel = ExcelPropety.CreateProperty<InventoryTransferOutManual>(x => x.DocType);
         [Display(Name = "_Model._InventoryTransferOutManual._TransInOrganization")]
         public ExcelPropety TransInOrganization_Excel = ExcelPropety.CreateProperty<InventoryTransferOutManual>(x => x.TransInOrganizationId);
-        [Display(Name = "_Model._InventoryTransferOutManual._TranInWh")]
-        public ExcelPropety TranInWh_Excel = ExcelPropety.CreateProperty<InventoryTransferOutManual>(x => x.TranInWhId);
+        [Display(Name = "_Model._InventoryTransferOutManual._TransInWh")]
+        public ExcelPropety TransInWh_Excel = ExcelPropety.CreateProperty<InventoryTransferOutManual>(x => x.TransInWhId);
         [Display(Name = "_Model._InventoryTransferOutManual._TransOutOrganization")]
         public ExcelPropety TransOutOrganization_Excel = ExcelPropety.CreateProperty<InventoryTransferOutManual>(x => x.TransOutOrganizationId);
         [Display(Name = "_Model._InventoryTransferOutManual._TransOutWh")]
@@ -59,8 +59,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
             Organization_Excel.ListItems = DC.Set<BaseOrganization>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
             TransInOrganization_Excel.DataType = ColumnDataType.ComboBox;
             TransInOrganization_Excel.ListItems = DC.Set<BaseOrganization>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
-            TranInWh_Excel.DataType = ColumnDataType.ComboBox;
-            TranInWh_Excel.ListItems = DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
+            TransInWh_Excel.DataType = ColumnDataType.ComboBox;
+            TransInWh_Excel.ListItems = DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
             TransOutOrganization_Excel.DataType = ColumnDataType.ComboBox;
             TransOutOrganization_Excel.ListItems = DC.Set<BaseOrganization>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
             TransOutWh_Excel.DataType = ColumnDataType.ComboBox;

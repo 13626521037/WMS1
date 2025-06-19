@@ -25,7 +25,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
             
             SetInclude(x => x.Organization);
             SetInclude(x => x.TransInOrganization);
-            SetInclude(x => x.TranInWh);
+            SetInclude(x => x.TransInWh);
             SetInclude(x => x.TransOutOrganization);
             SetInclude(x => x.TransOutWh);
             InventoryTransferOutManualLineInventoryTransferOutManualList = new InventoryTransferOutManualLineInventoryTransferOutManualDetailListVM();

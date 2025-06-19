@@ -55,12 +55,12 @@ namespace WMS.Model.InventoryManagement
         [Display(Name = "_Model._InventoryTransferOutManual._TransInOrganization")]
         [Comment("调入组织")]
         public Guid? TransInOrganizationId { get; set; }
-        [Display(Name = "_Model._InventoryTransferOutManual._TranInWh")]
+        [Display(Name = "_Model._InventoryTransferOutManual._TransInWh")]
         [Comment("调入存储地点")]
-        public BaseWareHouse TranInWh { get; set; }
-        [Display(Name = "_Model._InventoryTransferOutManual._TranInWh")]
+        public BaseWareHouse TransInWh { get; set; }
+        [Display(Name = "_Model._InventoryTransferOutManual._TransInWh")]
         [Comment("调入存储地点")]
-        public Guid? TranInWhId { get; set; }
+        public Guid? TransInWhId { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManual._TransOutOrganization")]
         [Comment("调出组织")]
         public BaseOrganization TransOutOrganization { get; set; }
@@ -85,6 +85,21 @@ namespace WMS.Model.InventoryManagement
         [InverseProperty("InventoryTransferOutManual")]
         public List<InventoryTransferOutManualLine> InventoryTransferOutManualLine_InventoryTransferOutManual { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncOrganization { get; set; }
+
+        [NotMapped]
+        public string SyncTransInOrganization { get; set; }
+
+        [NotMapped]
+        public string SyncTransInWh { get; set; }
+
+        [NotMapped]
+        public string SyncTransOutOrganization { get; set; }
+
+        [NotMapped]
+        public string SyncTransOutWh { get; set; }
+
+    }
 
 }

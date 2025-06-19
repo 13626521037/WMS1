@@ -443,7 +443,7 @@ namespace WMS.Util
         #region 库存管理
 
         /// <summary>
-        /// 获取调出单单据类型
+        /// （直接调出单）获取调出单单据类型
         /// </summary>
         /// <param name="code"></param>
         /// <returns></returns>
@@ -459,7 +459,7 @@ namespace WMS.Util
         }
 
         /// <summary>
-        /// 创建调出单
+        /// （直接调出单）创建调出单
         /// </summary>
         /// <param name="data"></param>
         /// <returns></returns>
@@ -472,6 +472,23 @@ namespace WMS.Util
 
             string paras = para.ToJson();
             U9Return<CreateTransferOutResult> ret = GetData<CreateTransferOutResult>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateTransferOut.svc"), paras);
+            return ret;
+        }
+
+        /// <summary>
+        /// （手动调出单）获取调出单
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public U9Return<InventoryTransferOutManual> GetTransferOut(string docNo)
+        {
+            GetTransferOutPara para = new GetTransferOutPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<InventoryTransferOutManual> ret = GetData<InventoryTransferOutManual>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetTransferOut.svc"), paras);
             return ret;
         }
 
