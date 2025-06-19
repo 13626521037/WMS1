@@ -34,7 +34,10 @@ namespace WMS.Model.KnifeManagement
         public KnifeStatusEnum? Status { get; set; }
         [Display(Name = "_Model._Knife._CurrentCheckOutBy")]
         [Comment("当前领用人")]
-        public string CurrentCheckOutBy { get; set; }
+        public BaseOperator CurrentCheckOutBy { get; set; }
+        [Display(Name = "_Model._Knife._CurrentCheckOutBy")]
+        [Comment("当前领用人")]
+        public Guid? CurrentCheckOutById { get; set; }
         [Display(Name = "_Model._Knife._HandledBy")]
         [Comment("经办人")]
         [NotMapped]

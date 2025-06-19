@@ -1,0 +1,361 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using WalkingTec.Mvvm.Core;
+using WalkingTec.Mvvm.Core.Extensions;
+using WalkingTec.Mvvm.Mvc;
+using WMS.ViewModel.KnifeManagement.KnifeVMs;
+using WMS.Model.KnifeManagement;
+using WMS.Model;
+using WMS.Model.BaseData;
+using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
+using WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs;
+using NPOI.SS.Formula.Functions;
+using WMS.Model.PurchaseManagement;
+using WMS.Util;
+using Newtonsoft.Json;
+using Elsa;
+
+
+namespace WMS.Controllers
+{
+    [Area("KnifeManagement")]
+    [AuthorizeJwt]
+    [ActionDescription("刀具管理")]
+    [ApiController]
+    [Route("api/Knife")]
+	public partial class KnifeApiController : BaseApiController
+    {
+        #region 系统原生接口
+        [ActionDescription("Sys.Search")]
+        [HttpPost("Search")]
+		public IActionResult Search(KnifeApiSearcher searcher)
+        {
+            if (ModelState.IsValid)
+            {
+                var vm = Wtm.CreateVM<KnifeApiListVM>(passInit: true);
+                vm.Searcher = searcher;
+                return Content(vm.GetJson());
+            }
+            else
+            {
+                return BadRequest(ModelState.GetErrorJson());
+            }
+        }
+
+        [ActionDescription("Sys.Get")]
+        [HttpGet("{id}")]
+        public KnifeApiVM Get(string id)
+        {
+            var vm = Wtm.CreateVM<KnifeApiVM>(id);
+            return vm;
+        }
+
+        [ActionDescription("Sys.Create")]
+        [HttpPost("Add")]
+        public IActionResult Add(KnifeApiVM vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState.GetErrorJson());
+            }
+            else
+            {
+                vm.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState.GetErrorJson());
+                }
+                else
+                {
+                    return Ok(vm.Entity);
+                }
+            }
+
+        }
+
+        [ActionDescription("Sys.Edit")]
+        [HttpPut("Edit")]
+        public IActionResult Edit(KnifeApiVM vm)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState.GetErrorJson());
+            }
+            else
+            {
+                vm.DoEdit(false);
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState.GetErrorJson());
+                }
+                else
+                {
+                    return Ok(vm.Entity);
+                }
+            }
+        }
+
+		[HttpPost("BatchDelete")]
+        [ActionDescription("Sys.Delete")]
+        public IActionResult BatchDelete(string[] ids)
+        {
+            var vm = Wtm.CreateVM<KnifeApiBatchVM>();
+            if (ids != null && ids.Count() > 0)
+            {
+                vm.Ids = ids;
+            }
+            else
+            {
+                return Ok();
+            }
+            if (!ModelState.IsValid || !vm.DoBatchDelete())
+            {
+                return BadRequest(ModelState.GetErrorJson());
+            }
+            else
+            {
+                return Ok(ids.Count());
+            }
+        }
+
+
+        [ActionDescription("Sys.Export")]
+        [HttpPost("ExportExcel")]
+        public IActionResult ExportExcel(KnifeApiSearcher searcher)
+        {
+            var vm = Wtm.CreateVM<KnifeApiListVM>();
+            vm.Searcher = searcher;
+            vm.SearcherMode = ListVMSearchModeEnum.Export;
+            return vm.GetExportData();
+        }
+
+        [ActionDescription("Sys.CheckExport")]
+        [HttpPost("ExportExcelByIds")]
+        public IActionResult ExportExcelByIds(string[] ids)
+        {
+            var vm = Wtm.CreateVM<KnifeApiListVM>();
+            if (ids != null && ids.Count() > 0)
+            {
+                vm.Ids = new List<string>(ids);
+                vm.SearcherMode = ListVMSearchModeEnum.CheckExport;
+            }
+            return vm.GetExportData();
+        }
+
+        [ActionDescription("Sys.DownloadTemplate")]
+        [HttpGet("GetExcelTemplate")]
+        public IActionResult GetExcelTemplate()
+        {
+            var vm = Wtm.CreateVM<KnifeApiImportVM>();
+            var qs = new Dictionary<string, string>();
+            foreach (var item in Request.Query.Keys)
+            {
+                qs.Add(item, Request.Query[item]);
+            }
+            vm.SetParms(qs);
+            var data = vm.GenerateTemplate(out string fileName);
+            return File(data, "application/vnd.ms-excel", fileName);
+        }
+
+        [ActionDescription("Sys.Import")]
+        [HttpPost("Import")]
+        public ActionResult Import(KnifeApiImportVM vm)
+        {
+            if (vm!=null && (vm.ErrorListVM.EntityList.Count > 0 || !vm.BatchSaveData()))
+            {
+                return BadRequest(vm.GetErrorJson());
+            }
+            else
+            {
+                return Ok(vm?.EntityList?.Count ?? 0);
+            }
+        }
+
+
+        [HttpGet("GetBaseWhLocations")]
+        public ActionResult GetBaseWhLocations()
+        {
+            return Ok(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Name));
+        }
+
+        [HttpGet("GetBaseItemMasters")]
+        public ActionResult GetBaseItemMasters()
+        {
+            return Ok(DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, x => x.Name));
+        }
+        #endregion
+
+        #region 刀具业务接口
+        #region 通用接口
+        [ActionDescription("获取所有生产部门")]
+        [HttpPost("GetProductDept")]
+        public ActionResult GetProductDept()
+        {
+            ReturnResult<List<KnifeDeptReturn>> rr = new ReturnResult<List<KnifeDeptReturn>>();
+            rr.Entity = DC.Set<BaseDepartment>().AsNoTracking()
+                .Where(x => x.IsEffective == EffectiveEnum.Effective && x.IsMFG == true)
+                .Select(x => new KnifeDeptReturn{ ID=x.ID.ToString(), Name=x.Name })
+                .ToList();
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            //return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));//json序列化时省去值为null的键值对
+            return Ok(rr);//
+        }
+
+        [ActionDescription("获取指定部门下的业务员")]
+        [HttpPost("GetOperatorsByDept")]
+        public ActionResult GetOperatorsByDept(string deptID)
+        {
+            ReturnResult<List<KnifeOperatorReturn>> rr = new ReturnResult<List<KnifeOperatorReturn>>();
+            rr.Entity = DC.Set<BaseOperator>().AsNoTracking()
+                .Where(x => x.Department.ID.ToString() == deptID)
+                .Select(x => new KnifeOperatorReturn { ID = x.ID.ToString(), Name = x.Name })
+.               ToList();
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("领用时通过条码获取刀具信息")]
+        [HttpPost("GetCheckOutKnifeInfoByBar")]
+        public ActionResult GetCheckOutKnifeInfoByBar(bool isNew, string bar)
+        {
+            ReturnResult<KnifeItemMasterReturn> rr = new ReturnResult<KnifeItemMasterReturn>();
+            var knifeVM = Wtm.CreateVM<KnifeVM>();
+            if (isNew)
+            {
+                rr.Entity=knifeVM.GetKnifeInfoBySerialNumber(bar);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail("新刀获取信息失败:"+ModelState.GetErrorJson().GetFirstError());
+                }
+            }
+            else
+            {
+                rr.Entity=knifeVM.GetKnifeInfoByKnifeNo(bar,0);//0领用  1归还
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail("老刀获取信息失败:" + ModelState.GetErrorJson().GetFirstError());
+                }
+            }
+            return Ok(rr);
+        }
+        [ActionDescription("归还时通过条码获取刀具信息")]
+        [HttpPost("GetCheckInKnifeInfoByBar")]
+        public ActionResult GetCheckInKnifeInfoByBar(bool isNew, string bar)
+        {
+            ReturnResult<KnifeItemMasterReturn> rr = new ReturnResult<KnifeItemMasterReturn>();
+            var knifeVM = Wtm.CreateVM<KnifeVM>();
+            if (isNew)
+            {
+                rr.Entity = knifeVM.GetKnifeInfoBySerialNumber(bar);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail("新刀获取信息失败:" + ModelState.GetErrorJson().GetFirstError());
+                }
+            }
+            else
+            {
+                rr.Entity = knifeVM.GetKnifeInfoByKnifeNo(bar, 1);//0领用  1归还
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail("老刀获取信息失败:" + ModelState.GetErrorJson().GetFirstError());
+                }
+            }
+            return Ok(rr);
+        }
+
+        #endregion
+        #region 刀具领用
+        [ActionDescription("刀具领用")]
+        [HttpPost("KnifeCheckOut")]
+        public  ActionResult KnifeCheckOut(KnifeCheckOutInputInfo info)
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            //先根据传上来的领用单参数  将其中的新刀做入台账操作
+            //然后构建vm的entity  领用单的创建与审核
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeCheckOutVM vm = Wtm.CreateVM<KnifeCheckOutVM>();
+                vm.DoInitByInfo(info,tran);//检验在初始化的时候一起进行
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"初始化vm失败 请检查提交参数:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"新增领用单操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoApproved(tran);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"审核领用单操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity = $"成功领用,涉及刀具数:{vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count}把";
+                return Ok(rr);
+                }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("领用失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+        #endregion
+        #region 刀具归还
+        #endregion
+        #region 修磨申请
+        #endregion
+        #region 修磨出库
+        #endregion
+        #region 修磨入库
+        #endregion
+        #region 刀具报废
+        #endregion
+        #region 刀具调入
+        #endregion
+        #region 刀具调出
+        #endregion
+        #endregion
+
+
+        #region 接口传入参数设置
+        
+        #endregion
+
+       
+
+
+
+    }
+}

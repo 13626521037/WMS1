@@ -8,9 +8,9 @@ using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
 
 
-namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
+namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
-    public partial class KnifeCheckOutApiSearcher : BaseSearcher
+    public partial class KnifeApiSearcher : BaseSearcher
     {
 
         protected override void InitVM()

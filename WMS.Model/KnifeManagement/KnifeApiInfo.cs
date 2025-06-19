@@ -1,0 +1,67 @@
+﻿using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using WalkingTec.Mvvm.Core;
+using System.Text.Json.Serialization;
+using WMS.Model;
+using WMS.Model.BaseData;
+using WMS.Model.KnifeManagement;
+
+namespace WMS.Model.KnifeManagement
+{
+    #region  传入参数
+    //刀具领用传入参数
+    public class KnifeCheckOutInputInfo
+    {
+        public string CheckOutByID { get; set; }
+        public KnifeCheckOutTypeEnum CheckOutType { get; set; }
+        public List<InputInfo_Knife> Knifes { get; set; }
+
+    }
+    //传入参数_刀具
+    public class InputInfo_Knife
+    {
+        public bool IsNew { get; set; }
+        public string KnifeId { get; set; }
+        public string SerialNumber { get; set; }
+
+    }
+    #endregion
+    #region 返回参数
+    //刀具获取部门返回参数
+    public class KnifeDeptReturn
+    {
+        public string ID { get; set; }
+        public string Name { get; set; }
+
+
+    }
+    //刀具获取业务员返回参数
+    public class KnifeOperatorReturn
+    {
+        public string ID { get; set; }
+        public string Name { get; set; }
+
+
+    }
+    //刀具获取刀返回参数
+    public class KnifeItemMasterReturn
+    {
+        public string ItemID { get; set; }
+        public string ItemName { get; set; }
+        public string SPECS { get; set; }
+        public string ItemCode { get; set; }
+        public decimal? Qty { get; set; }
+        public string KnifeID { get; set; }
+        public string DeptName { get; set; }
+        public string CheckOutByName { get; set; }
+        public string CheckOutByID { get; set; }
+
+    }
+    #endregion
+
+
+
+}

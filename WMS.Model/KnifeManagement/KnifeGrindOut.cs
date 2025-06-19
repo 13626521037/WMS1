@@ -22,7 +22,6 @@ namespace WMS.Model.KnifeManagement
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("单号")]
         [Required(ErrorMessage = "Validate.{0}required")]
-
         public string DocNo { get; set; }
         [Display(Name = "_Model._KnifeGrindOut._HandledBy")]
         [Comment("经办人")]

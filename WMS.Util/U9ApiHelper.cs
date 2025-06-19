@@ -4,6 +4,7 @@ using NPOI.SS.Formula.Functions;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.Model.PurchaseManagement;
+using WMS.Util.U9Para.Knife;
 
 namespace WMS.Util
 {
@@ -476,5 +477,24 @@ namespace WMS.Util
         }
 
         #endregion
+
+        #region 刀具管理
+        //创建并审核杂发单
+        public U9Return CreateAndApprovedMiscShipment(BaseOperator checkOutBy,List<BaseInventory> knifeInventorys)
+        {
+            CreateAndApproveMiscShipmentData para = new CreateAndApproveMiscShipmentData(checkOutBy, knifeInventorys);
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
+            U9Return<string> ret = GetData<string>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateMiscShipment.svc"), paras);
+            return ret;
+        }
+
+        #endregion
+
+
+
     }
 }

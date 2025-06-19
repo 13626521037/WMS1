@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
+using WMS.Model.BaseData;
 using WMS.Model.KnifeManagement;
 
 namespace WMS.Model.KnifeManagement
@@ -28,9 +29,12 @@ namespace WMS.Model.KnifeManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         public string DocNo { get; set; }
         [Display(Name = "_Model._KnifeCheckIn._CheckInBy")]
-        [Comment("归还人(业务员 要改)")]
+        [Comment("归还人")]
+        public BaseOperator CheckInBy { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._CheckInBy")]
         [Required(ErrorMessage = "Validate.{0}required")]
-        public string CheckInBy { get; set; }
+        [Comment("归还人")]
+        public Guid? CheckInById { get; set; }
         [Display(Name = "_Model._KnifeCheckIn._HandledBy")]
         [Comment("经办人")]
         [NotMapped]

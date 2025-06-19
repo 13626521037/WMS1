@@ -150,7 +150,29 @@ namespace WMS.Model
         [Display(Name = "_Enum._DocTypeEnum._InventorySplit")]
         InventorySplit = 27,
         [Display(Name = "_Enum._DocTypeEnum._InventoryAdjustDirect")]
-        InventoryAdjustDirect = 28
+        InventoryAdjustDirect = 28,
+        [Display(Name = "刀具领用")]
+        KnifeCheckOut = 29,
+        [Display(Name = "刀具归还")]
+        KnifeCheckIn = 30,
+        [Display(Name = "刀具报废")]
+        KnifeScrap = 31,
+        [Display(Name = "刀具组合")]
+        KnifeCombine = 32,
+        [Display(Name = "刀具修磨申请")]
+        KnifeGrindRequest = 33,
+        [Display(Name = "刀具修磨出库")]
+        KnifeGrindOut = 33,
+        [Display(Name = "刀具修磨入库")]
+        KnifeGrindIn = 33,
+        [Display(Name = "刀具调出")]
+        KnifeTransferOut = 33,
+        [Display(Name = "刀具调入")]
+        KnifeTransferIn = 33,
+        [Display(Name = "刀号")]
+        KnifeNo = 34
+
+
     }
     public enum SegmentTypeEnum
     {

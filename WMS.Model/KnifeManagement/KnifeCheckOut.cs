@@ -6,6 +6,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
+using WMS.Model.BaseData;
 using WMS.Model.KnifeManagement;
 
 namespace WMS.Model.KnifeManagement
@@ -21,17 +22,19 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeCheckOut._DocType")]
         [Comment("单据类型")]
         [Required(ErrorMessage = "Validate.{0}required")]
-        public KnifeCheckInTypeEnum? DocType { get; set; }
+        public KnifeCheckOutTypeEnum? DocType { get; set; }
         [Display(Name = "_Model._KnifeCheckOut._DocNo")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("单号")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public string DocNo { get; set; }
         [Display(Name = "_Model._KnifeCheckOut._CheckOutBy")]
-        [StringLength(999, ErrorMessage = "Validate.{0}stringmax{1}")]
-        [Comment("领用人(改成业务员)")]
+        [Comment("领用人")]
+        public BaseOperator CheckOutBy { get; set; }
+        [Display(Name = "_Model._KnifeCheckOut._CheckOutBy")]
         [Required(ErrorMessage = "Validate.{0}required")]
-        public string CheckOutBy { get; set; }
+        [Comment("领用人")]
+        public Guid? CheckOutById { get; set; }
         [Display(Name = "_Model._KnifeCheckOut._HandledBy")]
         [Comment("经办人")]
         [NotMapped]

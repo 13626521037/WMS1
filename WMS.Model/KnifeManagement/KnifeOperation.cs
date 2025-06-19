@@ -35,10 +35,11 @@ namespace WMS.Model.KnifeManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         public DateTime? OperationTime { get; set; }
         [Display(Name = "_Model._KnifeOperation._OperationBy")]
-        [StringLength(999, ErrorMessage = "Validate.{0}stringmax{1}")]
-        [Comment("操作人(改业务员)")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public string OperationBy { get; set; }
+        [Comment("操作人")]
+        public BaseOperator OperationBy { get; set; }
+        [Display(Name = "_Model._KnifeOperation._OperationBy")]
+        [Comment("操作人")]
+        public Guid? OperationById { get; set; }
         [Display(Name = "_Model._KnifeOperation._HandledBy")]
         [Comment("经办人")]
         [NotMapped]
@@ -73,6 +74,9 @@ namespace WMS.Model.KnifeManagement
         [Comment("操作单号")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public string DocNo { get; set; }
+        [Display(Name = "_Model._KnifeOperation._RemainingAmount")]
+        [Comment("剩余金额")]
+        public decimal? RemainingAmount { get; set; }
 
 	}
 
