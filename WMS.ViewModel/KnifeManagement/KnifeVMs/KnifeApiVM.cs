@@ -6,15 +6,18 @@ using System.ComponentModel.DataAnnotations;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
+using WMS.Model.BaseData;
 
 
-namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
+namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
-    public partial class KnifeCheckOutApiVM : BaseCRUDVM<KnifeCheckOut>
+    public partial class KnifeApiVM : BaseCRUDVM<Knife>
     {
 
-        public KnifeCheckOutApiVM()
+        public KnifeApiVM()
         {
+            SetInclude(x => x.WhLocation);
+            SetInclude(x => x.ItemMaster);
         }
 
         protected override void InitVM()

@@ -25,16 +25,16 @@ namespace WMS.KnifeManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-                
+
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../KnifeOperation/Create", vm);
                 }
@@ -47,7 +47,7 @@ namespace WMS.KnifeManagement.Controllers
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -55,7 +55,7 @@ namespace WMS.KnifeManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -63,7 +63,7 @@ namespace WMS.KnifeManagement.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../KnifeOperation/Edit", vm);
                 }
@@ -74,8 +74,8 @@ namespace WMS.KnifeManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+
 
 
         #region BatchEdit
@@ -115,11 +115,11 @@ namespace WMS.KnifeManagement.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -138,7 +138,7 @@ namespace WMS.KnifeManagement.Controllers
 
 
 
-        
+
         public ActionResult GetKnifes()
         {
             return JsonMore(DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo));
@@ -151,7 +151,24 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeOperationByKnife(List<string> id)
         {
-            var rv = DC.Set<KnifeOperation>().CheckIDs(id, x => x.KnifeId).GetSelectListItems(Wtm,x=>x.OperationBy);
+            var rv = DC.Set<KnifeOperation>().CheckIDs(id, x => x.KnifeId).GetSelectListItems(Wtm, x => x.ID.ToString());
+            return JsonMore(rv);
+        }
+
+
+        public ActionResult GetBaseOperators()
+        {
+            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+        }
+        public ActionResult Select_GetBaseOperatorByBaseOperatorId(List<string> id)
+        {
+            var rv = DC.Set<BaseOperator>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SourceSystemId);
+            return JsonMore(rv);
+        }
+
+        public ActionResult Select_GetKnifeOperationByBaseOperator(List<string> id)
+        {
+            var rv = DC.Set<KnifeOperation>().CheckIDs(id, x => x.OperationById).GetSelectListItems(Wtm, x => x.ID.ToString());
             return JsonMore(rv);
         }
 
@@ -168,7 +185,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeOperationByFrameworkUser(List<string> id)
         {
-            var rv = DC.Set<KnifeOperation>().CheckIDs(id, x => x.HandledById).GetSelectListItems(Wtm,x=>x.OperationBy);
+            var rv = DC.Set<KnifeOperation>().CheckIDs(id, x => x.HandledById).GetSelectListItems(Wtm, x => x.ID.ToString());
             return JsonMore(rv);
         }
 
@@ -185,7 +202,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeOperationByBaseWhLocation(List<string> id)
         {
-            var rv = DC.Set<KnifeOperation>().CheckIDs(id, x => x.WhLocationId).GetSelectListItems(Wtm,x=>x.OperationBy);
+            var rv = DC.Set<KnifeOperation>().CheckIDs(id, x => x.WhLocationId).GetSelectListItems(Wtm, x => x.ID.ToString());
             return JsonMore(rv);
         }
 

@@ -8,14 +8,14 @@ using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
 
 
-namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
+namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
-    public partial class KnifeCheckOutApiBatchVM : BaseBatchVM<KnifeCheckOut, KnifeCheckOutApi_BatchEdit>
+    public partial class KnifeApiBatchVM : BaseBatchVM<Knife, KnifeApi_BatchEdit>
     {
-        public KnifeCheckOutApiBatchVM()
+        public KnifeApiBatchVM()
         {
-            ListVM = new KnifeCheckOutApiListVM();
-            LinkedVM = new KnifeCheckOutApi_BatchEdit();
+            ListVM = new KnifeApiListVM();
+            LinkedVM = new KnifeApi_BatchEdit();
         }
 
     }
@@ -23,7 +23,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 	/// <summary>
     /// Class to define batch edit fields
     /// </summary>
-    public class KnifeCheckOutApi_BatchEdit : BaseVM
+    public class KnifeApi_BatchEdit : BaseVM
     {
 
         protected override void InitVM()
