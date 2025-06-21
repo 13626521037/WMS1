@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.InventoryManagement;
 using WMS.Model;
+using NPOI.SS.Formula.Functions;
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
 {
@@ -17,13 +18,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("InventoryTransferOutManual","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("InventoryTransferOutManual","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("InventoryTransferOutManual","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("InventoryTransferOutManual","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                this.MakeAction("InventoryTransferOutManual","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                //this.MakeAction("InventoryTransferOutManual","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                //this.MakeAction("InventoryTransferOutManual","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("InventoryTransferOutManual","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                //this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("InventoryTransferOutManual","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("InventoryTransferOutManual","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("InventoryTransferOutManual","InventoryTransferOutManualExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"InventoryManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
@@ -32,25 +33,24 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         protected override IEnumerable<IGridColumn<InventoryTransferOutManual_View>> InitGridHeader()
         {
             return new List<GridColumn<InventoryTransferOutManual_View>>{
-                
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreatePerson).SetTitle(@Localizer["Page.ERP系统提交人"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_Organization).SetTitle(@Localizer["Page.组织"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_BusinessDate).SetTitle(@Localizer["Page.业务日期"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_SubmitDate).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransInOrganization).SetTitle(@Localizer["Page.调入组织"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransInWh).SetTitle(@Localizer["Page.调入存储地点"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransOutOrganization).SetTitle(@Localizer["Page.调出组织"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransOutWh).SetTitle(@Localizer["Page.调出存储地点"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_Status).SetTitle(@Localizer["Page.状态"].Value),
+
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_DocNo, width: 100).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_BusinessDate, width: 85).SetTitle(@Localizer["Page.业务日期"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_DocType, width: 100).SetTitle(@Localizer["Page.单据类型"].Value),
+                //this.MakeGridHeader(x => x.InventoryTransferOutManual_Organization, width: 165).SetTitle(@Localizer["Page.组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransInOrganization, width: 165).SetTitle(@Localizer["Page.调入组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransInWh, width: 165).SetTitle(@Localizer["Page.调入存储地点"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransOutOrganization, width: 165).SetTitle(@Localizer["Page.调出组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_TransOutWh, width: 165).SetTitle(@Localizer["Page.调出存储地点"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_Status, width: 85).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutManual_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_SourceSystemId, width: 120).SetTitle(@Localizer["Page.来源系统主键"].Value).SetHide(),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_LastUpdateTime, width: 130).SetTitle(@Localizer["Page.最后修改时间"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreatePerson, width: 100).SetTitle("ERP提交人"),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreateTime, width: 130).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_CreateBy, width: 75).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_UpdateTime, width: 130).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutManual_UpdateBy, width: 75).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -84,15 +84,15 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
 				    ID = x.ID,
                     
                     InventoryTransferOutManual_CreatePerson = x.CreatePerson,
-                    InventoryTransferOutManual_Organization = x.Organization.SourceSystemId,
+                    InventoryTransferOutManual_Organization = x.Organization.Code.CodeCombinName(x.Organization.Name),
                     InventoryTransferOutManual_BusinessDate = x.BusinessDate,
                     InventoryTransferOutManual_SubmitDate = x.SubmitDate,
                     InventoryTransferOutManual_DocNo = x.DocNo,
                     InventoryTransferOutManual_DocType = x.DocType,
-                    InventoryTransferOutManual_TransInOrganization = x.TransInOrganization.SourceSystemId,
-                    InventoryTransferOutManual_TransInWh = x.TransInWh.SourceSystemId,
-                    InventoryTransferOutManual_TransOutOrganization = x.TransOutOrganization.SourceSystemId,
-                    InventoryTransferOutManual_TransOutWh = x.TransOutWh.SourceSystemId,
+                    InventoryTransferOutManual_TransInOrganization = x.TransInOrganization.Code.CodeCombinName(x.TransInOrganization.Name),
+                    InventoryTransferOutManual_TransInWh = x.TransInWh.Code.CodeCombinName(x.TransInWh.Name),
+                    InventoryTransferOutManual_TransOutOrganization = x.TransOutOrganization.Code.CodeCombinName(x.TransOutOrganization.Name),
+                    InventoryTransferOutManual_TransOutWh = x.TransOutWh.Code.CodeCombinName(x.TransOutWh.Name),
                     InventoryTransferOutManual_Status = x.Status,
                     InventoryTransferOutManual_Memo = x.Memo,
                     InventoryTransferOutManual_SourceSystemId = x.SourceSystemId,
