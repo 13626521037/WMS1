@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 using WMS.Model.KnifeManagement;
 using WMS.Model;
+using NetTopologySuite.Index.HPRtree;
 namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 {
     public partial class KnifeCombineVM : BaseCRUDVM<KnifeCombine>
@@ -50,6 +51,105 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
         public override async Task DoDeleteAsync()
         {
             await base.DoDeleteAsync();
+
+        }
+
+        public override void Validate()
+        {
+            if (Entity.KnifeCombineLine_KnifeCombine.GroupBy(x => new { x.KnifeCombineId, x.KnifeId }).Any(x => x.Count() > 1))
+            {
+                MSD.AddModelError("", "刀具重复");
+                return;
+            }
+            base.Validate();
+        }
+        public override void DoAdd()
+        {
+            if (Entity.KnifeCombineLine_KnifeCombine.Count == 0)
+            {
+                MSD.AddModelError("", "请输入刀具");
+                return;
+            }
+            base.DoAdd();
+        }
+        public override void DoEdit(bool updateAllFields = false)
+        {
+            if (Entity.Status != KnifeOrderStatusEnum.Open)
+            {
+                MSD.AddModelError("", "只有开立状态的单据可以修改");
+                return;
+            }
+            base.DoEdit();
+
+        }
+
+        public override void DoDelete()
+        {
+            if (Entity.Status != KnifeOrderStatusEnum.Open)
+            {
+                MSD.AddModelError("", "只有开立状态的单据可以删除");
+                return;
+            }
+            base.DoDelete();
+
+        }
+
+        internal void DoApproved()
+        {
+            if(Entity.Status != KnifeOrderStatusEnum.Open)
+            {
+                MSD.AddModelError("", "状态不是开立 无法审核");
+                return;
+            }
+            Entity.Status = KnifeOrderStatusEnum.Approved;
+            DC.SaveChanges();
+        }
+        internal void DoClose()
+        {
+            if (Entity.Status != KnifeOrderStatusEnum.Approved)
+            {
+                MSD.AddModelError("", "状态不是审核 无法关闭");
+                return;
+            }
+            Entity.Status = KnifeOrderStatusEnum.Close;
+            DC.SaveChanges();
+        }
+
+        public List<KnifeItemMasterReturn> GetInfoByCombineknifeNo(string combineKnifeNo)
+        {
+            var knifes = DC.Set<KnifeCombine>()
+                .Include(x=>x.KnifeCombineLine_KnifeCombine)
+                    .ThenInclude(x=>x.Knife)
+                           .ThenInclude(x=>x.ItemMaster)
+                .Include(x => x.KnifeCombineLine_KnifeCombine)
+                     .ThenInclude(x => x.Knife)
+                            .ThenInclude(x => x.CurrentCheckOutBy)
+                                .ThenInclude(x => x.Department)
+                .FirstOrDefault(x => x.CombineKnifeNo == combineKnifeNo)
+                .KnifeCombineLine_KnifeCombine
+                .Select(x=>x.Knife)
+                .ToList();
+
+
+            var result = new List<KnifeItemMasterReturn>();
+            foreach(var knife in knifes)
+            {
+                result.Add(new KnifeItemMasterReturn
+                {
+                    ItemID = knife.ItemMaster.ID.ToString(),
+                    ItemName = knife.ItemMaster.Name.ToString(),
+                    SPECS = knife.ItemMaster.SPECS,
+                    ItemCode = knife.ItemMaster.Code,
+                    Qty = 1,
+                    KnifeID = knife.ItemMaster.Name.ToString(),
+                    DeptName = knife.CurrentCheckOutBy.Department.Name,
+                    CheckOutByName = knife.CurrentCheckOutBy.Name,
+                    CheckOutByID = knife.CurrentCheckOutBy.ID.ToString(),
+                });
+            }
+
+
+            return result;
 
         }
     }

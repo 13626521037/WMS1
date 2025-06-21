@@ -37,8 +37,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         }
 
-        
-        public override  void DoAdd()
+        public void DoAdd(string operationU9SourceLineID)
         {
             try
             {
@@ -56,22 +55,25 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     HandledById = Entity.HandledBy.ID.ToString(),
                     UsedDays = 0,//Entity.TotalUsedDays,
                     RemainingDays = Entity.RemainingUsedDays,
-                    UsedAmount = 0,// Entity.TotalUsedAmount,
-                    RemainingAmount = Entity.RemainingUsedAmount,
+
                     WhLocation = Entity.WhLocation,
                     WhLocationId = Entity.WhLocation.ID,
                     GrindNum = 0,
-
+                    U9SourceLineID = operationU9SourceLineID,
                     CreateTime = currentTime,
                     CreateBy = LoginUserInfo.Name,
                 });
-                 DC.SaveChanges();
+                DC.SaveChanges();
             }
             catch (Exception ex)
             {
                 MSD.AddModelError("", $"新建刀具时 刀具操作记录建档失败: {ex.Message}");
                 return;
             }
+            DoAdd();
+        }
+        public override  void DoAdd()
+        {
             base.DoAdd(); // 执行原有的刀具新增操作
         }
 
@@ -88,7 +90,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         }
 
-        public KnifeItemMasterReturn GetKnifeInfoBySerialNumber(string bar)
+        public KnifeItemMasterReturn GetNewKnifeInfo(string bar)
         {
             try
             {
@@ -160,8 +162,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 return null;
             }
         }
-
-        public KnifeItemMasterReturn GetKnifeInfoByKnifeNo(string bar , int type)//0领用 1归还
+        //老刀 根据刀号 获取刀具信息
+        public KnifeItemMasterReturn GetOldKnifeInfo(string KnifeNo , int type)//0领用 1归还
         {
             try
             {
@@ -181,7 +183,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         .Include(x=>x.WhLocation)
                             .ThenInclude(x => x.WhArea)
                                .ThenInclude(x => x.WareHouse)
-                        .Where(x => x.KnifeNo.Equals(bar))
+                        .Where(x => x.KnifeNo.Equals(KnifeNo))
                         .FirstOrDefault();
                 if (knife == null)
                 {
@@ -193,16 +195,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "此刀号与仓管员不在同一存储地点 不可用");
                     return null;
                 }
-                if (knife.Status == KnifeStatusEnum.CheckOut&& type==0)
+                if (type == 0)//领用时
                 {
-                    MSD.AddModelError("", "此刀号不在库 不可领用");
-                    return null;
+                    if (knife.Status == KnifeStatusEnum.CheckOut)
+                    {
+                        MSD.AddModelError("", "此刀号不在库 不可领用");
+                        return null;
+                    }
                 }
-                if (knife.Status == KnifeStatusEnum.InStock && type == 1)
-                {
-                    MSD.AddModelError("", "此刀号在库 不可归还");
-                    return null;
-                }
+               
+               
                 entity = new KnifeItemMasterReturn
                 {
                     ItemID = knife.ItemMaster.ID.ToString(),
@@ -212,13 +214,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     Qty = 1,
                     KnifeID = knife.ID.ToString()
                 };
-                if (knife.Status == KnifeStatusEnum.CheckOut &&type ==1)//归还时 把刀的领用人给上 再加上三个字段 
+                if(type == 1 )//归还时
                 {
-                    entity.DeptName = knife.CurrentCheckOutBy.Department.Name;
-                    entity.CheckOutByID = knife.CurrentCheckOutBy.ID.ToString();
-                    entity.CheckOutByName = knife.CurrentCheckOutBy.Name;
+                    if (knife.Status == KnifeStatusEnum.InStock)
+                    {
+                        MSD.AddModelError("", "此刀号在库 不可归还");
+                        return null;
+                    }
+                    if (knife.Status == KnifeStatusEnum.CheckOut)//归还时 把刀的领用人部门信息给上  三个字段 
+                    {
+                        entity.DeptName = knife.CurrentCheckOutBy.Department.Name;
+                        entity.CheckOutByID = knife.CurrentCheckOutBy.ID.ToString();
+                        entity.CheckOutByName = knife.CurrentCheckOutBy.Name;
 
+                    }
                 }
+               
                 return entity;
 
             }

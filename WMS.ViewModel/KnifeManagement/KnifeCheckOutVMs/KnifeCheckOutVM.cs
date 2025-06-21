@@ -17,6 +17,9 @@ using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using Microsoft.EntityFrameworkCore.Storage;
 using WMS.Util;
 using Elsa;
+using NPOI.OpenXmlFormats.Spreadsheet;
+using WMS.Util.U9Para.Knife;
+using WMS.Model.PurchaseManagement;
 namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 {
     public partial class KnifeCheckOutVM : BaseCRUDVM<KnifeCheckOut>
@@ -134,7 +137,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             line.Knife.CurrentCheckOutBy = Entity.CheckOutBy;
                             line.Knife.HandledBy = handledBy;
                             line.Knife.LastOperationDate = currentTime;
-
                         }
                         //操作记录新增 操作记录-领用
                         foreach (KnifeCheckOutLine line in Entity.KnifeCheckOutLine_KnifeCheckOut)
@@ -146,7 +148,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 DocNo = line.KnifeCheckOut.DocNo,
                                 OperationType = KnifeOperationTypeEnum.CheckOut,
                                 OperationTime = currentTime,
+                                OperationBy = Entity.CheckOutBy,
                                 OperationById = Entity.CheckOutBy.ID,
+                                HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
@@ -161,10 +165,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         {
                             DocNo = baseSequenceDefineVM.GetSequence("KnifeCombineDocNoRule",tran),//组合单号
                             HandledBy = Entity.HandledBy,
-                            Status = KnifeOrderStatusEnum.Open,
-                            CombineKnifeNo = "组合刀号" + DateTime.Now.ToString("HH-mm-ss"),
+                            Status = KnifeOrderStatusEnum.Open,//
+                            CombineKnifeNo = baseSequenceDefineVM.SetProperty("ItemCategory", "ZUDH").GetSequence("KnifeNoRule", tran),//组合刀号就前缀不同 组合刀号的首拼音
                             KnifeCombineLine_KnifeCombine = new List<KnifeCombineLine>(),
-
                         };
                         //头和明细
                         foreach (KnifeCheckOutLine checkOutLine in Entity.KnifeCheckOutLine_KnifeCheckOut)
@@ -175,6 +178,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 KnifeId = checkOutLine.KnifeId
                             });
                         }
+                        knifeCombineVM.DoAdd();
+                        knifeCombineVM.DoApproved();
+
                         //领用单变化 状态 审核时间 经办人  修改时间 修改人 
                         Entity.Status = KnifeOrderStatusEnum.Approved;
                         Entity.HandledBy =Entity.HandledBy;
@@ -191,22 +197,24 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
                             {
                                 Knife = line.Knife,
+                                KnifeId = line.Knife.ID,
+                                DocNo = line.KnifeCheckOut.DocNo,
                                 OperationType = KnifeOperationTypeEnum.CheckOut,
                                 OperationTime = currentTime,
-                                OperationBy = Entity.CheckOutBy,//操作人就是领用人
+                                OperationBy = Entity.CheckOutBy,
+                                OperationById = Entity.CheckOutBy.ID,
                                 HandledBy = Entity.HandledBy,
+                                HandledById = handledBy.ID.ToString(),
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
                         }
-                        knifeCombineVM.DoAdd();
                         break;
                     case KnifeCheckOutTypeEnum.CombinePartCheckOut:
-                        //配件替换功能 
+                        //配件替换功能  不存在使用场景 替换是整单归还然后整单领用 不会部分领用 部分是业务角度 代码实现就是全部 不开发.
                         //配件都要在审核状态的组合单的组合单行中存在
                         MSD.AddModelError("", $"领用组合属于配件替换 开发中 请等待");
                         return;
-                        break;
                     default:
                         MSD.AddModelError("", $"预期外的领用单类型 请检查");
                         return;
@@ -239,7 +247,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 }
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
-                var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
+
                 var currentTime = DateTime.Now;//当前时间
                 var checkOutBy = DC.Set<BaseOperator>()
                     .Include(x=>x.Department)
@@ -247,19 +255,24 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .FirstOrDefault(x=>x.ID.ToString() == info.CheckOutByID);//领用人
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
                 //领用单单号
+                var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
+
                 var KnifeCheckOutDocNo = DocNoVm.GetSequence("KnifeCheckOutRule", tran);//生成领用单单号
                 //初步校验info 非空
                 if (!Enum.IsDefined(typeof(KnifeCheckOutTypeEnum), info.CheckOutType))
                 {
                     MSD.AddModelError("", "领用类型有误 请检查输入");
+                    return;
                 }
                 if (checkOutBy is null)
                 {
                     MSD.AddModelError("", "领用人不存在 请检查输入");
+                    return;
                 }
                 if (info.Knifes.Count ==0)
                 {
                     MSD.AddModelError("", "刀具列表为空 请扫描刀具");
+                    return;
                 }
                 //领用单vm的基本信息进行赋值
                 Entity.DocType = info.CheckOutType;
@@ -339,15 +352,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//新刀领用固定组织
-                U9Return u9Return = apiHelper.CreateAndApprovedMiscShipment(checkOutBy, NewKnifes_Inventory);
+                U9Return<MiscShipmentData>  u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(checkOutBy, NewKnifes_Inventory);
                 if (!u9Return.Success)
                 {
                     MSD.AddModelError("", "U9创建并审核杂发单失败:" + u9Return.Msg);
                     return;
                 }
                 //遍历序列号 新刀进行建档 将里面的新刀做入库操作 并且写入领用单
-                foreach (var line in NewKnifes_Inventory)
+                for (int i = 0; i < NewKnifes_Inventory.Count; i++)
                 {
+                    var line = NewKnifes_Inventory[i];
                     if (line.Qty <= 0)
                     {
                         MSD.AddModelError("", $"条码{line.SerialNumber}库存数量为零 不可领用");//其实在扫刀号的时候这一步已经校验过了 这里不太可能执行到
@@ -355,10 +369,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     }
                     //新建刀具
                     var cateNumber = line.ItemMaster.ItemCategory.Code.Substring(0, 5);//料品主分类取五位
-                    for (int i = 1; i <= line.Qty; i++)//一个序列号的都领走
+                    for (int j= 1; j <= line.Qty; j++)//一个序列号的都领走
                     {
-                        var KnifeVM = Wtm.CreateVM<KnifeVM>();
                         var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号
+                        //获取此刀购买时关联的id  U9 行id
+                        var BusinessLineId = DC.Set<BaseDocInventoryRelation>().Where(x => x.InventoryId == line.ID && x.DocType == DocTypeEnum.PurchaseReceivement).FirstOrDefault().BusinessLineId;
+                        var U9LineID = DC.Set<PurchaseReceivementLine>().Where(X => X.ID == BusinessLineId).FirstOrDefault().SourceSystemId;
+                        var KnifeVM = Wtm.CreateVM<KnifeVM>();
                         KnifeVM.Entity = new Knife()
                         {
                             CreatedDate = currentTime,
@@ -374,16 +391,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             CurrentLife=100,
                             TotalUsedDays=0,
                             RemainingUsedDays=100,
-                            InitialAmount=1000,//初始金额 收货单批号获取购买金额
-                            CurrentAmount=1000,
-                            TotalUsedAmount=0,
-                            RemainingUsedAmount=1000,
-                            ResidualTranferAmount=0,
+                            MiscShipLineID = u9Return.Entity.Lines[i].ID,
+
                             ItemMaster=line.ItemMaster,
                             ItemMasterId=line.ItemMaster.ID
                             
                         };
-                        KnifeVM.DoAdd();//同步建档 -操作记录
+
+                        KnifeVM.DoAdd(U9LineID);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id一起传入 在新增刀具操作时写入
                         Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = KnifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
 
                     }

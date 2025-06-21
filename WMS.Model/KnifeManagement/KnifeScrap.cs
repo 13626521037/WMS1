@@ -30,7 +30,7 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeScrap._Status")]
         [Comment("状态")]
         [Required(ErrorMessage = "Validate.{0}required")]
-        public KnifeScrapTypeEnum? Status { get; set; }
+        public KnifeOrderStatusEnum Status { get; set; }
         [Display(Name = "_Model._KnifeScrap._HandledBy")]
         [Comment("经办人")]
         [NotMapped]

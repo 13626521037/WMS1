@@ -49,7 +49,7 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._Knife._LastOperationDate")]
         [Comment("最近操作日期")]
         [Required(ErrorMessage = "Validate.{0}required")]
-        public DateTime? LastOperationDate { get; set; }
+        public DateTime LastOperationDate { get; set; }
         [Display(Name = "_Model._Knife._WhLocation")]
         [Comment("库位")]
         public BaseWhLocation WhLocation { get; set; }
@@ -77,32 +77,18 @@ namespace WMS.Model.KnifeManagement
         [Comment("剩余使用天数")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? RemainingUsedDays { get; set; }
-        [Display(Name = "_Model._Knife._InitialAmount")]
-        [Comment("初始金额")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public decimal? InitialAmount { get; set; }
-        [Display(Name = "_Model._Knife._CurrentAmount")]
-        [Comment("当前金额")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public decimal? CurrentAmount { get; set; }
-        [Display(Name = "_Model._Knife._TotalUsedAmount")]
-        [Comment("累计使用金额")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public decimal? TotalUsedAmount { get; set; }
-        [Display(Name = "_Model._Knife._RemainingUsedAmount")]
-        [Comment("剩余可用金额")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public decimal? RemainingUsedAmount { get; set; }
-        [Display(Name = "_Model._Knife._ResidualTranferAmount")]
-        [Comment("累计残余转入金额")]
-        [Required(ErrorMessage = "Validate.{0}required")]
-        public decimal? ResidualTranferAmount { get; set; }
+        
         [Display(Name = "_Model._Knife._ItemMaster")]
         [Comment("料品")]
         public BaseItemMaster ItemMaster { get; set; }
         [Display(Name = "_Model._Knife._ItemMaster")]
         [Comment("料品")]
         public Guid? ItemMasterId { get; set; }
+        [Display(Name = "MiscShipLineID")]
+        [Comment("杂发行id")]
+        public string MiscShipLineID { get; set; }
+
+
         [Display(Name = "_Model._KnifeOperation._Knife")]
         [InverseProperty("Knife")]
         public List<KnifeOperation> KnifeOperation_Knife { get; set; }

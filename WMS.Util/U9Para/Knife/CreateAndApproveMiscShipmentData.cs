@@ -54,4 +54,18 @@ namespace WMS.Util.U9Para.Knife
 
         
     }
+    public class MiscShipmentData 
+    {
+        public string DocNo { get; set; }
+        public string ID { get; set; }
+        public List<MiscShipmentDataLine> Lines { get; set; }
+
+
+    }
+    public class MiscShipmentDataLine
+    {
+        public string ID { get; set; }
+    }
+
+
 }

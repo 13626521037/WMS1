@@ -52,5 +52,49 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
             await base.DoDeleteAsync();
 
         }
+        public override void Validate()
+        {
+            if (Entity.KnifeScrapLine_KnifeScrap.GroupBy(x => new { x.KnifeScrapId, x.KnifeId }).Any(x => x.Count() > 1))
+            {
+                MSD.AddModelError("", "刀具重复");
+                return;
+            }
+            base.Validate();
+        }
+        public override void DoAdd()
+        {
+            if (Entity.KnifeScrapLine_KnifeScrap.Count == 0)
+            {
+                MSD.AddModelError("", "请输入刀具");
+                return;
+            }
+            base.DoAdd();
+        }
+        public override void DoEdit(bool updateAllFields = false)
+        {
+            if (Entity.Status != KnifeOrderStatusEnum.Open)
+            {
+                MSD.AddModelError("", "只有开立状态的单据可以修改");
+                return;
+            }
+            base.DoEdit();
+
+        }
+
+        public override void DoDelete()
+        {
+            if (Entity.Status != KnifeOrderStatusEnum.Open)
+            {
+                MSD.AddModelError("", "只有开立状态的单据可以删除");
+                return;
+            }
+            base.DoDelete();
+
+        }
+
+        internal void DoApproved()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -12,22 +12,41 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
-    //刀具领用传入参数
-    public class KnifeCheckOutInputInfo
+    //刀具归还传入参数
+    public class KnifeCheckInInputInfo
     {
-        public string CheckOutByID { get; set; }
-        public KnifeCheckOutTypeEnum CheckOutType { get; set; }
-        public List<InputInfo_Knife> Knifes { get; set; }
-
+        public string CheckInByID { get; set; }
+        public KnifeCheckInTypeEnum CheckInType { get; set; }
+        public List<CheckInInputInfo_Knife> Knifes { get; set; }
+        public string CombineKnifeNo { get; set; }
     }
-    //传入参数_刀具
-    public class InputInfo_Knife
+    //刀具归还传入参数_刀具
+    public class CheckInInputInfo_Knife
     {
         public bool IsNew { get; set; }
         public string KnifeId { get; set; }
         public string SerialNumber { get; set; }
 
     }
+    //刀具领用传入参数
+    public class KnifeCheckOutInputInfo
+    {
+        public string CheckOutByID { get; set; }
+        public KnifeCheckOutTypeEnum CheckOutType { get; set; }
+        public List<CheckOutInputInfo_Knife> Knifes { get; set; }
+
+    }
+    //刀具领用传入参数_刀具
+    public class CheckOutInputInfo_Knife
+    {
+        public bool IsNew { get; set; }
+        public string KnifeId { get; set; }
+        public string SerialNumber { get; set; }
+
+    }
+
+
+
     #endregion
     #region 返回参数
     //刀具获取部门返回参数
@@ -60,6 +79,9 @@ namespace WMS.Model.KnifeManagement
         public string CheckOutByID { get; set; }
 
     }
+
+
+
     #endregion
 
 

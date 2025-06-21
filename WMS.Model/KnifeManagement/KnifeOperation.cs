@@ -54,9 +54,7 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeOperation._RemainingDays")]
         [Comment("剩余天数")]
         public decimal? RemainingDays { get; set; }
-        [Display(Name = "_Model._KnifeOperation._UsedAmount")]
-        [Comment("使用金额")]
-        public decimal? UsedAmount { get; set; }
+        
         [Display(Name = "_Model._KnifeOperation._WhLocation")]
         [Comment("库位")]
         public BaseWhLocation WhLocation { get; set; }
@@ -66,18 +64,17 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeOperation._GrindNum")]
         [Comment("修磨次数")]
         public decimal? GrindNum { get; set; }
-        [Display(Name = "_Model._KnifeOperation._GrindAmount")]
-        [Comment("修磨金额")]
-        public decimal? GrindAmount { get; set; }
+        
         [Display(Name = "_Model._KnifeOperation._DocNo")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("操作单号")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public string DocNo { get; set; }
-        [Display(Name = "_Model._KnifeOperation._RemainingAmount")]
-        [Comment("剩余金额")]
-        public decimal? RemainingAmount { get; set; }
 
-	}
+        [Display(Name = "U9来源id(收货行)")]
+        [Comment("U9来源id(收货行)")]
+        public string U9SourceLineID { get; set; }
+
+    }
 
 }

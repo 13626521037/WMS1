@@ -505,7 +505,7 @@ namespace WMS.Util
             para.wms_user = WmsUser;
 
             string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
-            U9Return<string> ret = GetData<string>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateMiscShipment.svc"), paras);
+            U9Return<MiscShipmentData> ret = GetData<MiscShipmentData>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateMiscShipment.svc"), paras);
             return ret;
         }
 

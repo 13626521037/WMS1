@@ -153,7 +153,6 @@ namespace WMS.Test
             vm.FC.Add("Entity.CurrentAmount", "");
             vm.FC.Add("Entity.TotalUsedAmount", "");
             vm.FC.Add("Entity.RemainingUsedAmount", "");
-            vm.FC.Add("Entity.ResidualTranferAmount", "");
             vm.FC.Add("Entity.ItemMasterId", "");
             var rv = _controller.Edit(vm);
             Assert.IsInstanceOfType(rv, typeof(OkObjectResult));

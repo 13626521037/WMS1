@@ -36,16 +36,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public ExcelPropety TotalUsedDays_Excel = ExcelPropety.CreateProperty<Knife>(x => x.TotalUsedDays);
         [Display(Name = "_Model._Knife._RemainingUsedDays")]
         public ExcelPropety RemainingUsedDays_Excel = ExcelPropety.CreateProperty<Knife>(x => x.RemainingUsedDays);
-        [Display(Name = "_Model._Knife._InitialAmount")]
-        public ExcelPropety InitialAmount_Excel = ExcelPropety.CreateProperty<Knife>(x => x.InitialAmount);
-        [Display(Name = "_Model._Knife._CurrentAmount")]
-        public ExcelPropety CurrentAmount_Excel = ExcelPropety.CreateProperty<Knife>(x => x.CurrentAmount);
-        [Display(Name = "_Model._Knife._TotalUsedAmount")]
-        public ExcelPropety TotalUsedAmount_Excel = ExcelPropety.CreateProperty<Knife>(x => x.TotalUsedAmount);
-        [Display(Name = "_Model._Knife._RemainingUsedAmount")]
-        public ExcelPropety RemainingUsedAmount_Excel = ExcelPropety.CreateProperty<Knife>(x => x.RemainingUsedAmount);
-        [Display(Name = "_Model._Knife._ResidualTranferAmount")]
-        public ExcelPropety ResidualTranferAmount_Excel = ExcelPropety.CreateProperty<Knife>(x => x.ResidualTranferAmount);
+
         [Display(Name = "_Model._Knife._ItemMaster")]
         public ExcelPropety ItemMaster_Excel = ExcelPropety.CreateProperty<Knife>(x => x.ItemMasterId);
 

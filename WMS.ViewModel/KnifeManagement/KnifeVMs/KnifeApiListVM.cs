@@ -30,11 +30,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 this.MakeGridHeader(x => x.CurrentLife),
                 this.MakeGridHeader(x => x.TotalUsedDays),
                 this.MakeGridHeader(x => x.RemainingUsedDays),
-                this.MakeGridHeader(x => x.InitialAmount),
-                this.MakeGridHeader(x => x.CurrentAmount),
-                this.MakeGridHeader(x => x.TotalUsedAmount),
-                this.MakeGridHeader(x => x.RemainingUsedAmount),
-                this.MakeGridHeader(x => x.ResidualTranferAmount),
+                
                 this.MakeGridHeader(x => x.Name_view2),
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -57,11 +53,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     CurrentLife = x.CurrentLife,
                     TotalUsedDays = x.TotalUsedDays,
                     RemainingUsedDays = x.RemainingUsedDays,
-                    InitialAmount = x.InitialAmount,
-                    CurrentAmount = x.CurrentAmount,
-                    TotalUsedAmount = x.TotalUsedAmount,
-                    RemainingUsedAmount = x.RemainingUsedAmount,
-                    ResidualTranferAmount = x.ResidualTranferAmount,
+                    
                     Name_view2 = x.ItemMaster.Name,
                 })
                 .OrderBy(x => x.ID);
