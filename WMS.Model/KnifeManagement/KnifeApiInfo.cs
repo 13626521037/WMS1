@@ -23,9 +23,7 @@ namespace WMS.Model.KnifeManagement
     //刀具归还传入参数_刀具
     public class CheckInInputInfo_Knife
     {
-        public bool IsNew { get; set; }
         public string KnifeId { get; set; }
-        public string SerialNumber { get; set; }
 
     }
     //刀具领用传入参数
@@ -74,6 +72,7 @@ namespace WMS.Model.KnifeManagement
         public string ItemCode { get; set; }
         public decimal? Qty { get; set; }
         public string KnifeID { get; set; }
+        public string KnifeNo{ get; set; }
         public string DeptName { get; set; }
         public string CheckOutByName { get; set; }
         public string CheckOutByID { get; set; }

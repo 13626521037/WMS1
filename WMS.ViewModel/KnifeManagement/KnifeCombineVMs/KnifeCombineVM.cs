@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
 using NetTopologySuite.Index.HPRtree;
+using Elsa.Models;
 namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 {
     public partial class KnifeCombineVM : BaseCRUDVM<KnifeCombine>
@@ -117,39 +118,45 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 
         public List<KnifeItemMasterReturn> GetInfoByCombineknifeNo(string combineKnifeNo)
         {
-            var knifes = DC.Set<KnifeCombine>()
-                .Include(x=>x.KnifeCombineLine_KnifeCombine)
-                    .ThenInclude(x=>x.Knife)
-                           .ThenInclude(x=>x.ItemMaster)
-                .Include(x => x.KnifeCombineLine_KnifeCombine)
-                     .ThenInclude(x => x.Knife)
-                            .ThenInclude(x => x.CurrentCheckOutBy)
-                                .ThenInclude(x => x.Department)
-                .FirstOrDefault(x => x.CombineKnifeNo == combineKnifeNo)
-                .KnifeCombineLine_KnifeCombine
-                .Select(x=>x.Knife)
-                .ToList();
-
-
-            var result = new List<KnifeItemMasterReturn>();
-            foreach(var knife in knifes)
+            try
             {
-                result.Add(new KnifeItemMasterReturn
+                var knifes = DC.Set<KnifeCombine>()
+               .Include(x => x.KnifeCombineLine_KnifeCombine)
+                   .ThenInclude(x => x.Knife)
+                          .ThenInclude(x => x.ItemMaster)
+               .Include(x => x.KnifeCombineLine_KnifeCombine)
+                    .ThenInclude(x => x.Knife)
+                           .ThenInclude(x => x.CurrentCheckOutBy)
+                               .ThenInclude(x => x.Department)
+               .FirstOrDefault(x => x.CombineKnifeNo == combineKnifeNo)
+               .KnifeCombineLine_KnifeCombine
+               .Select(x => x.Knife)
+               .ToList();
+                var result = new List<KnifeItemMasterReturn>();
+                foreach (var knife in knifes)
                 {
-                    ItemID = knife.ItemMaster.ID.ToString(),
-                    ItemName = knife.ItemMaster.Name.ToString(),
-                    SPECS = knife.ItemMaster.SPECS,
-                    ItemCode = knife.ItemMaster.Code,
-                    Qty = 1,
-                    KnifeID = knife.ItemMaster.Name.ToString(),
-                    DeptName = knife.CurrentCheckOutBy.Department.Name,
-                    CheckOutByName = knife.CurrentCheckOutBy.Name,
-                    CheckOutByID = knife.CurrentCheckOutBy.ID.ToString(),
-                });
+                    result.Add(new KnifeItemMasterReturn
+                    {
+                        ItemID = knife.ItemMaster.ID.ToString(),
+                        ItemName = knife.ItemMaster.Name.ToString(),
+                        SPECS = knife.ItemMaster.SPECS,
+                        ItemCode = knife.ItemMaster.Code,
+                        Qty = 1,
+                        KnifeID = knife.ID.ToString(),
+                        KnifeNo = knife.KnifeNo,
+                        DeptName = knife.CurrentCheckOutBy.Department.Name,
+                        CheckOutByName = knife.CurrentCheckOutBy.Name,
+                        CheckOutByID = knife.CurrentCheckOutBy.ID.ToString(),
+                    });
+                }
+                return result;
             }
-
-
-            return result;
+            catch (Exception e)
+            {
+                MSD.AddModelError("", $"获取组合刀具信息失败{e.Message}");
+                return null;
+            }
+           
 
         }
     }

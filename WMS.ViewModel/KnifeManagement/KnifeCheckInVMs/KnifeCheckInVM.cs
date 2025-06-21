@@ -167,12 +167,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         return;
                     }
                     // 获取组合单中的所有刀具编码
-                    var combineKnifeIDs = combineOrder.KnifeCombineLine_KnifeCombine.Select(x => x.KnifeId.ToString()).ToList();
+                    var combineKnifeIDs = combineOrder.KnifeCombineLine_KnifeCombine.Select(x => x.KnifeId.ToString().ToUpper()).ToList();
                     // 获取归还单中的所有刀具编码
                     var checkInKnifeIDs = KnifesID;
                     // 验证领用明细里的刀具在组合单明细里都能找到且两者总数相等
                     if (combineKnifeIDs.Count != checkInKnifeIDs.Count ||
-                        checkInKnifeIDs.Any(x => !combineKnifeIDs.Contains(x)))
+                        checkInKnifeIDs.Any(x => !combineKnifeIDs.Contains(x.ToUpper())))
                     {
                         MSD.AddModelError("", $"归还单中的刀具与组合单中的刀具无法一一对应 请检查");
                         return;

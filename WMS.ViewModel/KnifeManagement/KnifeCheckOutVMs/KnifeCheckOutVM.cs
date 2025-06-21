@@ -165,6 +165,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         {
                             DocNo = baseSequenceDefineVM.GetSequence("KnifeCombineDocNoRule",tran),//组合单号
                             HandledBy = Entity.HandledBy,
+                            HandledById = Entity.HandledById,
                             Status = KnifeOrderStatusEnum.Open,//
                             CombineKnifeNo = baseSequenceDefineVM.SetProperty("ItemCategory", "ZUDH").GetSequence("KnifeNoRule", tran),//组合刀号就前缀不同 组合刀号的首拼音
                             KnifeCombineLine_KnifeCombine = new List<KnifeCombineLine>(),
@@ -174,7 +175,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         {
                             knifeCombineVM.Entity.KnifeCombineLine_KnifeCombine.Add(new KnifeCombineLine
                             {
-                                KnifeCombineId = knifeCombineVM.Entity.ID,
                                 KnifeId = checkOutLine.KnifeId
                             });
                         }
@@ -372,9 +372,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     for (int j= 1; j <= line.Qty; j++)//一个序列号的都领走
                     {
                         var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号
-                        //获取此刀购买时关联的id  U9 行id
-                        var BusinessLineId = DC.Set<BaseDocInventoryRelation>().Where(x => x.InventoryId == line.ID && x.DocType == DocTypeEnum.PurchaseReceivement).FirstOrDefault().BusinessLineId;
-                        var U9LineID = DC.Set<PurchaseReceivementLine>().Where(X => X.ID == BusinessLineId).FirstOrDefault().SourceSystemId;
+                        //获取此刀购买时关联的id  U9 行id  测试阶段是直接加的库存 不存在采购单行id  暂时先去除
+                        //var BusinessLineId = DC.Set<BaseDocInventoryRelation>().Where(x => x.InventoryId == line.ID && x.DocType == DocTypeEnum.PurchaseReceivement).FirstOrDefault().BusinessLineId;
+                        //var U9LineID = DC.Set<PurchaseReceivementLine>().Where(X => X.ID == BusinessLineId).FirstOrDefault().SourceSystemId;
                         var KnifeVM = Wtm.CreateVM<KnifeVM>();
                         KnifeVM.Entity = new Knife()
                         {
@@ -398,7 +398,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             
                         };
 
-                        KnifeVM.DoAdd(U9LineID);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id一起传入 在新增刀具操作时写入
+                        KnifeVM.DoAdd("-");//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id一起传入 在新增刀具操作时写入
                         Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = KnifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
 
                     }

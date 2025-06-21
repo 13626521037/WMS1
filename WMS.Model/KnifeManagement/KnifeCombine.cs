@@ -40,7 +40,6 @@ namespace WMS.Model.KnifeManagement
         public DateTime? ApprovedTime { get; set; }
         [Display(Name = "_Model._KnifeCombine._CloseTime")]
         [Comment("关闭时间")]
-        [Required(ErrorMessage = "Validate.{0}required")]
         public DateTime? CloseTime { get; set; }
         [Display(Name = "_Model._KnifeCombine._CombineKnifeNo")]
         [Comment("组合刀号")]
