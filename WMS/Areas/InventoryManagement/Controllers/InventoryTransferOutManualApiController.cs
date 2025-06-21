@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
 using WMS.Model;
 using WMS.Util;
+using Newtonsoft.Json;
 
 
 namespace WMS.Controllers
@@ -21,6 +22,26 @@ namespace WMS.Controllers
     [Route("api/InventoryTransferOutManual")]
     public partial class InventoryTransferOutManualApiController : BaseApiController
     {
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList(int type)
+        {
+            ReturnResult<List<InventoryTransferOutManualReturn>> rr = new ReturnResult<List<InventoryTransferOutManualReturn>>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            InventoryTransferOutManualApiVM vm = Wtm.CreateVM<InventoryTransferOutManualApiVM>();
+            rr.Entity = vm.GetList(type);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
         [ActionDescription("扫码获取单据")]
         [HttpPost("GetDoc")]
         public IActionResult GetDoc(string docNo)
@@ -50,6 +71,23 @@ namespace WMS.Controllers
             }
             var ret = Ok(rr);
             return ret;
+        }
+
+        [ActionDescription("单据是否存在")]
+        [HttpPost("IsDocExist")]
+        public IActionResult IsDocExist(string id)
+        {
+            ReturnResult rr = new ReturnResult();
+            InventoryTransferOutManualApiVM vm = Wtm.CreateVM<InventoryTransferOutManualApiVM>();
+            if (!vm.IsDocExist(id))
+            {
+                rr.SetFail("Doc not exist");
+            }
+            else
+            {
+                rr.SetSuccess(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
         }
     }
 }

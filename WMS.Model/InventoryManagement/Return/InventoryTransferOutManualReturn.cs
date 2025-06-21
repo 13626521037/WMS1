@@ -27,6 +27,8 @@ namespace WMS.Model.InventoryManagement
 
         public Guid? TransOutWhId { get; set; }
 
+        public DateTime? CreateTime { get; set; }
+
         public List<InventoryTransferOutManualReturnLine> Lines { get; set; }
 
         public InventoryTransferOutManualReturn(InventoryTransferOutManual transferOutManual)
@@ -41,6 +43,7 @@ namespace WMS.Model.InventoryManagement
                 Organization = transferOutManual.Organization?.Name;
                 BusinessDate = transferOutManual.BusinessDate?.ToString("yyyy-MM-dd");
                 TransOutWhId = transferOutManual.TransOutWhId;
+                CreateTime = transferOutManual.CreateTime;
                 Lines = new List<InventoryTransferOutManualReturnLine>();
                 foreach (var line in transferOutManual.InventoryTransferOutManualLine_InventoryTransferOutManual)
                 {

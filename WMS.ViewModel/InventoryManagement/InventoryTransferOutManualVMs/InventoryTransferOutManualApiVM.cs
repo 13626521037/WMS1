@@ -12,6 +12,7 @@ using WMS.Util;
 using WMS.ViewModel.BaseData.BaseWareHouseVMs;
 using Microsoft.EntityFrameworkCore;
 using WMS.Model;
+using System.Linq.Expressions;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
@@ -49,6 +50,64 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         }
 
         #endregion
+
+        /// <summary>
+        /// 获取单据列表
+        /// </summary>
+        /// <param name="type">0-待下架，1-待审核</param>
+        /// <returns></returns>
+        public List<InventoryTransferOutManualReturn> GetList(int type = 0)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            if (whid == Guid.Empty)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录2");
+                return null;
+            }
+            if (type != 0 && type != 1)
+            {
+                MSD.AddModelError("", "参数错误");
+                return null;
+            }
+            List<InventoryTransferOutManualReturn> list = new List<InventoryTransferOutManualReturn>();
+            Expression<Func<InventoryTransferOutManual, bool>> queryable;
+            if (type == 0)  // 待下架（未全部下架）。需匹配登录用户的存储地点
+            {
+                queryable = x => (x.Status == InventoryTransferOutManualStatusEnum.InWh
+                    || x.Status == InventoryTransferOutManualStatusEnum.PartOff)
+                    && x.TransOutWhId == whid;
+            }
+            else
+            {
+                queryable = x => x.Status == InventoryTransferOutManualStatusEnum.AllOff
+                    && x.TransOutWhId == whid;
+            }
+            list = DC.Set<InventoryTransferOutManual>()
+               .Where(queryable)
+               .AsNoTracking()
+               .Select(x => new InventoryTransferOutManualReturn
+               {
+                   ID = x.ID,
+                   DocNo = x.DocNo,
+                   DocType = x.DocType,
+                   Status = x.Status.GetEnumDisplayName(),
+                   BusinessDate = ((DateTime)x.BusinessDate).ToString("yyyy-MM-dd"),
+                   SumQty = (int)(x.InventoryTransferOutManualLine_InventoryTransferOutManual.Sum(y => y.Qty) ?? 0),
+                   CreateTime = x.CreateTime
+               }).OrderByDescending(x => x.CreateTime).ToList();
+            if (list.Count > 50)
+            {
+                // 只返回前50条
+                list = list.Take(50).ToList();
+            }
+            return list;
+        }
 
         /// <summary>
         /// 获取单据
@@ -234,6 +293,33 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                             Qty = (decimal)inv.Qty,
                         });
                     }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 判断单据是否存在
+        /// </summary>
+        /// <param name="sourceSystemId">来源系统单据ID</param>
+        /// <returns></returns>
+        public bool IsDocExist(string sourceSystemId)
+        {
+            var entity = DC.Set<InventoryTransferOutManual>().Where(x => x.SourceSystemId == sourceSystemId).AsNoTracking().FirstOrDefault();
+            if (entity == null)
+            {
+                return false;
+            }
+            else
+            {
+                if (entity.Status == InventoryTransferOutManualStatusEnum.InWh)
+                {
+                    MSD.AddModelError("", $"G2WMS中已存在此单据，请先删除G2WMS中的单据，再进行操作");
+                    return true;
+                }
+                else
+                {
+                    MSD.AddModelError("", $"G2WMS中已存在此单据，且已有下架记录，U9单据禁止手动操作");
+                    return true;
                 }
             }
         }
