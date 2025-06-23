@@ -32,7 +32,14 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+        [ActionDescription("Sys.Delete")]
+        public ActionResult Delete(string id)
+        {
+            var vm = Wtm.CreateVM<InventoryTransferOutManualVM>(id);
+            vm.InventoryTransferOutManualLineInventoryTransferOutManualList.Searcher.InventoryTransferOutManualId = id;
+            return PartialView(vm);
+        }
+
         [ActionDescription("_Page.InventoryManagement.InventoryTransferOutManual.Index", IsPage = true)]
         public ActionResult Index(string id)
         {
@@ -98,7 +105,22 @@ namespace WMS.InventoryManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+
+        [ActionDescription("取消下架操作")]
+        public IActionResult CancelOff(string id)
+        {
+            InventoryTransferOutManualApiVM vm = Wtm.CreateVM<InventoryTransferOutManualApiVM>();
+            vm.CancelOff(Guid.Parse(id));
+            if (!ModelState.IsValid)
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().RefreshGridRow(CurrentWindowId);
+            }
+        }
     }
 }
 

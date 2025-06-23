@@ -427,7 +427,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 }
                 // 获取当前存储地点的待发库位
                 BaseWhLocation location = DC.Set<BaseWhLocation>()
-                    .Where(x => x.WhArea.WareHouseId == whid && x.AreaType == Model.WhLocationEnum.WaitForDeliver)
+                    .Where(x => x.WhArea.WareHouseId == whid && x.AreaType == Model.WhLocationEnum.WaitForDeliver && x.IsEffective == EffectiveEnum.Effective)
                     .AsNoTracking()
                     .FirstOrDefault();
                 if (location == null)

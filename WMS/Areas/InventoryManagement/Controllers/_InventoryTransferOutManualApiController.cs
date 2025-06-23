@@ -76,9 +76,28 @@ namespace WMS.InventoryManagement.Controllers
             }
         }
         #endregion
-      
-                
 
+
+        #region Delete
+
+        [ActionDescription("Sys.Delete")]
+        [HttpPost]
+        public ActionResult Delete(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<InventoryTransferOutManualVM>(id);
+            vm.DoDelete();
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid();
+            }
+        }
+
+        #endregion
 
         #region BatchEdit
 

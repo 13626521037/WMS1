@@ -21,11 +21,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                 //this.MakeAction("InventoryTransferOutManual","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 //this.MakeAction("InventoryTransferOutManual","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
                 this.MakeAction("InventoryTransferOutManual","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                //this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger").SetBindVisiableColName("IsDeleteable"),
                 //this.MakeStandardAction("InventoryTransferOutManual", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 //this.MakeAction("InventoryTransferOutManual","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("InventoryTransferOutManual","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("InventoryTransferOutManual","InventoryTransferOutManualExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"InventoryManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                this.MakeAction("InventoryTransferOutManual", "CancelOff", "取消下架", "取消下架", GridActionParameterTypesEnum.SingleId, "InventoryManagement").SetPromptMessage("操作不可逆，确认取消下架吗？").SetBindVisiableColName("IsCancelable").SetShowInRow().SetHideOnToolBar(),
             };
         }
  
@@ -51,7 +52,23 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_CreateBy, width: 75).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_UpdateTime, width: 130).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutManual_UpdateBy, width: 75).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
-
+                this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.InventoryTransferOutManual_Status != InventoryTransferOutManualStatusEnum.InWh)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
+                this.MakeGridHeader(x => "IsCancelable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.InventoryTransferOutManual_Status == InventoryTransferOutManualStatusEnum.PartOff
+                        || a.InventoryTransferOutManual_Status == InventoryTransferOutManualStatusEnum.AllOff)
+                    {
+                        return "true";
+                    }
+                    return "false";
+                }),
                 this.MakeGridHeaderAction(width: 200)
             };
         }

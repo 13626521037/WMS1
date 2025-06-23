@@ -89,5 +89,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("下架操作")]
+        [HttpPost("SaveOffDetails")]
+        public IActionResult SaveOffDetails(InventoryTransferOutManualSaveOffPara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            InventoryTransferOutManualApiVM vm = Wtm.CreateVM<InventoryTransferOutManualApiVM>();
+            vm.SaveOffDetails(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }
