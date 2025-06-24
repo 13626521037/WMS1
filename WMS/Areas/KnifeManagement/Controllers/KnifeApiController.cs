@@ -431,7 +431,7 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm.DoApproved(tran);
+                vm.DoApproved();
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();

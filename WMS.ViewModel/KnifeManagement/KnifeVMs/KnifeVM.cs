@@ -41,6 +41,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         {
             try
             {
+                DoAdd();
                 var currentTime = DateTime.Now;
                 //  新增刀具时 操作记录-建档
                 DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -52,12 +53,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     OperationTime = currentTime,
                     
                     HandledBy = Entity.HandledBy,
-                    HandledById = Entity.HandledBy.ID.ToString(),
+                    HandledById = Entity.HandledById,
                     UsedDays = 0,//Entity.TotalUsedDays,
                     RemainingDays = Entity.RemainingUsedDays,
 
                     WhLocation = Entity.WhLocation,
-                    WhLocationId = Entity.WhLocation.ID,
+                    WhLocationId = Entity.WhLocationId,
                     GrindNum = 0,
                     U9SourceLineID = operationU9SourceLineID,
                     CreateTime = currentTime,
@@ -70,7 +71,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 MSD.AddModelError("", $"新建刀具时 刀具操作记录建档失败: {ex.Message}");
                 return;
             }
-            DoAdd();
+            
         }
         public override  void DoAdd()
         {

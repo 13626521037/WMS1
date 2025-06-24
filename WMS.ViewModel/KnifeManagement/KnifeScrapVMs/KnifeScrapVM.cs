@@ -99,10 +99,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 
         }
 
-        internal void DoApproved()
-        {
-            throw new NotImplementedException();
-        }
 
         public void DoInitByInfo(KnifeScrapInputInfo info, IDbContextTransaction tran)
         {
@@ -179,7 +175,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
             }
         }
 
-        public void DoApproved(IDbContextTransaction tran)
+        public void DoApproved()
         {
             try
             {
@@ -188,6 +184,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     .Include(x=>x.KnifeScrapLine_KnifeScrap)
                         .ThenInclude(x=>x.Knife)
                             .ThenInclude(x=>x.ItemMaster)
+                    .Include(x => x.KnifeScrapLine_KnifeScrap)
+                        .ThenInclude(x => x.Knife)
+                            .ThenInclude(x => x.WhLocation)
+                                .ThenInclude(x => x.WhArea)
+                                    .ThenInclude(x => x.WareHouse)
                     .Where(x => x.ID == Entity.ID).FirstOrDefault();
                 if(Entity is null)
                 {
@@ -210,7 +211,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     MSD.AddModelError("", "报废单审核时状态不可为开立");
                     return;
                 }
-                if (Entity.HandledBy is null)
+                if (Entity.HandledById is null)
                 {
                     MSD.AddModelError("", "报废单审核时未检测到经办人");
                     return;
@@ -228,8 +229,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 //修改阶段
                 var currentTime = DateTime.Now;
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
-                var handledBy_operator = DC.Set<BaseOperator>().FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);
-                var knifes = Entity.KnifeScrapLine_KnifeScrap.Select(x => x.Knife).ToList();
+                var handledBy_operator = DC.Set<BaseOperator>()
+                     .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);
+                var knifes = Entity.KnifeScrapLine_KnifeScrap
+                    .Select(x => x.Knife)
+                    .ToList();
+
                 switch (Entity.DocType)
                 {
                     case KnifeScrapTypeEnum.NormalScrap://正常报废
@@ -282,7 +289,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                         U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//不良品退回固定组织
-                        U9Return u9Return = (U9Return)apiHelper.CreateAndApprovedMiscRcvTrans(handledBy_operator, knifeTuples);
+                        U9Return u9Return = (U9Return)apiHelper.CreateAndApprovedMiscRcvTrans(handledBy_operator, knifes);
 
 
                         //修改自身报废单  刀具信息   操作记录
@@ -295,7 +302,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         //遍历刀具列表 刀具信息和操作
                         foreach (var knife in knifes)
                         {
-                            knife.Status = KnifeStatusEnum.Scrapped;
+                            knife.Status = KnifeStatusEnum.DefectiveReturned;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledById;
                             knife.LastOperationDate = currentTime;

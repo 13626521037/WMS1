@@ -290,7 +290,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 //老刀初步校验
                 var oldKnifesID = info.Knifes.Where(x => !x.IsNew).Select(x => x.KnifeId).ToList();
                 var oldKnifes = DC.Set<Knife>().Where(x => oldKnifesID.Contains(x.ID.ToString())).ToList();
-                if (oldKnifes is null || oldKnifes.Count != info.Knifes.Count)
+                if ((oldKnifes is null && oldKnifesID is not null)|| oldKnifes.Count != oldKnifesID.Count)
                 {
                     MSD.AddModelError("", $"错误的刀具id 请检查输入");
                     return;

@@ -509,9 +509,9 @@ namespace WMS.Util
             return ret;
         }
         //创建并审核杂收单
-        public U9Return CreateAndApprovedMiscRcvTrans(BaseOperator handledBy_operator, List<(WMS.Model.KnifeManagement.Knife, string)> knifeTuples)
+        public U9Return CreateAndApprovedMiscRcvTrans(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
         {
-            CreateAndApproveMiscRcvTransData para = new CreateAndApproveMiscRcvTransData(handledBy_operator, knifeTuples);
+            CreateAndApproveMiscRcvTransData para = new CreateAndApproveMiscRcvTransData(handledBy_operator, knifes);
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.wms_user = WmsUser;

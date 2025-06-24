@@ -23,7 +23,7 @@ namespace WMS.Util.U9Para.Knife
         public int scrap { get; set; }
         public List<CreateAndApproveMiscRcvTransDataLine> lines { get; set; }
 
-        public CreateAndApproveMiscRcvTransData(BaseOperator handledBy_operator, List<(WMS.Model.KnifeManagement.Knife,string)> knifeTuples)
+        public CreateAndApproveMiscRcvTransData(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
         {
             //不良退回的杂收单 固定值
             org = "0405";
@@ -36,14 +36,14 @@ namespace WMS.Util.U9Para.Knife
             ownerOrg = handledBy_operator.Department.Organization.Code;
             scrap = 0;
             lines = new List<CreateAndApproveMiscRcvTransDataLine>();
-            foreach (var knifeTuple in knifeTuples)
+            foreach (var knife in knifes)
             {
                 lines.Add(new CreateAndApproveMiscRcvTransDataLine
                 {
-                    ItemInfo_ItemCode = knifeTuple.Item1.ItemMaster.Code,
-                    Wh = knifeTuple.Item1.WhLocation.WhArea.WareHouse.Code,
+                    ItemInfo_ItemCode = knife.ItemMaster.Code,
+                    Wh = knife.WhLocation.WhArea.WareHouse.Code,
                     Qty =  "1",
-                    SrcID = knifeTuple.Item2,
+                    SrcID = knife.MiscShipLineID,
 
                 });
             }
