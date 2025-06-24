@@ -120,18 +120,24 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
         {
             try
             {
-                var knifes = DC.Set<KnifeCombine>()
-               .Include(x => x.KnifeCombineLine_KnifeCombine)
-                   .ThenInclude(x => x.Knife)
-                          .ThenInclude(x => x.ItemMaster)
-               .Include(x => x.KnifeCombineLine_KnifeCombine)
-                    .ThenInclude(x => x.Knife)
-                           .ThenInclude(x => x.CurrentCheckOutBy)
-                               .ThenInclude(x => x.Department)
-               .FirstOrDefault(x => x.CombineKnifeNo == combineKnifeNo)
-               .KnifeCombineLine_KnifeCombine
-               .Select(x => x.Knife)
-               .ToList();
+                var knifeCombine = DC.Set<KnifeCombine>()
+                   .Include(x => x.KnifeCombineLine_KnifeCombine)
+                       .ThenInclude(x => x.Knife)
+                              .ThenInclude(x => x.ItemMaster)
+                   .Include(x => x.KnifeCombineLine_KnifeCombine)
+                        .ThenInclude(x => x.Knife)
+                               .ThenInclude(x => x.CurrentCheckOutBy)
+                                   .ThenInclude(x => x.Department)
+                   .FirstOrDefault(x => x.CombineKnifeNo == combineKnifeNo && x.Status == KnifeOrderStatusEnum.Approved);
+                if(knifeCombine is null)
+                {
+                    MSD.AddModelError("", "未检测到有效的组合刀号 检查是否已关闭");
+                    return null;
+                }
+                var knifes = knifeCombine
+                    .KnifeCombineLine_KnifeCombine
+                    .Select(x => x.Knife)
+                    .ToList();
                 var result = new List<KnifeItemMasterReturn>();
                 foreach (var knife in knifes)
                 {

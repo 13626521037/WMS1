@@ -459,6 +459,60 @@ namespace WMS.Controllers
         #region 刀具调出
         #endregion
         #region 配件替换
+        [ActionDescription("组合刀具配件替换")]
+        [HttpPost("KnifeReplace")]
+        public ActionResult KnifeReplace(KnifeReplaceInputInfo info)
+        {
+            //配件替换操作:组合归还+组合领用 结束
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeVM vm_knife = Wtm.CreateVM<KnifeVM>();
+                KnifeCheckOutVM vm_checkOut = Wtm.CreateVM<KnifeCheckOutVM>();
+                KnifeCheckInVM vm_checkIn = Wtm.CreateVM<KnifeCheckInVM>();
+                vm_knife.KnifeReplaceInitByInfo(info, vm_checkOut,vm_checkIn, tran);//组合刀具配件替换初始化 单号需要事务
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"组合配件替换初始化失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm_checkIn.DoAdd();
+                vm_checkOut.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"组合配件替换新增操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm_checkIn.DoApproved(tran);
+                vm_checkOut.DoApproved(tran);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"组合配件替换审核操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity = $"组合配件替换成功";
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("组合配件替换失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
         #endregion
         #endregion
 
