@@ -12,6 +12,20 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
+
+    //刀具报废传入参数
+    public class KnifeScrapInputInfo
+    {
+        public KnifeScrapTypeEnum ScrapType { get; set; }
+        public List<CheckScrapInfo_Knife> Knifes { get; set; }
+    }
+    //刀具报废传入参数_刀具
+    public class CheckScrapInfo_Knife
+    {
+        public string KnifeId { get; set; }
+    }
+
+
     //刀具归还传入参数
     public class KnifeCheckInInputInfo
     {

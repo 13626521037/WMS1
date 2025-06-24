@@ -19,6 +19,7 @@ using Newtonsoft.Json;
 using Elsa;
 using WMS.ViewModel.KnifeManagement.KnifeCheckInVMs;
 using WMS.ViewModel.KnifeManagement.KnifeCombineVMs;
+using WMS.ViewModel.KnifeManagement.KnifeScrapVMs;
 
 
 namespace WMS.Controllers
@@ -256,13 +257,13 @@ namespace WMS.Controllers
         }
         [ActionDescription("通过条码获取老刀刀具信息")]
         [HttpPost("GetOldKnifeInfoByBar")]
-        public ActionResult GetOldKnifeInfoByBar(string KnifeNo)
+        public ActionResult GetOldKnifeInfoByBar(string KnifeNo ,int type)//  1归还 2报废
         {
             ReturnResult<KnifeItemMasterReturn> rr = new ReturnResult<KnifeItemMasterReturn>();
             var knifeVM = Wtm.CreateVM<KnifeVM>();
             //归还不存在新刀 只有老刀                                                      
            
-            rr.Entity = knifeVM.GetOldKnifeInfo(KnifeNo, 1);//0领用  1归还
+            rr.Entity = knifeVM.GetOldKnifeInfo(KnifeNo, type);//0领用  1归还 2报废  0可用但不会用到0
             if (!ModelState.IsValid)
             {
                 rr.Entity = null;
@@ -403,16 +404,61 @@ namespace WMS.Controllers
         #region 修磨入库
         #endregion
         #region 刀具报废
-        /*[ActionDescription("刀具报废")]
+        [ActionDescription("刀具报废")]
         [HttpPost("KnifeScrap")]
-        public ActionResult KnifeScrap(KnifeCheckInInputInfo info)
+        public ActionResult KnifeScrap(KnifeScrapInputInfo info)
         {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeScrapVM vm = Wtm.CreateVM<KnifeScrapVM>();
+                vm.DoInitByInfo(info, tran);//检验在初始化的时候一起进行
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"报废初始化vm失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
 
-        }*/
+                }
+                vm.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"报废单新增操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoApproved(tran);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"报废单审核操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity = $"成功报废,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把";
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("报废失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
         #endregion
         #region 刀具调入
         #endregion
         #region 刀具调出
+        #endregion
+        #region 配件替换
         #endregion
         #endregion
 

@@ -126,8 +126,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 
                 var KnifesID = info.Knifes.Select(x => x.KnifeId).ToList();//归还单的刀
                 var knifes = DC.Set<Knife>() .Where(x => KnifesID.Contains(x.ID.ToString())).ToList();
+                if (knifes is null || knifes.Count != info.Knifes.Count)
+                {
+                    MSD.AddModelError("", $"错误的刀具id 请检查输入");
+                    return;
+                }
                 //校验:归还单里的刀具状态应该都为领用
-                foreach(var knife in knifes)
+                foreach (var knife in knifes)
                 {
 
                     if (knife.Status != KnifeStatusEnum.CheckOut)
@@ -269,7 +274,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 //校验: 归还单 单据状态需要未审核  
                 if (Entity.Status != KnifeOrderStatusEnum.Open)
                 {
-                    //await tran.RollbackAsync();
                     MSD.AddModelError("", "归还单单据状态不是开立 无法被审核");
                     return;
                 }

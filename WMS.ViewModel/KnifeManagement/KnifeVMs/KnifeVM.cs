@@ -163,7 +163,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
         }
         //老刀 根据刀号 获取刀具信息
-        public KnifeItemMasterReturn GetOldKnifeInfo(string KnifeNo , int type)//0领用 1归还
+        public KnifeItemMasterReturn GetOldKnifeInfo(string KnifeNo , int type)//0领用 1归还 2报废
         {
             try
             {
@@ -195,16 +195,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "此刀号与仓管员不在同一存储地点 不可用");
                     return null;
                 }
-                if (type == 0)//领用时
-                {
-                    if (knife.Status == KnifeStatusEnum.CheckOut)
-                    {
-                        MSD.AddModelError("", "此刀号不在库 不可领用");
-                        return null;
-                    }
-                }
-               
-               
                 entity = new KnifeItemMasterReturn
                 {
                     ItemID = knife.ItemMaster.ID.ToString(),
@@ -214,11 +204,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     Qty = 1,
                     KnifeID = knife.ID.ToString()
                 };
+                if (type == 0)//领用时
+                {
+                    if (knife.Status != KnifeStatusEnum.InStock)
+                    {
+                        MSD.AddModelError("", "此刀号不在库 不可领用");
+                        return null;
+                    }
+                }
+               
                 if(type == 1 )//归还时
                 {
-                    if (knife.Status == KnifeStatusEnum.InStock)
+                    if (knife.Status != KnifeStatusEnum.CheckOut)
                     {
-                        MSD.AddModelError("", "此刀号在库 不可归还");
+                        MSD.AddModelError("", "此刀号未被领用 不可归还");
                         return null;
                     }
                     if (knife.Status == KnifeStatusEnum.CheckOut)//归还时 把刀的领用人部门信息给上  三个字段 
@@ -226,10 +225,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         entity.DeptName = knife.CurrentCheckOutBy.Department.Name;
                         entity.CheckOutByID = knife.CurrentCheckOutBy.ID.ToString();
                         entity.CheckOutByName = knife.CurrentCheckOutBy.Name;
-
                     }
                 }
-               
+                if (type == 2)//报废时
+                {
+                    if (knife.Status != KnifeStatusEnum.InStock)
+                    {
+                        MSD.AddModelError("", "此刀号不在库 不可报废");
+                        return null;
+                    }
+                }
+
+
                 return entity;
 
             }

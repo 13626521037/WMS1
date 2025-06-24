@@ -494,7 +494,9 @@ namespace WMS.Model
         [Display(Name = "_Enum._KnifeStatusEnum._GrindRequested")]
         GrindRequested,
         [Display(Name = "_Enum._KnifeStatusEnum._GrindingOut")]
-        GrindingOut
+        GrindingOut,
+        [Display(Name = "不良退回")]
+        DefectiveReturned
     }
     public enum KnifeScrapTypeEnum
     {
