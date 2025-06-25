@@ -213,7 +213,7 @@ namespace WMS.Controllers
         /// <returns></returns>
         [HttpPost("Create")]
         [ActionDescription("创建一条库存信息（测试用）")]
-        public ActionResult Create(string itemCode, string locationCode, decimal qty, bool isAbandoned, int itemSourceType, int frozenStatus)
+        public ActionResult Create(string itemCode, string locationCode, decimal qty, string seiban, bool isAbandoned, int itemSourceType, int frozenStatus)
         {
             ReturnResult rr = new ReturnResult();
             if (!ModelState.IsValid)
@@ -222,7 +222,7 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
             BaseInventoryApiVM vm = Wtm.CreateVM<BaseInventoryApiVM>();
-            vm.Create(itemCode, locationCode, qty, isAbandoned, itemSourceType, frozenStatus);
+            vm.Create(itemCode, locationCode, qty, seiban, isAbandoned, itemSourceType, frozenStatus);
             if (!ModelState.IsValid)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());

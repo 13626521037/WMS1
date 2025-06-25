@@ -85,7 +85,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         /// <param name="isAbandoned"></param>
         /// <param name="itemSourceType"></param>
         /// <param name="frozenStatus"></param>
-        public void Create(string itemCode, string locationCode, decimal qty, bool isAbandoned, int itemSourceType, int frozenStatus)
+        public void Create(string itemCode, string locationCode, decimal qty, string seiban, bool isAbandoned, int itemSourceType, int frozenStatus)
         {
             BaseWhLocation location = DC.Set<BaseWhLocation>()
                 .Where(x => x.Code == locationCode)
@@ -122,7 +122,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 WhLocationId = location.ID,
                 BatchNumber = DateTime.Now.ToString("yyyyMMdd"),
                 SerialNumber = GetSerialNumber(),
-                Seiban = "",
+                Seiban = seiban,
                 Qty = qty,
                 IsAbandoned = isAbandoned,
                 ItemSourceType = (ItemSourceTypeEnum)itemSourceType,

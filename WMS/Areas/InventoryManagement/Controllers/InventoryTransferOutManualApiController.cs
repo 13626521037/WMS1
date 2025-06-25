@@ -103,5 +103,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("审核单据")]
+        [HttpPost("Approve")]
+        public IActionResult Approve(Guid? id)
+        {
+            ReturnResult rr = new ReturnResult();
+            InventoryTransferOutManualApiVM vm = Wtm.CreateVM<InventoryTransferOutManualApiVM>();
+            vm.Approve(id);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

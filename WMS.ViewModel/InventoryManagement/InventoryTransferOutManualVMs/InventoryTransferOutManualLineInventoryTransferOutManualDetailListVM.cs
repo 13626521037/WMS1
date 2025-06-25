@@ -32,7 +32,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualLineVMs
                 //this.MakeGridHeader(x => x.LastUpdateTime).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.最后修改时间"].Value),
                 //this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.ID"].Value),
                 this.MakeGridHeader(x => x.DocLineNo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Sys.RowIndex"].Value),
-                this.MakeGridHeader(x => x.NewDocLineNo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.新行号"].Value),
+                //this.MakeGridHeader(x => x.NewDocLineNo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.新行号"].Value),
                 this.MakeGridHeader(x => x.ItemCode).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.料品"].Value),
                 this.MakeGridHeader(x => x.Seiban).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.番号"].Value),
                 this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.数量"].Value),

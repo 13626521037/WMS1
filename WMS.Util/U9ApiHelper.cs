@@ -493,6 +493,23 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 审核手动调出单 [直接传接口所需的参数]
+        /// </summary>
+        /// <param name="para">接口所需的参数</param>
+        /// <returns></returns>
+        public U9Return<List<ApproveTransferOutResult>> ApproveTransferOut(ApproveTransferOutPara para)
+        {
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson();
+            // 处理逻辑已发生变化。WMS不再根据U9回传的ID进行重新绑定行关系（后续调入单扫调出单时直接从U9获取单据信息）
+            U9Return<List<ApproveTransferOutResult>> ret = GetData<List<ApproveTransferOutResult>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IApproveTransferOut.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 刀具管理
