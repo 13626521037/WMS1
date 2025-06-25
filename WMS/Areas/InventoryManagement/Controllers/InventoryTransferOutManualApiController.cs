@@ -73,6 +73,31 @@ namespace WMS.Controllers
             return ret;
         }
 
+        [ActionDescription("扫码获取单据（审核）")]
+        [HttpPost("GetDocForApprove")]
+        public IActionResult GetDocForApprove(string docNo)
+        {
+            ReturnResult<InventoryTransferOutManualReturn> rr = new ReturnResult<InventoryTransferOutManualReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            InventoryTransferOutManualApiVM vm = Wtm.CreateVM<InventoryTransferOutManualApiVM>();
+            rr.Entity = vm.GetDocForApprove(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
         [ActionDescription("单据是否存在")]
         [HttpPost("IsDocExist")]
         public IActionResult IsDocExist(string id)

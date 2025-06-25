@@ -230,6 +230,62 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         }
 
         /// <summary>
+        /// 获取单据（审核）
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public InventoryTransferOutManualReturn GetDocForApprove(string docNo)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            var whVm = Wtm.CreateVM<BaseWareHouseVM>();
+            BaseWareHouse loginWh = whVm.GetEntityById(whid);
+            if (loginWh == null)
+            {
+                MSD.AddModelError("", "存储地点信息无效，请尝试重新登录");
+                return null;
+            }
+
+            InventoryTransferOutManual doc = DC.Set<InventoryTransferOutManual>()
+                .Where(x => x.DocNo == docNo)
+                .Include(x => x.Organization)
+                .Include(x => x.TransInOrganization)
+                .Include(x => x.TransInWh)
+                .Include(x => x.TransOutOrganization)
+                .Include(x => x.TransOutWh)
+                .Include(x => x.InventoryTransferOutManualLine_InventoryTransferOutManual)
+                .ThenInclude(x => x.ItemMaster)
+                .AsNoTracking().FirstOrDefault();
+            if (doc != null)    // 单据在本系统中存在
+            {
+                // 判断调出存储地点是否匹配当前登录用户的存储地点
+                if (doc.TransOutWhId != whid)
+                {
+                    MSD.AddModelError("", $"单据{docNo}的调出存储地点为{doc.TransOutWh.Code}，与当前登录用户的存储地点{loginWh.Code}不匹配");
+                    return null;
+                }
+                if (doc.Status != InventoryTransferOutManualStatusEnum.AllOff)
+                {
+                    MSD.AddModelError("", $"单据{docNo}的状态为{doc.Status.GetEnumDisplayName()}，无法进行审核");
+                    return null;
+                }
+                InventoryTransferOutManualReturn result = new InventoryTransferOutManualReturn(doc);
+                GetOffDetails(result);
+                return result;
+            }
+            else
+            {
+                MSD.AddModelError("", "单据不存在");
+                return null;
+            }
+        }
+
+        /// <summary>
         /// 获取已下架明细（根据返回前端的单据格式）
         /// </summary>
         /// <param name="doc"></param>
