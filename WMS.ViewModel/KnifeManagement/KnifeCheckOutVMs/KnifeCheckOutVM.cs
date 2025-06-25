@@ -251,9 +251,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 var currentTime = DateTime.Now;//当前时间
                 var checkOutBy = DC.Set<BaseOperator>()
                     .Include(x=>x.Department)
-                    .ThenInclude(x=>x.Organization)
+                        .ThenInclude(x=>x.Organization)
                     .FirstOrDefault(x=>x.ID.ToString() == info.CheckOutByID);//领用人
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode);//领用人_业务员类型
                 //领用单单号
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
 
@@ -285,8 +289,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 Entity.KnifeCheckOutLine_KnifeCheckOut = new List<KnifeCheckOutLine>();
                 //老刀初步校验
                 var oldKnifesID = info.Knifes.Where(x => !x.IsNew).Select(x => x.KnifeId).ToList();
-                var oldKnifes = DC.Set<Knife>().Where(x => oldKnifesID.Contains(x.ID.ToString()));
-
+                var oldKnifes = DC.Set<Knife>().Where(x => oldKnifesID.Contains(x.ID.ToString())).ToList();
+                if ((oldKnifes is null && oldKnifesID is not null)|| oldKnifes.Count != oldKnifesID.Count)
+                {
+                    MSD.AddModelError("", $"错误的刀具id 请检查输入");
+                    return;
+                }
                 //给领用单写入 老刀
                 foreach (var line in oldKnifes)
                 {
@@ -352,7 +360,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//新刀领用固定组织
-                U9Return<MiscShipmentData>  u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(checkOutBy, NewKnifes_Inventory);
+                U9Return<MiscShipmentData>  u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, NewKnifes_Inventory);
                 if (!u9Return.Success)
                 {
                     MSD.AddModelError("", "U9创建并审核杂发单失败:" + u9Return.Msg);

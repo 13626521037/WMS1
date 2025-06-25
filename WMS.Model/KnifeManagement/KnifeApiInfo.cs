@@ -12,6 +12,32 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
+    //组合刀具配件替换传入参数
+    public class KnifeReplaceInputInfo
+    {
+        public string KnifeReplaceByID { get; set; }
+        public string CombineKnifeNo { get; set; }
+        public List<KnifeReplaceInfo_Line> Lines { get; set; }
+    }
+    public class KnifeReplaceInfo_Line
+    {
+        public string OldKnifeId { get; set; }
+        public string NewKnifeId { get; set; }
+    }
+
+    //刀具报废传入参数
+    public class KnifeScrapInputInfo
+    {
+        public KnifeScrapTypeEnum ScrapType { get; set; }
+        public List<KnifeScrapInfo_Knife> Knifes { get; set; }
+    }
+    //刀具报废传入参数_刀具
+    public class KnifeScrapInfo_Knife
+    {
+        public string KnifeId { get; set; }
+    }
+
+
     //刀具归还传入参数
     public class KnifeCheckInInputInfo
     {

@@ -16,7 +16,7 @@ namespace WMS.Util.U9Para.Knife
         public string stronghold_Org { get; set; }
         public List<CreateAndApproveMiscShipmentDataLine> miscShipmentLine { get; set; }
 
-        public CreateAndApproveMiscShipmentData(BaseOperator checkOutBy, List<BaseInventory> knifeInventorys)
+        public CreateAndApproveMiscShipmentData(BaseOperator handledBy_operator, List<BaseInventory> knifeInventorys)
         {
             //刀具引起的杂发领用 固定类型固定组织
             org = "0405";
@@ -32,9 +32,9 @@ namespace WMS.Util.U9Para.Knife
                     Wh = knifeInventory.WhLocation.WhArea.WareHouse.Code,
                     StoreUOMQty =  (knifeInventory.Qty??0).ToString(),
                     Seiban = knifeInventory.Seiban,
-                    BenefitOrg = checkOutBy.Department.Organization.Code,
-                    BenefitDept = checkOutBy.Department.Code,
-                    BenefitPsn = checkOutBy.Code,
+                    BenefitOrg = handledBy_operator.Department.Organization.Code,
+                    BenefitDept = handledBy_operator.Department.Code,
+                    BenefitPsn = handledBy_operator.Code,
                 });
             }
         }
