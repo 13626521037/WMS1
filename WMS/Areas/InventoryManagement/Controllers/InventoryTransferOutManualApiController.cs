@@ -42,6 +42,25 @@ namespace WMS.Controllers
             return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
         }
 
+        [ActionDescription("创建单据（ERP调用）")]
+        [HttpPost("Create")]
+        public IActionResult Create(InventoryTransferOutManual entity)
+        {
+            ReturnResult rr = new ReturnResult();
+            if (entity == null)
+            {
+                rr.SetFail("参数不能为空");
+                return Ok(rr);
+            }
+            InventoryTransferOutManualApiVM vm = Wtm.CreateVM<InventoryTransferOutManualApiVM>();
+            vm.Create(entity);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
         [ActionDescription("扫码获取单据")]
         [HttpPost("GetDoc")]
         public IActionResult GetDoc(string docNo)

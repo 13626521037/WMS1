@@ -16,6 +16,7 @@ using System.Linq.Expressions;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using WMS.DataAccess;
 using EFCore.BulkExtensions;
+using WMS.ViewModel.HomeVMs;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
@@ -110,6 +111,44 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                 list = list.Take(50).ToList();
             }
             return list;
+        }
+
+        /// <summary>
+        /// 创建单据（ERP调用）
+        /// </summary>
+        /// <param name="entity"></param>
+        public void Create(InventoryTransferOutManual entity)
+        {
+            MSD.Clear();    // 看下是否需要判断
+            // 引用类型外部系统ID转换
+            string r = this.SSIdAttrToId(entity, entity.Organization, "Organization");    // 组织
+            if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+            r = this.SSIdAttrToId(entity, entity.TransOutOrganization, "TransOutOrganization");   // 调出组织
+            if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+            r = this.SSIdAttrToId(entity, entity.TransInOrganization, "TransInOrganization");   // 调入组织
+            if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+            r = this.SSIdAttrToId(entity, entity.TransOutWh, "TransOutWh");   // 调出存储地点
+            if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+            r = this.SSIdAttrToId(entity, entity.TransInWh, "TransInWh");   // 调入存储地点
+            if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+            foreach (var line in entity.InventoryTransferOutManualLine_InventoryTransferOutManual)
+            {
+                r = this.SSIdAttrToId(line, line.ItemMaster, "ItemMaster");   // 转换物料
+                if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+            }
+            foreach (var line in entity.InventoryTransferOutManualLine_InventoryTransferOutManual)
+            {
+                line.Status = Model.InventoryTransferOutManualLineStatusEnum.InWh;
+                line.ToBeOffQty = line.Qty;
+                line.ToBeShipQty = 0;
+                line.OffQty = 0;
+                line.ShippedQty = 0;
+                line.TransInQty = 0;
+            }
+            // 将单据保存到本系统中
+            Entity = entity;
+            Entity.Status = Model.InventoryTransferOutManualStatusEnum.InWh;
+            DoAdd();
         }
 
         /// <summary>
