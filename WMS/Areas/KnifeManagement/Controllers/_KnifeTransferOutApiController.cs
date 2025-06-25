@@ -168,7 +168,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeTransferOutByBaseWhLocation(List<string> id)
         {
-            var rv = DC.Set<KnifeTransferOut>().CheckIDs(id, x => x.WhLocationId).GetSelectListItems(Wtm,x=>x.DocNo);
+            var rv = DC.Set<KnifeTransferOut>().CheckIDs(id, x => x.ToWhId).GetSelectListItems(Wtm,x=>x.DocNo);
             return JsonMore(rv);
         }
 

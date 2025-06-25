@@ -162,15 +162,15 @@ namespace WMS.Model
         [Display(Name = "刀具修磨申请")]
         KnifeGrindRequest = 33,
         [Display(Name = "刀具修磨出库")]
-        KnifeGrindOut = 33,
+        KnifeGrindOut = 34,
         [Display(Name = "刀具修磨入库")]
-        KnifeGrindIn = 33,
+        KnifeGrindIn = 35,
         [Display(Name = "刀具调出")]
-        KnifeTransferOut = 33,
+        KnifeTransferOut = 36,
         [Display(Name = "刀具调入")]
-        KnifeTransferIn = 33,
+        KnifeTransferIn = 37,
         [Display(Name = "刀号")]
-        KnifeNo = 34
+        KnifeNo = 38
 
 
     }

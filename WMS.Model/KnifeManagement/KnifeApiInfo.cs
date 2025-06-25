@@ -12,27 +12,48 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
+    //刀具调出传入参数
+    
+    public class KnifeTransferOutInputInfo
+    {
+        public string ToWhId { get; set; }
+        public List<KnifeTransferOutInputInfo_Knife> Knifes { get; set; }
+    }
+    public class KnifeTransferOutInputInfo_Knife
+    {
+        public string KnifeId { get; set; }
+
+    }
+
     //组合刀具配件替换传入参数
     public class KnifeReplaceInputInfo
     {
         public string KnifeReplaceByID { get; set; }
         public string CombineKnifeNo { get; set; }
-        public List<KnifeReplaceInfo_Line> Lines { get; set; }
+        public List<KnifeReplaceInputInfo_Line> Lines { get; set; }
     }
-    public class KnifeReplaceInfo_Line
+    public class KnifeReplaceInputInfo_Line
     {
         public string OldKnifeId { get; set; }
-        public string NewKnifeId { get; set; }
+        public KnifeReplaceInputInfo_Knife NewKnifeInfo { get; set; }
     }
+    public class KnifeReplaceInputInfo_Knife
+    {
+        public bool IsNew { get; set; }
+        public string KnifeId { get; set; }
+        public string SerialNumber { get; set; }
+
+    }
+
 
     //刀具报废传入参数
     public class KnifeScrapInputInfo
     {
         public KnifeScrapTypeEnum ScrapType { get; set; }
-        public List<KnifeScrapInfo_Knife> Knifes { get; set; }
+        public List<KnifeScrapInputInfo_Knife> Knifes { get; set; }
     }
     //刀具报废传入参数_刀具
-    public class KnifeScrapInfo_Knife
+    public class KnifeScrapInputInfo_Knife
     {
         public string KnifeId { get; set; }
     }
@@ -43,11 +64,11 @@ namespace WMS.Model.KnifeManagement
     {
         public string CheckInByID { get; set; }
         public KnifeCheckInTypeEnum CheckInType { get; set; }
-        public List<CheckInInputInfo_Knife> Knifes { get; set; }
+        public List<KnifeCheckInInputInfo_Knife> Knifes { get; set; }
         public string CombineKnifeNo { get; set; }
     }
     //刀具归还传入参数_刀具
-    public class CheckInInputInfo_Knife
+    public class KnifeCheckInInputInfo_Knife
     {
         public string KnifeId { get; set; }
 
@@ -57,11 +78,11 @@ namespace WMS.Model.KnifeManagement
     {
         public string CheckOutByID { get; set; }
         public KnifeCheckOutTypeEnum CheckOutType { get; set; }
-        public List<CheckOutInputInfo_Knife> Knifes { get; set; }
+        public List<KnifeCheckOutInputInfo_Knife> Knifes { get; set; }
 
     }
     //刀具领用传入参数_刀具
-    public class CheckOutInputInfo_Knife
+    public class KnifeCheckOutInputInfo_Knife
     {
         public bool IsNew { get; set; }
         public string KnifeId { get; set; }
@@ -92,17 +113,20 @@ namespace WMS.Model.KnifeManagement
     //刀具获取刀返回参数
     public class KnifeItemMasterReturn
     {
+        public bool IsNew { get; set; }
         public string ItemID { get; set; }
         public string ItemName { get; set; }
-        public string SPECS { get; set; }
         public string ItemCode { get; set; }
+        public string SPECS { get; set; }
         public decimal? Qty { get; set; }
         public string KnifeID { get; set; }
         public string KnifeNo{ get; set; }
-        public string DeptName { get; set; }
+        public string SerialNumber { get; set; }
+
         public string CheckOutByName { get; set; }
         public string CheckOutByID { get; set; }
-
+        public string DeptName { get; set; }
+        public string bar { get; set; }
     }
 
 

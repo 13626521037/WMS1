@@ -143,16 +143,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 {
                     result.Add(new KnifeItemMasterReturn
                     {
+                        IsNew = false,
                         ItemID = knife.ItemMaster.ID.ToString(),
                         ItemName = knife.ItemMaster.Name.ToString(),
-                        SPECS = knife.ItemMaster.SPECS,
                         ItemCode = knife.ItemMaster.Code,
+                        SPECS = knife.ItemMaster.SPECS,
                         Qty = 1,
                         KnifeID = knife.ID.ToString(),
                         KnifeNo = knife.KnifeNo,
                         DeptName = knife.CurrentCheckOutBy.Department.Name,
                         CheckOutByName = knife.CurrentCheckOutBy.Name,
                         CheckOutByID = knife.CurrentCheckOutBy.ID.ToString(),
+                        bar = "5@"+knife.ItemMaster.Code+"@1@"+knife.KnifeNo,
                     });
                 }
                 return result;

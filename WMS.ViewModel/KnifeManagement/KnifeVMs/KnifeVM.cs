@@ -18,6 +18,7 @@ using WMS.ViewModel.KnifeManagement.KnifeCheckInVMs;
 using Microsoft.EntityFrameworkCore.Storage;
 using DotLiquid.Util;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
+using WMS.Util.U9Para.Knife;
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
     public partial class KnifeVM : BaseCRUDVM<Knife>
@@ -96,7 +97,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         }
 
-        public KnifeItemMasterReturn GetNewKnifeInfo(string bar)
+        public KnifeItemMasterReturn GetNewKnifeInfo(string serialNumber)
         {
             try
             {
@@ -115,7 +116,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         .Include(x => x.WhLocation)
                             .ThenInclude(x => x.WhArea)
                                .ThenInclude(x => x.WareHouse)
-                        .Where(x => x.SerialNumber.Equals(bar))//条码表中存在 
+                        .Where(x => x.SerialNumber.Equals(serialNumber))//条码表中存在 
                         .FirstOrDefault();
                 if (inventory == null)
                 {
@@ -154,11 +155,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 }
                 entity = new KnifeItemMasterReturn
                 {
+                    IsNew = true,
                     ItemID = inventory.ItemMaster.ID.ToString(),
                     ItemName = inventory.ItemMaster.Name,
                     ItemCode = inventory.ItemMaster.Code,
                     SPECS = inventory.ItemMaster.SPECS,
-                    Qty = inventory.Qty
+                    Qty = inventory.Qty,
+                    SerialNumber=inventory.SerialNumber,
+
                 };
                 return entity;
 
@@ -197,19 +201,23 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "未找到此刀号 请检查");
                     return null;
                 }
-                if (knife.WhLocation.WhArea.WareHouseId != whid)
+
+                if (type!=5&&knife.WhLocation.WhArea.WareHouseId != whid)//调入单除外 其他操作时不允许仓管员扫描其他仓库的刀
                 {
                     MSD.AddModelError("", "此刀号与仓管员不在同一存储地点 不可用");
                     return null;
                 }
                 entity = new KnifeItemMasterReturn
                 {
+                    IsNew=false,
                     ItemID = knife.ItemMaster.ID.ToString(),
                     ItemName = knife.ItemMaster.Name,
                     ItemCode = knife.ItemMaster.Code,
                     SPECS = knife.ItemMaster.SPECS,
                     Qty = 1,
-                    KnifeID = knife.ID.ToString()
+                    KnifeID = knife.ID.ToString(),
+                    KnifeNo = knife.KnifeNo,
+
                 };
                 if (type == 0)//领用时
                 {
@@ -242,7 +250,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         return null;
                     }
                 }
-
+                if (type == 3)//替换时 扫描老刀 可能是被换的也可能是换的 状态可能在库或者领用 不能对状态做限制
+                {
+                    if (knife.Status != KnifeStatusEnum.InStock&& knife.Status != KnifeStatusEnum.CheckOut)
+                    {
+                        MSD.AddModelError("", "此刀号没有 在库/被领用 不可替换/被替换");
+                        return null;
+                    }
+                }
 
                 return entity;
 
@@ -299,23 +314,53 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 //3.3 组合刀具替换行同料号校验
                 foreach(var line in info.Lines)
                 {
-                    var oldknife = DC.Set<Knife>().Include(x=>x.ItemMaster).FirstOrDefault(x => x.ID.ToString() == line.OldKnifeId);
-                    var newknife = DC.Set<Knife>().Include(x => x.ItemMaster).FirstOrDefault(x => x.ID.ToString() == line.NewKnifeId);
-                    if (oldknife.ItemMaster.Code != newknife.ItemMaster.Code)
+                    var oldknife = DC.Set<Knife>().Include(x=>x.ItemMaster).FirstOrDefault(x => x.ID.ToString() == line.OldKnifeId);//被替换的老刀
+                    if (line.NewKnifeInfo.IsNew)//新刀 料品信息在库存信息上
                     {
-                        MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的新刀料号不一致 请检查");
-                        return;
+                        BaseInventory newknife = DC.Set<BaseInventory>().Include(x => x.ItemMaster).FirstOrDefault(x => x.SerialNumber == line.NewKnifeInfo.SerialNumber);
+                        if (newknife is null)
+                        {
+                            MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的新刀不存在 请检查");
+                            return;
+                        }
+                        if (oldknife.ItemMaster.Code != newknife.ItemMaster.Code)
+                        {
+                            MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的新刀料号不一致 请检查");
+                            return;
+                        }
                     }
+                    else if (!line.NewKnifeInfo.IsNew)//已经在库存里了  料品信息在刀具里
+                    {
+                        Knife newknife = DC.Set<Knife>().Include(x => x.ItemMaster).FirstOrDefault(x => x.ID.ToString() == line.NewKnifeInfo.KnifeId);
+                        if(newknife is null)
+                        {
+                            MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的新刀不存在 请检查");
+                            return;
+                        }
+                        if (oldknife.ItemMaster.Code != newknife.ItemMaster.Code)
+                        {
+                            MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的新刀料号不一致 请检查");
+                            return;
+                        }
+
+                    }
+                    
                 }
-                //3.4 组合刀具有效性校验
+                //3.4 组合刀具有效性校验 准备数据   
                 var combineKnifeIds = knifeCombine.KnifeCombineLine_KnifeCombine.Select(line => line.KnifeId.ToString().ToUpper()).ToList();//组合单的所有行的刀id
-                var combineKnifes = DC.Set<Knife>().Where(x => combineKnifeIds.Contains(x.ID.ToString().ToUpper())).ToList();//组合单的所有行的刀id
+                var combineKnifes = DC.Set<Knife>().Where(x => combineKnifeIds.Contains(x.ID.ToString().ToUpper())).ToList();//组合单的所有行的刀
                 var oldKnifeIds = info.Lines.Select(x => x.OldKnifeId.ToUpper()).ToList();//被替换的老刀id
                 var oldKnifes = DC.Set<Knife>().Where(x => oldKnifeIds.Contains(x.ID.ToString().ToUpper())).ToList();//被替换的老刀
                 var unChangeOldKnifeIds = combineKnifeIds.Where(x => !oldKnifeIds.Contains(x.ToUpper())).ToList();//不变的老刀
                 var unChangeOldKnifes = DC.Set<Knife>().Where(x => unChangeOldKnifeIds.Contains(x.ID.ToString().ToUpper())).ToList();//不变的老刀
-                var newKnifeIds = info.Lines.Select(x => x.NewKnifeId.ToUpper()).ToList();//新刀id
-                var newKnifes = DC.Set<Knife>().Where(x => newKnifeIds.Contains(x.ID.ToString().ToUpper())).ToList();//新刀
+
+                var newKnifeIds_instock = info.Lines.Where(x=>x.NewKnifeInfo.IsNew==false).Select(x => x.NewKnifeInfo.KnifeId).ToList();//用于替换的 台账内的刀id
+                var newKnifes_instock = DC.Set<Knife>().Where(x => newKnifeIds_instock.Contains(x.ID.ToString().ToUpper())).ToList();//用于替换的 台账内的刀 
+                var newKnifeIds_serial = info.Lines.Where(x => x.NewKnifeInfo.IsNew == true).Select(x => x.NewKnifeInfo.SerialNumber).ToList();//用于替换的 台账外的刀系列号
+                var newKnifes_Inventory = DC.Set<BaseInventory>()
+                    .Include(x=>x.ItemMaster)
+                        .ThenInclude(x=>x.ItemCategory)
+                    .Where(x => newKnifeIds_serial.Contains(x.SerialNumber)).ToList();//用于替换的 台账外的库存记录 
                 if (oldKnifeIds.Any(x => !combineKnifeIds.Contains(x)))
                 {
                     MSD.AddModelError("", "被替换的刀列表存在刀具不属于组合刀");
@@ -331,16 +376,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "被替换的刀列表存在刀具状态不为领用 请检查");
                     return;
                 }
-                if (newKnifes.Any(x => x.Status != KnifeStatusEnum.InStock))
+                if (newKnifes_instock.Any(x => x.Status != KnifeStatusEnum.InStock))
                 {
                     MSD.AddModelError("", "替换的刀列表存在刀具状态不为在库 请检查");
                     return;
                 }
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
-
-                //给两个vm赋值
-                //准备参数 当前时间 单号
+                if (newKnifes_Inventory.Any(x=>x.Qty != 1)  )
+                {
+                    MSD.AddModelError("", $"替换的刀列表的存在条码数量不为1 无法替换");
+                    return;
+                }
+                //校验通过 进行修改 给两个vm赋值
                 //组合归还  相当于是组合归还全部
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy_operator = DC.Set<BaseOperator>().FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);//经办人_业务员类型
                 var currentTime = DateTime.Now;//当前时间
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeCheckInDocNo = DocNoVm.GetSequence("KnifeCheckInRule", tran);//生成组合归还单单号
@@ -359,7 +408,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         KnifeId = Guid.Parse(knifeid)
                     });
                 }
-                //组合领用
+                //组合领用  三部分:原来不换的刀  台账里的新刀  台账外的新刀
                 vm_checkOut.Entity.DocType = KnifeCheckOutTypeEnum.CombinedCheckOut;
                 vm_checkOut.Entity.DocNo = KnifeCheckOutDocNo;
                 vm_checkOut.Entity.CheckOutById = KnifeReplaceBy.ID;//领用人就是替换人
@@ -373,18 +422,73 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         KnifeId = Guid.Parse(unChangeOldKnifeId)
                     });
                 }
-                foreach (var newKnifeId in newKnifeIds)
+                foreach (var newKnifeId_instock in newKnifeIds_instock)
                 {
                     vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine
                     {
-                        KnifeId = Guid.Parse(newKnifeId)
+                        KnifeId = Guid.Parse(newKnifeId_instock)
                     });
+                }
+                foreach (var newKnifeId_instock in newKnifeIds_instock)//台账外 先进行u9杂发 然后wtm生成库存流水  然后再进行新刀入台账建档 在之后再来组进领用单里
+                {
+
+                    //U9生成杂发单
+                    string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                    string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//新刀领用固定组织
+                    U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, newKnifes_Inventory);
+                    //完成杂发之后 循环进行: 新建刀具入台账 生成库存流水 修改库存信息
+                    //遍历序列号 新刀进行建档 将里面的新刀做入库操作 并且写入领用单
+                    for (int i = 0; i < newKnifes_Inventory.Count; i++)
+                    {
+                        var line = newKnifes_Inventory[i];
+                        //新建刀具
+                        var cateNumber = line.ItemMaster.ItemCategory.Code.Substring(0, 5);//料品主分类取五位
+                        var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号
+                        //获取此刀购买时关联的id  U9 行id  测试阶段是直接加的库存 不存在采购单行id  暂时先去除
+                        //var BusinessLineId = DC.Set<BaseDocInventoryRelation>().Where(x => x.InventoryId == line.ID && x.DocType == DocTypeEnum.PurchaseReceivement).FirstOrDefault().BusinessLineId;
+                        //var U9LineID = DC.Set<PurchaseReceivementLine>().Where(X => X.ID == BusinessLineId).FirstOrDefault().SourceSystemId;
+                        var KnifeVM = Wtm.CreateVM<KnifeVM>();
+                        KnifeVM.Entity = new Knife()
+                        {
+                            CreatedDate = currentTime,
+                            KnifeNo = KnifeNo,//
+                            Status = KnifeStatusEnum.InStock,
+                            HandledBy = Entity.HandledBy,
+                            HandledById = Entity.HandledById,
+                            LastOperationDate = currentTime,
+                            WhLocation = line.WhLocation,
+                            WhLocationId = line.WhLocation.ID,
+                            GrindCount = 0,
+                            InitialLife = 100,//初始寿命 得换 得动态更新
+                            CurrentLife = 100,
+                            TotalUsedDays = 0,
+                            RemainingUsedDays = 100,
+                            MiscShipLineID = u9Return.Entity.Lines[i].ID,
+
+                            ItemMaster = line.ItemMaster,
+                            ItemMasterId = line.ItemMaster.ID
+
+                        };
+
+                        KnifeVM.DoAdd("-");//新增刀具  同步建档 -操作记录  把刀具的与U9价格相关的采购行关联的id一起传入 在新增刀具操作时写入
+                        vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine{KnifeId = KnifeVM.Entity.ID});//这把刀完成入台账后加入领用单
+                        //新增库存流水
+                        this.CreateInvLog(OperationTypeEnum.InventoryOtherShipCreate, KnifeCheckOutDocNo, line.ID, null, -line.Qty, 0);//流水记录  类型其他出库  出完
+                                                                                                                                       //库存数量 一次领完  
+                        line.Qty = 0;
+
+
+                        //
+                    }
+
+                    
                 }
                 DC.SaveChanges();
             }
             catch (Exception e)
             {
-                MSD.AddModelError("", "初始化错误 原因:" + e.Message);
+                MSD.AddModelError("", "初始化错误:" + e.Message);
                 return;
             }
         }

@@ -39,13 +39,13 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeTransferOut._ApprovedTime")]
         [Comment("审核时间")]
         public DateTime? ApprovedTime { get; set; }
-        [Display(Name = "_Model._KnifeTransferOut._WhLocation")]
-        [Comment("库位")]
-        public BaseWhLocation WhLocation { get; set; }
-        [Display(Name = "_Model._KnifeTransferOut._WhLocation")]
+        [Display(Name = "调入存储地点")]
+        [Comment("调入存储地点")]
+        public BaseWareHouse ToWh { get; set; }
+        [Display(Name = "调入存储地点")]
         [Required(ErrorMessage = "Validate.{0}required")]
-        [Comment("库位")]
-        public Guid? WhLocationId { get; set; }
+        [Comment("调入存储地点")]
+        public Guid? ToWhId { get; set; }
         [Display(Name = "_Model._KnifeTransferOutLine._KnifeTransferOut")]
         [InverseProperty("KnifeTransferOut")]
         public List<KnifeTransferOutLine> KnifeTransferOutLine_KnifeTransferOut { get; set; }
