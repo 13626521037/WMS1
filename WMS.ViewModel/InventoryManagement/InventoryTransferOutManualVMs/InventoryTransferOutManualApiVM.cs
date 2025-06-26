@@ -645,6 +645,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                         MSD.AddModelError("", $"序列号：{inv.SerialNumber}对应的条码数量未全部下架。请检查数据");
                         return;
                     }
+                    inv.IsAbandoned = true;
                 }
 
                 // 设置单据状态
@@ -776,22 +777,24 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                             return;
                         }
                     }
-                    // 根据序列号查找原库存信息
-                    var originalInv = DC.Set<BaseInventory>()
-                        .Where(x => x.SerialNumber == inventory.SerialNumber && x.IsAbandoned == false
-                            && x.WhLocation.WhArea.WareHouseId == location.WhArea.WareHouseId && x.WhLocation.AreaType == WhLocationEnum.Normal)
-                        .FirstOrDefault();
-                    if (originalInv == null)
+                    // 查找最近的库存流水，并获取来源库存信息
+                    var invLog = DC.Set<BaseInventoryLog>().Where(x => x.TargetInventoryId == inventory.ID && x.SourceInventoryId != null)
+                        .Include(x => x.SourceInventory)
+                        .OrderByDescending(x => x.CreateTime).FirstOrDefault();
+                    if (invLog == null)
                     {
-                        MSD.AddModelError("", $"“{inventory.SerialNumber}”原库存信息不存在，无法进行取消下架操作。请联系管理员"); // 正常不会出现
+                        MSD.AddModelError("", $"“{inventory.SerialNumber}”库存流水记录丢失，无法进行取消下架操作。请联系管理员"); // 正常不会出现
                         return;
                     }
+                    var originalInv = invLog.SourceInventory;
+
                     // 创建库存流水
                     if (!this.CreateInvLog(OperationTypeEnum.InventoryTransferOutManualOffCancel, doc.DocNo, relation.InventoryId, originalInv.ID, -inventory.Qty, inventory.Qty))
                     {
                         return;
                     }
                     // 原库存数量增加
+                    originalInv.IsAbandoned = false;
                     originalInv.Qty += inventory.Qty;
                     originalInv.UpdateBy = LoginUserInfo.ITCode;
                     originalInv.UpdateTime = DateTime.Now;

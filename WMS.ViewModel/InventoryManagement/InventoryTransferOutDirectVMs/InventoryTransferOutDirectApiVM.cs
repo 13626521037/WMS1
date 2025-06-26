@@ -233,6 +233,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                     MSD.AddModelError("", $"序列号：{inv.SerialNumber}对应的条码数量未全部下架。请检查数据");
                     return;
                 }
+                inv.IsAbandoned = true;
             }
 
             #endregion
