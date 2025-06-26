@@ -224,12 +224,23 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                 entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect.Add(line);
             }
 
+            // 判断所有库存信息是否都已下架完。下机操作不允许库存有剩余（所有下架动作都需要进行这个判定）
+            foreach (var inv in invs)
+            {
+                // 前端已做过校验。正常不会报这个错误
+                if (inv.Qty > 0)
+                {
+                    MSD.AddModelError("", $"序列号：{inv.SerialNumber}对应的条码数量未全部下架。请检查数据");
+                    return;
+                }
+            }
+
             #endregion
 
             #region 保存数据
 
             // 保存以后，所有的关联实体要跟踪一下，是否会被设为空
-            using(var tran = DC.Database.BeginTransaction())
+            using (var tran = DC.Database.BeginTransaction())
             {
                 // 新增WMS端的单据
                 Entity = entity;

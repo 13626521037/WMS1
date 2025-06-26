@@ -594,6 +594,17 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                     }
                 }
 
+                // 判断所有库存信息是否都已下架完。下机操作不允许库存有剩余（所有下架动作都需要进行这个判定）
+                foreach (var inv in originalInvs)
+                {
+                    // 前端已做过校验。正常不会报这个错误
+                    if (inv.Qty > 0)
+                    {
+                        MSD.AddModelError("", $"序列号：{inv.SerialNumber}对应的条码数量未全部下架。请检查数据");
+                        return;
+                    }
+                }
+
                 // 设置单据状态
                 if (doc.PurchaseReturnLine_PurchaseReturn.All(x => x.Status == PurchaseReturnLineStatusEnum.AllOff))   // 全部行已下架
                 {
