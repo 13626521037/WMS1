@@ -28,7 +28,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         public KnifeVM()
         {
-
+            SetInclude(x => x.CurrentCheckOutBy);
+            SetInclude(x => x.HandledBy);
+            SetInclude(x => x.WhLocation);
+            SetInclude(x => x.ItemMaster);
         }
 
         protected override void InitVM()
@@ -252,9 +255,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 }
                 if (type == 3)//替换时 扫描老刀 可能是被换的也可能是换的 状态可能在库或者领用 不能对状态做限制
                 {
-                    if (knife.Status != KnifeStatusEnum.InStock&& knife.Status != KnifeStatusEnum.CheckOut)
+                    if (knife.Status != KnifeStatusEnum.InStock)
                     {
-                        MSD.AddModelError("", "此刀号没有 在库/被领用 不可替换/被替换");
+                        MSD.AddModelError("", "此刀号不在库 不可用于替换");
                         return null;
                     }
                 }
@@ -360,6 +363,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 var newKnifes_Inventory = DC.Set<BaseInventory>()
                     .Include(x=>x.ItemMaster)
                         .ThenInclude(x=>x.ItemCategory)
+                    .Include(x => x.WhLocation)
+                        .ThenInclude(x => x.WhArea)
+                            .ThenInclude(x => x.WareHouse)
                     .Where(x => newKnifeIds_serial.Contains(x.SerialNumber)).ToList();//用于替换的 台账外的库存记录 
                 if (oldKnifeIds.Any(x => !combineKnifeIds.Contains(x)))
                 {
@@ -389,7 +395,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 //校验通过 进行修改 给两个vm赋值
                 //组合归还  相当于是组合归还全部
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
-                var handledBy_operator = DC.Set<BaseOperator>().FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);//经办人_业务员类型
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);//经办人_业务员类型
                 var currentTime = DateTime.Now;//当前时间
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeCheckInDocNo = DocNoVm.GetSequence("KnifeCheckInRule", tran);//生成组合归还单单号
@@ -454,8 +463,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             CreatedDate = currentTime,
                             KnifeNo = KnifeNo,//
                             Status = KnifeStatusEnum.InStock,
-                            HandledBy = Entity.HandledBy,
-                            HandledById = Entity.HandledById,
+                            HandledById = vm_checkOut.Entity.HandledById,
                             LastOperationDate = currentTime,
                             WhLocation = line.WhLocation,
                             WhLocationId = line.WhLocation.ID,

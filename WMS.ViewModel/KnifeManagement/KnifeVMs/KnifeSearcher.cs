@@ -8,16 +8,58 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
+using WMS.Model.BaseData;
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
     public partial class KnifeSearcher : BaseSearcher
     {
-        
+
         public List<string> KnifeManagementKnifeSTempSelected { get; set; }
+        [Display(Name = "_Model._Knife._CreatedDate")]
+        public DateRange CreatedDate { get; set; }
+        [Display(Name = "_Model._Knife._KnifeNo")]
+        public string KnifeNo { get; set; }
+        [Display(Name = "_Model._Knife._Status")]
+        public KnifeStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._Knife._CurrentCheckOutBy")]
+        public Guid? CurrentCheckOutById { get; set; }
+        public List<ComboSelectListItem> AllCurrentCheckOutBys { get; set; }
+        [Display(Name = "_Model._Knife._HandledBy")]
+        public string HandledById { get; set; }
+        public List<ComboSelectListItem> AllHandledBys { get; set; }
+        [Display(Name = "_Model._Knife._LastOperationDate")]
+        public DateRange LastOperationDate { get; set; }
+        [Display(Name = "_Model._Knife._WhLocation")]
+        public Guid? WhLocationId { get; set; }
+        public List<ComboSelectListItem> AllWhLocations { get; set; }
+        [Display(Name = "_Model._Knife._GrindCount")]
+        public decimal? GrindCount { get; set; }
+        [Display(Name = "_Model._Knife._InitialLife")]
+        public decimal? InitialLife { get; set; }
+        [Display(Name = "_Model._Knife._CurrentLife")]
+        public decimal? CurrentLife { get; set; }
+        [Display(Name = "_Model._Knife._TotalUsedDays")]
+        public decimal? TotalUsedDays { get; set; }
+        [Display(Name = "_Model._Knife._RemainingUsedDays")]
+        public decimal? RemainingUsedDays { get; set; }
+        [Display(Name = "_Model._Knife._ItemMaster")]
+        public Guid? ItemMasterId { get; set; }
+        public List<ComboSelectListItem> AllItemMasters { get; set; }
+        [Display(Name = "_Model._Knife._MiscShipLineID")]
+        public string MiscShipLineID { get; set; }
+        [Display(Name = "_Model._Knife._CreateTime")]
+        public DateRange CreateTime { get; set; }
+        [Display(Name = "_Model._Knife._UpdateTime")]
+        public DateRange UpdateTime { get; set; }
+        [Display(Name = "_Model._Knife._CreateBy")]
+        public string CreateBy { get; set; }
+        [Display(Name = "_Model._Knife._UpdateBy")]
+        public string UpdateBy { get; set; }
 
         protected override void InitVM()
         {
-            
+
+
         }
     }
 

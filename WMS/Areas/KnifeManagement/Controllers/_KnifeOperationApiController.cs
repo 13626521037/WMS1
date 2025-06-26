@@ -11,6 +11,7 @@ using WMS.Model.KnifeManagement;
 using WMS.Model.BaseData;
 using WMS.ViewModel.KnifeManagement.KnifeOperationVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -158,7 +159,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult GetBaseOperators()
         {
-            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.Code.ToString().CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOperatorByBaseOperatorId(List<string> id)
         {
@@ -192,7 +193,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult GetBaseWhLocations()
         {
-            return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code));
+            return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseWhLocationByBaseWhLocationId(List<string> id)
         {

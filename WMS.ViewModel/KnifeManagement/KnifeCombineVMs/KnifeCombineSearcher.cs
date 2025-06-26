@@ -12,12 +12,34 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 {
     public partial class KnifeCombineSearcher : BaseSearcher
     {
-        
+
         public List<string> KnifeManagementKnifeCombineSTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeCombine._DocNo")]
+        public string DocNo { get; set; }
+        [Display(Name = "_Model._KnifeCombine._HandledBy")]
+        public string HandledById { get; set; }
+        public List<ComboSelectListItem> AllHandledBys { get; set; }
+        [Display(Name = "_Model._KnifeCombine._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeCombine._ApprovedTime")]
+        public DateRange ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeCombine._CloseTime")]
+        public DateRange CloseTime { get; set; }
+        [Display(Name = "_Model._KnifeCombine._CombineKnifeNo")]
+        public string CombineKnifeNo { get; set; }
+        [Display(Name = "_Model._KnifeCombine._CreateTime")]
+        public DateRange CreateTime { get; set; }
+        [Display(Name = "_Model._KnifeCombine._UpdateTime")]
+        public DateRange UpdateTime { get; set; }
+        [Display(Name = "_Model._KnifeCombine._CreateBy")]
+        public string CreateBy { get; set; }
+        [Display(Name = "_Model._KnifeCombine._UpdateBy")]
+        public string UpdateBy { get; set; }
 
         protected override void InitVM()
         {
-            
+
+
         }
     }
 

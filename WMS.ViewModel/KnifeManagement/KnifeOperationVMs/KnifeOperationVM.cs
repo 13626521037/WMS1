@@ -18,8 +18,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 
         public KnifeOperationVM()
         {
-            
+
+            SetInclude(x => x.Knife);
+            SetInclude(x => x.OperationBy);
+            SetInclude(x => x.HandledBy);
+            SetInclude(x => x.WhLocation);
+
         }
+
 
         protected override void InitVM()
         {

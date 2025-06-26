@@ -11,6 +11,7 @@ using WMS.Model.BaseData;
 using WMS.Model.KnifeManagement;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -141,7 +142,11 @@ namespace WMS.KnifeManagement.Controllers
         
         public ActionResult GetFrameworkUsers()
         {
-            return JsonMore(DC.Set<FrameworkUser>().GetSelectListItems(Wtm, x => x.Name, x => x.ITCode.ToString()));
+            return JsonMore(DC.Set<FrameworkUser>().GetSelectListItems(Wtm, x => x.ITCode.ToString().CodeCombinName(x.Name)));
+        }
+        public ActionResult GetBaseOperators()
+        {
+            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.Code.ToString().CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetFrameworkUserByFrameworkUserId(List<string> id)
         {
@@ -158,7 +163,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult GetBaseWhLocations()
         {
-            return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code));
+            return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseWhLocationByBaseWhLocationId(List<string> id)
         {

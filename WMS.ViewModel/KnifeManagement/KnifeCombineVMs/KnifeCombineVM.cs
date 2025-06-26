@@ -11,21 +11,29 @@ using WMS.Model.KnifeManagement;
 using WMS.Model;
 using NetTopologySuite.Index.HPRtree;
 using Elsa.Models;
+using WMS.ViewModel.KnifeManagement.KnifeCombineLineVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 {
     public partial class KnifeCombineVM : BaseCRUDVM<KnifeCombine>
     {
         
         public List<string> KnifeManagementKnifeCombineFTempSelected { get; set; }
+        public KnifeCombineLineKnifeCombineDetailListVM KnifeCombineLineKnifeCombineList { get; set; }
+
 
         public KnifeCombineVM()
         {
-            
+
+            SetInclude(x => x.HandledBy);
+            KnifeCombineLineKnifeCombineList = new KnifeCombineLineKnifeCombineDetailListVM();
+            KnifeCombineLineKnifeCombineList.DetailGridPrix = "Entity.KnifeCombineLine_KnifeCombine";
+
         }
 
         protected override void InitVM()
         {
-            
+            KnifeCombineLineKnifeCombineList.CopyContext(this);
+
         }
 
         public override DuplicatedInfo<KnifeCombine> SetDuplicatedCheck()
@@ -103,6 +111,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 return;
             }
             Entity.Status = KnifeOrderStatusEnum.Approved;
+            Entity.ApprovedTime = DateTime.Now;
             DC.SaveChanges();
         }
         internal void DoClose()
@@ -113,6 +122,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 return;
             }
             Entity.Status = KnifeOrderStatusEnum.Close;
+            Entity.CloseTime = DateTime.Now;
             DC.SaveChanges();
         }
 

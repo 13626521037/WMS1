@@ -21,6 +21,7 @@ using WMS.ViewModel.KnifeManagement.KnifeCheckInVMs;
 using WMS.ViewModel.KnifeManagement.KnifeCombineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeScrapVMs;
 using WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs;
+using static NPOI.HSSF.Util.HSSFColor;
 
 
 namespace WMS.Controllers
@@ -489,6 +490,12 @@ namespace WMS.Controllers
         }
         #endregion
         #region 刀具调入
+        //获取开立状态列表
+        //新增
+        //修改
+        //删除
+        //提交/审核
+
         #endregion
         #region 刀具调出
         [ActionDescription("刀具调出")]
@@ -540,6 +547,34 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
         }
+        [ActionDescription("获取调出单的调入存储地点列表")]
+        [HttpPost("GetToWhList")]
+        public ActionResult GetToWhList()
+        {
+            ReturnResult<List<(string name,string id)>> rr = new ReturnResult<List<(string name, string id)>>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeTransferOutVM vm = Wtm.CreateVM<KnifeTransferOutVM>();
+
+                rr.Entity = vm.GetToWhList();
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail("获取调入存储地点列表失败:" + ModelState.GetErrorJson().GetFirstError());
+                }
+
+                return Ok(rr);
+            }
+            catch (Exception e )
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("获取调入存储地点列表失败:" +e.Message);
+                return Ok(rr);
+            }
+        }
+
         #endregion
         #region 配件替换
         [ActionDescription("组合刀具配件替换")]

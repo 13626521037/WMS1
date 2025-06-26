@@ -1,0 +1,53 @@
+﻿
+@model WMS.ViewModel.KnifeManagement.KnifeVMs.KnifeVM
+@using WalkingTec.Mvvm.Core.Extensions;
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:container>
+  <wt:form vm="@Model"  >
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.CreatedDate" disabled="true"/>
+      <wt:display field="Entity.KnifeNo" disabled="true"/>
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.Status" disabled="true"/>
+      <wt:display field="Entity.CurrentCheckOutBy.SourceSystemId" disabled="true" label-text="@Localizer["Page.当前领用人"].Value"/>
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.HandledBy.Name" disabled="true" label-text="@Localizer["Page.经办人"].Value"/>
+      <wt:display field="Entity.LastOperationDate" disabled="true"/>
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.WhLocation.Code" disabled="true" label-text="@Localizer["Page.库位"].Value"/>
+      <wt:display field="Entity.GrindCount" disabled="true"/>
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.InitialLife" disabled="true"/>
+      <wt:display field="Entity.CurrentLife" disabled="true"/>
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.TotalUsedDays" disabled="true"/>
+      <wt:display field="Entity.RemainingUsedDays" disabled="true"/>
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.ItemMaster.SourceSystemId" disabled="true" label-text="@Localizer["Page.料品"].Value"/>
+      <wt:display field="Entity.MiscShipLineID" disabled="true"/>
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.CreateTime" disabled="true"/>
+      <wt:display field="Entity.UpdateTime" disabled="true"/>
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+      <wt:display field="Entity.CreateBy" disabled="true"/>
+      <wt:display field="Entity.UpdateBy" disabled="true"/>
+    </wt:row>
+
+    <wt:container align="AlignEnum.Right">
+      <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>
+    </wt:container>
+
+  </wt:form>
+
+</wt:container>
+
+
