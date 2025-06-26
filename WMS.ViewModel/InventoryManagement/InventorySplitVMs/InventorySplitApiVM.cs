@@ -68,6 +68,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
 
             // 获取原库存信息
             var oldInv = DC.Set<BaseInventory>()
+                .Include(x => x.ItemMaster)
                 .Where(x => x.ID == data.OldInvId && x.WhLocation.WhArea.WareHouseId == whid && x.IsAbandoned == false)
                 .AsNoTracking()
                 .FirstOrDefault();
@@ -142,6 +143,10 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                     data.NewInvId = invVm.Entity.ID;
                     Entity = data;
                     DoAdd();
+                    // 更新条码表
+                    this.SetBarCodeQty(oldInv.ItemMaster, oldInv.SerialNumber, (decimal)oldInv.Qty);
+                    this.SetBarCodeQty(oldInv.ItemMaster, invVm.Entity.SerialNumber, (decimal)data.SplitQty);
+
                     if (!MSD.IsValid)
                     {
                         return;

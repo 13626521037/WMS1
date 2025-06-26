@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Esprima.Ast;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using NetBox.Extensions;
 using NPOI.SS.Formula.Functions;
@@ -11,6 +12,7 @@ using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
+using WMS.ViewModel.BaseData.BaseBarCodeVMs;
 using WMS.ViewModel.BaseData.BaseDocInventoryRelationVMs;
 using WMS.ViewModel.BaseData.BaseInventoryLogVMs;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
@@ -403,6 +405,50 @@ namespace WMS.ViewModel
             else
             {
                 return true;
+            }
+        }
+
+        /// <summary>
+        /// 修改条码表中条码的数量（条码存在时，修改；条码不存在时，新增）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="serialNumber"></param>
+        /// <param name="qty"></param>
+        public static void SetBarCodeQty<T>(this BaseCRUDVM<T> vm, BaseItemMaster item, string serialNumber, decimal qty) where T : TopBasePoco, new()
+        {
+            if (string.IsNullOrEmpty(serialNumber) || item == null)
+            {
+                vm.MSD.AddModelError("", "条码表操作失败，条码或物料编码不能为空");
+                return;
+            }
+            BaseBarCode entity = vm.DC.Set<BaseBarCode>().Include(x => x.Item).Where(x => x.Sn == serialNumber.Trim()).FirstOrDefault();
+            if (entity == null)
+            {
+                entity = new BaseBarCode
+                {
+                    ID = Guid.NewGuid(),
+                    ItemId = item.ID,
+                    Code = $"3@{item.Code}@{(int)qty}@{serialNumber.Trim()}",
+                    Sn = serialNumber.Trim(),
+                    Qty = qty,
+                    CreateTime = DateTime.Now,
+                    CreateBy = vm.LoginUserInfo.ITCode,
+                };
+                vm.DC.Set<BaseBarCode>().Add(entity);
+            }
+            else
+            {
+                if (entity.Item.Code != item.Code)
+                {
+                    vm.MSD.AddModelError("", "条码表操作失败，已存在的条码与物料编码不匹配");
+                    return;
+                }
+                entity.Code = $"{entity.Code.Substring(0, 1)}@{item.Code}@{(int)qty}@{serialNumber.Trim()}";
+                entity.Qty = qty;
+                entity.UpdateTime = DateTime.Now;
+                entity.UpdateBy = vm.LoginUserInfo.ITCode;
+                vm.DC.Set<BaseBarCode>().Update(entity);
             }
         }
     }

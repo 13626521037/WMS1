@@ -204,6 +204,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs
                         Memo = para.Memo,
                     };
                     DoAdd();
+                    // 更新条码表
+                    this.SetBarCodeQty(item, newInv.SerialNumber, (decimal)newInv.Qty);
                     if (!MSD.IsValid)
                     {
                         return;
