@@ -697,7 +697,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                         else
                         {
                             // 判断条码是否已被使用
-                            if (DC.Set<BaseInventory>().Any(x => x.SerialNumber == barcode.Sn && x.IsAbandoned == false))
+                            if (!this.IsSNNotUsed(barcode.Sn))
                             {
                                 MSD.AddModelError("", $"条码“{barcode.Code}”已被使用，请使用新条码");
                                 return;

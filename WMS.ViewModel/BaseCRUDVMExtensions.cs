@@ -13,6 +13,7 @@ using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.ViewModel.BaseData.BaseDocInventoryRelationVMs;
 using WMS.ViewModel.BaseData.BaseInventoryLogVMs;
+using WMS.ViewModel.BaseData.BaseInventoryVMs;
 
 namespace WMS.ViewModel
 {
@@ -367,6 +368,42 @@ namespace WMS.ViewModel
                     && x.ItemMasterId == itemId)
                 .OrderBy(x => x.CreateTime).ToList();
             return invs;
+        }
+
+        /// <summary>
+        /// 判断序列号是否为全新的序列号（如果仅存在已失效的库存信息也算使用过）
+        /// </summary>
+        /// <param name="vm"></param>
+        /// <param name="barcode"></param>
+        /// <returns></returns>
+        public static bool IsSNNeverUsed<T>(this BaseCRUDVM<T> vm, string serialNumber) where T : TopBasePoco, new()
+        {
+            if (vm.DC.Set<BaseInventory>().Any(x => x.SerialNumber == serialNumber))
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// 判断序列号是否未使用（如果仅存在已失效的库存信息算未使用过）。物料收入“待收库位”时需要调用此方法
+        /// </summary>
+        /// <param name="vm"></param>
+        /// <param name="serialNumber"></param>
+        /// <returns></returns>
+        public static bool IsSNNotUsed<T>(this BaseCRUDVM<T> vm, string serialNumber) where T : TopBasePoco, new()
+        {
+            if (vm.DC.Set<BaseInventory>().Any(x => x.SerialNumber == serialNumber && x.IsAbandoned == false))
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
         }
     }
 }
