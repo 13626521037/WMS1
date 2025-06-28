@@ -54,6 +54,7 @@ namespace WMS.Model.InventoryManagement
                     lineModel.ItemCode = line.ItemMaster.Code;
                     lineModel.ItemName = line.ItemMaster.Name;
                     lineModel.SPECS = line.ItemMaster.SPECS;
+                    lineModel.Seiban = line.Seiban;
                     lineModel.Qty = line.Qty;
                     lineModel.ToBeOffQty = line.ToBeOffQty;
                     lineModel.ToBeShipQty = line.ToBeShipQty;
@@ -86,6 +87,8 @@ namespace WMS.Model.InventoryManagement
         public string ItemName { get; set; }
 
         public string SPECS { get; set; }
+
+        public string Seiban { get; set; }
 
         public decimal? Qty { get; set; }
 

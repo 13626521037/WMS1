@@ -51,7 +51,7 @@ namespace WMS.Model.InventoryManagement
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._InventoryTransferInLine._TransferOutLine")]
         [Comment("调出单行")]
-        [Required(ErrorMessage = "Validate.{0}required")]
+        //[Required(ErrorMessage = "Validate.{0}required")]
         public Guid? TransferOutLine { get; set; }
         [Display(Name = "_Model._InventoryTransferInLine._Status")]
         [Comment("状态")]

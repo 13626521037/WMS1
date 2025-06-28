@@ -510,6 +510,23 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 获取调出单（用于生成调入单）
+        /// </summary>
+        /// <param name="docNo">调出单号</param>
+        /// <returns></returns>
+        public U9Return<GetTransferOutForTransferInResult> GetTransferOutForTransferIn(string docNo)
+        {
+            GetTransferOutForTransferInPara para = new GetTransferOutForTransferInPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<GetTransferOutForTransferInResult> ret = GetData<GetTransferOutForTransferInResult>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetTransferOutForTransferIn.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 刀具管理

@@ -341,18 +341,28 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                 line.SubLines = new List<InventoryTransferOutManualReturnSubLine>();
                 invRelations.FindAll(x => x.BusinessLineId == line.ID).ForEach(x =>
                 {
-                    // 根据序列号查找原库存信息
-                    var originalInv = DC.Set<BaseInventory>()
-                        .Include(x => x.WhLocation)
-                        .Where(y => y.SerialNumber == x.Inventory.SerialNumber && y.IsAbandoned == false
-                            && y.WhLocation.WhArea.WareHouseId == x.Inventory.WhLocation.WhArea.WareHouseId && y.WhLocation.AreaType == WhLocationEnum.Normal)
-                        .AsNoTracking()
-                        .FirstOrDefault();
-                    if (originalInv == null)
+                    // 查找最近的库存流水，并获取来源库存信息
+                    var invLog = DC.Set<BaseInventoryLog>().Where(y => y.TargetInventoryId == x.Inventory.ID && y.SourceInventoryId != null)
+                        .Include(y => y.SourceInventory.WhLocation)
+                        .OrderByDescending(y => y.CreateTime).FirstOrDefault();
+                    if (invLog == null)
                     {
-                        MSD.AddModelError("", $"“{x.Inventory.SerialNumber}”原库存信息不存在，无法继续操作。请联系管理员"); // 正常不会出现
+                        MSD.AddModelError("", $"“{x.Inventory.SerialNumber}”库存流水记录丢失，无法继续操作。请联系管理员"); // 正常不会出现
                         return;
                     }
+                    var originalInv = invLog.SourceInventory;
+                    // 根据序列号查找原库存信息
+                    //var originalInv = DC.Set<BaseInventory>()
+                    //    .Include(x => x.WhLocation)
+                    //    .Where(y => y.SerialNumber == x.Inventory.SerialNumber && y.IsAbandoned == false
+                    //        && y.WhLocation.WhArea.WareHouseId == x.Inventory.WhLocation.WhArea.WareHouseId && y.WhLocation.AreaType == WhLocationEnum.Normal)
+                    //    .AsNoTracking()
+                    //    .FirstOrDefault();
+                    //if (originalInv == null)
+                    //{
+                    //    MSD.AddModelError("", $"“{x.Inventory.SerialNumber}”原库存信息不存在，无法继续操作。请联系管理员"); // 正常不会出现
+                    //    return;
+                    //}
                     line.SubLines.Add(new InventoryTransferOutManualReturnSubLine
                     {
                         // 最原始的库位，非当前实际所在的“待发库位”。仅做展示用，审核仅匹配序列号，与ID无关

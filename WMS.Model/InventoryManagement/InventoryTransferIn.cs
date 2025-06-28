@@ -49,11 +49,11 @@ namespace WMS.Model.InventoryManagement
         public Guid? TransInWhId { get; set; }
         [Display(Name = "_Model._InventoryTransferIn._TransferOut")]
         [Comment("调出单")]
-        [Required(ErrorMessage = "Validate.{0}required")]
+        //[Required(ErrorMessage = "Validate.{0}required")]
         public Guid? TransferOut { get; set; }
         [Display(Name = "_Model._InventoryTransferIn._TransferOutType")]
         [Comment("调出单类型")]
-        [Required(ErrorMessage = "Validate.{0}required")]
+        //[Required(ErrorMessage = "Validate.{0}required")]
         public InventoryTransferOutTypeEnum? TransferOutType { get; set; }
         [Display(Name = "_Model._InventoryTransferIn._Status")]
         [Comment("状态")]

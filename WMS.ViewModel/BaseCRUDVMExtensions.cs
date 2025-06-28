@@ -38,6 +38,17 @@ namespace WMS.ViewModel
         }
 
         /// <summary>
+        /// 根据来源系统ID获取ID
+        /// </summary>
+        /// <param name="vm"></param>
+        /// <returns></returns>
+        public static Guid? GetIdBySourceSystemId<T, X>(this BaseCRUDVM<T> vm, string sourceSystemId) where X: BaseExternal, new() where T : TopBasePoco, new()
+        {
+            X entity = vm.DC.Set<X>().AsNoTracking().Where(x => x.SourceSystemId == sourceSystemId && x.IsValid).FirstOrDefault();
+            return entity?.ID;
+        }
+
+        /// <summary>
         /// 根据来源系统ID获取ID（从缓存中取，适合批量操作时调用。为了避免与数据库做过多的交互影响效率）
         /// </summary>
         /// <typeparam name="T"></typeparam>
