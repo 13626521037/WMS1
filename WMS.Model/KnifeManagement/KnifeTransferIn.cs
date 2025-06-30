@@ -29,7 +29,6 @@ namespace WMS.Model.KnifeManagement
         public KnifeOrderStatusEnum? Status { get; set; }
         [Display(Name = "_Model._KnifeTransferIn._ApprovedTime")]
         [Comment("审核时间")]
-        [Required(ErrorMessage = "Validate.{0}required")]
         public DateTime? ApprovedTime { get; set; }
         [Display(Name = "_Model._KnifeTransferIn._HandledBy")]
         [Comment("经办人")]
@@ -41,10 +40,13 @@ namespace WMS.Model.KnifeManagement
         public string HandledById { get; set; }
         [Display(Name = "_Model._KnifeTransferIn._WhLocation")]
         [Comment("库位")]
-        public BaseWhArea WhLocation { get; set; }
+        public BaseWhLocation WhLocation { get; set; }
         [Display(Name = "_Model._KnifeTransferIn._WhLocation")]
         [Comment("库位")]
         public Guid? WhLocationId { get; set; }
+        [Display(Name = "备注")]
+        [Comment("备注")]
+        public string Memo { get; set; }
         [Display(Name = "_Model._KnifeTransferInLine._KnifeTransferIn")]
         [InverseProperty("KnifeTransferIn")]
         public List<KnifeTransferInLine> KnifeTransferInLine_KnifeTransferIn { get; set; }

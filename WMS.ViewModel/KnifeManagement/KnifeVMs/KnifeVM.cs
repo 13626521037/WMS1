@@ -19,6 +19,8 @@ using Microsoft.EntityFrameworkCore.Storage;
 using DotLiquid.Util;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.Util.U9Para.Knife;
+using WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs;
+using WMS.ViewModel.KnifeManagement.KnifeTransferInVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
     public partial class KnifeVM : BaseCRUDVM<Knife>
@@ -497,6 +499,97 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             catch (Exception e)
             {
                 MSD.AddModelError("", "初始化错误:" + e.Message);
+                return;
+            }
+        }
+
+        public void KnifeMoveInitByInfo(KnifeMoveInputInfo info, KnifeTransferOutVM vm_transferOut, KnifeTransferInVM vm_transferIn, IDbContextTransaction tran)
+        {
+            try
+            {
+                //1.仓管员当前登录状态
+                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
+                {
+                    MSD.AddModelError("", "登录信息已过期，请重新登录");
+                    return;
+                }
+                Guid whid;//当前pda持有者(仓管员)的存储地点
+                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+
+                //校验info
+                //2.info非空检验
+                if (string.IsNullOrEmpty(info.WhLocationId) 
+                    || info.Knifes is null || info.Knifes.Count == 0
+                    )
+                {
+                    MSD.AddModelError("", "输入参数不足 请检查");
+                    return;
+                }
+                //3.info有效性校验
+                //3.1 库位  移库是同存储地点移动 所以库位也是系统存储地点的
+                var knifeCombine = DC.Set<BaseWhLocation>()
+                    .Include(x => x.WhArea)
+                        .ThenInclude(x => x.WareHouse)
+                    .Where(x => x.ID.ToString() == info.WhLocationId&&x.IsEffective==EffectiveEnum.Effective && x.WhArea.WareHouseId ==whid)
+                    .FirstOrDefault();
+                if (knifeCombine is null)
+                {
+                    MSD.AddModelError("", "未检测到有效的库位 不属于当前登录存储地点或者已失效");
+                    return;
+                }
+                //3.2 刀具 库位都是当前的存储地点  状态都是在库
+                var knifeIds = info.Knifes.Select(k => k.KnifeId).ToList();
+                var knifes = DC.Set<Knife>()
+                    .Where(k => k.WhLocation.WhArea.WareHouseId == whid && k.Status == KnifeStatusEnum.InStock && knifeIds.Contains(k.ID.ToString()))
+                    .ToList();
+                if(knifes is null || knifes.Count != knifeIds.Count)
+                {
+                    MSD.AddModelError("", "检测到无效刀具 不属于当前登录存储地点或者不在库 请检查");
+                    return;
+                }
+
+                //校验通过 进行修改 给两个vm赋值
+                //先调出
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);//经办人_业务员类型
+                var currentTime = DateTime.Now;//当前时间
+                var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
+                var KnifeTransferOutDocNo = DocNoVm.GetSequence("KnifeTransferOutRule", tran);//生成调出单单号
+                var KnifeTransferInDocNo = DocNoVm.GetSequence("KnifeTransferInRule", tran);//生成调入单单号
+                vm_transferOut.Entity.DocNo = KnifeTransferOutDocNo;
+                vm_transferOut.Entity.Status = KnifeOrderStatusEnum.Open;
+                vm_transferOut.Entity.HandledById = handledBy.ID.ToString();
+                vm_transferOut.Entity.ToWhId =whid;
+                vm_transferOut.Entity.KnifeTransferOutLine_KnifeTransferOut = new List<KnifeTransferOutLine>();
+                foreach (var knifeid in knifeIds)
+                {
+                    vm_transferOut.Entity.KnifeTransferOutLine_KnifeTransferOut.Add(new KnifeTransferOutLine
+                    {
+                        KnifeId = Guid.Parse(knifeid)
+                    });
+                }
+                //再调入
+                vm_transferIn.Entity.DocNo = KnifeTransferInDocNo;
+                vm_transferIn.Entity.Status = KnifeOrderStatusEnum.Open;
+                vm_transferIn.Entity.HandledById = handledBy.ID.ToString();
+                vm_transferIn.Entity.WhLocationId = Guid.Parse(info.WhLocationId);
+                vm_transferIn.Entity.KnifeTransferInLine_KnifeTransferIn = new List<KnifeTransferInLine>();
+                foreach (var knifeId in knifeIds)
+                {
+                    vm_transferIn.Entity.KnifeTransferInLine_KnifeTransferIn.Add(new KnifeTransferInLine
+                    {
+                        KnifeId = Guid.Parse(knifeId)
+                    });
+                }
+               
+                DC.SaveChanges();
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", "异常:" + e.Message);
                 return;
             }
         }

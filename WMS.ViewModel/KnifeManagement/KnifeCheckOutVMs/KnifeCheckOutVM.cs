@@ -72,7 +72,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 MSD.AddModelError("", "只有开立状态的单据可以修改");
                 return;
             }
-            base.DoDelete();
+            base.DoEdit();
         }
 
         public override void DoDelete()

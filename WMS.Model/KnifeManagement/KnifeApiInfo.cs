@@ -12,11 +12,47 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
+    //刀具调入传入参数
+    public class KnifeTransferInInputInfo
+    {
+        public string TransferOutDocNo { get; set; }
+        public string WhLocationId { get; set; }
+        public string Memo { get; set; }
+    }
+
+
+    //刀具移库 传入参数
+    public class KnifeMoveInputInfo
+    {
+        public string WhLocationId { get; set; }
+        public List<KnifeMoveInputInfo_Knife> Knifes { get; set; }
+    }
+    public class KnifeMoveInputInfo_Knife
+    {
+        public string KnifeId { get; set; }
+
+    }
+
+    //刀具调入修改传入参数
+
+    public class KnifeTransferInInputInfoForUpdate
+    {
+        public string DocNo { get; set; }
+        public string WhLocationId { get; set; }
+        public List<KnifeTransferInInputInfo_Knife> Knifes { get; set; }
+    }
+    public class KnifeTransferInInputInfo_Knife
+    {
+        public string KnifeId { get; set; }
+
+    }
+
     //刀具调出传入参数
-    
+
     public class KnifeTransferOutInputInfo
     {
         public string ToWhId { get; set; }
+        public string Memo { get; set; }
         public List<KnifeTransferOutInputInfo_Knife> Knifes { get; set; }
     }
     public class KnifeTransferOutInputInfo_Knife

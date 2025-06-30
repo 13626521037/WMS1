@@ -22,6 +22,7 @@ using WMS.ViewModel.KnifeManagement.KnifeCombineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeScrapVMs;
 using WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs;
 using static NPOI.HSSF.Util.HSSFColor;
+using WMS.ViewModel.KnifeManagement.KnifeTransferInVMs;
 
 
 namespace WMS.Controllers
@@ -490,12 +491,257 @@ namespace WMS.Controllers
         }
         #endregion
         #region 刀具调入
-        //获取开立状态列表
+        #region 刀具调入 思路有误 这段废弃
         //新增
-        //修改
-        //删除
-        //提交/审核
+        [ActionDescription("刀具调入单_新增")]
+        [HttpPost("KnifeTransferIn_Add")]
+        public ActionResult KnifeTransferIn_Add()
+        {
+            ReturnResult<KnifeTransferIn> rr = new ReturnResult<KnifeTransferIn>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeTransferInVM vm = Wtm.CreateVM<KnifeTransferInVM>();
+                vm.DoInitForAdd(tran);//调入单的新增初始化
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
 
+                }
+                vm.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"新增领用单操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity =vm.Entity;
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("新建调入单失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+        //获取开立状态列表
+        [ActionDescription("刀具调入单_获取列表")]
+        [HttpPost("KnifeTransferIn_GetList")]
+        public ActionResult KnifeTransferIn_GetList()
+        {
+            ReturnResult<List<KnifeTransferIn>> rr = new ReturnResult<List<KnifeTransferIn>>();
+            try
+            {
+                KnifeTransferInVM vm = Wtm.CreateVM<KnifeTransferInVM>();
+                rr.Entity = vm.GetList();
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+                }
+                return Ok(rr);
+            }
+            catch
+            {
+                rr.Entity = null;
+                rr.SetFail("获取调入单列表失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+        //获取开立状态单个
+        [ActionDescription("刀具调入单_获取单个")]
+        [HttpPost("KnifeTransferIn_GetOne")]
+        public ActionResult KnifeTransferIn_GetOne(string DocNo)
+        {
+            ReturnResult<KnifeTransferIn> rr = new ReturnResult<KnifeTransferIn>();
+            try
+            {
+                KnifeTransferInVM vm = Wtm.CreateVM<KnifeTransferInVM>();
+                rr.Entity = vm.GetOne(DocNo);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+                }
+                return Ok(rr);
+            }
+            catch
+            {
+                rr.Entity = null;
+                rr.SetFail("获取刀具调入单失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+        //修改
+        [ActionDescription("刀具调入单_修改")]
+        [HttpPost("KnifeTransferIn_Update")]
+        public ActionResult KnifeTransferIn_Update(KnifeTransferInInputInfoForUpdate info)
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeTransferInVM vm = Wtm.CreateVM<KnifeTransferInVM>();
+                vm.DoInitForUpdate(info);//调入单的修改操作的初始化vm 只在两步调入时会用到这里的方法
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+                }
+                /*
+                 * DoEdit()  doedit不能在此使用 报错 不可在遍历集合时修改集合 太麻烦了不研究 减少使用doedit
+                vm.DoEdit(true);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"修改调入单失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }*/ 
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity = "修改调入单成功";
+                return Ok(rr);
+            }
+            catch(Exception e)
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("修改调入单失败:" + e.Message);
+                return Ok(rr);
+            }
+        }
+        //删除
+        [ActionDescription("刀具调入单_删除")]
+        [HttpPost("KnifeTransferIn_Delete")]
+        public ActionResult KnifeTransferIn_Delete(string DocNo)
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            try
+            {
+                KnifeTransferInVM vm = Wtm.CreateVM<KnifeTransferInVM>();
+                vm.Delete(DocNo);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+                }
+                rr.Entity = $"删除{DocNo}成功";
+                return Ok(rr);
+            }
+            catch
+            {
+                rr.Entity = null;
+                rr.SetFail("删除刀具调入单失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+        //提交/审核
+        [ActionDescription("刀具调入单_审核")]
+        [HttpPost("KnifeTransferIn_Approve")]
+        public ActionResult KnifeTransferIn_Approve(string DocNo)
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeTransferInVM vm = Wtm.CreateVM<KnifeTransferInVM>();
+                vm.DoInitForApproved(DocNo);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = $"审核{DocNo}失败";
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    tran.Rollback();
+                    return Ok(rr);
+                }
+                vm.DoApproved();
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = $"审核{DocNo}失败";
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    tran.Rollback();
+                    return Ok(rr);
+                }
+                rr.Entity = $"审核{DocNo}成功";
+                return Ok(rr);
+            }
+            catch
+            {
+                rr.Entity = null;
+                rr.SetFail("审核刀具调入单失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+        #endregion
+        //扫描调出单获取刀具列表信息
+
+        //提交 创建并审核
+        [ActionDescription("刀具调入")]
+        [HttpPost("KnifeTransferIn")]
+        public ActionResult KnifeTransferIn(KnifeTransferInInputInfo info)
+        {
+            //ReturnResult<KnifeTransferIn> rr = new ReturnResult<KnifeTransferIn>();
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeTransferInVM vm = Wtm.CreateVM<KnifeTransferInVM>();
+                vm.DoInitByInfo(info,tran);//调入单的新增初始化
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"调入新增失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoApproved();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"调入审核失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                //rr.Entity = vm.Entity;
+                rr.Entity = $"刀具成功调入涉及刀具数:{vm.Entity.KnifeTransferInLine_KnifeTransferIn.Count}把";
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("调入失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
         #endregion
         #region 刀具调出
         [ActionDescription("刀具调出")]
@@ -576,6 +822,66 @@ namespace WMS.Controllers
         }
 
         #endregion
+        #region 刀具移库 同存储地点的调入调出 一次性完成
+        [ActionDescription("刀具移库")]
+        [HttpPost("KnifeMove")]
+        public ActionResult KnifeMove(KnifeMoveInputInfo info)
+        {
+            //配件替换操作:组合归还+组合领用 结束
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeVM vm_knife = Wtm.CreateVM<KnifeVM>();
+                KnifeTransferOutVM vm_transferOut = Wtm.CreateVM<KnifeTransferOutVM>();
+                KnifeTransferInVM vm_transferIn = Wtm.CreateVM<KnifeTransferInVM>();
+                vm_knife.KnifeMoveInitByInfo(info, vm_transferOut, vm_transferIn, tran);//刀具移库初始化 单号需要事务
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"刀具移库初始化失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm_transferOut.DoAdd();
+                vm_transferIn.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"刀具移库单据新增操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm_transferOut.DoApproved();
+                vm_transferIn.DoApproved();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"刀具移库审核操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity = $"组合配件替换成功";
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("刀具移库失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+
+
+
+        #endregion
+
         #region 配件替换
         [ActionDescription("组合刀具配件替换")]
         [HttpPost("KnifeReplace")]

@@ -37,6 +37,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
             return rv;
 
         }
+        public override void Validate()
+        {
+            if (Entity.KnifeTransferOutLine_KnifeTransferOut.GroupBy(x => new { x.KnifeTransferOutId, x.KnifeId }).Any(x => x.Count() > 1))
+            {
+                MSD.AddModelError("", "刀具重复");
+                return;
+            }
+            base.Validate();
+        }
         public override void DoAdd()
         {
             if (Entity.KnifeTransferOutLine_KnifeTransferOut.Count == 0)
@@ -55,7 +64,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 MSD.AddModelError("", "只有开立状态的单据可以修改");
                 return;
             }
-            base.DoDelete();
+            base.DoEdit();
         }
 
         public override void DoDelete()
@@ -127,6 +136,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ToWhId =Guid.Parse(info.ToWhId);
+                Entity.Memo =info.Memo;
                 Entity.KnifeTransferOutLine_KnifeTransferOut = new List<KnifeTransferOutLine>();
                 foreach( var line in info.Knifes)
                 {
@@ -166,13 +176,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     MSD.AddModelError("", "调出单参数不足 请检查");
                     return;
                 }
-                //3.调出单的目标调入存储地点和和当前登录用户的所在存储地点不一致    一致的属于移库操作 在一步式的初始化中实现 这里是单独的调出操作
-                var ToWh = DC.Set<BaseWareHouse>().FirstOrDefault(x => x.ID.ToString() == Entity.ToWhId.ToString());
-                if (ToWh.ID == whid)
-                {
-                    MSD.AddModelError("", "调出单的目标调入存储地点不可与当前登录的存储地点一致");
-                    return;
-                }
+                //3.调出单的目标调入存储地点和和当前登录用户的所在存储地点不一致 这点不需要 这是两步式独有的  这类审核是通用的
+               
                 //4.调出单的刀具的存储地点与当前登录用户的存储地点一致 刀具都是在库的
                 var knifeIds = Entity.KnifeTransferOutLine_KnifeTransferOut.Select(x => x.KnifeId.ToString()).ToList();
                 var knifes = DC.Set<Knife>()
@@ -237,7 +242,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
             }
         }
 
-        public List<(string name, string id)> GetToWhList()
+        public List<(string name, string id)> GetToWhList()//调出单获取调入存储地点
         {
             var result = new List<(string name, string id)>();
             try
