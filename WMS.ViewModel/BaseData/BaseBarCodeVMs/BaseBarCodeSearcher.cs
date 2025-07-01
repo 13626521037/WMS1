@@ -31,6 +31,10 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         public string CustomerNameFirstLetter { get; set; }
         [Display(Name = "_Model._BaseBarCode._Seiban")]
         public string Seiban { get; set; }
+        [Display(Name = "批号")]
+        public string BatchNumber { get; set; }
+        [Display(Name = "序列号")]
+        public string Sn { get; set; }
         [Display(Name = "_Model._BaseBarCode._CreateTime")]
         public DateRange CreateTime { get; set; }
         [Display(Name = "_Model._BaseBarCode._UpdateTime")]

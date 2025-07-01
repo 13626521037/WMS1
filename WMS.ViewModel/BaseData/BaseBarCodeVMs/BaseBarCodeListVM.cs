@@ -44,6 +44,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 this.MakeGridHeader(x => x.BaseBarCode_CustomerName, width: 110).SetTitle(@Localizer["Page.客户名称"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_CustomerNameFirstLetter, width: 110).SetTitle(@Localizer["Page.客户首字母拼音"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_BatchNumber, width: 110).SetTitle("批号"),
                 this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields1, width: 110).SetTitle(@Localizer["Page.扩展字段1"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields2, width: 110).SetTitle(@Localizer["Page.扩展字段2"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields3, width: 110).SetTitle(@Localizer["Page.扩展字段3"].Value),
@@ -81,7 +82,9 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 .CheckContain(Searcher.CustomerCode, x=>x.CustomerCode)
                 .CheckContain(Searcher.CustomerName, x=>x.CustomerName)
                 .CheckContain(Searcher.CustomerNameFirstLetter, x=>x.CustomerNameFirstLetter)
-                .CheckContain(Searcher.Seiban, x=>x.Seiban)
+                .CheckEqual(Searcher.Seiban, x=>x.Seiban)
+                .CheckEqual(Searcher.BatchNumber, x=>x.BatchNumber)
+                .CheckEqual(Searcher.Sn, x=>x.Sn)
                 //.CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 //.CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
                 //.CheckContain(Searcher.CreateBy, x=>x.CreateBy)
@@ -98,6 +101,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                     BaseBarCode_CustomerName = x.CustomerName,
                     BaseBarCode_CustomerNameFirstLetter = x.CustomerNameFirstLetter,
                     BaseBarCode_Seiban = x.Seiban,
+                    BaseBarCode_BatchNumber = x.BatchNumber,
                     BaseBarCode_ExtendedFields1 = x.ExtendedFields1,
                     BaseBarCode_ExtendedFields2 = x.ExtendedFields2,
                     BaseBarCode_ExtendedFields3 = x.ExtendedFields3,
@@ -135,6 +139,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         public string BaseBarCode_CustomerName { get; set; }
         public string BaseBarCode_CustomerNameFirstLetter { get; set; }
         public string BaseBarCode_Seiban { get; set; }
+        public string BaseBarCode_BatchNumber { get; set; }
         public string BaseBarCode_ExtendedFields1 { get; set; }
         public string BaseBarCode_ExtendedFields2 { get; set; }
         public string BaseBarCode_ExtendedFields3 { get; set; }
