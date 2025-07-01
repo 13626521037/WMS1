@@ -17,6 +17,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 using WMS.DataAccess;
 using EFCore.BulkExtensions;
 using WMS.ViewModel.HomeVMs;
+using WMS.ViewModel.BaseData.BaseBarCodeVMs;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
@@ -445,6 +446,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
             }
             Guid whid;
             Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            BaseWareHouse wh = DC.Set<BaseWareHouse>().Include(x => x.Organization).Where(x => x.ID == whid).AsNoTracking().FirstOrDefault();
+            if (wh == null)
+            {
+                MSD.AddModelError("", "当前存储地点无效");
+                return;
+            }
             // 验证数据有效性
             if (data == null)
             {
@@ -493,6 +500,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                 Dictionary<Guid, (decimal, decimal, string)> invOccupyQtyDict = new Dictionary<Guid, (decimal, decimal, string)>();  // 库存占用（第一个数字是库存数量，第二个数字是本次占用数量，第三个字符串是序列号）
                 List<(Guid, Guid, decimal)> lineIdToInvIdDict = new List<(Guid, Guid, decimal)>();  // 行ID与库存ID的对应关系（第一个Guid是行ID，第二个Guid是库存ID，第三个数字是本次下架数量）
                 List<BaseInventory> originalInvs = new List<BaseInventory>();   // 将操作过的库存信息缓存起来，避免重复跟踪报错
+                Dictionary<BaseInventory, decimal> invsQty = new Dictionary<BaseInventory, decimal>();  // 库存ID和数量的字典（创建条码时使用）
                 // 循环行参数
                 foreach (var dataLine in data.Lines)
                 {
@@ -524,7 +532,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                         BaseInventory originalInv = originalInvs.Find(x => x.ID == dataSubLine.InvID);  // 先从已缓存的库存信息中查找
                         if (originalInv == null)
                         {
-                            originalInv = DC.Set<BaseInventory>().Where(x => x.ID == dataSubLine.InvID && x.IsAbandoned == false).FirstOrDefault();
+                            originalInv = DC.Set<BaseInventory>().Include(x => x.ItemMaster).Where(x => x.ID == dataSubLine.InvID && x.IsAbandoned == false).FirstOrDefault();
                             if (originalInv == null)
                             {
                                 MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{dataSubLine.InvID}”库存信息不存在");
@@ -559,6 +567,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                                 }
                             }
                             originalInvs.Add(originalInv);
+                            invsQty.Add(originalInv, (decimal)originalInv.Qty);
                         }
                         if (originalInv.ItemMasterId != docline.ItemMasterId)
                         {
@@ -656,6 +665,24 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                         return;
                     }
                     inv.IsAbandoned = true;
+                }
+
+                // 处理条码（做调入单时会用到）
+                BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+                foreach (var inv in originalInvs)
+                {
+                    // 判断条码中是否存在此序列号，如果不存在，则新增。存在，则更新番号、批号
+                    BaseBarCode barCode = DC.Set<BaseBarCode>().Where(x => x.Sn == inv.SerialNumber).FirstOrDefault();
+                    if (barCode == null)
+                    {
+                        barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], orgCode: wh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber);
+                    }
+                    else
+                    {
+                        barCode.Seiban = inv.Seiban;
+                        barCode.BatchNumber = inv.BatchNumber;
+                        barCode.Qty = invsQty[inv];
+                    }
                 }
 
                 // 设置单据状态

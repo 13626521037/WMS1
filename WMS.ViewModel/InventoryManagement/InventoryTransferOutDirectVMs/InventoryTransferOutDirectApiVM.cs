@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore;
 using Elsa;
 using WMS.Model;
 using WMS.Util;
+using WMS.ViewModel.BaseData.BaseBarCodeVMs;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
@@ -243,6 +244,23 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
             // 保存以后，所有的关联实体要跟踪一下，是否会被设为空
             using (var tran = DC.Database.BeginTransaction())
             {
+                // 处理条码（做调入单时会用到）
+                BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+                foreach (var inv in invs)
+                {
+                    // 判断条码中是否存在此序列号，如果不存在，则新增。存在，则更新番号、批号
+                    BaseBarCode barCode = DC.Set<BaseBarCode>().Where(x => x.Sn == inv.SerialNumber).FirstOrDefault();
+                    if (barCode == null)
+                    {
+                        barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], orgCode: inWh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber);
+                    }
+                    else
+                    {
+                        barCode.Seiban = inv.Seiban;
+                        barCode.BatchNumber = inv.BatchNumber;
+                        barCode.Qty = invsQty[inv];
+                    }
+                }
                 // 新增WMS端的单据
                 Entity = entity;
                 DoAdd();

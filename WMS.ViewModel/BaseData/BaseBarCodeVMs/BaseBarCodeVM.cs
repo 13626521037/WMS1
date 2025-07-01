@@ -67,7 +67,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         /// <param name="orgCode"></param>
         /// <param name="sourceType"></param>
         /// <returns></returns>
-        public string CreateBarCode(bool onlyCode ,string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3)
+        public string CreateBarCode(bool onlyCode ,string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, string barCode = "")
         {
             MSD.Clear();
             if (sourceType != 3 && sourceType != 1)
@@ -75,9 +75,9 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 MSD.AddModelError("", "来源类型参数错误");
                 return "";
             }
-            if (string.IsNullOrEmpty(docNo) && string.IsNullOrEmpty(orgCode))
+            if (string.IsNullOrEmpty(orgCode))
             {
-                MSD.AddModelError("", "单据编号或组织编码参数不能同时为空");
+                MSD.AddModelError("", "组织编码参数不能为空");
                 return "";
             }
             if (qty <= 0)
@@ -92,11 +92,13 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             }
 
             // 生成一个条码
-            string barCode = "";
-            barCode = Common.GetRandom13();
-            while (DC.Set<BaseBarCode>().Any(x => x.Code == barCode))   // 重复条码判定
+            if (string.IsNullOrEmpty(barCode))
             {
                 barCode = Common.GetRandom13();
+                while (DC.Set<BaseBarCode>().Any(x => x.Code == barCode))   // 重复条码判定
+                {
+                    barCode = Common.GetRandom13();
+                }
             }
 
             // 从U9获取单据信息
