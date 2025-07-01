@@ -23,6 +23,7 @@ using WMS.ViewModel.KnifeManagement.KnifeScrapVMs;
 using WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs;
 using static NPOI.HSSF.Util.HSSFColor;
 using WMS.ViewModel.KnifeManagement.KnifeTransferInVMs;
+using WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs;
 
 
 namespace WMS.Controllers
@@ -277,7 +278,7 @@ namespace WMS.Controllers
         }
         [ActionDescription("通过条码获取刀具信息")]
         [HttpPost("GetKnifeInfoByBar")]
-        public ActionResult GetKnifeInfoByBar(string bar ,int type)//0领用   1归还 2报废 3替换 4调出 5调入
+        public ActionResult GetKnifeInfoByBar(string bar ,int type)//0领用   1归还 2报废 3替换 4调出 5调入 6移库
         {
             ReturnResult<KnifeItemMasterReturn> rr = new ReturnResult<KnifeItemMasterReturn>();
             try
@@ -290,7 +291,7 @@ namespace WMS.Controllers
                 }
                 if (bar_parts[0] == "5") //老刀刀号 走老刀信息获取
                 {
-                    rr.Entity = knifeVM.GetOldKnifeInfo(bar_parts[3], type);//0领用  1归还 2报废  
+                    rr.Entity = knifeVM.GetOldKnifeInfo(bar_parts[3], type);//0领用   1归还 2报废 3替换 4调出 5调入 6移库
                 }                                                   
                 if (!ModelState.IsValid)
                 {
@@ -434,6 +435,55 @@ namespace WMS.Controllers
         }
         #endregion
         #region 修磨申请
+        [ActionDescription("刀具修磨申请")]
+        [HttpPost("KnifeGrindRequest")]
+        public ActionResult KnifeGrinfRequest(KnifeGrindRequestInputInfo info)
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeGrindRequestVM vm = Wtm.CreateVM<KnifeGrindRequestVM>();
+                vm.DoInitByInfo(info, tran);//检验在初始化的时候一起进行 
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"初始化vm失败 :{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"新增失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoApproved(tran);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"审核失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity = $"修磨申请成功,涉及刀具数:{vm.Entity.KnifeGrindRequestLine_KnifeGrindRequest.Count}把";
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("修磨申请失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
         #endregion
         #region 修磨出库
         #endregion
@@ -688,14 +738,35 @@ namespace WMS.Controllers
             }
         }
         #endregion
-        //扫描调出单获取刀具列表信息
-
-        //提交 创建并审核
+        [ActionDescription("扫描调出单获取刀具列表信息")]
+        [HttpPost("GetKnifesByTransferOutDocNo")]
+        public ActionResult GetKnifesByTransferOutDocNo(string DocNo)
+        {
+            ReturnResult<List<KnifeTransferOutLineReturn>> rr = new ReturnResult<List<KnifeTransferOutLineReturn>>();
+            try
+            {
+                KnifeTransferOutVM vm = Wtm.CreateVM<KnifeTransferOutVM>();
+                rr.Entity = vm.GetKnifesByTransferOutDocNo(DocNo);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail($"获取调出单刀具信息失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+                }
+              
+                return Ok(rr);
+            }
+            catch
+            {
+                rr.Entity = null;
+                rr.SetFail("无法获取调出单刀具信息");
+                return Ok(rr);
+            }
+        }
         [ActionDescription("刀具调入")]
         [HttpPost("KnifeTransferIn")]
         public ActionResult KnifeTransferIn(KnifeTransferInInputInfo info)
         {
-            //ReturnResult<KnifeTransferIn> rr = new ReturnResult<KnifeTransferIn>();
             ReturnResult<string> rr = new ReturnResult<string>();
             var tran = DC.Database.BeginTransaction();
             try
@@ -797,7 +868,7 @@ namespace WMS.Controllers
         [HttpPost("GetToWhList")]
         public ActionResult GetToWhList()
         {
-            ReturnResult<List<(string name,string id)>> rr = new ReturnResult<List<(string name, string id)>>();
+            ReturnResult<List<BaseWareHoustReturn>> rr = new ReturnResult<List<BaseWareHoustReturn>>();
             var tran = DC.Database.BeginTransaction();
             try
             {
@@ -827,7 +898,7 @@ namespace WMS.Controllers
         [HttpPost("KnifeMove")]
         public ActionResult KnifeMove(KnifeMoveInputInfo info)
         {
-            //配件替换操作:组合归还+组合领用 结束
+            //调出然后调入
             ReturnResult<string> rr = new ReturnResult<string>();
             var tran = DC.Database.BeginTransaction();
             try
@@ -866,7 +937,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"组合配件替换成功";
+                rr.Entity = $"移库成功";
                 return Ok(rr);
             }
             catch

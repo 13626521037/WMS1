@@ -245,7 +245,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 Entity.KnifeTransferInLine_KnifeTransferIn = lines;*///直接放line也会新增 但原有的不会被删除
 
                 Guid whLocationId_guid = Guid.Parse(info.WhLocationId);
-                Entity.WhLocationId = whLocationId_guid;
+                //Entity.WhLocationId = whLocationId_guid;
 
                 Entity.UpdateBy = handledBy.Name;
                 Entity.UpdateTime  = DateTime.Now;
@@ -303,9 +303,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 //有效性校验 调入单有效   库位有效  刀具有效
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
                 var knifeTransferIn = DC.Set<KnifeTransferIn>()
-                                .Include(x => x.WhLocation)
+                               /* .Include(x => x.WhLocation)
                                     .ThenInclude(x => x.WhArea)
-                                        .ThenInclude(x => x.WareHouse)
+                                        .ThenInclude(x => x.WareHouse)*/
                                 .Include(x => x.KnifeTransferInLine_KnifeTransferIn)
                                 .Where(x => x.DocNo == docNo && x.Status == KnifeOrderStatusEnum.Open && x.HandledById == handledBy.ID.ToString())
                                 .FirstOrDefault();
@@ -335,10 +335,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         {
             try
             {
+                //重新加载Entity
+                Entity = DC.Set<KnifeTransferIn>()
+                    .Include(x => x.KnifeTransferInLine_KnifeTransferIn)
+                        .ThenInclude(x => x.Knife)
+                    .Where(x => x.ID == Entity.ID)
+                    .FirstOrDefault();
                 //校验  非空  有效  刀的对应的调出单的调入地点与当前用户相符  
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                
                 //1.仓管员当前登录状态
                 if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
                 {
@@ -351,34 +358,44 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 if (string.IsNullOrEmpty(Entity.DocNo)
                     || Entity.Status!=KnifeOrderStatusEnum.Open
                     || string.IsNullOrEmpty(Entity.HandledById)
-                    || Entity.WhLocationId == null || Entity.WhLocationId == Guid.Empty
+                    || string.IsNullOrEmpty(Entity.TransferOutDocNo)
                     || Entity.KnifeTransferInLine_KnifeTransferIn is null ||Entity.KnifeTransferInLine_KnifeTransferIn.Count ==0
                     )
                 {
                     MSD.AddModelError("", "调入单审核缺少参数 请检查");
                     return;
                 }
-                //3.调入库位有效性校验
-                var whLocation_order = DC.Set<BaseWhLocation>()
-                    .Where(x=>x.IsEffective == EffectiveEnum.Effective)
-                    .Where(x => x.ID == Entity.WhLocationId && x.WhArea.WareHouseId == whid).FirstOrDefault();
-                if(whLocation_order is null)
+                //3.调入单有效性校验
+                var transferOut = DC.Set<KnifeTransferOut>()
+                    .Include(x => x.KnifeTransferOutLine_KnifeTransferOut)
+                        .ThenInclude(x => x.Knife)
+                    .FirstOrDefault(x => x.DocNo == Entity.TransferOutDocNo && x.Status == KnifeOrderStatusEnum.Approved && x.ToWhId == whid);//对应的调出单
+                if (transferOut is null)
                 {
-                    MSD.AddModelError("", "未找到有效的库位 请检查登录存储地点");
+                    MSD.AddModelError("", "未检测有效的调出单 已被使用或目标调入存储地点与当前登录地点不同");
                     return;
                 }
-                //4.刀具有效性校验:状态调拨中
-                foreach(var inLine in Entity.KnifeTransferInLine_KnifeTransferIn)
+                //4.遍历行 刀和库位的有效性校验
+                var unCloseKnifes = transferOut.KnifeTransferOutLine_KnifeTransferOut
+                    .Where(x => x.Status == KnifeOrderStatusEnum.Approved && x.Knife.Status == KnifeStatusEnum.Transferring)
+                    .Select(x => x.Knife).ToList();//获取未关闭且状态为调拨中的的刀
+                var whLocationIds = DC.Set<BaseWhLocation>().Where(x => x.WhArea.WareHouseId == whid).Select(x => x.ID).ToList();//本存储地点的库位
+                foreach (var line in Entity.KnifeTransferInLine_KnifeTransferIn)
                 {
-                    if (inLine.Knife is null || inLine.Knife.Status != KnifeStatusEnum.Transferring)
+                    //刀
+                    var knife = unCloseKnifes.FirstOrDefault(x => x.ID == line.KnifeId);
+                    if (knife is null)
                     {
-                        MSD.AddModelError("", "库存有效刀具与调入单不一致 检查是否存在已调入刀具");
+                        MSD.AddModelError("", "检测到无效的调出刀具 调入失败");
+                        return;
+                    }
+                    //库位
+                    if (!whLocationIds.Contains((Guid)line.WhLocationId))
+                    {
+                        MSD.AddModelError("", "检测无效的库位 调入失败");
                         return;
                     }
                 }
-                
-
-
                 //审核操作 调入单  刀具 操作
                 var currentTime = DateTime.Now;
                 Entity.Status = KnifeOrderStatusEnum.Approved;
@@ -391,7 +408,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     inLine.Knife.Status = KnifeStatusEnum.InStock;
                     inLine.Knife.HandledById = handledBy.ID.ToString();
                     inLine.Knife.LastOperationDate = currentTime;
-                    inLine.Knife.WhLocationId = Entity.WhLocationId;
+                    inLine.Knife.WhLocationId = inLine.WhLocationId;
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
                     {
                         KnifeId = inLine.Knife.ID,
@@ -399,14 +416,29 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                         OperationType = KnifeOperationTypeEnum.TransferIn,
                         OperationTime = currentTime,
                         HandledById = handledBy.ID.ToString(),
-                        WhLocationId = Entity.WhLocationId,
+                        WhLocationId = inLine.WhLocationId,
 
                         CreateBy = handledBy.Name,
                         CreateTime = currentTime,
                     });
                 }
+                //回写调出单的的行  如果所有行都已被回写   关闭调出单
+                var needToCloseLines = transferOut.KnifeTransferOutLine_KnifeTransferOut
+                    .Where(x => x.Status == KnifeOrderStatusEnum.Approved && x.Knife.Status == KnifeStatusEnum.InStock)
+                    .ToList();//获取未关闭且刀状态为在库(已完成调入,需要关闭)的的调出行 关闭他们
+                foreach (var line in needToCloseLines)
+                {
+                    line.Status = KnifeOrderStatusEnum.Close;
+                }
+                var unCloseLines = transferOut.KnifeTransferOutLine_KnifeTransferOut
+                    .Where(x => x.Status == KnifeOrderStatusEnum.Approved && x.Knife.Status == KnifeStatusEnum.Transferring)
+                    .ToList();//获取未关闭且刀状态为调拨中的的调出行 看看是否已经整单完成
+                if(unCloseLines is null||unCloseLines .Count == 0)
+                {
+                    transferOut.Status = KnifeOrderStatusEnum.Close;
+                }
+
                 DC.SaveChanges();
-                
             }
             catch (Exception e)
             {
@@ -423,59 +455,66 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
                 Guid whid;
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);//当前pda持有者(仓管员)的存储地点
+                var transferOut = DC.Set<KnifeTransferOut>()
+                    .Include(x => x.KnifeTransferOutLine_KnifeTransferOut)
+                        .ThenInclude(x => x.Knife)
+                    .FirstOrDefault(x => x.DocNo == info.TransferOutDocNo && x.Status == KnifeOrderStatusEnum.Approved && x.ToWhId == whid);
+
                 //1.仓管员当前登录状态
                 if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
                 {
                     MSD.AddModelError("", "登录信息已过期，请重新登录");
                     return;
                 }
-                //2.info非空校验
-                if (string.IsNullOrEmpty(info.TransferOutDocNo) || string.IsNullOrEmpty(info.WhLocationId))
+                //2.info参数非空校验
+                if (string.IsNullOrEmpty(info.TransferOutDocNo) || info.Lines is null||info.Lines.Count==0)
                 {
                     MSD.AddModelError("", "输入参数不足 请检查");
                     return;
                 }
-                //3.调入库位有效性校验
-                var whLocation = DC.Set<BaseWhLocation>()
-                    .Where(x => x.IsEffective == EffectiveEnum.Effective)
-                    .Where(x => x.ID.ToString() == info.WhLocationId && x.WhArea.WareHouseId == whid).FirstOrDefault();
-                if (whLocation is null)
+                //3.调入单有效性校验
+                if (transferOut is null)
                 {
-                    MSD.AddModelError("", "未找到有效的库位 请检查登录存储地点");
+                    MSD.AddModelError("", "未检测有效的调出单 已被使用或目标调入存储地点与当前登录地点不同");
                     return;
                 }
-                //4.调出单有效性校验
-                var transferOut = DC.Set<KnifeTransferOut>()
-                    .Include(x=>x.KnifeTransferOutLine_KnifeTransferOut)
-                        .ThenInclude(x=>x.Knife)
-                   .Where(x => x.Status == KnifeOrderStatusEnum.Approved)
-                   .Where(x => x.DocNo == info.TransferOutDocNo && x.ToWhId == whid).FirstOrDefault();
-                if (transferOut is null|| transferOut.KnifeTransferOutLine_KnifeTransferOut.Count==0)//防止调出单没有填刀具  有必要吗?
+                //4.调入的刀的lines展开校验
+                var unCloseKnifes = transferOut.KnifeTransferOutLine_KnifeTransferOut
+                    .Where(x => x.Status == KnifeOrderStatusEnum.Approved&&x.Knife.Status==KnifeStatusEnum.Transferring)
+                    .Select(x => x.Knife).ToList();//获取未关闭的刀
+                var whLocationIds = DC.Set<BaseWhLocation>().Where(x => x.WhArea.WareHouseId == whid).Select(x => x.ID.ToString()).ToList();
+                foreach (var line in info.Lines)
                 {
-                    MSD.AddModelError("", "未找到有效的调出单");
-                    return;
+                    //刀
+                    var knife = unCloseKnifes.FirstOrDefault(x=>x.ID.ToString().ToUpper()==line.KnifeId);
+                    if(knife is null)
+                    {
+                        MSD.AddModelError("", "检测到无效的调出刀具 调入失败");
+                        return;
+                    }
+                    //库位
+                    if (!whLocationIds.Contains(line.WhLocationId))
+                    {
+                        MSD.AddModelError("", "检测无效的库位 调入失败");
+                        return;
+                    }
                 }
-                var transferIn = DC.Set<KnifeTransferIn>()
-                  .Where(x => x.ID == transferOut.ID).FirstOrDefault();//调入与调出同id保证1对1
-                if (transferIn is not null)
-                {
-                    MSD.AddModelError("", "此调出单已被使用");
-                    return;
-                }
+
+
                 //校验无误就初始化vm信息
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeTransferInDocNo = DocNoVm.GetSequence("KnifeTransferInRule", tran);//生成调入单单号
-                Entity.ID = transferOut.ID;     //同id保证1对1
                 Entity.DocNo = KnifeTransferInDocNo;
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.HandledById = handledBy.ID.ToString();
-                Entity.WhLocationId = whLocation.ID;
+                Entity.TransferOutDocNo = info.TransferOutDocNo;
                 Entity.KnifeTransferInLine_KnifeTransferIn = new List<KnifeTransferInLine>();
-                foreach(var outline in transferOut.KnifeTransferOutLine_KnifeTransferOut)
+                foreach(var line in info.Lines)
                 {
                     Entity.KnifeTransferInLine_KnifeTransferIn.Add(new KnifeTransferInLine
                     {
-                        KnifeId = outline.KnifeId,Knife= outline.Knife
+                        KnifeId = Guid.Parse(line.KnifeId),WhLocationId = Guid.Parse(line.WhLocationId),
+                        
                     });
                 }
                 DC.SaveChanges();

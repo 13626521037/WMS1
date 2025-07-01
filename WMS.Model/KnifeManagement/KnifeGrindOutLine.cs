@@ -32,6 +32,6 @@ namespace WMS.Model.KnifeManagement
         [Comment("刀具")]
         public Guid? KnifeId { get; set; }
 
-	}
+    }
 
 }

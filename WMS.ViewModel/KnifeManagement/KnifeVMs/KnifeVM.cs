@@ -178,8 +178,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 return null;
             }
         }
-        //老刀 根据刀号 获取刀具信息
-        public KnifeItemMasterReturn GetOldKnifeInfo(string KnifeNo, int type)//0领用 1归还 2报废
+        //老刀 根据刀号 获取刀具信息 类型做额外筛选操作
+        public KnifeItemMasterReturn GetOldKnifeInfo(string KnifeNo, int type)//0领用   1归还 2报废 3替换 4调出 5调入 6移库
         {
             try
             {
@@ -255,7 +255,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         return null;
                     }
                 }
-                if (type == 3)//替换时 扫描老刀 可能是被换的也可能是换的 状态可能在库或者领用 不能对状态做限制
+                if (type == 3)//替换时 扫描老刀 可能是被换的也可能是换的 状态可能在库或者领用 不能对状态做限制=> 只扫换的刀 被换的刀前端滤掉不会被扫 所以在库
                 {
                     if (knife.Status != KnifeStatusEnum.InStock)
                     {
@@ -263,7 +263,30 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         return null;
                     }
                 }
-
+                if (type == 4)//调出时
+                {
+                    if (knife.Status != KnifeStatusEnum.InStock)
+                    {
+                        MSD.AddModelError("", "此刀号不在库 不可调出");
+                        return null;
+                    }
+                }
+                if (type == 5)//调入时
+                {
+                    if (knife.Status != KnifeStatusEnum.Transferring)
+                    {
+                        MSD.AddModelError("", "此刀号未调出 不可调入");
+                        return null;
+                    }
+                }
+                if (type == 6)//移库时
+                {
+                    if (knife.Status != KnifeStatusEnum.InStock)
+                    {
+                        MSD.AddModelError("", "此刀号不在库 不可移库");
+                        return null;
+                    }
+                }
                 return entity;
 
             }
@@ -518,31 +541,30 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
                 //校验info
                 //2.info非空检验
-                if (string.IsNullOrEmpty(info.WhLocationId) 
-                    || info.Knifes is null || info.Knifes.Count == 0
-                    )
+                if (info.Lines is null || info.Lines.Count == 0)
                 {
                     MSD.AddModelError("", "输入参数不足 请检查");
                     return;
                 }
                 //3.info有效性校验
                 //3.1 库位  移库是同存储地点移动 所以库位也是系统存储地点的
-                var knifeCombine = DC.Set<BaseWhLocation>()
+                var whLocationIds = info.Lines.Select(x => x.WhLocationId).ToList();
+                var whLocations = DC.Set<BaseWhLocation>()
                     .Include(x => x.WhArea)
                         .ThenInclude(x => x.WareHouse)
-                    .Where(x => x.ID.ToString() == info.WhLocationId&&x.IsEffective==EffectiveEnum.Effective && x.WhArea.WareHouseId ==whid)
-                    .FirstOrDefault();
-                if (knifeCombine is null)
+                    .Where(x => whLocationIds.Contains(x.ID.ToString())&&x.IsEffective==EffectiveEnum.Effective && x.WhArea.WareHouseId ==whid)
+                    .ToList();
+                if (whLocations is null|| whLocations.Count!=info.Lines.Count)
                 {
-                    MSD.AddModelError("", "未检测到有效的库位 不属于当前登录存储地点或者已失效");
+                    MSD.AddModelError("", "检测到无效库位 不属于当前登录存储地点或者已失效");
                     return;
                 }
                 //3.2 刀具 库位都是当前的存储地点  状态都是在库
-                var knifeIds = info.Knifes.Select(k => k.KnifeId).ToList();
+                var knifeIds = info.Lines.Select(k => k.KnifeId).ToList();
                 var knifes = DC.Set<Knife>()
                     .Where(k => k.WhLocation.WhArea.WareHouseId == whid && k.Status == KnifeStatusEnum.InStock && knifeIds.Contains(k.ID.ToString()))
                     .ToList();
-                if(knifes is null || knifes.Count != knifeIds.Count)
+                if(knifes is null || knifes.Count != info.Lines.Count)
                 {
                     MSD.AddModelError("", "检测到无效刀具 不属于当前登录存储地点或者不在库 请检查");
                     return;
@@ -568,20 +590,21 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 {
                     vm_transferOut.Entity.KnifeTransferOutLine_KnifeTransferOut.Add(new KnifeTransferOutLine
                     {
-                        KnifeId = Guid.Parse(knifeid)
+                        KnifeId = Guid.Parse(knifeid),Status=KnifeOrderStatusEnum.Open
                     });
                 }
                 //再调入
                 vm_transferIn.Entity.DocNo = KnifeTransferInDocNo;
                 vm_transferIn.Entity.Status = KnifeOrderStatusEnum.Open;
                 vm_transferIn.Entity.HandledById = handledBy.ID.ToString();
-                vm_transferIn.Entity.WhLocationId = Guid.Parse(info.WhLocationId);
+                vm_transferIn.Entity.TransferOutDocNo = KnifeTransferOutDocNo;
                 vm_transferIn.Entity.KnifeTransferInLine_KnifeTransferIn = new List<KnifeTransferInLine>();
-                foreach (var knifeId in knifeIds)
+                foreach (var line in info.Lines)
                 {
                     vm_transferIn.Entity.KnifeTransferInLine_KnifeTransferIn.Add(new KnifeTransferInLine
                     {
-                        KnifeId = Guid.Parse(knifeId)
+                        KnifeId = Guid.Parse(line.KnifeId),
+                        WhLocationId= Guid.Parse(line.WhLocationId)
                     });
                 }
                

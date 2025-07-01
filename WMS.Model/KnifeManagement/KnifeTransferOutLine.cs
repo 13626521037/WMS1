@@ -31,7 +31,10 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeTransferOutLine._Knife")]
         [Comment("刀具")]
         public Guid? KnifeId { get; set; }
-
-	}
+        [Display(Name = "行状态")]
+        [Comment("行状态")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+    }
 
 }

@@ -71,8 +71,8 @@ namespace WMS.Model.KnifeManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         public string DocNo { get; set; }
 
-        [Display(Name = "U9来源id(收货行)")]
-        [Comment("U9来源id(收货行)")]
+        [Display(Name = "U9来源行id")]
+        [Comment("U9来源行id")]
         public string U9SourceLineID { get; set; }
 
     }

@@ -14,6 +14,7 @@ using Elsa;
 using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using FluentStorage.Utils.Extensions;
+using WMS.ViewModel.KnifeManagement.KnifeVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
 {
     public partial class KnifeTransferOutVM : BaseCRUDVM<KnifeTransferOut>
@@ -137,10 +138,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ToWhId =Guid.Parse(info.ToWhId);
                 Entity.Memo =info.Memo;
+
                 Entity.KnifeTransferOutLine_KnifeTransferOut = new List<KnifeTransferOutLine>();
                 foreach( var line in info.Knifes)
                 {
-                    Entity.KnifeTransferOutLine_KnifeTransferOut.Add( new KnifeTransferOutLine { KnifeId= Guid.Parse(line.KnifeId) }) ;
+                    Entity.KnifeTransferOutLine_KnifeTransferOut.Add( new KnifeTransferOutLine { KnifeId= Guid.Parse(line.KnifeId),Status=KnifeOrderStatusEnum.Open }) ;
                 }
                 DC.SaveChanges();
 
@@ -209,6 +211,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 Entity.ApprovedTime = currentTime;
                 Entity.UpdateBy = handledBy.Name;
                 Entity.UpdateTime = currentTime;
+                foreach(var line in Entity.KnifeTransferOutLine_KnifeTransferOut)
+                {
+                    line.Status = KnifeOrderStatusEnum.Approved;
+                }
                 foreach(var knife in knifes)
                 {
                     //刀变化
@@ -242,14 +248,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
             }
         }
 
-        public List<(string name, string id)> GetToWhList()//调出单获取调入存储地点
+        public List<BaseWareHoustReturn> GetToWhList()//调出单获取调入存储地点
         {
-            var result = new List<(string name, string id)>();
+            var result = new List<BaseWareHoustReturn>();
             try
             {
+                Guid whid;//当前pda持有者(仓管员)的存储地点
+                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
                 var Whs = DC.Set<BaseWareHouse>()
-                    .Where(x => x.IsEffective == EffectiveEnum.Effective && x.Code.StartsWith("D")
-                                && !x.Name.Contains("失效") && !x.Name.Contains("报废") && !x.Name.Contains("维修"))
+                    
+                    .Where(x => x.IsEffective == EffectiveEnum.Effective
+                                && x.Code.StartsWith("D") && x.Name.Contains("刀具")&&x.Organization.Code=="0405"
+                                && !x.Name.Contains("失效") && !x.Name.Contains("报废") && !x.Name.Contains("维修") && !x.Name.Contains("事业")
+                                && x.ID!= whid//不要当前仓库
+                                )
                     .ToList();
                 if(Whs is null || Whs.Count == 0)
                 {
@@ -258,13 +270,58 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 }
                 foreach(var wh in Whs)
                 {
-                    result.Add((wh.Name,wh.ID.ToString()));
+                    result.Add(new BaseWareHoustReturn
+                    {
+                        Name= wh.Name,
+                        ID=wh.ID,
+                    });
                 }
                 return result;
             }
             catch (Exception e)
             {
                 MSD.AddModelError("", "捕获到异常:"+e.Message);
+                return null;
+            }
+        }
+
+        public List<KnifeTransferOutLineReturn> GetKnifesByTransferOutDocNo(string docNo)
+        {
+
+            try
+            {
+                Guid whid;//当前pda持有者(仓管员)的存储地点
+                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
+                {
+                    MSD.AddModelError("", "登录信息已过期，请重新登录");
+                    return null;
+                }
+                var transferOut = DC.Set<KnifeTransferOut>()
+                    .Include(x=>x.KnifeTransferOutLine_KnifeTransferOut)
+                        .ThenInclude(x=>x.Knife)
+                    .FirstOrDefault(x => x.DocNo == docNo && x.Status == KnifeOrderStatusEnum.Approved &&x.ToWhId == whid);
+                if (transferOut is null)
+                {
+                    MSD.AddModelError("", "未找到有效的调出单");
+                    return null;
+                }
+                var result = new List<KnifeTransferOutLineReturn>();
+                foreach ( var line in transferOut.KnifeTransferOutLine_KnifeTransferOut)
+                {
+                    result.Add(new KnifeTransferOutLineReturn
+                    {
+                        KnifeId = line.KnifeId.ToString(),
+                        KnifeNo = line.Knife.KnifeNo,
+                        IsClose = line.Status == KnifeOrderStatusEnum.Close
+                    });
+                }
+
+                return result;
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", "捕获到异常:" + e.Message);
                 return null;
             }
         }

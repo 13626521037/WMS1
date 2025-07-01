@@ -166,11 +166,11 @@ namespace WMS.KnifeManagement.Controllers
             return JsonMore(rv);
         }
 
-        public ActionResult Select_GetKnifeTransferInByBaseWhArea(List<string> id)
+        /*public ActionResult Select_GetKnifeTransferInByBaseWhArea(List<string> id)
         {
             var rv = DC.Set<KnifeTransferIn>().CheckIDs(id, x => x.WhLocationId).GetSelectListItems(Wtm,x=>x.DocNo);
             return JsonMore(rv);
-        }
+        }*/
 
     }
 }

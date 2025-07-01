@@ -38,15 +38,14 @@ namespace WMS.Model.KnifeManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         [Comment("经办人")]
         public string HandledById { get; set; }
-        [Display(Name = "_Model._KnifeTransferIn._WhLocation")]
-        [Comment("库位")]
-        public BaseWhLocation WhLocation { get; set; }
-        [Display(Name = "_Model._KnifeTransferIn._WhLocation")]
-        [Comment("库位")]
-        public Guid? WhLocationId { get; set; }
+        
         [Display(Name = "备注")]
         [Comment("备注")]
         public string Memo { get; set; }
+        [Display(Name = "调出单单号")]
+        [Comment("调出单单号")]
+        public string TransferOutDocNo { get; set; }
+        
         [Display(Name = "_Model._KnifeTransferInLine._KnifeTransferIn")]
         [InverseProperty("KnifeTransferIn")]
         public List<KnifeTransferInLine> KnifeTransferInLine_KnifeTransferIn { get; set; }

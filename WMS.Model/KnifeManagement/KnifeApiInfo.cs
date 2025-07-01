@@ -12,24 +12,45 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
+
+    //刀具修磨申请传入参数
+    public class KnifeGrindRequestInputInfo
+    {
+        public List<KnifeGrindRequestInputInfo_Line> Lines { get; set; }
+    }
+    //刀具修磨申请传入参数_刀具
+    public class KnifeGrindRequestInputInfo_Line
+    {
+        public string KnifeId { get; set; }
+
+    }
+
     //刀具调入传入参数
     public class KnifeTransferInInputInfo
     {
         public string TransferOutDocNo { get; set; }
-        public string WhLocationId { get; set; }
         public string Memo { get; set; }
+        public List<KnifeTransferInInputInfo_Line> Lines { get; set; }
     }
+    public class KnifeTransferInInputInfo_Line
+    {
+        public string KnifeId { get; set; }
+        public string WhLocationId { get; set; }
 
+
+    }
 
     //刀具移库 传入参数
     public class KnifeMoveInputInfo
     {
-        public string WhLocationId { get; set; }
-        public List<KnifeMoveInputInfo_Knife> Knifes { get; set; }
+        public string Memo { get; set; }
+
+        public List<KnifeMoveInputInfo_Line> Lines { get; set; }
     }
-    public class KnifeMoveInputInfo_Knife
+    public class KnifeMoveInputInfo_Line
     {
         public string KnifeId { get; set; }
+        public string WhLocationId { get; set; }
 
     }
 
@@ -130,6 +151,15 @@ namespace WMS.Model.KnifeManagement
 
     #endregion
     #region 返回参数
+    //调入单扫码获取调出单单行信息返回参数
+    public class KnifeTransferOutLineReturn
+    {
+        public string KnifeId { get; set; }
+        public string KnifeNo { get; set; }
+        public bool IsClose { get; set; }
+
+    }
+
     //刀具获取部门返回参数
     public class KnifeDeptReturn
     {
