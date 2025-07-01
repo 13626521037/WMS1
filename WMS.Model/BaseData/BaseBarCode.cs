@@ -59,6 +59,10 @@ namespace WMS.Model.BaseData
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("番号")]
         public string Seiban { get; set; }
+        [Display(Name = "批号")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("批号")]
+        public string BatchNumber { get; set; }
         [Display(Name = "_Model._BaseBarCode._ExtendedFields1")]
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("扩展字段1")]
@@ -120,6 +124,6 @@ namespace WMS.Model.BaseData
         [Comment("扩展字段15")]
         public string ExtendedFields15 { get; set; }
 
-	}
+    }
 
 }

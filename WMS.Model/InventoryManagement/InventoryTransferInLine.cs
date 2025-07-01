@@ -43,7 +43,7 @@ namespace WMS.Model.InventoryManagement
         [Display(Name = "_Model._InventoryTransferInLine._SerialNumber")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("序列号")]
-        [Required(ErrorMessage = "Validate.{0}required")]
+        //[Required(ErrorMessage = "Validate.{0}required")]
         public string SerialNumber { get; set; }
         [Display(Name = "_Model._InventoryTransferInLine._Qty")]
         [Comment("数量")]

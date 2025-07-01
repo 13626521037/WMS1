@@ -46,5 +46,20 @@ namespace WMS.Controllers
             var ret = Ok(rr);
             return ret;
         }
+
+        [ActionDescription("创建调入单")]
+        [HttpPost("CreateTransferIn")]
+        public ActionResult CreateTransferIn(CreateTransferInPara para)
+        {
+            ModelState.Clear();
+            ReturnResult rr = new ReturnResult();
+            InventoryTransferInApiVM vm = Wtm.CreateVM<InventoryTransferInApiVM>();
+            vm.CreateTransferIn(para);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

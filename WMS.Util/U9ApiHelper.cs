@@ -5,6 +5,7 @@ using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Util.U9Para.Knife;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace WMS.Util
 {
@@ -524,6 +525,22 @@ namespace WMS.Util
 
             string paras = JsonConvert.SerializeObject(para);
             U9Return<GetTransferOutForTransferInResult> ret = GetData<GetTransferOutForTransferInResult>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetTransferOutForTransferIn.svc"), paras);
+            return ret;
+        }
+
+        /// <summary>
+        /// 创建调入单
+        /// </summary>
+        /// <param name="para"></param>
+        /// <returns></returns>
+        public U9Return<CreateTransferInResult> CreateTransferIn(CreateTransferInPara para)
+        {
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson();
+            U9Return<CreateTransferInResult> ret = GetData<CreateTransferInResult>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateTransferIn.svc"), paras);
             return ret;
         }
 
