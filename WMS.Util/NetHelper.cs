@@ -21,7 +21,7 @@ namespace WMS.Util
         /// <param name="address">地址</param>
         /// <param name="paras">json格式的参数</param>
         /// <returns></returns>
-        public static ReturnResult Post(string address, string paras, List<KeyValuePair<string, string>> headers, LogTypeEnum logType = LogTypeEnum.OnlyError)
+        public static ReturnResult Post(string address, string paras, List<KeyValuePair<string, string>>? headers, LogTypeEnum logType = LogTypeEnum.OnlyError)
         {
             ReturnResult rr = new ReturnResult() { Success = true, Msg = "" };
 
@@ -84,7 +84,7 @@ namespace WMS.Util
         /// <param name="address">地址</param>
         /// <param name="paras">json格式的参数</param>
         /// <returns></returns>
-        public static ReturnResult<T> Post<T>(string address, string paras, List<KeyValuePair<string, string>> headers, LogTypeEnum logType = LogTypeEnum.OnlyError)
+        public static ReturnResult<T> Post<T>(string address, string paras, List<KeyValuePair<string, string>>? headers, LogTypeEnum logType = LogTypeEnum.OnlyError)
         {
             ReturnResult<T> rr = new ReturnResult<T>() { Success = true, Msg = "", Entity = default(T) };
 

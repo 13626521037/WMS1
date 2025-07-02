@@ -166,13 +166,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                     return;
                 }
 
-                inv = DC.Set<BaseInventory>().Include(x => x.ItemMaster).Where(x => x.ID == paraLine.InventoryId && x.IsAbandoned == false).FirstOrDefault();
-                invsQty.Add(inv, paraLine.Qty);
+                inv = DC.Set<BaseInventory>().Include(x => x.ItemMaster.StockUnit).Where(x => x.ID == paraLine.InventoryId && x.IsAbandoned == false).FirstOrDefault();
                 if (inv == null)
                 {
                     MSD.AddModelError("", "库存不存在");
                     return;
                 }
+                invsQty.Add(inv, paraLine.Qty);
                 if (inv.FrozenStatus == FrozenStatusEnum.Freezed)
                 {
                     MSD.AddModelError("", $"“{inv.ItemMaster.Code}({inv.SerialNumber}”)的库存已冻结，无法操作");
@@ -244,23 +244,6 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
             // 保存以后，所有的关联实体要跟踪一下，是否会被设为空
             using (var tran = DC.Database.BeginTransaction())
             {
-                // 处理条码（做调入单时会用到）
-                BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
-                foreach (var inv in invs)
-                {
-                    // 判断条码中是否存在此序列号，如果不存在，则新增。存在，则更新番号、批号
-                    BaseBarCode barCode = DC.Set<BaseBarCode>().Where(x => x.Sn == inv.SerialNumber).FirstOrDefault();
-                    if (barCode == null)
-                    {
-                        barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], orgCode: inWh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber);
-                    }
-                    else
-                    {
-                        barCode.Seiban = inv.Seiban;
-                        barCode.BatchNumber = inv.BatchNumber;
-                        barCode.Qty = invsQty[inv];
-                    }
-                }
                 // 新增WMS端的单据
                 Entity = entity;
                 DoAdd();
@@ -305,8 +288,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                 {
                     entity.DocNo = u9Return.Entity.DocNo;
                     entity.ErpID = u9Return.Entity.ID.ToString();
-                    if (u9Return.Entity.Lines != null 
-                        && entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect != null 
+                    if (u9Return.Entity.Lines != null
+                        && entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect != null
                         && entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect.Count == u9Return.Entity.Lines.Count)
                     {
                         for (int i = 0; i < u9Return.Entity.Lines.Count; i++)
@@ -315,6 +298,30 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                             entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect[i].DocLineNo = u9Return.Entity.Lines[i].DocLineNo;
                         }
                     }
+
+                    // 处理条码（做调入单时会用到）
+                    BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+                    List<LsWmsBarCodePara> paras = new List<LsWmsBarCodePara>();
+                    foreach (var inv in invs)
+                    {
+                        // 判断条码中是否存在此序列号，如果不存在，则新增。存在，则更新番号、批号
+                        BaseBarCode barCode = DC.Set<BaseBarCode>().Where(x => x.Sn == inv.SerialNumber).FirstOrDefault();
+                        if (barCode == null)
+                        {
+                            barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], docNo: entity.DocNo, orgCode: inWh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber);
+                        }
+                        else
+                        {
+                            barCode.Seiban = inv.Seiban;
+                            barCode.BatchNumber = inv.BatchNumber;
+                            barCode.Qty = invsQty[inv];
+                        }
+                        paras.Add(new LsWmsBarCodePara(entity.DocNo, inv.ItemMaster.Code, inv.ItemMaster.Name, inv.ItemMaster.SPECS, invsQty[inv], inv.SerialNumber
+                            , inWh.Organization.Code, inWh.Organization.Name, inv.ItemMaster.StockUnit.Name, inWh.Code, inWh.Name, inv.Seiban, inv.Seiban)); // 此处要改成随机码★★★★★
+                    }
+                    // 将条码传链溯WMS系统
+                    LsWmsHelper.WriteBarCode(paras);
+
                     DC.SaveChanges();
                     tran.Commit();
                 }

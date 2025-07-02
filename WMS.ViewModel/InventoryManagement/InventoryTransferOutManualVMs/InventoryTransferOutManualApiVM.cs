@@ -18,6 +18,7 @@ using WMS.DataAccess;
 using EFCore.BulkExtensions;
 using WMS.ViewModel.HomeVMs;
 using WMS.ViewModel.BaseData.BaseBarCodeVMs;
+using Elsa.Models;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
@@ -532,7 +533,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                         BaseInventory originalInv = originalInvs.Find(x => x.ID == dataSubLine.InvID);  // 先从已缓存的库存信息中查找
                         if (originalInv == null)
                         {
-                            originalInv = DC.Set<BaseInventory>().Include(x => x.ItemMaster).Where(x => x.ID == dataSubLine.InvID && x.IsAbandoned == false).FirstOrDefault();
+                            originalInv = DC.Set<BaseInventory>().Include(x => x.ItemMaster.StockUnit).Where(x => x.ID == dataSubLine.InvID && x.IsAbandoned == false).FirstOrDefault();
                             if (originalInv == null)
                             {
                                 MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{dataSubLine.InvID}”库存信息不存在");
@@ -669,6 +670,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
 
                 // 处理条码（做调入单时会用到）
                 BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+                List<LsWmsBarCodePara> paras = new List<LsWmsBarCodePara>();
                 foreach (var inv in originalInvs)
                 {
                     // 判断条码中是否存在此序列号，如果不存在，则新增。存在，则更新番号、批号
@@ -683,7 +685,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                         barCode.BatchNumber = inv.BatchNumber;
                         barCode.Qty = invsQty[inv];
                     }
+                    paras.Add(new LsWmsBarCodePara(doc.DocNo, inv.ItemMaster.Code, inv.ItemMaster.Name, inv.ItemMaster.SPECS, invsQty[inv], inv.SerialNumber
+                            , wh.Organization.Code, wh.Organization.Name, inv.ItemMaster.StockUnit.Name, wh.Code, wh.Name, inv.Seiban, inv.Seiban)); // 此处要改成随机码★★★★★
                 }
+                // 将条码传链溯WMS系统
+                LsWmsHelper.WriteBarCode(paras);
 
                 // 设置单据状态
                 if (doc.InventoryTransferOutManualLine_InventoryTransferOutManual.All(x => x.Status == InventoryTransferOutManualLineStatusEnum.AllOff))   // 全部行已下架
