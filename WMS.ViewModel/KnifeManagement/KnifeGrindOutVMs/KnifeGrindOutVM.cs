@@ -9,6 +9,11 @@ using Microsoft.EntityFrameworkCore;
 
 using WMS.Model.KnifeManagement;
 using WMS.Model;
+using WMS.Util.U9Para.Knife;
+using WMS.Util;
+using Microsoft.EntityFrameworkCore.Storage;
+using Elsa;
+using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
 {
     public partial class KnifeGrindOutVM : BaseCRUDVM<KnifeGrindOut>
@@ -51,6 +56,151 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
         {
             await base.DoDeleteAsync();
 
+        }
+
+        public List<KnifeGrindOutLineReturn> GetKnifesByPODocNo(string PODocNo)//修磨出库时根据po单号获取刀具列表
+        {
+            var result = new List<KnifeGrindOutLineReturn>();
+            try
+            {
+                //调u9接口  根据单号 获取采购单-采购行list -请购行list
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);// 固定组织
+                //U9Return<PRLinesData> u9Return = (U9Return<PRLinesData>)apiHelper.GetPRLinesByPoDocNo(handledBy_operator, NewKnifes_Inventory);
+
+
+                //在类型为修磨申请的操作记录 里查询 u9行id  唯一获取  得到对应刀列表
+
+                //组装刀的信息 配成list之后传出去 申请的放申请  出库的isClose true  已关闭
+
+                return result;
+            }
+            catch(Exception e)
+            {
+                MSD.AddModelError("", ""+e.Message);
+                return null;
+            }
+        }
+
+        public void DoInitByInfo(KnifeGrindOutInputInfo info, IDbContextTransaction tran)
+        {
+            try
+            {
+                //登录状态校验
+                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
+                {
+                    MSD.AddModelError("", "登录信息已过期，请重新登录");
+                    return;
+                }
+                Guid whid;//当前pda持有者(仓管员)的存储地点
+                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+                //校验:非空
+                if (info is null || info.Lines is null || info.Lines.Count == 0)
+                {
+                    MSD.AddModelError("", "修磨出库参数为空 请填写刀具信息" );
+                    return ;
+                }
+                //校验:有效性 刀具状态校验 
+                var knifeIds = info.Lines.Select(x => x.KnifeId).ToList();
+                var knifes = DC.Set<Knife>()
+                    .Include(x => x.WhLocation)
+                        .ThenInclude(x => x.WhArea)
+                            .ThenInclude(x => x.WareHouse)
+                    .CheckIDs(knifeIds).ToList(); 
+                foreach(var k in knifes)
+                {
+                    if (k.WhLocation.WhArea.WareHouseId != whid)
+                    {
+                        MSD.AddModelError("", $"{k.KnifeNo}不属于当前登录存储地点 无法进行操作");
+
+                    }
+                    if (k.Status != KnifeStatusEnum.GrindRequested)
+                    {
+                        MSD.AddModelError("", $"{k.KnifeNo}的状态不为修磨申请中 无法进行修磨出库");
+                        return;
+                    }
+                }
+                //生成修磨出库单
+                var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
+                var KnifeGrindOutDocNo = DocNoVm.GetSequence("KnifeGrindOutRule", tran);//生成归还单单号
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+
+                Entity.DocNo = KnifeGrindOutDocNo;
+                Entity.HandledBy = handledBy;
+                Entity.HandledById = handledBy.ID.ToString();
+                Entity.Status = KnifeOrderStatusEnum.Open;
+                Entity.KnifeGrindOutLine_KnifeGrindOut = new List<KnifeGrindOutLine>();
+                foreach (var knife in knifes)
+                {
+                    Entity.KnifeGrindOutLine_KnifeGrindOut.Add(new KnifeGrindOutLine { KnifeId = Guid.Parse(knife.ID.ToString()),Knife=knife });
+                }
+                DC.SaveChanges();
+
+                return;
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", "" + e.Message);
+                return ;
+            }
+        }
+
+        public void DoApproved(IDbContextTransaction tran)
+        {
+            try
+            {
+                
+                var currentTime = DateTime.Now;
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
+
+
+                //修改对象:   归还单自己  刀具的详细信息  操作记录-修磨出库
+                //归还单变化 状态 审核时间 经办人  修改时间 修改人 
+                Entity.Status = KnifeOrderStatusEnum.Approved;
+                Entity.HandledById = handledBy.ID.ToString();
+                Entity.ApprovedTime = currentTime;
+                Entity.UpdateBy = LoginUserInfo.Name;
+                Entity.UpdateTime = currentTime;
+
+                foreach (var line in Entity.KnifeGrindOutLine_KnifeGrindOut)
+                {
+                    var knife = line.Knife;
+
+                    //修改 刀具
+                    knife.Status = KnifeStatusEnum.GrindingOut;
+                    knife.HandledBy = Entity.HandledBy;
+                    knife.HandledById = Entity.HandledById;
+                    knife.LastOperationDate = currentTime;
+                    knife.UpdateBy = LoginUserInfo.Name;
+                    knife.UpdateTime = currentTime;
+                    //新增 操作记录-
+                    DC.Set<KnifeOperation>().Add(new KnifeOperation
+                    {
+                        KnifeId = knife.ID,
+                        DocNo = Entity.DocNo,
+                        OperationType = KnifeOperationTypeEnum.GrindOut,
+                        OperationTime = currentTime,
+                        HandledBy = Entity.HandledBy,
+                        HandledById = Entity.HandledById,
+                        //U9SourceLineID = u9Return.Entity.Where()...
+                        CreateBy = LoginUserInfo.Name,
+                        CreateTime = currentTime,
+                    });
+                }
+
+                DC.SaveChanges();
+                if (!MSD.IsValid)
+                {
+                    MSD.AddModelError("", "校验未通过:" + MSD.GetFirstError());
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                MSD.AddModelError("", $"捕获异常: {ex.Message} ");
+                return;
+            }
         }
     }
 }

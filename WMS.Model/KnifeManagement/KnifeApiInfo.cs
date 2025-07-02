@@ -12,13 +12,38 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
+    //刀具修磨入库传入参数
+    public class KnifeGrindInInputInfo
+    {
+
+        public string RcvDocNo { get; set; }
+        public List<KnifeGrindInInputInfo_Line> Lines { get; set; }
+    }
+    //刀具修磨入库传入参数_行
+    public class KnifeGrindInInputInfo_Line
+    {
+        public string KnifeId { get; set; }
+        public string U9PRLineId { get; set; }
+
+    }
+    //刀具修磨出库传入参数
+    public class KnifeGrindOutInputInfo
+    {
+        public List<KnifeGrindOutInputInfo_Line> Lines { get; set; }
+    }
+    //刀具修磨出库传入参数_行
+    public class KnifeGrindOutInputInfo_Line
+    {
+        public string KnifeId { get; set; }
+
+    }
 
     //刀具修磨申请传入参数
     public class KnifeGrindRequestInputInfo
     {
         public List<KnifeGrindRequestInputInfo_Line> Lines { get; set; }
     }
-    //刀具修磨申请传入参数_刀具
+    //刀具修磨申请传入参数_行
     public class KnifeGrindRequestInputInfo_Line
     {
         public string KnifeId { get; set; }
@@ -151,6 +176,22 @@ namespace WMS.Model.KnifeManagement
 
     #endregion
     #region 返回参数
+    //修磨入库扫收货单获取刀具列表信息返回参数
+    public class KnifeGrindInLineReturn
+    {
+        public string KnifeId { get; set; }
+        public string KnifeNo { get; set; }
+        public string U9PRLineId { get; set; }
+    }
+    //修磨出库扫采购单获取刀具列表信息返回参数
+    public class KnifeGrindOutLineReturn
+    {
+        public string KnifeId { get; set; }
+        public string KnifeNo { get; set; }
+        public bool IsClose { get; set; }
+
+    }
+
     //调入单扫码获取调出单单行信息返回参数
     public class KnifeTransferOutLineReturn
     {
@@ -195,7 +236,21 @@ namespace WMS.Model.KnifeManagement
         public string bar { get; set; }
     }
 
+    //刀具获取刀返回参数
+    public class KnifeOperationsReturn
+    {
+        public string KnifeNo { get; set; }
+        public KnifeOperationTypeEnum OperationType { get; set; }
+        public string OperationTime { get; set; }
+        public string OperationBy { get; set; }
+        public string HandledBy { get; set; }
+        public decimal? UsedDays { get; set; }
+        public string WhLocation { get; set; }
+        public decimal GrindNum { get; set; }
+        public string U9SourceLineID { get; set; }
 
+        public string MsicShipLineID { get; set; }
+    }
 
     #endregion
 

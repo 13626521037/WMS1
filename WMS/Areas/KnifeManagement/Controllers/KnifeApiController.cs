@@ -24,6 +24,10 @@ using WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs;
 using static NPOI.HSSF.Util.HSSFColor;
 using WMS.ViewModel.KnifeManagement.KnifeTransferInVMs;
 using WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs;
+using WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs;
+using WMS.ViewModel.KnifeManagement.KnifeGrindInVMs;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using WMS.ViewModel.KnifeManagement.KnifeOperationVMs;
 
 
 namespace WMS.Controllers
@@ -197,6 +201,28 @@ namespace WMS.Controllers
 
         #region 刀具业务接口
         #region 通用接口
+        [ActionDescription("获取刀具履历记录")]
+        [HttpPost("GetKnifeOperations")]
+        [Public]
+        public ActionResult GetKnifeOperations(string KnifeNo,DateTime begin,DateTime end)
+        {
+            ReturnResult<List<KnifeOperationsReturn>> rr = new ReturnResult<List<KnifeOperationsReturn>>();
+            var vm = Wtm.CreateVM<KnifeOperationVM>();
+            rr.Entity = vm.getKnifeOperations(KnifeNo, begin, end);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);//
+
+        }
+
+
+
+
+
+
         [ActionDescription("获取所有生产部门")]
         [HttpPost("GetProductDept")]
         public ActionResult GetProductDept()
@@ -437,7 +463,7 @@ namespace WMS.Controllers
         #region 修磨申请
         [ActionDescription("刀具修磨申请")]
         [HttpPost("KnifeGrindRequest")]
-        public ActionResult KnifeGrinfRequest(KnifeGrindRequestInputInfo info)
+        public ActionResult KnifeGrindRequest(KnifeGrindRequestInputInfo info)
         {
             ReturnResult<string> rr = new ReturnResult<string>();
             var tran = DC.Database.BeginTransaction();
@@ -486,8 +512,159 @@ namespace WMS.Controllers
         }
         #endregion
         #region 修磨出库
+        [ActionDescription("刀具修磨出库")]
+        [HttpPost("KnifeGrindOut")]
+        public ActionResult KnifeGrindOut(KnifeGrindOutInputInfo info)
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeGrindOutVM vm = Wtm.CreateVM<KnifeGrindOutVM>();
+                vm.DoInitByInfo(info, tran);//检验在初始化的时候一起进行 
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"初始化vm失败 :{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"新增失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoApproved(tran);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"审核失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity = $"修磨出库成功,涉及刀具数:{vm.Entity.KnifeGrindOutLine_KnifeGrindOut.Count}把";
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("修磨出库失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+
+        [ActionDescription("修磨出库扫描采购单获取刀具列表信息")]
+        [HttpPost("GetKnifesByPODocNo")]
+        public ActionResult GetKnifesByPODocNo(string PODocNo)
+        {
+            ReturnResult<List<KnifeGrindOutLineReturn>> rr = new ReturnResult<List<KnifeGrindOutLineReturn>>();
+            try
+            {
+                KnifeGrindOutVM vm = Wtm.CreateVM<KnifeGrindOutVM>();
+                rr.Entity = vm.GetKnifesByPODocNo(PODocNo);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail($"获取调刀具信息失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+                }
+
+                return Ok(rr);
+            }
+            catch(Exception e)
+            {
+                rr.Entity = null;
+                rr.SetFail("异常:" + e.Message);
+                return Ok(rr);
+            }
+        }
+
         #endregion
         #region 修磨入库
+        [ActionDescription("刀具修磨入库")]
+        [HttpPost("KnifeGrindIn")]
+        public ActionResult KnifeGrindIn(KnifeGrindInInputInfo info)//直接收货单号吧?1对1关系的
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeGrindInVM vm = Wtm.CreateVM<KnifeGrindInVM>();
+                vm.DoInitByInfo(info, tran);//检验在初始化的时候一起进行 
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"初始化vm失败 :{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"新增失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                vm.DoApproved(info ,tran);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"审核失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.Entity = $"修磨入库成功,涉及刀具数:{vm.Entity.KnifeGrindInLine_KnifeGrindIn.Count}把";
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("修磨入库失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+
+        [ActionDescription("修磨入库扫描收货单获取刀具列表信息")]
+        [HttpPost("GetKnifesByPODocNo")]
+        public ActionResult GetKnifesByRcvDocNo(string RcvDocNo)
+        {
+            ReturnResult<List<KnifeGrindInLineReturn>> rr = new ReturnResult<List<KnifeGrindInLineReturn>>();
+            try
+            {
+                KnifeGrindInVM vm = Wtm.CreateVM<KnifeGrindInVM>();
+                rr.Entity = vm.GetKnifesByRcvDocNo(RcvDocNo);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail($"获取刀具信息失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+                }
+
+                return Ok(rr);
+            }
+            catch(Exception e)
+            {
+                rr.Entity = null;
+                rr.SetFail("异常:"+e.Message);
+                return Ok(rr);
+            }
+        }
         #endregion
         #region 刀具报废
         [ActionDescription("刀具报废")]

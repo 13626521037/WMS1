@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 
 using WMS.Model.KnifeManagement;
 using WMS.Model;
+using WMS.ViewModel.KnifeManagement.KnifeVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 {
     public partial class KnifeOperationVM : BaseCRUDVM<KnifeOperation>
@@ -55,6 +56,99 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
         public override async Task DoDeleteAsync()
         {
             await base.DoDeleteAsync();
+
+        }
+
+        public List<KnifeOperationsReturn> getKnifeOperations(string knifeNo, DateTime begin, DateTime end)
+        {
+            var result = new List<KnifeOperationsReturn>();
+            try
+            {
+                var users = DC.Set<FrameworkUser>().ToList();
+               
+               
+              
+                if (string.IsNullOrEmpty(knifeNo) && begin == DateTime.MinValue && end == DateTime.MinValue)
+                {
+                    MSD.AddModelError("", "请输入参数" );
+                    return null;
+                }
+                if (!string.IsNullOrEmpty(knifeNo) && begin == DateTime.MinValue && end == DateTime.MinValue)
+                {
+                    result = DC.Set<KnifeOperation>()
+                    .Include(x => x.Knife)
+                    .Include(x => x.WhLocation)
+                    .Where(x => x.Knife.KnifeNo == knifeNo)
+                    .Select(x => new KnifeOperationsReturn()
+                    {
+                        KnifeNo = x.Knife.KnifeNo,
+                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
+                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-DD hh:mm:ss"),
+                        OperationBy = x.OperationBy.Name,
+                        HandledBy = x.HandledById,
+                        UsedDays = x.UsedDays,
+                        WhLocation = x.WhLocation ==null?"":x.WhLocation.Name,
+                        GrindNum = x.GrindNum ==null?0:(decimal)x.GrindNum,//
+                        U9SourceLineID = x.U9SourceLineID,
+                        MsicShipLineID = x.Knife.MiscShipLineID
+                    })
+                    .AsNoTracking()
+                    .ToList();
+                }
+                if (string.IsNullOrEmpty(knifeNo) && begin != DateTime.MinValue && end != DateTime.MinValue)
+                {
+                    result = DC.Set<KnifeOperation>().AsNoTracking()
+                    .Where(x => x.OperationTime >= begin && x.OperationTime <= end)
+                    .Select(x => new KnifeOperationsReturn
+                    {
+                        KnifeNo = x.Knife.KnifeNo,
+                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
+                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-DD hh:mm:ss"),
+                        OperationBy = x.OperationBy.Name,
+                        HandledBy = x.HandledById,
+                        UsedDays = x.UsedDays,
+                        WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
+                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
+                        U9SourceLineID = x.U9SourceLineID,
+                        MsicShipLineID = x.Knife.MiscShipLineID
+                    })
+                    .ToList();
+                }
+                if (!string.IsNullOrEmpty(knifeNo) && begin != DateTime.MinValue && end != DateTime.MinValue)
+                {
+                    result = DC.Set<KnifeOperation>().AsNoTracking()
+                    .Where(x => x.Knife.KnifeNo == knifeNo)
+                    .Where(x => x.OperationTime >= begin && x.OperationTime <= end)
+                    .Select(x => new KnifeOperationsReturn
+                    {
+                        KnifeNo = x.Knife.KnifeNo,
+                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
+                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-DD hh:mm:ss"),
+                        OperationBy = x.OperationBy.Name,
+                        HandledBy = x.HandledById,
+                        UsedDays = x.UsedDays,
+                        WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
+                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
+                        U9SourceLineID = x.U9SourceLineID,
+                        MsicShipLineID = x.Knife.MiscShipLineID
+                    })
+                    .ToList();
+                }
+                foreach (var l in result)
+                {
+                    var tempId = l.HandledBy;
+                    var tempName = users.Where(x => x.ID.ToString().ToUpper() == tempId.ToUpper()).Select(x => x.Name).FirstOrDefault();
+                    l.HandledBy = tempName;
+                }
+
+
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", "异常" + e.Message);
+                return null;
+            }
+            return result;//
 
         }
     }

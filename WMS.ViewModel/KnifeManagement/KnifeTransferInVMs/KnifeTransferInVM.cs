@@ -482,18 +482,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 var unCloseKnifes = transferOut.KnifeTransferOutLine_KnifeTransferOut
                     .Where(x => x.Status == KnifeOrderStatusEnum.Approved&&x.Knife.Status==KnifeStatusEnum.Transferring)
                     .Select(x => x.Knife).ToList();//获取未关闭的刀
-                var whLocationIds = DC.Set<BaseWhLocation>().Where(x => x.WhArea.WareHouseId == whid).Select(x => x.ID.ToString()).ToList();
+                var whLocationIds = DC.Set<BaseWhLocation>().Where(x => x.WhArea.WareHouseId == whid).Select(x => x.ID.ToString().ToUpper()).ToList();
                 foreach (var line in info.Lines)
                 {
                     //刀
-                    var knife = unCloseKnifes.FirstOrDefault(x=>x.ID.ToString().ToUpper()==line.KnifeId);
+                    var knife = unCloseKnifes.FirstOrDefault(x=>x.ID.ToString().ToUpper()==line.KnifeId.ToUpper());
                     if(knife is null)
                     {
                         MSD.AddModelError("", "检测到无效的调出刀具 调入失败");
                         return;
                     }
                     //库位
-                    if (!whLocationIds.Contains(line.WhLocationId))
+                    if (!whLocationIds.Contains(line.WhLocationId.ToUpper()))
                     {
                         MSD.AddModelError("", "检测无效的库位 调入失败");
                         return;

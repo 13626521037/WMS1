@@ -560,9 +560,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     return;
                 }
                 //3.2 刀具 库位都是当前的存储地点  状态都是在库
-                var knifeIds = info.Lines.Select(k => k.KnifeId).ToList();
+                var knifeIds = info.Lines.Select(k => k.KnifeId.ToUpper()).ToList();
                 var knifes = DC.Set<Knife>()
-                    .Where(k => k.WhLocation.WhArea.WareHouseId == whid && k.Status == KnifeStatusEnum.InStock && knifeIds.Contains(k.ID.ToString()))
+                    .Where(k => k.WhLocation.WhArea.WareHouseId == whid && k.Status == KnifeStatusEnum.InStock && knifeIds.Contains(k.ID.ToString().ToUpper()))
                     .ToList();
                 if(knifes is null || knifes.Count != info.Lines.Count)
                 {

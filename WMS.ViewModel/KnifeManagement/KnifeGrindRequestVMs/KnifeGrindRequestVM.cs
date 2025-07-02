@@ -15,6 +15,9 @@ using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeCombineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeScrapVMs;
+using WMS.Util.U9Para.Knife;
+using WMS.Util;
+using System.Xml.Linq;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
 {
     public partial class KnifeGrindRequestVM : BaseCRUDVM<KnifeGrindRequest>
@@ -174,344 +177,85 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
 
       public void DoApproved(IDbContextTransaction tran)
         {
-            /*  try
+            try
             {
-                // 重新加载 Entity 并包含导航属性
-                Entity = DC.Set<KnifeCheckIn>()
-                    .Include(x => x.KnifeCheckInLine_KnifeCheckIn)
-                    .ThenInclude(line => line.Knife) // 关键点：加载刀具
+                //校验的必要性?请求从控制器进入 业务操作先初始化vm  初始化的时候已经校验了 到这一步有可能被修改? 没有吧?  结论:审核不做校验
+
+
+                // 重新加载 Entity 
+                Entity = DC.Set<KnifeGrindRequest>()
+                    .Include(x => x.KnifeGrindRequestLine_KnifeGrindRequest)
+                        .ThenInclude(line => line.Knife) 
                     .FirstOrDefault(x => x.ID == Entity.ID);
-                //校验: 归还单 单据状态需要未审核  
-                if (Entity.Status != KnifeOrderStatusEnum.Open)
+                var currentTime = DateTime.Now;
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
+                var handledBy_operator = DC.Set<BaseOperator>()
+                   .Include(x => x.Department)
+                       .ThenInclude(x => x.Organization)
+                   .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode);//领用人_业务员类型
+                if(handledBy_operator is null)
                 {
-                    MSD.AddModelError("", "归还单单据状态不是开立 无法被审核");
+                    MSD.AddModelError("", $"仓管员的U9业务员未配置 操作失败");
                     return;
                 }
-                //校验:刀具状态需要领用 才可以归还
-                foreach (KnifeCheckInLine line in Entity.KnifeCheckInLine_KnifeCheckIn)
-                {
-                    if (line.Knife.Status != KnifeStatusEnum.CheckOut)
-                    {
-                        MSD.AddModelError("", $"刀具{line.Knife.KnifeNo}的状态不是领用 无法被归还");
-                        return;
-                    }
-                }
-                //校验 组合归还类型时 组合刀号不可空 刀具和组合单需要一一对应
-                if (Entity.DocType == KnifeCheckInTypeEnum.CombineCheckIn)
-                {
-                    if (Entity.CombineKnifeNo.IsNullOrEmpty())
-                    {
-                        MSD.AddModelError("", $"组合归还时组合刀号必须填写");
-                        return;
-                    }
-                    var combineOrder = DC.Set<KnifeCombine>()
-                                .Where(x => x.Status == KnifeOrderStatusEnum.Approved)
-                                .Include(x => x.KnifeCombineLine_KnifeCombine)
-                                .FirstOrDefault(x => x.CombineKnifeNo == Entity.CombineKnifeNo);
-                    if (combineOrder is null)
-                    {
-                        MSD.AddModelError("", $"此组合刀号在已审核的组合单中不存在,检查是否已归还");
-                        return;
-                    }
-                    // 获取组合单中的所有刀具编码
-                    var combineKnifeIDs = combineOrder.KnifeCombineLine_KnifeCombine.Select(x => x.KnifeId).ToList();
-                    // 获取归还单中的所有刀具编码
-                    var checkInKnifeIDs = Entity.KnifeCheckInLine_KnifeCheckIn.Select(x => x.KnifeId).ToList();
-                    // 验证领用明细里的刀具在组合单明细里都能找到且两者总数相等
-                    if (combineKnifeIDs.Count != checkInKnifeIDs.Count ||
-                        checkInKnifeIDs.Any(x => !combineKnifeIDs.Contains(x)))
-                    {
-                        MSD.AddModelError("", $"归还单中的刀具与组合单中的刀具无法一一对应 请检查");
-                        return;
-                    }
-                }
-                //校验 不是组合归还类型时  归还单明细的所有刀具都不应该存在于已审核的组合单中
-                if (Entity.DocType != KnifeCheckInTypeEnum.CombineCheckIn)
-                {
-                    // 获取审核状态下的组合单中的所有刀具编码
-                    var combineKnifeIDs = DC.Set<KnifeCombine>()
-                                .Where(x => x.Status == KnifeOrderStatusEnum.Approved)
-                                .SelectMany(x => x.KnifeCombineLine_KnifeCombine)  // 此时返回的是IQueryable<CombinationOrderDetail>
-                                .Select(d => d.KnifeId)
-                                .Distinct()
-                                .ToList();
-                    // 获取归还单中的所有刀具编码
-                    var checkInKnifeIDs = Entity.KnifeCheckInLine_KnifeCheckIn.Select(x => x.KnifeId).ToList();
-                    // 归还的刀具不能在已审核的组合单中出现过
-                    if (checkInKnifeIDs.Any(x => combineKnifeIDs.Contains(x)))
-                    {
-                        MSD.AddModelError("", $"存在刀具已经被组合领用 只能整刀组合归还");
-                        return;
-                    }
-                }
-                var knifeIds = Entity.KnifeCheckInLine_KnifeCheckIn
-                        .Where(line => line.Knife != null)
-                        .Select(line => line.KnifeId)
-                        .ToList();
-                var latestOperations = DC.Set<KnifeOperation>()
-                        .Include(x => x.Knife)
-                        .Where(x => knifeIds.Contains((Guid)x.KnifeId))
-                        .GroupBy(x => x.KnifeId)
-                        .Select(g => g.OrderByDescending(x => x.CreateTime).FirstOrDefault())
-                        .ToList();
-                //校验:刀具的最后一次操作是领用
-                foreach (var o in latestOperations)
-                {
-                    if (o.OperationType != KnifeOperationTypeEnum.CheckOut)
-                    {
-                        MSD.AddModelError("", $"刀具{o.Knife.KnifeNo}的最后一次操作不是领用 无法被归还");
-                        return;
-                    }
-                }
-
-                //修改阶段   归还单自己  刀具的详细信息  操作记录-归还
-                var currentTime = DateTime.Now;
+                var knifes = Entity.KnifeGrindRequestLine_KnifeGrindRequest.Select(x => x.Knife).ToList();
+                //审核修改对象:   修磨申请  刀具的详细信息  操作记录-修磨申请(U9请购)
                 //归还单变化 状态 审核时间 经办人  修改时间 修改人 
                 Entity.Status = KnifeOrderStatusEnum.Approved;
-                Entity.HandledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
+                Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
                 Entity.UpdateBy = LoginUserInfo.Name;
                 Entity.UpdateTime = currentTime;
-                //归还类型:普通归还  错领归还   报废归还 不良品报废归还  组合归还
-                //刀具  和  操作记录同步变化  一条归一条
-                switch (Entity.DocType)
+                //U9 创建并审核请购单
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//刀具修磨申请 固定组织
+                U9Return<List<PrlineAndKnifeNOLine>> u9Return = (U9Return<List<PrlineAndKnifeNOLine>>)apiHelper.CreateAndApprovedPR(handledBy_operator, knifes);
+                if (!u9Return.Success)
                 {
-                    case KnifeCheckInTypeEnum.NormalCheckIn:
-                        foreach (KnifeCheckInLine checkInline in Entity.KnifeCheckInLine_KnifeCheckIn)
-                        {
-                            var knife = checkInline.Knife;
-                            var lastOperation = latestOperations
-                                .Where(x => knife.ID.Equals(x.KnifeId))
-                                .FirstOrDefault();//通常是领用操作
-                            // 计算使用天数
-                            DateTime receiveDate = (DateTime)lastOperation.OperationTime;//归还日期
-                            var usedDays = (currentTime.Date - receiveDate.Date).Days + 1; // 使用天数包含当天
-
-
-                            //修改 刀具
-                            knife.Status = KnifeStatusEnum.InStock;
-                            knife.CurrentCheckOutBy = null;
-                            knife.CurrentCheckOutById = null;
-                            knife.HandledBy = Entity.HandledBy;
-                            knife.HandledById = Entity.HandledBy.ID.ToString();
-
-                            knife.LastOperationDate = currentTime;
-
-                            knife.TotalUsedDays += usedDays;//累计使用天数
-                            knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
-
-
-                            knife.UpdateBy = LoginUserInfo.Name;
-                            knife.UpdateTime = currentTime;
-                            //新增 操作记录-归还
-                            DC.Set<KnifeOperation>().Add(new KnifeOperation
-                            {
-                                KnifeId = knife.ID,
-                                DocNo = Entity.DocNo,
-                                OperationType = KnifeOperationTypeEnum.CheckIn,
-                                OperationTime = currentTime,
-                                OperationBy = Entity.CheckInBy,//操作人=归还人
-                                OperationById = Entity.CheckInById,//操作人=归还人
-                                HandledBy = Entity.HandledBy,
-                                HandledById = Entity.HandledById,
-                                UsedDays = usedDays,
-                                RemainingDays = knife.RemainingUsedDays,
-
-                                CreateBy = LoginUserInfo.Name,
-                                CreateTime = currentTime,
-                            });
-                        }
-                        break;//普通归还
-                    case KnifeCheckInTypeEnum.WrongPickupCheckIn:
-                        foreach (KnifeCheckInLine checkInline in Entity.KnifeCheckInLine_KnifeCheckIn)
-                        {
-                            var knife = checkInline.Knife;
-                            *//*var lastOperation = latestOperations
-                                .Where(x => knife.ID.Equals(x.KnifeId))
-                                .FirstOrDefault();*//*//不需要计算领用时间
-                            //校验 错领归还仅限领取的当天
-                            if (knife.LastOperationDate.Date != currentTime.Date)
-                            {
-                                MSD.AddModelError("", $"{knife.KnifeNo}无法归还 错领归还仅限领取的当天");
-                                return;
-                            }
-                            //修改 刀具
-                            knife.Status = KnifeStatusEnum.InStock;
-                            knife.CurrentCheckOutBy = null;
-                            knife.CurrentCheckOutById = null;
-                            knife.HandledBy = Entity.HandledBy;
-                            knife.HandledById = Entity.HandledById;
-                            knife.LastOperationDate = currentTime;
-
-                            knife.UpdateBy = LoginUserInfo.Name;
-                            knife.UpdateTime = currentTime;
-                            //新增 操作记录-归还
-                            DC.Set<KnifeOperation>().Add(new KnifeOperation
-                            {
-                                KnifeId = knife.ID,
-                                DocNo = Entity.DocNo,
-                                OperationType = KnifeOperationTypeEnum.CheckIn,
-                                OperationTime = currentTime,
-                                OperationBy = Entity.CheckInBy,//操作人=归还人
-                                OperationById = Entity.CheckInById,//操作人=归还人
-                                HandledBy = Entity.HandledBy,
-                                HandledById = Entity.HandledById,
-                                RemainingDays = knife.RemainingUsedDays,
-
-                                CreateBy = LoginUserInfo.Name,
-                                CreateTime = currentTime,
-
-
-                            });
-                        }
-                        break;//错领归还
-                    case KnifeCheckInTypeEnum.ScrapCheckIn:
-                        //正常归还 刀+操作 然后 +报废单的新建审核操作
-                        foreach (KnifeCheckInLine checkInline in Entity.KnifeCheckInLine_KnifeCheckIn)
-                        {
-                            var knife = checkInline.Knife;
-                            var lastOperation = latestOperations
-                                .Where(x => knife.ID.Equals(x.KnifeId))
-                                .FirstOrDefault();
-                            // 计算使用天数
-                            DateTime receiveDate = (DateTime)lastOperation.OperationTime;//归还日期
-                            var usedDays = (currentTime.Date - receiveDate.Date).Days + 1; // 使用天数包含当天
-                            //不计算折旧金额
-                            //var depreciationAmount = knife.CurrentAmount / knife.CurrentLife * usedDays;
-
-                            //修改 刀具
-                            knife.Status = KnifeStatusEnum.InStock;
-                            knife.CurrentCheckOutBy = null;
-                            knife.CurrentCheckOutById = null;
-                            knife.HandledBy = Entity.HandledBy;
-                            knife.HandledById = Entity.HandledBy.ID.ToString();
-                            knife.LastOperationDate = currentTime;
-
-                            knife.TotalUsedDays += usedDays;//累计使用天数
-                            knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
-
-
-                            knife.UpdateBy = LoginUserInfo.Name;
-                            knife.UpdateTime = currentTime;
-                            //新增 操作记录-归还
-                            DC.Set<KnifeOperation>().Add(new KnifeOperation
-                            {
-                                KnifeId = knife.ID,
-                                DocNo = Entity.DocNo,
-                                OperationType = KnifeOperationTypeEnum.CheckIn,
-                                OperationTime = currentTime,
-                                OperationBy = Entity.CheckInBy,//操作人=归还人
-                                OperationById = Entity.CheckInById,
-                                HandledBy = Entity.HandledBy,
-                                HandledById = Entity.HandledById,
-                                UsedDays = usedDays,
-                                RemainingDays = knife.RemainingUsedDays,
-
-                                CreateBy = LoginUserInfo.Name,
-                                CreateTime = currentTime,
-                            });
-                        }
-                        //新建报废单  然后审核报废单
-                        //新建:直接数据库新建表和表行?   编数据然后vm.addsync?
-                        var scrapVm = Wtm.CreateVM<KnifeScrapVM>();
-                        var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
-                        var KnifeScrapDocNo = DocNoVm.GetSequence("KnifeScrapRule", tran);//生成报废单单号 
-                        scrapVm.Entity = new KnifeScrap
-                        {
-                            DocNo = KnifeScrapDocNo,
-                            DocType = KnifeScrapTypeEnum.NormalScrap,
-                            Status = KnifeOrderStatusEnum.Open,
-                            HandledBy = Entity.HandledBy,
-                            HandledById = Entity.HandledById,
-                            KnifeScrapLine_KnifeScrap = new List<KnifeScrapLine>(),
-                        };
-                        //报废单明细赋值
-                        foreach (var checkInline in Entity.KnifeCheckInLine_KnifeCheckIn)
-                        {
-                            scrapVm.Entity.KnifeScrapLine_KnifeScrap.Add(new KnifeScrapLine
-                            {
-                                KnifeId = checkInline.KnifeId
-                            });
-                        }
-                        scrapVm.DoAdd();
-                        scrapVm.DoApproved();
-                        break;//报废归还
-                    case KnifeCheckInTypeEnum.DefectiveCheckIn:
-                        MSD.AddModelError("", "未被记录的归还单单据类型 操作中止 数据已回滚");
-                        return;//取消开发
-                    case KnifeCheckInTypeEnum.CombineCheckIn:
-                        //和普通归相同的操作 然后多一步 把组合单关闭了 
-                        foreach (KnifeCheckInLine checkInline in Entity.KnifeCheckInLine_KnifeCheckIn)
-                        {
-                            var knife = checkInline.Knife;
-                            var lastOperation = latestOperations
-                                .Where(x => knife.ID.Equals(x.KnifeId))
-                                .FirstOrDefault();//通常是领用操作
-                            // 计算使用天数
-                            DateTime receiveDate = (DateTime)lastOperation.OperationTime;//归还日期
-                            var usedDays = (currentTime.Date - receiveDate.Date).Days + 1; // 使用天数包含当天
-
-
-                            //修改 刀具
-                            knife.Status = KnifeStatusEnum.InStock;
-                            knife.CurrentCheckOutBy = null;
-                            knife.CurrentCheckOutById = null;
-                            knife.HandledBy = Entity.HandledBy;
-                            knife.HandledById = Entity.HandledBy.ID.ToString();
-
-                            knife.LastOperationDate = currentTime;
-
-                            knife.TotalUsedDays += usedDays;//累计使用天数
-                            knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
-
-
-
-                            knife.UpdateBy = LoginUserInfo.Name;
-                            knife.UpdateTime = currentTime;
-                            //新增 操作记录-归还
-                            DC.Set<KnifeOperation>().Add(new KnifeOperation
-                            {
-                                KnifeId = knife.ID,
-                                DocNo = Entity.DocNo,
-                                OperationType = KnifeOperationTypeEnum.CheckIn,
-                                OperationTime = currentTime,
-                                OperationBy = Entity.CheckInBy,//操作人=归还人
-                                OperationById = Entity.CheckInById,//操作人=归还人
-                                HandledBy = Entity.HandledBy,
-                                HandledById = Entity.HandledById,
-                                UsedDays = usedDays,
-                                RemainingDays = knife.RemainingUsedDays,
-                                CreateBy = LoginUserInfo.Name,
-                                CreateTime = currentTime,
-                            });
-                        }
-
-                        //关闭刀具组合单
-                        var knifeCombineVM = Wtm.CreateVM<KnifeCombineVM>();
-                        var combineOrder = DC.Set<KnifeCombine>()
-                                .Where(x => x.Status == KnifeOrderStatusEnum.Approved)
-                                //.Include(x => x.KnifeCombineLine_KnifeCombine)
-                                .FirstOrDefault(x => x.CombineKnifeNo == Entity.CombineKnifeNo);
-                        knifeCombineVM.Entity = combineOrder;
-                        knifeCombineVM.DoClose();
-                        break;//组合归还
-                    default:
-                        MSD.AddModelError("", "未被记录的归还单单据类型 操作中止 数据已回滚");
-                        return;
+                    MSD.AddModelError("", "U9创建并审核请购单失败:" + u9Return.Msg);
+                    return;
                 }
 
-                DC.SaveChanges();
-                if (!MSD.IsValid) // 校验未通过
+                foreach (var line in Entity.KnifeGrindRequestLine_KnifeGrindRequest)
                 {
-                    MSD.AddModelError("", "msd校验不通过 本次审核归还单失败  已回滚数据");
+                    var knife = line.Knife;
+                    
+                    //修改 刀具
+                    knife.Status = KnifeStatusEnum.GrindRequested;
+                    knife.HandledById = Entity.HandledById;
+                    knife.LastOperationDate = currentTime;
+                    knife.UpdateBy = LoginUserInfo.Name;
+                    knife.UpdateTime = currentTime;
+                    //新增 操作记录-归还
+                    DC.Set<KnifeOperation>().Add(new KnifeOperation
+                    {
+                        KnifeId = knife.ID,
+                        DocNo = Entity.DocNo,
+                        OperationType = KnifeOperationTypeEnum.GrindRequest,
+                        OperationTime = currentTime,
+                        HandledBy = Entity.HandledBy,
+                        HandledById = Entity.HandledById,
+                        U9SourceLineID = u9Return.Entity.Where(x=>x.KnifeNO==knife.KnifeNo).Select(x=>x.PrlineId).First().ToString(),
+                        CreateBy = LoginUserInfo.Name,
+                        CreateTime = currentTime,
+                    });
+                }
+                      
+
+
+                DC.SaveChanges();
+                if (!MSD.IsValid) 
+                {
+                    MSD.AddModelError("", "校验未通过:"+MSD.GetFirstError());
                     return;
                 }
             }
             catch (Exception ex)
             {
-                MSD.AddModelError("", $"嵌套事务审核归还单失败: {ex.Message} 已回滚");
+                MSD.AddModelError("", $"捕获异常: {ex.Message} ");
                 return;
-            }*/
+            }
         }
     }
 }

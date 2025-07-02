@@ -573,7 +573,18 @@ namespace WMS.Util
         }
 
         #endregion
+        //创建并审核请购单
+        public U9Return CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
+        {
+            CreateAndApprovedPR para = new CreateAndApprovedPR(handledBy_operator, knifes);
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
 
+            string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
+            U9Return<List<PrlineAndKnifeNOLine>> ret = GetData<List<PrlineAndKnifeNOLine>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.ICreateAndApprovePRForKnife.svc"), paras);
+            return ret;
+        }
 
 
     }
