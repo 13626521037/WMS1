@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
+using Microsoft.AspNetCore.Http;
 namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 {
     public partial class KnifeOperationVM : BaseCRUDVM<KnifeOperation>
@@ -59,15 +60,38 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 
         }
 
-        public List<KnifeOperationsReturn> getKnifeOperations(string knifeNo, DateTime begin, DateTime end)
+        public List<KnifeOperationsReturn> getKnifeOperations(GetKnifeOperationsInputInfo info)
         {
             var result = new List<KnifeOperationsReturn>();
             try
             {
                 var users = DC.Set<FrameworkUser>().ToList();
-               
-               
-              
+                DateTime begin= new DateTime();
+                DateTime end = new DateTime();
+                string knifeNo = info.KnifeNo;
+
+                if(string.IsNullOrEmpty(info.Begin)!= string.IsNullOrEmpty(info.End))
+                {
+                    MSD.AddModelError("", "时间参数缺失");
+                    return null;
+                }
+                if (!string.IsNullOrEmpty(info.Begin)&&!DateTime.TryParse(info.Begin, out begin))
+                {
+                    MSD.AddModelError("", "开始时间格式无效");
+                    return null;
+                }
+                if (!string.IsNullOrEmpty(info.End) && !DateTime.TryParse(info.End, out end))
+                {
+                    MSD.AddModelError("", "结束时间格式无效");
+                    return null;
+                }
+                if (!DC.Set<Knife>().Any(x => x.KnifeNo == info.KnifeNo))
+                {
+                    MSD.AddModelError("", "无效刀号");
+                    return null;
+                }
+
+
                 if (string.IsNullOrEmpty(knifeNo) && begin == DateTime.MinValue && end == DateTime.MinValue)
                 {
                     MSD.AddModelError("", "请输入参数" );
@@ -83,7 +107,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     {
                         KnifeNo = x.Knife.KnifeNo,
                         OperationType = (KnifeOperationTypeEnum)x.OperationType,
-                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-DD hh:mm:ss"),
+                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd hh:mm:ss"),
                         OperationBy = x.OperationBy.Name,
                         HandledBy = x.HandledById,
                         UsedDays = x.UsedDays,
@@ -103,7 +127,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     {
                         KnifeNo = x.Knife.KnifeNo,
                         OperationType = (KnifeOperationTypeEnum)x.OperationType,
-                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-DD hh:mm:ss"),
+                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd hh:mm:ss"),
                         OperationBy = x.OperationBy.Name,
                         HandledBy = x.HandledById,
                         UsedDays = x.UsedDays,
@@ -123,7 +147,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     {
                         KnifeNo = x.Knife.KnifeNo,
                         OperationType = (KnifeOperationTypeEnum)x.OperationType,
-                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-DD hh:mm:ss"),
+                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd hh:mm:ss"),
                         OperationBy = x.OperationBy.Name,
                         HandledBy = x.HandledById,
                         UsedDays = x.UsedDays,

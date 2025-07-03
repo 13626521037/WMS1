@@ -204,11 +204,11 @@ namespace WMS.Controllers
         [ActionDescription("获取刀具履历记录")]
         [HttpPost("GetKnifeOperations")]
         [Public]
-        public ActionResult GetKnifeOperations(string KnifeNo,DateTime begin,DateTime end)
+        public ActionResult GetKnifeOperations(GetKnifeOperationsInputInfo info)
         {
             ReturnResult<List<KnifeOperationsReturn>> rr = new ReturnResult<List<KnifeOperationsReturn>>();
             var vm = Wtm.CreateVM<KnifeOperationVM>();
-            rr.Entity = vm.getKnifeOperations(KnifeNo, begin, end);
+            rr.Entity = vm.getKnifeOperations(info);
             if (!ModelState.IsValid)
             {
                 rr.Entity = null;

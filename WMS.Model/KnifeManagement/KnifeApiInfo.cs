@@ -12,6 +12,14 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
+    //折旧履历记录获取传入参数
+    public class GetKnifeOperationsInputInfo
+    {
+        public string? KnifeNo { get; set; }
+        public string? Begin { get; set; }
+        public string? End { get; set; }
+    }
+
     //刀具修磨入库传入参数
     public class KnifeGrindInInputInfo
     {
