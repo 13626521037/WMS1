@@ -257,7 +257,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode);//领用人_业务员类型
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//领用人_业务员类型
                 //领用单单号
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
 

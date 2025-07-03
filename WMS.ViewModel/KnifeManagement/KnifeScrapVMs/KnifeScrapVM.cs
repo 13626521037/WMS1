@@ -232,7 +232,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 var handledBy_operator = DC.Set<BaseOperator>()
                      .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);
+                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
                 var knifes = Entity.KnifeScrapLine_KnifeScrap
                     .Select(x => x.Knife)
                     .ToList();
