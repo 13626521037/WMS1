@@ -100,7 +100,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 if (!string.IsNullOrEmpty(knifeNo) && begin == DateTime.MinValue && end == DateTime.MinValue)
                 {
                     result = DC.Set<KnifeOperation>()
-                    .Include(x => x.Knife)
+                    .Include(x => x.Knife).ThenInclude(x=>x.ItemMaster)
                     .Include(x => x.WhLocation)
                     .Where(x => x.Knife.KnifeNo == knifeNo)
                     .Select(x => new KnifeOperationsReturn()
@@ -114,48 +114,61 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         WhLocation = x.WhLocation ==null?"":x.WhLocation.Name,
                         GrindNum = x.GrindNum ==null?0:(decimal)x.GrindNum,//
                         U9SourceLineID = x.U9SourceLineID,
-                        MsicShipLineID = x.Knife.MiscShipLineID
+                        U9SourceLineType = x.OperationType==KnifeOperationTypeEnum.GrindRequest?"请购":(x.OperationType == KnifeOperationTypeEnum.GrindingIn? "收货":null),
+                        MsicShipLineID = x.Knife.MiscShipLineID,
+                        ItemCode = x.Knife.ItemMaster.Code,
+                        ItemId = x.Knife.ItemMaster.ID.ToString(),
+
                     })
                     .AsNoTracking()
                     .ToList();
                 }
                 if (string.IsNullOrEmpty(knifeNo) && begin != DateTime.MinValue && end != DateTime.MinValue)
                 {
-                    result = DC.Set<KnifeOperation>().AsNoTracking()
-                    .Where(x => x.OperationTime >= begin && x.OperationTime <= end)
-                    .Select(x => new KnifeOperationsReturn
-                    {
-                        KnifeNo = x.Knife.KnifeNo,
-                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
-                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd hh:mm:ss"),
-                        OperationBy = x.OperationBy.Name,
-                        HandledBy = x.HandledById,
-                        UsedDays = x.UsedDays,
-                        WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
-                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
-                        U9SourceLineID = x.U9SourceLineID,
-                        MsicShipLineID = x.Knife.MiscShipLineID
-                    })
+                    result = DC.Set<KnifeOperation>()
+                   .Include(x => x.Knife).ThenInclude(x => x.ItemMaster)
+                   .Include(x => x.WhLocation)
+                   .Where(x => x.Knife.KnifeNo == knifeNo)
+                   .Select(x => new KnifeOperationsReturn()
+                   {
+                       KnifeNo = x.Knife.KnifeNo,
+                       OperationType = (KnifeOperationTypeEnum)x.OperationType,
+                       OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd hh:mm:ss"),
+                       OperationBy = x.OperationBy.Name,
+                       HandledBy = x.HandledById,
+                       UsedDays = x.UsedDays,
+                       WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
+                       GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
+                       U9SourceLineID = x.U9SourceLineID,
+                       U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null),
+                       MsicShipLineID = x.Knife.MiscShipLineID,
+                       ItemCode = x.Knife.ItemMaster.Code,
+                       ItemId = x.Knife.ItemMaster.ID.ToString(),
+                   })
                     .ToList();
                 }
                 if (!string.IsNullOrEmpty(knifeNo) && begin != DateTime.MinValue && end != DateTime.MinValue)
                 {
-                    result = DC.Set<KnifeOperation>().AsNoTracking()
-                    .Where(x => x.Knife.KnifeNo == knifeNo)
-                    .Where(x => x.OperationTime >= begin && x.OperationTime <= end)
-                    .Select(x => new KnifeOperationsReturn
-                    {
-                        KnifeNo = x.Knife.KnifeNo,
-                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
-                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd hh:mm:ss"),
-                        OperationBy = x.OperationBy.Name,
-                        HandledBy = x.HandledById,
-                        UsedDays = x.UsedDays,
-                        WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
-                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
-                        U9SourceLineID = x.U9SourceLineID,
-                        MsicShipLineID = x.Knife.MiscShipLineID
-                    })
+                    result = DC.Set<KnifeOperation>()
+                   .Include(x => x.Knife).ThenInclude(x => x.ItemMaster)
+                   .Include(x => x.WhLocation)
+                   .Where(x => x.Knife.KnifeNo == knifeNo)
+                   .Select(x => new KnifeOperationsReturn()
+                   {
+                       KnifeNo = x.Knife.KnifeNo,
+                       OperationType = (KnifeOperationTypeEnum)x.OperationType,
+                       OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd hh:mm:ss"),
+                       OperationBy = x.OperationBy.Name,
+                       HandledBy = x.HandledById,
+                       UsedDays = x.UsedDays,
+                       WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
+                       GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
+                       U9SourceLineID = x.U9SourceLineID,
+                       U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null),
+                       MsicShipLineID = x.Knife.MiscShipLineID,
+                       ItemCode = x.Knife.ItemMaster.Code,
+                       ItemId = x.Knife.ItemMaster.ID.ToString(),
+                   })
                     .ToList();
                 }
                 foreach (var l in result)
