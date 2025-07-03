@@ -70,12 +70,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 DateTime end = new DateTime();
                 string knifeNo = info.KnifeNo;
 
-                if(string.IsNullOrEmpty(info.Begin)!= string.IsNullOrEmpty(info.End))
+                if(string.IsNullOrEmpty(info.Begin)!= string.IsNullOrEmpty(info.End))//两个都填或者都不填
                 {
                     MSD.AddModelError("", "时间参数缺失");
                     return null;
                 }
-                if (!string.IsNullOrEmpty(info.Begin)&&!DateTime.TryParse(info.Begin, out begin))
+                if (!string.IsNullOrEmpty(info.Begin)&&!DateTime.TryParse(info.Begin, out begin))//填了要校验
                 {
                     MSD.AddModelError("", "开始时间格式无效");
                     return null;
@@ -85,7 +85,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     MSD.AddModelError("", "结束时间格式无效");
                     return null;
                 }
-                if (!DC.Set<Knife>().Any(x => x.KnifeNo == info.KnifeNo))
+                if (string.IsNullOrEmpty(info.KnifeNo) &&!DC.Set<Knife>().Any(x => x.KnifeNo == info.KnifeNo))
                 {
                     MSD.AddModelError("", "无效刀号");
                     return null;
