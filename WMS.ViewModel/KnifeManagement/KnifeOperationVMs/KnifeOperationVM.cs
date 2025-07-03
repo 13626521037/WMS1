@@ -117,7 +117,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         U9SourceLineType = x.OperationType==KnifeOperationTypeEnum.GrindRequest?"请购":(x.OperationType == KnifeOperationTypeEnum.GrindingIn? "收货":null),
                         MsicShipLineID = x.Knife.MiscShipLineID,
                         ItemCode = x.Knife.ItemMaster.Code,
-                        ItemId = x.Knife.ItemMaster.ID.ToString(),
+                        ItemId = x.Knife.ItemMaster.SourceSystemId,
 
                     })
                     .AsNoTracking()
@@ -143,7 +143,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null),
                        MsicShipLineID = x.Knife.MiscShipLineID,
                        ItemCode = x.Knife.ItemMaster.Code,
-                       ItemId = x.Knife.ItemMaster.ID.ToString(),
+                       ItemId = x.Knife.ItemMaster.SourceSystemId,
                    })
                     .ToList();
                 }
@@ -167,7 +167,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null),
                        MsicShipLineID = x.Knife.MiscShipLineID,
                        ItemCode = x.Knife.ItemMaster.Code,
-                       ItemId = x.Knife.ItemMaster.ID.ToString(),
+                       ItemId = x.Knife.ItemMaster.SourceSystemId,
                    })
                     .ToList();
                 }

@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using NPOI.SS.Formula.Functions;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
+using WMS.Model.KnifeManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Util.U9Para.Knife;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -571,8 +572,6 @@ namespace WMS.Util
             U9Return ret = GetData<MiscRcvTransData>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateMiscRcvTrans.svc"), paras);
             return ret;
         }
-
-        #endregion
         //创建并审核请购单
         public U9Return CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
         {
@@ -585,6 +584,32 @@ namespace WMS.Util
             U9Return<List<PrlineAndKnifeNOLine>> ret = GetData<List<PrlineAndKnifeNOLine>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.ICreateAndApprovePRForKnife.svc"), paras);
             return ret;
         }
+        //通过采购单号获取刀具信息
+        public U9Return<List<GetKnifeNosByPODocNoResult>> GetKnifesByPODocNo(string pODocNo)
+        {
+            GetKnifesByPODocNoData para = new GetKnifesByPODocNoData(pODocNo);
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson(); 
+            U9Return<List<GetKnifeNosByPODocNoResult>> ret = GetData<List<GetKnifeNosByPODocNoResult>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.IGetKnifesByPODocNo.svc"), paras);
+            return ret;
+        }
+
+        //通过收货单号获取刀具信息
+        public U9Return<List<GetKnifeInfosByRcvDocNoResult>> GetKnifeInfosByRcvDocNo(string rcvDocNo)
+        {
+            GetKnifeInfosByRcvDocNoData para = new GetKnifeInfosByRcvDocNoData(rcvDocNo);
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson();
+            U9Return<List<GetKnifeInfosByRcvDocNoResult>> ret = GetData<List<GetKnifeInfosByRcvDocNoResult>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.IGetKnifeInfosByRcvDocNo.svc"), paras);
+            return ret;
+        }
+        #endregion
 
 
     }

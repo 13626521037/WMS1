@@ -14,6 +14,7 @@ using WMS.Util;
 using Microsoft.EntityFrameworkCore.Storage;
 using Elsa;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
+using WMS.ViewModel.KnifeManagement.KnifeVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
 {
     public partial class KnifeGrindOutVM : BaseCRUDVM<KnifeGrindOut>
@@ -67,12 +68,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);// 固定组织
-                //U9Return<PRLinesData> u9Return = (U9Return<PRLinesData>)apiHelper.GetPRLinesByPoDocNo(handledBy_operator, NewKnifes_Inventory);
-
-
-                //在类型为修磨申请的操作记录 里查询 u9行id  唯一获取  得到对应刀列表
-
+                U9Return<List<GetKnifeNosByPODocNoResult>> u9Return = (U9Return<List<GetKnifeNosByPODocNoResult>>)apiHelper.GetKnifesByPODocNo(PODocNo);
+                
                 //组装刀的信息 配成list之后传出去 申请的放申请  出库的isClose true  已关闭
+                var knifeNos = u9Return.Entity.Select(x => x.KnifeNO).ToList();
+                var knifes = DC.Set<Knife>().Where(x => knifeNos.Contains(x.KnifeNo)).ToList();
+                foreach(var k in knifes)
+                {
+                    result.Add(new KnifeGrindOutLineReturn()
+                    {
+                        KnifeId=k.ID.ToString().ToUpper(),
+                        KnifeNo=k.KnifeNo,
+                        IsClose=k.Status !=KnifeStatusEnum.GrindRequested
+                    });
+                }
 
                 return result;
             }
@@ -156,7 +165,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
 
 
                 //修改对象:   归还单自己  刀具的详细信息  操作记录-修磨出库
-                //归还单变化 状态 审核时间 经办人  修改时间 修改人 
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;

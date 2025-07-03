@@ -13,6 +13,7 @@ using WMS.Util;
 using Microsoft.EntityFrameworkCore.Storage;
 using Elsa;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
+using WMS.ViewModel.KnifeManagement.KnifeVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
 {
     public partial class KnifeGrindInVM : BaseCRUDVM<KnifeGrindIn>
@@ -66,15 +67,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);// 固定组织
-                //U9Return<PRLinesData> u9Return = (U9Return<PRLinesData>)apiHelper.GetPRLinesByPoDocNo(handledBy_operator, NewKnifes_Inventory);
-
-
-                //在类型为修磨申请的操作记录 里查询 u9行id  唯一获取  得到对应刀列表
-
-                //组装刀的信息 配成list之后传出去 
-                result.Add(new KnifeGrindInLineReturn{
-
-                });
+                U9Return<List<GetKnifeInfosByRcvDocNoResult>> u9Return = (U9Return<List<GetKnifeInfosByRcvDocNoResult>>)apiHelper.GetKnifeInfosByRcvDocNo(RcvDocNo);
+                foreach(var line in u9Return.Entity)
+                {
+                    var knife = DC.Set<Knife>().FirstOrDefault(x => x.KnifeNo == line.KnifeNO);
+                    result.Add(new KnifeGrindInLineReturn
+                    {
+                        KnifeId = knife.ID.ToString().ToUpper(),
+                        KnifeNo = knife.KnifeNo,
+                        U9RcvLineId = line.RcvlineId
+                    });
+                }
                 return result;
             }
             catch (Exception e)
