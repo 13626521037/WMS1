@@ -209,5 +209,24 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
         }
+
+        [ActionDescription("调入单扫码获取条码信息")]
+        [HttpPost("GetBarcodeForTransferIn")]
+        public ActionResult GetBarcodeForTransferIn(string code)
+        {
+            ReturnResult<BaseBarCode> rr = new ReturnResult<BaseBarCode>();
+            var vm = Wtm.CreateVM<BaseBarCodeVM>();
+            var barCode = vm.GetBarcodeForTransferIn(code);
+            if (ModelState.IsValid)
+            {
+                rr.Entity = barCode;
+                return Ok(rr);
+            }
+            else
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
     }
 }

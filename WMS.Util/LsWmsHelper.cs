@@ -139,6 +139,29 @@ namespace WMS.Util
             hexData = hexData.Replace("]", ")");
             return hexData;
         }
+
+        /// <summary>
+        /// 获取条码信息
+        /// </summary>
+        /// <param name="serialNo">序列号</param>
+        /// <returns></returns>
+        public static GetBarCodeResult? GetBarCode(string serialNo)
+        {
+            string sql = $"select barcode,strongholdcode,erpvoucherno from T_OUTBARCODE where serialno='{serialNo}'";
+            DatabaseHelper dbHelper = new DatabaseHelper("Data Source = 192.168.250.71; Initial Catalog = WMSDB; User Id = sa; Password = GPGsec2020; TrustServerCertificate=true;");
+            var table = dbHelper.ExecuteQuery(sql);
+            if (table != null && table.Rows != null && table.Rows.Count > 0)
+            {
+                return new GetBarCodeResult
+                {
+                    BarCode = table.Rows[0]["barcode"].ToString(),
+                    OrgCode = table.Rows[0]["strongholdcode"].ToString(),
+                    DocNo = table.Rows[0]["erpvoucherno"].ToString()
+                };
+            }
+
+            return null;
+        }
     }
 
     /// <summary>
@@ -211,5 +234,26 @@ namespace WMS.Util
             Seiban = seiban;
             SeibanRandom = seibanRandom;
         }
+    }
+
+    /// <summary>
+    /// 获取链溯中的条码返回值
+    /// </summary>
+    public class GetBarCodeResult
+    {
+        /// <summary>
+        /// 完整条码
+        /// </summary>
+        public string? BarCode { get; set; }
+
+        /// <summary>
+        /// 组织编码
+        /// </summary>
+        public string? OrgCode { get; set; }
+
+        /// <summary>
+        /// 单据编号
+        /// </summary>
+        public string? DocNo { get; set; }
     }
 }

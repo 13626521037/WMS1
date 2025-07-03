@@ -11,6 +11,8 @@ using WMS.ViewModel.BaseData.BaseItemMasterVMs;
 using WMS.Model.BaseData;
 using WMS.Model;
 using WMS.Util;
+using NPOI.SS.Formula.Functions;
+using System.Net.Quic;
 namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
 {
     public partial class BaseBarCodeVM : BaseCRUDVM<BaseBarCode>
@@ -67,7 +69,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         /// <param name="orgCode"></param>
         /// <param name="sourceType"></param>
         /// <returns></returns>
-        public string CreateBarCode(bool onlyCode ,string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, string barCode = "")
+        public string CreateBarCode(bool onlyCode, string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, string barCode = "")
         {
             MSD.Clear();
             if (sourceType != 3 && sourceType != 1)
@@ -160,7 +162,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 return null;
             }
             string[] arr = code.Split('@');
-            if (arr.Length!= 4)
+            if (arr.Length != 4)
             {
                 MSD.AddModelError("", "条码格式错误");
                 return null;
@@ -176,6 +178,115 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             if (barCode == null)
             {
                 MSD.AddModelError("", "条码不存在");
+                return null;
+            }
+            return barCode;
+        }
+
+        /// <summary>
+        /// 调入单扫码获取条码信息
+        /// </summary>
+        /// <param name="code">完整的条码</param>
+        /// <returns></returns>
+        public BaseBarCode GetBarcodeForTransferIn(string code)
+        {
+            /**
+             * 处理流程：
+             * 1. 从库存流水中获取条码信息（最后一次库存流水为调出单则满足条件。如果存在，单不满足条件，则返回错误信息）（此步骤暂时不做，从第二步开始做。以后可以考虑下是否需要）
+             * 2. 从本系统的条码表中获取条码信息
+             * 3. 从链溯系统的条码表中获取条码信息
+             * 
+             * 与GetUnusedExistingBarcode方法的区别：
+             * 1. GetUnusedExistingBarcode方法要求条码从来未被使用过。且只从本系统的条码表中获取条码信息。
+             * 2. GetBarcodeForTransferIn允许曾经使用过，但现在系统中没有正在使用此条码的库存信息（即已使用过此条码的库存信息均已作废即可）
+             **/
+
+            if (string.IsNullOrEmpty(code))
+            {
+                MSD.AddModelError("", "条码不能为空");
+                return null;
+            }
+            string[] arr = code.Split('@');
+            if (arr.Length != 4)
+            {
+                MSD.AddModelError("", "条码格式错误");
+                return null;
+            }
+            // 判断条码是否已被使用
+            if (DC.Set<BaseInventory>().Any(x => x.SerialNumber == arr[3] && x.IsAbandoned == false))
+            {
+                MSD.AddModelError("", "条码正在使用中，无法再次入库");
+                return null;
+            }
+            // 2. 从本系统的条码表中获取条码信息
+            BaseBarCode barCode = DC.Set<BaseBarCode>().Include(x => x.Item).AsNoTracking().Where(x => x.Sn == arr[3]).FirstOrDefault();    // 如果已使用，未曾从新打码，则数量会不一致。所以只能匹配
+            if (barCode != null)
+            {
+                return barCode;
+            }
+            // 3. 从链溯系统的条码表中获取条码信息
+            var result = LsWmsHelper.GetBarCode(arr[3]);
+            if (result == null)
+            {
+                MSD.AddModelError("", "条码不存在");
+                return null;
+            }
+            arr = result.BarCode.Split('@');
+            if (arr.Length != 4)
+            {
+                MSD.AddModelError("", "本系统不存在此条码。链溯WMS中的条码格式错误");
+                return null;
+            }
+            decimal qty = 0;
+            decimal.TryParse(arr[2], out qty);
+            if (qty <= 0)
+            {
+                MSD.AddModelError("", "数量信息错误或条码格式错误");
+                return null;
+            }
+            string itemCode = arr[1];
+            if (string.IsNullOrEmpty(itemCode))
+            {
+                MSD.AddModelError("", "料号信息错误或条码格式错误");
+                return null;
+            }
+            BaseOrganization org = DC.Set<BaseOrganization>().AsNoTracking().Where(x => x.Code == result.OrgCode).FirstOrDefault();
+            if (org == null)
+            {
+                MSD.AddModelError("", $"组织编码“{result.OrgCode}”不存在");
+                return null;
+            }
+            if (org.IsEffective == EffectiveEnum.Ineffective || org.IsValid == false)
+            {
+                MSD.AddModelError("", $"组织“{org.Name}”已失效");
+                return null;
+            }
+            BaseItemMaster item = DC.Set<BaseItemMaster>().AsNoTracking().Where(x => x.Code == itemCode && x.Organization.Code == org.Code).FirstOrDefault();
+            if (item == null)
+            {
+                MSD.AddModelError("", $"料号“{itemCode}”不存在");
+                return null;
+            }
+            if (item.IsEffective == EffectiveEnum.Ineffective || item.IsValid == false)
+            {
+                MSD.AddModelError("", $"料号“{item.Name}”已失效");
+                return null;
+            }
+            // 构建条码信息
+            Entity = new BaseBarCode
+            {
+                DocNo = result.DocNo,
+                Code = result.BarCode,
+                Sn = arr[3],
+                Qty = qty,
+                ItemId = item.ID,
+                // 从链溯系统返回的各种字段信息.
+            };
+            DoAdd();
+            barCode = DC.Set<BaseBarCode>().Include(x => x.Item).AsNoTracking().Where(x => x.Sn == arr[3]).FirstOrDefault();
+            if (barCode == null)
+            {
+                MSD.AddModelError("", "从链溯获取的条码信息保存失败");
                 return null;
             }
             return barCode;
