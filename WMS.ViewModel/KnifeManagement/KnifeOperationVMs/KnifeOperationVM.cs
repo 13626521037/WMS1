@@ -128,7 +128,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     result = DC.Set<KnifeOperation>()
                    .Include(x => x.Knife).ThenInclude(x => x.ItemMaster)
                    .Include(x => x.WhLocation)
-                   .Where(x => x.Knife.KnifeNo == knifeNo)
+                   .Where(x => x.OperationTime>=begin && x.OperationTime <= end)
                    .Select(x => new KnifeOperationsReturn()
                    {
                        KnifeNo = x.Knife.KnifeNo,
@@ -153,6 +153,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                    .Include(x => x.Knife).ThenInclude(x => x.ItemMaster)
                    .Include(x => x.WhLocation)
                    .Where(x => x.Knife.KnifeNo == knifeNo)
+                   .Where(x => x.OperationTime >= begin && x.OperationTime <= end)
                    .Select(x => new KnifeOperationsReturn()
                    {
                        KnifeNo = x.Knife.KnifeNo,
