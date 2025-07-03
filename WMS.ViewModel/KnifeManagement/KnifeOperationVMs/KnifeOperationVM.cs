@@ -85,7 +85,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     MSD.AddModelError("", "结束时间格式无效");
                     return null;
                 }
-                if (string.IsNullOrEmpty(info.KnifeNo) &&!DC.Set<Knife>().Any(x => x.KnifeNo == info.KnifeNo))
+                if (!string.IsNullOrEmpty(info.KnifeNo) &&!DC.Set<Knife>().Any(x => x.KnifeNo == info.KnifeNo))
                 {
                     MSD.AddModelError("", "无效刀号");
                     return null;
