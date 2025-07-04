@@ -593,7 +593,7 @@ namespace WMS.Util
             para.wms_user = WmsUser;
 
             string paras = para.ToJson(); 
-            U9Return<List<GetKnifeNosByPODocNoResult>> ret = GetData<List<GetKnifeNosByPODocNoResult>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.IGetKnifesByPODocNo.svc"), paras);
+            U9Return<List<GetKnifeNosByPODocNoResult>> ret = GetData<List<GetKnifeNosByPODocNoResult>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.IGetKnifeNosByPODocNo.svc"), paras);
             return ret;
         }
 

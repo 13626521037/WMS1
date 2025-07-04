@@ -186,6 +186,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 Entity = DC.Set<KnifeGrindRequest>()
                     .Include(x => x.KnifeGrindRequestLine_KnifeGrindRequest)
                         .ThenInclude(line => line.Knife) 
+                            .ThenInclude(k => k.ItemMaster) 
                     .FirstOrDefault(x => x.ID == Entity.ID);
                 var currentTime = DateTime.Now;
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人

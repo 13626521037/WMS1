@@ -641,7 +641,7 @@ namespace WMS.Controllers
         }
 
         [ActionDescription("修磨入库扫描收货单获取刀具列表信息")]
-        [HttpPost("GetKnifesByPODocNo")]
+        [HttpPost("GetKnifesByRcvDocNo")]
         public ActionResult GetKnifesByRcvDocNo(string RcvDocNo)
         {
             ReturnResult<List<KnifeGrindInLineReturn>> rr = new ReturnResult<List<KnifeGrindInLineReturn>>();
