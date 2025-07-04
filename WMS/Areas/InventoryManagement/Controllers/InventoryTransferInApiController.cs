@@ -10,6 +10,8 @@ using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
 using WMS.Model;
 using WMS.Util;
+using Newtonsoft.Json;
+using WMS.Model.InventoryManagement.Return;
 
 
 namespace WMS.Controllers
@@ -21,6 +23,51 @@ namespace WMS.Controllers
     [Route("api/InventoryTransferIn")]
 	public partial class InventoryTransferInApiController : BaseApiController
     {
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList()
+        {
+            ReturnResult<List<TransferInReturn>> rr = new ReturnResult<List<TransferInReturn>>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            InventoryTransferInApiVM vm = Wtm.CreateVM<InventoryTransferInApiVM>();
+            rr.Entity = vm.GetList();
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
+        [ActionDescription("扫码获取单据（审核）")]
+        [HttpPost("GetDocForApprove")]
+        public IActionResult GetDocForApprove(string docNo)
+        {
+            ReturnResult<TransferInReturn> rr = new ReturnResult<TransferInReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            InventoryTransferInApiVM vm = Wtm.CreateVM<InventoryTransferInApiVM>();
+            rr.Entity = vm.GetDocForApprove(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
         [ActionDescription("调入单获取来源调出单")]
         [HttpPost("GetTransferOutForTransferIn")]
         public IActionResult GetTransferOutForTransferIn(string docNo)
@@ -55,6 +102,20 @@ namespace WMS.Controllers
             ReturnResult rr = new ReturnResult();
             InventoryTransferInApiVM vm = Wtm.CreateVM<InventoryTransferInApiVM>();
             vm.CreateTransferIn(para);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("审核单据")]
+        [HttpPost("ApproveAndPutaway")]
+        public IActionResult ApproveAndPutaway(TransferInApprovePara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            InventoryTransferInApiVM vm = Wtm.CreateVM<InventoryTransferInApiVM>();
+            vm.ApproveAndPutaway(data);
             if (!ModelState.IsValid)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());

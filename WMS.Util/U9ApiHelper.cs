@@ -563,6 +563,23 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 审核调入单
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public U9Return ApproveTransferIn(string docNo)
+        {
+            ApproveTransferInPara para = new ApproveTransferInPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+            para.docNo = docNo;
+
+            string paras = para.ToJson();
+            U9Return<PurchaseReceivement> ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IApproveTransferIn.svc"), paras);
+            return ret;
+        }
         #endregion
 
         #region 刀具管理
