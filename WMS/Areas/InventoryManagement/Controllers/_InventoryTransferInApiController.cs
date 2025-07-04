@@ -25,16 +25,16 @@ namespace WMS.InventoryManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-                
+
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../InventoryTransferIn/Create", vm);
                 }
@@ -47,7 +47,7 @@ namespace WMS.InventoryManagement.Controllers
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -55,7 +55,7 @@ namespace WMS.InventoryManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -63,7 +63,7 @@ namespace WMS.InventoryManagement.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../InventoryTransferIn/Edit", vm);
                 }
@@ -74,8 +74,27 @@ namespace WMS.InventoryManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+        #region Delete
+
+        [ActionDescription("Sys.Delete")]
+        [HttpPost]
+        public ActionResult Delete(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<InventoryTransferInVM>(id);
+            vm.DoDelete();
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid();
+            }
+        }
+
+        #endregion
 
 
         #region BatchEdit
@@ -115,11 +134,11 @@ namespace WMS.InventoryManagement.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -138,7 +157,7 @@ namespace WMS.InventoryManagement.Controllers
 
 
 
-        
+
         public ActionResult GetBaseOrganizations()
         {
             return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
@@ -151,7 +170,7 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryTransferInByBaseOrganization(List<string> id)
         {
-            var rv = DC.Set<InventoryTransferIn>().CheckIDs(id, x => x.TransInOrganizationId).GetSelectListItems(Wtm,x=>x.ErpID);
+            var rv = DC.Set<InventoryTransferIn>().CheckIDs(id, x => x.TransInOrganizationId).GetSelectListItems(Wtm, x => x.ErpID);
             return JsonMore(rv);
         }
 
@@ -168,7 +187,7 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryTransferInByBaseWareHouse(List<string> id)
         {
-            var rv = DC.Set<InventoryTransferIn>().CheckIDs(id, x => x.TransInWhId).GetSelectListItems(Wtm,x=>x.ErpID);
+            var rv = DC.Set<InventoryTransferIn>().CheckIDs(id, x => x.TransInWhId).GetSelectListItems(Wtm, x => x.ErpID);
             return JsonMore(rv);
         }
 

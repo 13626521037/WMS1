@@ -321,7 +321,9 @@ namespace WMS.Model
         [Display(Name = "_Enum._OperationTypeEnum._InventoryFreezeCreate")]
         InventoryFreezeCreate = 58,
         [Display(Name = "_Enum._OperationTypeEnum._InventoryUnfreezeCreate")]
-        InventoryUnfreezeCreate = 59
+        InventoryUnfreezeCreate = 59,
+        [Display(Name = "调入单删除")]
+        InventoryTransferInDelete = 60,
     }
 
     public enum PurchaseReceivementInspectStatusEnum

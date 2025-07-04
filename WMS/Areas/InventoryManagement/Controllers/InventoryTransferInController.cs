@@ -32,7 +32,15 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+        [ActionDescription("Sys.Delete")]
+        public ActionResult Delete(string id)
+        {
+            var vm = Wtm.CreateVM<InventoryTransferInVM>(id);
+            vm.InventoryTransferInLineInventoryTransferInList.Searcher.InventoryTransferInId = id;
+            return PartialView(vm);
+        }
+
+
         [ActionDescription("_Page.InventoryManagement.InventoryTransferIn.Index", IsPage = true)]
         public ActionResult Index(string id)
         {

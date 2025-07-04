@@ -545,6 +545,24 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 删除调入单
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public U9Return DeleteTransferIn(string id) 
+        {
+            DeleteTransferInPara para = new DeleteTransferInPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+            para.iD = id;
+
+            string paras = para.ToJson();
+            U9Return ret = GetData<string>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IDeleteTransferIn.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 刀具管理
