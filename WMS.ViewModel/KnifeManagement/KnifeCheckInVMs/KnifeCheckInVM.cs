@@ -91,6 +91,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
         {
             try
             {
+                //登录校验
                 if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
                 {
                     MSD.AddModelError("", "登录信息已过期，请重新登录");
@@ -98,16 +99,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 }
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
-                //归还单单单号
+
+                //通用参数
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeCheckInDocNo = DocNoVm.GetSequence("KnifeCheckInRule", tran);//生成归还单单号
                 var currentTime = DateTime.Now;//当前时间
                 var checkInBy = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                     .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.ID.ToString() == info.CheckInByID);//领用人
+                    .FirstOrDefault(x => x.ID.ToString() == info.CheckInByID);//
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
-                //初步校验info 归还人 归还类型 归还刀具 非空
+               
+
+                //校验阶段
+                //初步校验info 归还人 归还类型 归还刀具与库位 非空
                 if (!Enum.IsDefined(typeof(KnifeCheckInTypeEnum), info.CheckInType))
                 {
                     MSD.AddModelError("", "不正确的归还类型");
@@ -115,20 +120,29 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 }
                 if (checkInBy is null)
                 {
-                    MSD.AddModelError("", "领用人不存在 请检查输入");
+                    MSD.AddModelError("", "归还人不存在 请检查输入");
                     return;
                 }
-                if (info.Knifes.Count == 0)
+                if (info.Lines is null ||info.Lines.Count == 0)
                 {
                     MSD.AddModelError("", "刀具列表为空 请扫描刀具");
                     return;
                 }
-                
-                var KnifesID = info.Knifes.Select(x => x.KnifeId).ToList();//归还单的刀
-                var knifes = DC.Set<Knife>() .Where(x => KnifesID.Contains(x.ID.ToString())).ToList();
-                if (knifes is null || knifes.Count != info.Knifes.Count)
+                foreach(var line in info.Lines)
                 {
-                    MSD.AddModelError("", $"错误的刀具id 请检查输入");
+                    if(string.IsNullOrEmpty(line.KnifeId)|| string.IsNullOrEmpty(line.WhLocationId))
+                    {
+                        MSD.AddModelError("", "刀具列表参数有误 请检查");
+                        return;
+                    }
+                }
+                var KnifeIDs = info.Lines.Select(x => x.KnifeId).ToList();//归还单的刀
+                var knifes = DC.Set<Knife>().Include(x => x.WhLocation).ThenInclude(x => x.WhArea).ThenInclude(x => x.WareHouse)
+                    .Where(x => KnifeIDs.Contains(x.ID.ToString())).ToList();
+                //校验:刀信息有效
+                if (knifes is null || knifes.Count != info.Lines.Count)
+                {
+                    MSD.AddModelError("", $"存在错误的刀具id 请检查输入");
                     return;
                 }
                 //校验:归还时归还的刀都是同一个人领的
@@ -139,20 +153,36 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         MSD.AddModelError("", $"刀具列表中领用人不唯一 请检查");
                         return;
                     }
-                }
-                    
-                //校验:归还单里的刀具状态应该都为领用
+                }            
+                //校验:归还单里的刀具状态应该都为领用 领用时的存储地点和当前归还的存储地点要相同
                 foreach (var knife in knifes)
                 {
-
                     if (knife.Status != KnifeStatusEnum.CheckOut)
                     {
                         MSD.AddModelError("", $"{knife.KnifeNo}刀具没有被领用 无法归还");
                         return;
                     }
+                    if (knife.WhLocation.WhArea.WareHouseId != whid)
+                    {
+                        MSD.AddModelError("", $"{knife.KnifeNo}领用时的存储地点不属于当前存储地点 不可归还");
+                        return;
+                    }
                 }
+                var WhLocationIDs = info.Lines.Select(x => x.WhLocationId).ToList();//归还库位
+                var WhLocations = DC.Set<BaseWhLocation>().Include(x => x.WhArea).ThenInclude(x => x.WareHouse)
+                    .Where(x => WhLocationIDs.Contains(x.ID.ToString())).ToList();
+                //校验 归还库位都属于当前存储地点
+                foreach (var whLocation in WhLocations)
+                {
+                    if (whLocation.WhArea.WareHouseId != whid)
+                    {
+                        MSD.AddModelError("", $"库位[{whLocation.Code}]{whLocation.Name}不属于当前登录的存储地点");
+                        return;
+                    }
+                }
+
                 //校验 错领归还仅限领取的当天
-                if(info.CheckInType == KnifeCheckInTypeEnum.WrongPickupCheckIn)
+                if (info.CheckInType == KnifeCheckInTypeEnum.WrongPickupCheckIn)
                 {
                     foreach (var knife in knifes)
                     {
@@ -184,7 +214,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     // 获取组合单中的所有刀具编码
                     var combineKnifeIDs = combineOrder.KnifeCombineLine_KnifeCombine.Select(x => x.KnifeId.ToString().ToUpper()).ToList();
                     // 获取归还单中的所有刀具编码
-                    var checkInKnifeIDs = KnifesID;
+                    var checkInKnifeIDs = KnifeIDs;
                     // 验证领用明细里的刀具在组合单明细里都能找到且两者总数相等
                     if (combineKnifeIDs.Count != checkInKnifeIDs.Count ||
                         checkInKnifeIDs.Any(x => !combineKnifeIDs.Contains(x.ToUpper())))
@@ -193,35 +223,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         return;
                     }
                 }
-               /* //校验 组合配件归还类型时 处于配件替换流程 组合刀号不可空 刀具在组合单都能被找到 全都被替换操作 不做管控 可以进行  这里的配件归还类型不会被执行到!
-                if (info.CheckInType == KnifeCheckInTypeEnum.CombinePartCheckIn)
-                {
-                    if (info.CombineKnifeNo.IsNullOrEmpty() && info.CheckInType == KnifeCheckInTypeEnum.CombinePartCheckIn)
-                    {
-                        MSD.AddModelError("", "组合替换时 组合刀号不可为空");
-                        return;
-                    }
-                    var combineOrder = DC.Set<KnifeCombine>()
-                                .Where(x => x.Status == KnifeOrderStatusEnum.Approved)
-                                .Include(x => x.KnifeCombineLine_KnifeCombine)
-                                .FirstOrDefault(x => x.CombineKnifeNo == info.CombineKnifeNo);
-                    if (combineOrder is null)
-                    {
-                        MSD.AddModelError("", $"此组合刀号在已审核的组合单中不存在,检查是否已归还");
-                        return;
-                    }
-                    // 获取组合单中的所有刀具编码
-                    var combineKnifeIDs = combineOrder.KnifeCombineLine_KnifeCombine.Select(x => x.KnifeId.ToString()).ToList();
-                    // 获取归还单中的所有刀具编码
-                    var checkInKnifeIDs = KnifesID;
-                    // 验证领用明细里的刀具在组合单明细里都能找到  无需两者总数相等
-                    if (//combineKnifeIDs.Count != checkInKnifeIDs.Count ||
-                        checkInKnifeIDs.Any(x => !combineKnifeIDs.Contains(x)))
-                    {
-                        MSD.AddModelError("", $"存在刀具不属于此组合刀");
-                        return;
-                    }
-                }*/
                 //校验 不是组合归还类型时  归还单明细的所有刀具都不应该存在于已审核的组合单中
                 if (info.CheckInType != KnifeCheckInTypeEnum.CombineCheckIn)
                 {
@@ -232,7 +233,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 .Distinct()
                                 .ToList();
                     // 获取归还单中的所有刀具编码
-                    var checkInKnifeIDs =info.Knifes.Select(x=>x.KnifeId).ToList();
+                    var checkInKnifeIDs =info.Lines.Select(x=>x.KnifeId).ToList();
                     // 归还的刀具不能在已审核的组合单中出现过
                     if (checkInKnifeIDs.Any(x => combineKnifeIDs.Contains(x)))
                     {
@@ -240,8 +241,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         return;
                     }
                 }
-                //!替换是全还之后再新起全领用  不需要另起 就是普通的归还之后再领用
-
 
                 //校验通过 进行vm的初始化
                 Entity.DocType = info.CheckInType;
@@ -254,13 +253,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 Entity.CombineKnifeNo = info.CombineKnifeNo;
                 Entity.KnifeCheckInLine_KnifeCheckIn = new List<KnifeCheckInLine>();
 
-                foreach (var knife in knifes)
+                foreach (var line in info.Lines)
                 {
-                    if (knife.Status== KnifeStatusEnum.CheckOut)
-                    {
-                        Guid line_guid = Guid.Parse(knife.ID.ToString());
-                        Entity.KnifeCheckInLine_KnifeCheckIn.Add(new KnifeCheckInLine { KnifeId = line_guid });
-                    }
+                    
+                    Guid KnifeId_guid = Guid.Parse(line.KnifeId);
+                    Guid WhLocationId_guid = Guid.Parse(line.WhLocationId);
+                    Entity.KnifeCheckInLine_KnifeCheckIn.Add(new KnifeCheckInLine {
+                        KnifeId = KnifeId_guid,
+                        WhLocationId = WhLocationId_guid
+                    });
                 }
                 DC.SaveChanges();
             }
@@ -279,7 +280,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 // 重新加载 Entity 并包含导航属性
                 Entity =  DC.Set<KnifeCheckIn>()
                     .Include(x => x.KnifeCheckInLine_KnifeCheckIn)
-                    .ThenInclude(line => line.Knife) // 关键点：加载刀具
+                        .ThenInclude(line => line.Knife) // 加载刀具
+                    .Include(x => x.KnifeCheckInLine_KnifeCheckIn)
+                        .ThenInclude(line => line.WhLocation) // 加载库位
                     .FirstOrDefault(x => x.ID == Entity.ID);
                 //校验: 归还单 单据状态需要未审核  
                 if (Entity.Status != KnifeOrderStatusEnum.Open)
@@ -352,7 +355,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         .Include(x => x.Knife)
                         .Where(x => knifeIds.Contains((Guid)x.KnifeId))
                         .GroupBy(x => x.KnifeId)
-                        .Select(g => g.OrderByDescending(x => x.CreateTime).FirstOrDefault())
+                        .Select(g => g.OrderByDescending(x => x.OperationTime).FirstOrDefault())
                         .ToList();
                 //校验:刀具的最后一次操作是领用
                 foreach (var o in latestOperations)
@@ -394,7 +397,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.CurrentCheckOutById = null;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledBy.ID.ToString();
-
+                            knife.WhLocation = checkInline.WhLocation;
+                            knife.WhLocationId = checkInline.WhLocationId;
                             knife.LastOperationDate = currentTime;
 
                             knife.TotalUsedDays += usedDays;//累计使用天数
@@ -412,6 +416,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 OperationTime = currentTime,
                                 OperationBy = Entity.CheckInBy,//操作人=归还人
                                 OperationById = Entity.CheckInById,//操作人=归还人
+                                WhLocation = checkInline.WhLocation,
+                                WhLocationId = checkInline.WhLocationId,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
                                 UsedDays = usedDays,
@@ -442,6 +448,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledById;
                             knife.LastOperationDate = currentTime;
+                            knife.WhLocation = checkInline.WhLocation;
+                            knife.WhLocationId = checkInline.WhLocationId;
 
                             knife.UpdateBy = LoginUserInfo.Name;
                             knife.UpdateTime = currentTime;
@@ -457,6 +465,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
                                 RemainingDays = knife.RemainingUsedDays,
+                                UsedDays = 0,
+                                WhLocation = checkInline.WhLocation,
+                                WhLocationId = checkInline.WhLocationId,
 
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
@@ -486,6 +497,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledBy.ID.ToString();
                             knife.LastOperationDate = currentTime;
+                            knife.WhLocation = checkInline.WhLocation;
+                            knife.WhLocationId = checkInline.WhLocationId;
 
                             knife.TotalUsedDays += usedDays;//累计使用天数
                             knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
@@ -504,6 +517,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 OperationById = Entity.CheckInById,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
+                                WhLocation = checkInline.WhLocation,
+                                WhLocationId = checkInline.WhLocationId,
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
                                 
@@ -558,7 +573,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.CurrentCheckOutById = null;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledBy.ID.ToString();
-
+                            knife.WhLocation = checkInline.WhLocation;
+                            knife.WhLocationId = checkInline.WhLocationId;
                             knife.LastOperationDate = currentTime;
 
                             knife.TotalUsedDays += usedDays;//累计使用天数
@@ -579,6 +595,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 OperationById = Entity.CheckInById,//操作人=归还人
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
+                                WhLocation = checkInline.WhLocation,
+                                WhLocationId = checkInline.WhLocationId,
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
                                 CreateBy = LoginUserInfo.Name,

@@ -47,9 +47,13 @@ namespace WMS.Util.U9Para.Knife
                     RegOrg= handledBy_operator.Department.Organization.Code,
                     RcvOrg= handledBy_operator.Department.Organization.Code,
                     KnifeNo=k.KnifeNo,
-                    KnifeName=k.ItemMaster.Name,
-                    KnifeSPECS= k.ItemMaster.SPECS,
-                    KnifeDescription= k.ItemMaster.Description,
+                    KnifeItemCode = k.ItemMaster.Code,
+                    KnifeName=k.ItemMaster.Code,
+                    KnifeSPECS= k.ItemMaster.Code,
+                    KnifeDescription= k.ItemMaster.Code,
+                    //KnifeName = k.ItemMaster.Name,
+                    //KnifeSPECS = k.ItemMaster.SPECS,
+                    //KnifeDescription = k.ItemMaster.Description,
                 });
             }
         }
@@ -71,6 +75,7 @@ namespace WMS.Util.U9Para.Knife
         public string RegOrg { get; set; }
         public string RcvOrg { get; set; }
         public string KnifeNo { get; set; }
+        public string KnifeItemCode { get; set; }
         public string KnifeName { get; set; }
         public string KnifeSPECS { get; set; }
         public string KnifeDescription { get; set; }

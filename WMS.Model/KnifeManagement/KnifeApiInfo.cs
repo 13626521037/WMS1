@@ -31,7 +31,7 @@ namespace WMS.Model.KnifeManagement
     public class KnifeGrindInInputInfo_Line
     {
         public string KnifeId { get; set; }
-        public string U9PRLineId { get; set; }
+        public string U9RcvLineId { get; set; }
 
     }
     //刀具修磨出库传入参数
@@ -154,13 +154,14 @@ namespace WMS.Model.KnifeManagement
     {
         public string CheckInByID { get; set; }
         public KnifeCheckInTypeEnum CheckInType { get; set; }
-        public List<KnifeCheckInInputInfo_Knife> Knifes { get; set; }
+        public List<KnifeCheckInInputInfo_Line> Lines { get; set; }
         public string CombineKnifeNo { get; set; }
     }
     //刀具归还传入参数_刀具
-    public class KnifeCheckInInputInfo_Knife
+    public class KnifeCheckInInputInfo_Line
     {
         public string KnifeId { get; set; }
+        public string WhLocationId { get; set; }
 
     }
     //刀具领用传入参数

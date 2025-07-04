@@ -1572,6 +1572,9 @@
 <data name="_Model._BaseDepartment._Memo" xml:space="preserve">
 <value>备注</value>
 </data>
+<data name="_Model._BaseDepartment._IsMFG" xml:space="preserve">
+<value>生产相关</value>
+</data>
 <data name="_Model._BaseDepartment._SourceSystemId" xml:space="preserve">
 <value>来源系统主键</value>
 </data>
@@ -1818,6 +1821,9 @@
 <data name="_Model._BaseWareHouse._InventoryTransferIn_TransInWh" xml:space="preserve">
 <value>调入单</value>
 </data>
+<data name="_Model._BaseWareHouse._KnifeTransferOut_ToWH" xml:space="preserve">
+<value>刀具调出单</value>
+</data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
 </data>
@@ -1856,9 +1862,6 @@
 </data>
 <data name="_Model._BaseWhArea._BaseWhLocation_WhArea" xml:space="preserve">
 <value>库位</value>
-</data>
-<data name="_Model._BaseWhArea._KnifeTransferIn_WhLocation" xml:space="preserve">
-<value>刀具调入单</value>
 </data>
 <data name="_Model.BaseWhLocation" xml:space="preserve">
 <value>库位</value>
@@ -1911,8 +1914,11 @@
 <data name="_Model._BaseWhLocation._KnifeOperation_WhLocation" xml:space="preserve">
 <value>刀具操作</value>
 </data>
-<data name="_Model._BaseWhLocation._KnifeTransferOut_WhLocation" xml:space="preserve">
-<value>刀具调出单</value>
+<data name="_Model._BaseWhLocation._KnifeCheckOutLine_WhLocation" xml:space="preserve">
+<value>刀具领用单明细</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeTransferInLine_WhLocation" xml:space="preserve">
+<value>刀具调入单明细</value>
 </data>
 <data name="_Model.BaseItemCategory" xml:space="preserve">
 <value>料品分类</value>
@@ -2961,6 +2967,9 @@
 <data name="_Model._BaseBarCode._ExtendedFields15" xml:space="preserve">
 <value>扩展字段15</value>
 </data>
+<data name="_Model._BaseBarCode._BatchNumber" xml:space="preserve">
+<value>批号</value>
+</data>
 <data name="_Model._BaseBarCode._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -3159,23 +3168,11 @@
 <data name="_Model._Knife._RemainingUsedDays" xml:space="preserve">
 <value>剩余使用天数</value>
 </data>
-<data name="_Model._Knife._InitialAmount" xml:space="preserve">
-<value>初始金额</value>
-</data>
-<data name="_Model._Knife._CurrentAmount" xml:space="preserve">
-<value>当前金额</value>
-</data>
-<data name="_Model._Knife._TotalUsedAmount" xml:space="preserve">
-<value>累计使用金额</value>
-</data>
-<data name="_Model._Knife._RemainingUsedAmount" xml:space="preserve">
-<value>剩余可用金额</value>
-</data>
-<data name="_Model._Knife._ResidualTranferAmount" xml:space="preserve">
-<value>累计残余转入金额</value>
-</data>
 <data name="_Model._Knife._ItemMaster" xml:space="preserve">
 <value>料品</value>
+</data>
+<data name="_Model._Knife._MiscShipLineID" xml:space="preserve">
+<value>杂发行id</value>
 </data>
 <data name="_Model._Knife._ID" xml:space="preserve">
 <value>ID</value>
@@ -3541,7 +3538,7 @@
 <value>单号</value>
 </data>
 <data name="_Model._KnifeCheckOut._CheckOutBy" xml:space="preserve">
-<value>领用人(改成业务员)</value>
+<value>领用人</value>
 </data>
 <data name="_Model._KnifeCheckOut._HandledBy" xml:space="preserve">
 <value>经办人</value>
@@ -3628,7 +3625,7 @@
 <value>操作时间</value>
 </data>
 <data name="_Model._KnifeOperation._OperationBy" xml:space="preserve">
-<value>操作人(改业务员)</value>
+<value>操作人</value>
 </data>
 <data name="_Model._KnifeOperation._HandledBy" xml:space="preserve">
 <value>经办人</value>
@@ -3639,23 +3636,17 @@
 <data name="_Model._KnifeOperation._RemainingDays" xml:space="preserve">
 <value>剩余天数</value>
 </data>
-<data name="_Model._KnifeOperation._UsedAmount" xml:space="preserve">
-<value>使用金额</value>
-</data>
 <data name="_Model._KnifeOperation._WhLocation" xml:space="preserve">
 <value>库位</value>
 </data>
 <data name="_Model._KnifeOperation._GrindNum" xml:space="preserve">
 <value>修磨次数</value>
 </data>
-<data name="_Model._KnifeOperation._GrindAmount" xml:space="preserve">
-<value>修磨金额</value>
-</data>
 <data name="_Model._KnifeOperation._DocNo" xml:space="preserve">
 <value>操作单号</value>
 </data>
-<data name="_Model._KnifeOperation._RemainingAmount" xml:space="preserve">
-<value>剩余金额</value>
+<data name="_Model._KnifeOperation._U9SourceLineID" xml:space="preserve">
+<value>U9来源id</value>
 </data>
 <data name="_Model._KnifeOperation._ID" xml:space="preserve">
 <value>ID</value>
@@ -3680,6 +3671,9 @@
 </data>
 <data name="_Model._KnifeCheckOutLine._Knife" xml:space="preserve">
 <value>刀具</value>
+</data>
+<data name="_Model._KnifeCheckInLine._WhLocation" xml:space="preserve">
+<value>归还库位</value>
 </data>
 <data name="_Model._KnifeCheckOutLine._ID" xml:space="preserve">
 <value>ID</value>
@@ -3766,7 +3760,7 @@
 <value>单号</value>
 </data>
 <data name="_Model._KnifeCheckIn._CheckInBy" xml:space="preserve">
-<value>归还人(业务员 要改)</value>
+<value>归还人</value>
 </data>
 <data name="_Model._KnifeCheckIn._HandledBy" xml:space="preserve">
 <value>经办人</value>
@@ -4047,8 +4041,11 @@
 <data name="_Model._KnifeTransferIn._HandledBy" xml:space="preserve">
 <value>经办人</value>
 </data>
-<data name="_Model._KnifeTransferIn._WhLocation" xml:space="preserve">
-<value>库位</value>
+<data name="_Model._KnifeTransferIn._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._KnifeTransferIn._TransferOutDocNo" xml:space="preserve">
+<value>调出单单号</value>
 </data>
 <data name="_Model._KnifeTransferIn._ID" xml:space="preserve">
 <value>ID</value>
@@ -4101,6 +4098,9 @@
 <data name="_Model._KnifeTransferInLine._Knife" xml:space="preserve">
 <value>刀具</value>
 </data>
+<data name="_Model._KnifeTransferInLine._WhLocation" xml:space="preserve">
+<value>库位</value>
+</data>
 <data name="_Model._KnifeTransferInLine._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -4131,8 +4131,8 @@
 <data name="_Model._KnifeTransferOut._ApprovedTime" xml:space="preserve">
 <value>审核时间</value>
 </data>
-<data name="_Model._KnifeTransferOut._WhLocation" xml:space="preserve">
-<value>库位</value>
+<data name="_Model._KnifeTransferOut._ToWH" xml:space="preserve">
+<value>调入存储地点</value>
 </data>
 <data name="_Model._KnifeTransferOut._ID" xml:space="preserve">
 <value>ID</value>
@@ -4160,6 +4160,9 @@
 </data>
 <data name="_Model._KnifeTransferOutLine._Knife" xml:space="preserve">
 <value>刀具</value>
+</data>
+<data name="_Model._KnifeTransferOutLine._Status" xml:space="preserve">
+<value>行状态</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._ID" xml:space="preserve">
 <value>ID</value>
@@ -4229,6 +4232,18 @@
 </data>
 <data name="_Model._BaseOperator._IsValid" xml:space="preserve">
 <value>是否有效</value>
+</data>
+<data name="_Model._BaseOperator._Knife_CurrentCheckOutBy" xml:space="preserve">
+<value>刀具</value>
+</data>
+<data name="_Model._BaseOperator._KnifeCheckOut_CheckOutBy" xml:space="preserve">
+<value>刀具领用单</value>
+</data>
+<data name="_Model._BaseOperator._KnifeOperation_OperationBy" xml:space="preserve">
+<value>刀具操作</value>
+</data>
+<data name="_Model._BaseOperator._KnifeCheckIn_CheckInBy" xml:space="preserve">
+<value>刀具归还单</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
@@ -4461,6 +4476,9 @@
 <data name="_Enum._SegmentTypeEnum._Serial" xml:space="preserve">
 <value>流水号</value>
 </data>
+<data name="_Enum._SegmentTypeEnum._ItemCategory" xml:space="preserve">
+<value>料品大类</value>
+</data>
 <data name="_Enum._DateFormatEnum._YYMMDD" xml:space="preserve">
 <value>YYMMDD</value>
 </data>
@@ -4653,6 +4671,9 @@
 <data name="_Enum._OperationTypeEnum._InventoryUnfreezeCreate" xml:space="preserve">
 <value>库存解冻单创建</value>
 </data>
+<data name="_Enum._OperationTypeEnum._InventoryTransferInDelete" xml:space="preserve">
+<value>调入单删除</value>
+</data>
 <data name="_Enum._PurchaseReceivementInspectStatusEnum._NotInspect" xml:space="preserve">
 <value>未检验</value>
 </data>
@@ -4769,6 +4790,9 @@
 </data>
 <data name="_Enum._KnifeStatusEnum._GrindingOut" xml:space="preserve">
 <value>修磨出库</value>
+</data>
+<data name="_Enum._KnifeStatusEnum._DefectiveReturned" xml:space="preserve">
+<value>不良退回</value>
 </data>
 <data name="_Enum._KnifeScrapTypeEnum._NormalScrap" xml:space="preserve">
 <value>普通报废</value>
@@ -5466,6 +5490,33 @@
 <data name="_Page.BaseData.BaseOperator.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.KnifeManagement.Knife.Index" xml:space="preserve">
+<value>刀具列表</value>
+</data>
+<data name="_Page.KnifeManagement.Knife.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.Knife.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCombine.Index" xml:space="preserve">
+<value>刀具组合单列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCombine.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCombine.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeOperation.Index" xml:space="preserve">
+<value>刀具操作列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeOperation.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeOperation.Import" xml:space="preserve">
+<value>导入</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -5925,6 +5976,72 @@
 <data name="Page.联系方式" xml:space="preserve">
 <value>联系方式</value>
 </data>
+<data name="Page.建档时间" xml:space="preserve">
+<value>建档时间</value>
+</data>
+<data name="Page.刀号" xml:space="preserve">
+<value>刀号</value>
+</data>
+<data name="Page.刀具状态" xml:space="preserve">
+<value>刀具状态</value>
+</data>
+<data name="Page.当前领用人" xml:space="preserve">
+<value>当前领用人</value>
+</data>
+<data name="Page.经办人" xml:space="preserve">
+<value>经办人</value>
+</data>
+<data name="Page.最近操作日期" xml:space="preserve">
+<value>最近操作日期</value>
+</data>
+<data name="Page.修磨次数" xml:space="preserve">
+<value>修磨次数</value>
+</data>
+<data name="Page.初始寿命" xml:space="preserve">
+<value>初始寿命</value>
+</data>
+<data name="Page.当前寿命" xml:space="preserve">
+<value>当前寿命</value>
+</data>
+<data name="Page.累计使用天数" xml:space="preserve">
+<value>累计使用天数</value>
+</data>
+<data name="Page.剩余使用天数" xml:space="preserve">
+<value>剩余使用天数</value>
+</data>
+<data name="Page.杂发行id" xml:space="preserve">
+<value>杂发行id</value>
+</data>
+<data name="Page.审核时间" xml:space="preserve">
+<value>审核时间</value>
+</data>
+<data name="Page.关闭时间" xml:space="preserve">
+<value>关闭时间</value>
+</data>
+<data name="Page.组合刀号" xml:space="preserve">
+<value>组合刀号</value>
+</data>
+<data name="Page.刀具" xml:space="preserve">
+<value>刀具</value>
+</data>
+<data name="Page.操作单号" xml:space="preserve">
+<value>操作单号</value>
+</data>
+<data name="Page.刀具操作类型" xml:space="preserve">
+<value>刀具操作类型</value>
+</data>
+<data name="Page.操作人" xml:space="preserve">
+<value>操作人</value>
+</data>
+<data name="Page.使用天数" xml:space="preserve">
+<value>使用天数</value>
+</data>
+<data name="Page.剩余天数" xml:space="preserve">
+<value>剩余天数</value>
+</data>
+<data name="Page.U9来源id" xml:space="preserve">
+<value>U9来源id(收货行)</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
 </data>
@@ -5969,6 +6086,9 @@
 </data>
 <data name="_Model._InventoryTransferIn._InventoryTransferIn" xml:space="preserve">
 <value>库存转移</value>
+</data>
+<data name="_Model._KnifeCombine._KnifeCombine" xml:space="preserve">
+<value>刀式联合收割机</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -6062,5 +6182,14 @@
 </data>
 <data name="_Group.BaseOperator" xml:space="preserve">
 <value>基站操作员</value>
+</data>
+<data name="_Group.Knife" xml:space="preserve">
+<value>刀</value>
+</data>
+<data name="_Group.KnifeCombine" xml:space="preserve">
+<value>刀式联合收割机</value>
+</data>
+<data name="_Group.KnifeOperation" xml:space="preserve">
+<value>刀具操作</value>
 </data>
 </root>

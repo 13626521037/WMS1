@@ -77,7 +77,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 {
                     result.Add(new KnifeGrindOutLineReturn()
                     {
-                        KnifeId=k.ID.ToString().ToUpper(),
+                        KnifeId=k.ID.ToString(),
                         KnifeNo=k.KnifeNo,
                         IsClose=k.Status !=KnifeStatusEnum.GrindRequested
                     });

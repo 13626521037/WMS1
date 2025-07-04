@@ -287,13 +287,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.KnifeCheckOutLine_KnifeCheckOut = new List<KnifeCheckOutLine>();
-                //老刀初步校验
+                //老刀初步校验 刀存在  都属于当前存储地点
                 var oldKnifesID = info.Knifes.Where(x => !x.IsNew).Select(x => x.KnifeId).ToList();
-                var oldKnifes = DC.Set<Knife>().Where(x => oldKnifesID.Contains(x.ID.ToString())).ToList();
+                var oldKnifes = DC.Set<Knife>().Include(x=>x.WhLocation).ThenInclude(x=>x.WhArea).ThenInclude(x=>x.WareHouse)
+                    .Where(x => oldKnifesID.Contains(x.ID.ToString())).ToList();
                 if ((oldKnifes is null && oldKnifesID is not null)|| oldKnifes.Count != oldKnifesID.Count)
                 {
                     MSD.AddModelError("", $"错误的刀具id 请检查输入");
                     return;
+                }
+                foreach(var k in oldKnifes)
+                {
+                    if (k.WhLocation.WhArea.WareHouseId != whid)
+                    {
+                        MSD.AddModelError("", $"{k.KnifeNo}不属于当前存储地点 不可领用");
+                        return;
+                    }
                 }
                 //给领用单写入 老刀
                 foreach (var line in oldKnifes)

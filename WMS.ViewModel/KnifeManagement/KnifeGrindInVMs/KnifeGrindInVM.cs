@@ -73,7 +73,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     var knife = DC.Set<Knife>().FirstOrDefault(x => x.KnifeNo == line.KnifeNO);
                     result.Add(new KnifeGrindInLineReturn
                     {
-                        KnifeId = knife.ID.ToString().ToUpper(),
+                        KnifeId = knife.ID.ToString(),
                         KnifeNo = knife.KnifeNo,
                         U9RcvLineId = line.RcvlineId
                     });
@@ -197,7 +197,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         UsedDays = knife.TotalUsedDays,
                         RemainingDays = knife.RemainingUsedDays,
                         GrindNum = knife.GrindCount,
-                        U9SourceLineID = info.Lines.Where(x => Guid.Parse(x.KnifeId) == knife.ID).Select(x => x.U9PRLineId).FirstOrDefault(),
+                        U9SourceLineID = info.Lines.Where(x => Guid.Parse(x.KnifeId) == knife.ID).Select(x => x.U9RcvLineId).FirstOrDefault(),
                         CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime,
                     });

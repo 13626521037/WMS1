@@ -179,7 +179,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
         }
         //老刀 根据刀号 获取刀具信息 类型做额外筛选操作
-        public KnifeItemMasterReturn GetOldKnifeInfo(string KnifeNo, int type)//0领用   1归还 2报废 3替换 4调出 5调入 6移库
+        public KnifeItemMasterReturn GetOldKnifeInfo(string KnifeNo, int type)//0领用   1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
         {
             try
             {
@@ -284,6 +284,30 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     if (knife.Status != KnifeStatusEnum.InStock)
                     {
                         MSD.AddModelError("", "此刀号不在库 不可移库");
+                        return null;
+                    }
+                }
+                if (type == 7)//修磨申请
+                {
+                    if (knife.Status != KnifeStatusEnum.InStock)
+                    {
+                        MSD.AddModelError("", "此刀号不在库 不可修磨申请");
+                        return null;
+                    }
+                }
+                if (type == 8)//修磨出库
+                {
+                    if (knife.Status != KnifeStatusEnum.GrindRequested)
+                    {
+                        MSD.AddModelError("", "此刀号未修磨申请 不可修磨出库");
+                        return null;
+                    }
+                }
+                if (type == 9)//修磨入库
+                {
+                    if (knife.Status != KnifeStatusEnum.GrindingOut)
+                    {
+                        MSD.AddModelError("", "此刀号未修磨出库 不可修磨入库");
                         return null;
                     }
                 }
