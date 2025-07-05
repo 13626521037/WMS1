@@ -417,14 +417,14 @@ namespace WMS.DataAccess
                 .HasIndex(p => new { p.Code })
                 .IsUnique(true);
 
-            // “库区”实体Code+存储地点ID唯一键
+            // “库区”实体Code+存储地点ID唯一键（2025-07-05 改为Code唯一键）
             modelBuilder.Entity<BaseWhArea>()
-                .HasIndex(x => new { x.Code, x.WareHouseId })
+                .HasIndex(x => new { x.Code })
                 .IsUnique(true);
 
-            // “库位”实体Code+库区ID唯一键
+            // “库位”实体Code+库区ID唯一键（2025-07-05 改为Code唯一键）
             modelBuilder.Entity<BaseWhLocation>()
-                .HasIndex(x => new { x.Code, x.WhAreaId })
+                .HasIndex(x => new { x.Code })
                 .IsUnique(true);
             
 

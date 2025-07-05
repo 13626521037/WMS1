@@ -33,14 +33,15 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
         {
             return new List<GridColumn<BaseWhLocation_View>>{
                 this.MakeGridHeader(x => x.ID, width: 245).SetTitle("ID").SetHide(),
-                this.MakeGridHeader(x => x.BaseWhLocation_Warehouse, width: 220).SetTitle(@Localizer["Page.存储地点"].Value),
-                this.MakeGridHeader(x => x.BaseWhLocation_WhArea, width: 220).SetTitle(@Localizer["Page.库区"].Value),
-                this.MakeGridHeader(x => x.BaseWhLocation_Code, width: 120).SetTitle(@Localizer["Page.编码"].Value),
+                this.MakeGridHeader(x => x.BaseWhLocation_Code, width: 150).SetTitle(@Localizer["Page.编码"].Value),
                 this.MakeGridHeader(x => x.BaseWhLocation_Name, width: 220).SetTitle(@Localizer["Page.名称"].Value),
-                this.MakeGridHeader(x => x.BaseWhLocation_AreaType).SetTitle(@Localizer["Page.库位类型"].Value),
-                this.MakeGridHeader(x => x.BaseWhLocation_Locked).SetTitle(@Localizer["Page.盘点锁定"].Value),
-                this.MakeGridHeader(x => x.BaseWhLocation_IsEffective).SetTitle(@Localizer["Page.是否生效"].Value),
-                this.MakeGridHeader(x => x.BaseWhLocation_Memo).SetTitle(@Localizer["Page.描述"].Value),
+                this.MakeGridHeader(x => x.BaseWhLocation_WhArea, width: 220).SetTitle(@Localizer["Page.库区"].Value),
+                this.MakeGridHeader(x => x.BaseWhLocation_Warehouse, width: 250).SetTitle(@Localizer["Page.存储地点"].Value),
+                this.MakeGridHeader(x => x.BaseWhLocation_Org, width: 200).SetTitle(@Localizer["Page.组织"].Value),
+                this.MakeGridHeader(x => x.BaseWhLocation_AreaType, width:80).SetTitle(@Localizer["Page.库位类型"].Value),
+                this.MakeGridHeader(x => x.BaseWhLocation_Locked, width:80).SetTitle(@Localizer["Page.盘点锁定"].Value),
+                this.MakeGridHeader(x => x.BaseWhLocation_IsEffective, width:80).SetTitle(@Localizer["Page.是否生效"].Value),
+                this.MakeGridHeader(x => x.BaseWhLocation_Memo, width: 200).SetTitle(@Localizer["Page.描述"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -66,6 +67,7 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
                     BaseWhLocation_Code = x.Code,
                     BaseWhLocation_Name = x.Name,
                     BaseWhLocation_WhArea = x.WhArea.Code.CodeCombinName(x.WhArea.Name),
+                    BaseWhLocation_Org = x.WhArea.WareHouse.Organization.Name,
                     BaseWhLocation_AreaType = x.AreaType,
                     BaseWhLocation_Locked = x.Locked,
                     BaseWhLocation_IsEffective = x.IsEffective,
@@ -85,6 +87,7 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
         public string BaseWhLocation_Name { get; set; }
         public string BaseWhLocation_WhArea { get; set; }
         public string BaseWhLocation_Warehouse { get; set; }
+        public string BaseWhLocation_Org { get; set; }
         public WhLocationEnum? BaseWhLocation_AreaType { get; set; }
         public bool? BaseWhLocation_Locked { get; set; }
         public EffectiveEnum? BaseWhLocation_IsEffective { get; set; }

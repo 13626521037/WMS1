@@ -35,7 +35,7 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
 
         public override DuplicatedInfo<BaseWhLocation> SetDuplicatedCheck()
         {
-            var rv = CreateFieldsInfo(SimpleField(x => x.Code), SimpleField(x => x.WhAreaId));
+            var rv = CreateFieldsInfo(SimpleField(x => x.Code));
             return rv;
 
         }

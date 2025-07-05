@@ -12,7 +12,7 @@ namespace WMS.ViewModel.BaseData.BaseWhAreaVMs
 {
     public partial class BaseWhAreaListVM : BasePagedListVM<BaseWhArea_View, BaseWhAreaSearcher>
     {
-        
+
         protected override List<GridAction> InitGridAction()
         {
             return new List<GridAction>
@@ -27,41 +27,44 @@ namespace WMS.ViewModel.BaseData.BaseWhAreaVMs
                 this.MakeAction("BaseWhArea","BaseWhAreaExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
- 
+
 
         protected override IEnumerable<IGridColumn<BaseWhArea_View>> InitGridHeader()
         {
             return new List<GridColumn<BaseWhArea_View>>{
                 this.MakeGridHeader(x => x.ID, width: 250).SetTitle("ID").SetHide(),
-                this.MakeGridHeader(x => x.BaseWhArea_Code).SetTitle(@Localizer["Page.编码"].Value),
-                this.MakeGridHeader(x => x.BaseWhArea_Name).SetTitle(@Localizer["Page.名称"].Value),
-                this.MakeGridHeader(x => x.BaseWhArea_WareHouse).SetTitle(@Localizer["Page.存储地点"].Value),
-                this.MakeGridHeader(x => x.BaseWhArea_AreaType).SetTitle(@Localizer["Page.库区类型"].Value),
-                this.MakeGridHeader(x => x.BaseWhArea_IsEffective).SetTitle(@Localizer["Page.是否生效"].Value),
+                this.MakeGridHeader(x => x.BaseWhArea_Code, width:150).SetTitle(@Localizer["Page.编码"].Value),
+                this.MakeGridHeader(x => x.BaseWhArea_Name, width:200).SetTitle(@Localizer["Page.名称"].Value),
+                this.MakeGridHeader(x => x.BaseWhArea_WareHouse, width:250).SetTitle(@Localizer["Page.存储地点"].Value),
+                this.MakeGridHeader(x => x.BaseWhArea_Org, width:200).SetTitle("组织"),
+                this.MakeGridHeader(x => x.BaseWhArea_AreaType, width:100).SetTitle(@Localizer["Page.库区类型"].Value),
+                this.MakeGridHeader(x => x.BaseWhArea_IsEffective, width:100).SetTitle(@Localizer["Page.是否生效"].Value),
                 this.MakeGridHeader(x => x.BaseWhArea_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
         }
 
-        
+
 
         public override IOrderedQueryable<BaseWhArea_View> GetSearchQuery()
         {
             var query = DC.Set<BaseWhArea>()
-                
-                .CheckContain(Searcher.Code, x=>x.Code)
-                .CheckContain(Searcher.Name, x=>x.Name)
-                .CheckEqual(Searcher.WareHouseId, x=>x.WareHouseId)
-                .CheckEqual(Searcher.AreaType, x=>x.AreaType)
-                .CheckEqual(Searcher.IsEffective, x=>x.IsEffective)
+
+                .CheckContain(Searcher.Code, x => x.Code)
+                .CheckContain(Searcher.Name, x => x.Name)
+                .CheckEqual(Searcher.WareHouseId, x => x.WareHouseId)
+                .CheckEqual(Searcher.AreaType, x => x.AreaType)
+                .CheckEqual(Searcher.IsEffective, x => x.IsEffective)
                 .Select(x => new BaseWhArea_View
                 {
-				    ID = x.ID,
-                    
+                    ID = x.ID,
+
                     BaseWhArea_Code = x.Code,
                     BaseWhArea_Name = x.Name,
                     BaseWhArea_WareHouse = x.WareHouse.Code.CodeCombinName(x.WareHouse.Name),
+                    BaseWhArea_Org = x.WareHouse.Organization.Name,
+                    //BaseWhArea_Org = x.WareHouse.Organization.Code.CodeCombinName(x.WareHouse.Organization.Name),
                     BaseWhArea_AreaType = x.AreaType,
                     BaseWhArea_IsEffective = x.IsEffective,
                     BaseWhArea_Memo = x.Memo,
@@ -70,14 +73,15 @@ namespace WMS.ViewModel.BaseData.BaseWhAreaVMs
             return query;
         }
 
-        
+
     }
-    public class BaseWhArea_View: BaseWhArea
+    public class BaseWhArea_View : BaseWhArea
     {
-        
+
         public string BaseWhArea_Code { get; set; }
         public string BaseWhArea_Name { get; set; }
         public string BaseWhArea_WareHouse { get; set; }
+        public string BaseWhArea_Org { get; set; }
         public WhAreaEnum? BaseWhArea_AreaType { get; set; }
         public EffectiveEnum? BaseWhArea_IsEffective { get; set; }
         public string BaseWhArea_Memo { get; set; }

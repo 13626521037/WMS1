@@ -33,7 +33,7 @@ namespace WMS.ViewModel.BaseData.BaseWhAreaVMs
 
         public override DuplicatedInfo<BaseWhArea> SetDuplicatedCheck()
         {
-            var rv = CreateFieldsInfo(SimpleField(x => x.Code), SimpleField(x => x.WareHouseId));
+            var rv = CreateFieldsInfo(SimpleField(x => x.Code));
             return rv;
         }
 
@@ -45,7 +45,7 @@ namespace WMS.ViewModel.BaseData.BaseWhAreaVMs
             }
             catch(Exception ex)
             {
-                if(ex.InnerException != null && ex.InnerException is SqlException && ex.InnerException.Message.Contains("IX_BaseWhArea_Code_WareHouseId"))
+                if(ex.InnerException != null && ex.InnerException is SqlException && ex.InnerException.Message.Contains("IX_BaseWhArea_Code"))
                 {
                     MSD.AddModelError("Error", "当前存储地点已经存在相同编码的库区");
                 }
