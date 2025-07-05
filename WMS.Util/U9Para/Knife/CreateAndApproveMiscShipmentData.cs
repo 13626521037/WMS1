@@ -28,6 +28,7 @@ namespace WMS.Util.U9Para.Knife
             {
                 miscShipmentLine.Add(new CreateAndApproveMiscShipmentDataLine
                 {
+                    knifeInventoryId = knifeInventory.ID.ToString(),
                     ItemInfo_ItemCode = knifeInventory.ItemMaster.Code,
                     Wh = knifeInventory.WhLocation.WhArea.WareHouse.Code,
                     StoreUOMQty =  (knifeInventory.Qty??0).ToString(),
@@ -44,6 +45,7 @@ namespace WMS.Util.U9Para.Knife
     public class CreateAndApproveMiscShipmentDataLine
     {
         
+        public string knifeInventoryId { get; set; }
         public string ItemInfo_ItemCode { get; set; }
         public string Wh { get; set; }
         public string StoreUOMQty { get; set; }
