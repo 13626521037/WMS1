@@ -94,6 +94,23 @@ namespace WMS.Controllers
             return ret;
         }
 
+        [ActionDescription("单据是否存在")]
+        [HttpPost("IsDocExist")]
+        public IActionResult IsDocExist(string id)
+        {
+            ReturnResult rr = new ReturnResult();
+            InventoryTransferInApiVM vm = Wtm.CreateVM<InventoryTransferInApiVM>();
+            if (!vm.IsDocExist(id))
+            {
+                rr.SetFail("Doc not exist");
+            }
+            else
+            {
+                rr.SetSuccess(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
         [ActionDescription("创建调入单")]
         [HttpPost("CreateTransferIn")]
         public ActionResult CreateTransferIn(CreateTransferInPara para)

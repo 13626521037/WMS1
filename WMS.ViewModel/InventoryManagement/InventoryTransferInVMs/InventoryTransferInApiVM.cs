@@ -231,6 +231,33 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
         }
 
         /// <summary>
+        /// 判断单据是否存在
+        /// </summary>
+        /// <param name="sourceSystemId">来源系统单据ID</param>
+        /// <returns></returns>
+        public bool IsDocExist(string sourceSystemId)
+        {
+            var entity = DC.Set<InventoryTransferIn>().Where(x => x.ErpID == sourceSystemId).AsNoTracking().FirstOrDefault();
+            if (entity == null)
+            {
+                return false;
+            }
+            else
+            {
+                if (entity.Status == InventoryTransferInStatusEnum.AllInWh)
+                {
+                    MSD.AddModelError("", $"G2WMS中已存在此单据，且已入库，无法进行操作");
+                    return true;
+                }
+                else
+                {
+                    MSD.AddModelError("", $"G2WMS中已存在此单据，请从G2WMS进行操作");
+                    return true;
+                }
+            }
+        }
+
+        /// <summary>
         /// 创建调入单
         /// </summary>
         /// <param name="para"></param>
