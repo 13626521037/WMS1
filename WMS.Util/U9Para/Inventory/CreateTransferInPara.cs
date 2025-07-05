@@ -73,6 +73,8 @@ namespace WMS.Util
 
         public string Seiban { get; set; }
 
+        public string SeibanRandom { get; set; }
+
         /// <summary>
         /// 完整的条码(..@..@..@..)
         /// </summary>

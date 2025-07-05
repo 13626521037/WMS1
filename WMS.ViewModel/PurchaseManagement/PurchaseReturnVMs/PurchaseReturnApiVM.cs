@@ -566,6 +566,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                                 BatchNumber = originalInv.BatchNumber,
                                 SerialNumber = originalInv.SerialNumber,
                                 Seiban = originalInv.Seiban,
+                                SeibanRandom = originalInv.SeibanRandom,
                                 Qty = dataSubLine.OffQty,
                                 IsAbandoned = false,
                                 ItemSourceType = originalInv.ItemSourceType,

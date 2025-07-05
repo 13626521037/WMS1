@@ -42,6 +42,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 this.MakeGridHeader(x => x.BaseInventory_BatchNumber, width: 120).SetTitle(@Localizer["Page.批号"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_SerialNumber, width: 120).SetTitle(@Localizer["Page.序列号"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_Seiban, width: 120).SetTitle(@Localizer["Page.番号"].Value),
+                this.MakeGridHeader(x => x.BaseInventory_SeibanRandom, width: 120).SetTitle("番号随机码"),
                 this.MakeGridHeader(x => x.BaseInventory_Qty, width: 80).SetTitle(@Localizer["Page.数量"].Value),
                 this.MakeGridHeader(x => x.BarCode, width: 235),
                 this.MakeGridHeader(x => x.BaseInventory_IsAbandoned, width: 90).SetTitle(@Localizer["Page.作废标记"].Value),
@@ -67,6 +68,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 .CheckContain(Searcher.Area, x=>x.WhLocation.WhArea.Code)
                 .CheckContain(Searcher.Location, x=>x.WhLocation.Code)
                 .CheckContain(Searcher.Seiban, x=>x.Seiban)
+                .CheckContain(Searcher.SeibanRandom, x=>x.SeibanRandom)
                 .CheckEqual(Searcher.Qty, x=>x.Qty)
                 .CheckEqual(Searcher.IsAbandoned, x=>x.IsAbandoned)
                 .Where(x => Searcher.HideZero == true ? x.Qty > 0 : true)
@@ -83,6 +85,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     BaseInventory_BatchNumber = x.BatchNumber,
                     BaseInventory_SerialNumber = x.SerialNumber,
                     BaseInventory_Seiban = x.Seiban,
+                    BaseInventory_SeibanRandom = x.SeibanRandom,
                     BaseInventory_Qty = x.Qty,
                     BaseInventory_IsAbandoned = x.IsAbandoned,
                     BaseInventory_ItemSourceType = x.ItemSourceType,
@@ -105,6 +108,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         public string BaseInventory_BatchNumber { get; set; }
         public string BaseInventory_SerialNumber { get; set; }
         public string BaseInventory_Seiban { get; set; }
+        public string BaseInventory_SeibanRandom { get; set; }
         public decimal? BaseInventory_Qty { get; set; }
         public bool? BaseInventory_IsAbandoned { get; set; }
         public ItemSourceTypeEnum? BaseInventory_ItemSourceType { get; set; }

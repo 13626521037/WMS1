@@ -344,6 +344,7 @@ namespace WMS.ViewModel
                 BatchNumber = sourceInventory.BatchNumber,
                 SerialNumber = sourceInventory.SerialNumber,
                 Seiban = sourceInventory.Seiban,
+                SeibanRandom = sourceInventory.SeibanRandom,
                 Qty = sourceInventory.Qty,
                 IsAbandoned = false,
                 ItemSourceType = sourceInventory.ItemSourceType,

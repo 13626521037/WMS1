@@ -8,6 +8,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.BaseData;
 using WMS.Model;
 using WMS.Util;
+using Microsoft.Identity.Client;
 
 namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
 {
@@ -18,13 +19,13 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("BaseBarCode","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("BaseBarCode","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("BaseBarCode","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("BaseBarCode", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("BaseBarCode", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("BaseBarCode","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                this.MakeAction("BaseBarCode","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                //this.MakeAction("BaseBarCode","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                //this.MakeAction("BaseBarCode","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                //this.MakeAction("BaseBarCode","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                //this.MakeStandardAction("BaseBarCode", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeStandardAction("BaseBarCode", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("BaseBarCode","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("BaseBarCode","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("BaseBarCode","BaseBarCodeExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
@@ -44,6 +45,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 this.MakeGridHeader(x => x.BaseBarCode_CustomerName, width: 110).SetTitle(@Localizer["Page.客户名称"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_CustomerNameFirstLetter, width: 110).SetTitle(@Localizer["Page.客户首字母拼音"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
+                this.MakeGridHeader(x => x.BaseBarCode_SeibanRandom, width: 110).SetTitle("番号随机码"),
                 this.MakeGridHeader(x => x.BaseBarCode_BatchNumber, width: 110).SetTitle("批号"),
                 this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields1, width: 110).SetTitle(@Localizer["Page.扩展字段1"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields2, width: 110).SetTitle(@Localizer["Page.扩展字段2"].Value),
@@ -83,6 +85,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 .CheckContain(Searcher.CustomerName, x=>x.CustomerName)
                 .CheckContain(Searcher.CustomerNameFirstLetter, x=>x.CustomerNameFirstLetter)
                 .CheckEqual(Searcher.Seiban, x=>x.Seiban)
+                .CheckEqual(Searcher.SeibanRandom, x=>x.SeibanRandom)
                 .CheckEqual(Searcher.BatchNumber, x=>x.BatchNumber)
                 .CheckEqual(Searcher.Sn, x=>x.Sn)
                 //.CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
@@ -101,6 +104,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                     BaseBarCode_CustomerName = x.CustomerName,
                     BaseBarCode_CustomerNameFirstLetter = x.CustomerNameFirstLetter,
                     BaseBarCode_Seiban = x.Seiban,
+                    BaseBarCode_SeibanRandom = x.SeibanRandom,
                     BaseBarCode_BatchNumber = x.BatchNumber,
                     BaseBarCode_ExtendedFields1 = x.ExtendedFields1,
                     BaseBarCode_ExtendedFields2 = x.ExtendedFields2,
@@ -139,6 +143,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         public string BaseBarCode_CustomerName { get; set; }
         public string BaseBarCode_CustomerNameFirstLetter { get; set; }
         public string BaseBarCode_Seiban { get; set; }
+        public string BaseBarCode_SeibanRandom { get; set; }
         public string BaseBarCode_BatchNumber { get; set; }
         public string BaseBarCode_ExtendedFields1 { get; set; }
         public string BaseBarCode_ExtendedFields2 { get; set; }

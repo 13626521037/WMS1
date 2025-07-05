@@ -120,6 +120,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                         BatchNumber = oldInv.BatchNumber,
                         SerialNumber = invVm.GetSerialNumber(),
                         Seiban = oldInv.Seiban,
+                        SeibanRandom = oldInv.SeibanRandom,
                         Qty = data.SplitQty,
                         IsAbandoned = false,
                         ItemSourceType = oldInv.ItemSourceType,

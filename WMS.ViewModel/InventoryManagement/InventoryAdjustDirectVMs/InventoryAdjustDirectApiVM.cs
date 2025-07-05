@@ -181,6 +181,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs
                         Qty = para.NewInv.Qty,
                         BatchNumber = para.NewInv.BatchNumber,
                         Seiban = para.NewInv.Seiban,
+                        SeibanRandom = para.NewInv.SeibanRandom,
                         SerialNumber = oldInv == null ? invVm.GetSerialNumber() : oldInv.SerialNumber,  // 原库存信息存在时，序列号不变，否则生成新的序列号
                         CreateBy = LoginUserInfo.ITCode,
                         CreateTime = DateTime.Now,

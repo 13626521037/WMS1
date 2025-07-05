@@ -618,6 +618,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                                 BatchNumber = originalInv.BatchNumber,
                                 SerialNumber = originalInv.SerialNumber,
                                 Seiban = originalInv.Seiban,
+                                SeibanRandom = originalInv.SeibanRandom,
                                 Qty = dataSubLine.OffQty,
                                 IsAbandoned = false,
                                 ItemSourceType = originalInv.ItemSourceType,
@@ -682,11 +683,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                     else
                     {
                         barCode.Seiban = inv.Seiban;
+                        barCode.SeibanRandom = inv.SeibanRandom;
                         barCode.BatchNumber = inv.BatchNumber;
                         barCode.Qty = invsQty[inv];
                     }
                     paras.Add(new LsWmsBarCodePara(doc.DocNo, inv.ItemMaster.Code, inv.ItemMaster.Name, inv.ItemMaster.SPECS, invsQty[inv], inv.SerialNumber
-                            , wh.Organization.Code, wh.Organization.Name, inv.ItemMaster.StockUnit.Name, wh.Code, wh.Name, inv.Seiban, inv.Seiban)); // 此处要改成随机码★★★★★
+                            , wh.Organization.Code, wh.Organization.Name, inv.ItemMaster.StockUnit.Name, wh.Code, wh.Name, inv.Seiban, inv.SeibanRandom));
                 }
                 // 将条码传链溯WMS系统
                 LsWmsHelper.WriteBarCode(paras);

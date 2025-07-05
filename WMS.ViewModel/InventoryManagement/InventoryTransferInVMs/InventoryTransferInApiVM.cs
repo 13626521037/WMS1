@@ -473,6 +473,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                                 BatchNumber = dataSubLine.BatchNumber,
                                 SerialNumber = dataSubLine.SerialNumber,
                                 Seiban = dataSubLine.Seiban,
+                                SeibanRandom = dataSubLine.SeibanRandom,
                                 Qty = dataSubLine.BarcodeOccupyQty,
                                 IsAbandoned = false,
                                 ItemSourceType = splits[0] == "1" ? ItemSourceTypeEnum.Buy : ItemSourceTypeEnum.Make,

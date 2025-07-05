@@ -313,11 +313,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                         else
                         {
                             barCode.Seiban = inv.Seiban;
+                            barCode.SeibanRandom = inv.SeibanRandom;
                             barCode.BatchNumber = inv.BatchNumber;
                             barCode.Qty = invsQty[inv];
                         }
                         paras.Add(new LsWmsBarCodePara(entity.DocNo, inv.ItemMaster.Code, inv.ItemMaster.Name, inv.ItemMaster.SPECS, invsQty[inv], inv.SerialNumber
-                            , inWh.Organization.Code, inWh.Organization.Name, inv.ItemMaster.StockUnit.Name, inWh.Code, inWh.Name, inv.Seiban, inv.Seiban)); // 此处要改成随机码★★★★★
+                            , inWh.Organization.Code, inWh.Organization.Name, inv.ItemMaster.StockUnit.Name, inWh.Code, inWh.Name, inv.Seiban, inv.SeibanRandom));
                     }
                     // 将条码传链溯WMS系统
                     LsWmsHelper.WriteBarCode(paras);

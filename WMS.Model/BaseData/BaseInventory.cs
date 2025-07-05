@@ -46,6 +46,10 @@ namespace WMS.Model.BaseData
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("番号")]
         public string Seiban { get; set; }
+        [Display(Name = "番号随机码")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("番号随机码")]
+        public string SeibanRandom { get; set; }
         [Display(Name = "_Model._BaseInventory._Qty")]
         [Comment("数量")]
         [Required(ErrorMessage = "Validate.{0}required")]

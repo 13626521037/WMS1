@@ -31,6 +31,8 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         public string CustomerNameFirstLetter { get; set; }
         [Display(Name = "_Model._BaseBarCode._Seiban")]
         public string Seiban { get; set; }
+        [Display(Name = "番号随机码")]
+        public string SeibanRandom { get; set; }
         [Display(Name = "批号")]
         public string BatchNumber { get; set; }
         [Display(Name = "序列号")]

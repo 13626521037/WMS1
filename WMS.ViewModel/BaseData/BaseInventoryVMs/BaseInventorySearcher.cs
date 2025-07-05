@@ -34,6 +34,8 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         public string SerialNumber { get; set; }
         [Display(Name = "_Model._BaseInventory._Seiban")]
         public string Seiban { get; set; }
+        [Display(Name = "番号随机码")]
+        public string SeibanRandom { get; set; }
         [Display(Name = "_Model._BaseInventory._Qty")]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._BaseInventory._IsAbandoned")]
