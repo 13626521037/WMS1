@@ -141,7 +141,7 @@ namespace WMS.BaseData.Controllers
         
         public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => "【" + x.Organization.Name + "】" + x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseWareHouseByBaseWareHouseId(List<string> id)
         {

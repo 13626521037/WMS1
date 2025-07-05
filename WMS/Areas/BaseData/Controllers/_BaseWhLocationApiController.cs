@@ -139,7 +139,7 @@ namespace WMS.BaseData.Controllers
 
         public ActionResult GetBaseWh()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => "【" + x.Organization.Name + "】" + x.Code.CodeCombinName(x.Name)));
         }
 
         /// <summary>

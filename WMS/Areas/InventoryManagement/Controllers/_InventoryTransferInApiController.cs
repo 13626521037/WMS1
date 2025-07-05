@@ -11,6 +11,7 @@ using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.ViewModel.InventoryManagement.InventoryTransferInVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.InventoryManagement.Controllers
 {
@@ -160,7 +161,7 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
@@ -177,7 +178,7 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseWareHouseByBaseWareHouseId(List<string> id)
         {

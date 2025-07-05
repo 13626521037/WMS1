@@ -19,8 +19,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
             {
                 //this.MakeAction("InventoryTransferIn","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 //this.MakeAction("InventoryTransferIn","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("InventoryTransferIn","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("InventoryTransferIn", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeAction("InventoryTransferIn","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeStandardAction("InventoryTransferIn", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger").SetBindVisiableColName("IsDeleteable"),
                 //this.MakeStandardAction("InventoryTransferIn", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 //this.MakeAction("InventoryTransferIn","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("InventoryTransferIn","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
@@ -33,21 +33,28 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
         {
             return new List<GridColumn<InventoryTransferIn_View>>{
                 
-                this.MakeGridHeader(x => x.InventoryTransferIn_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_BusinessDate).SetTitle(@Localizer["Page.业务日期"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_TransInOrganization).SetTitle(@Localizer["Page.调入组织"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_TransInWh).SetTitle(@Localizer["Page.调入存储地点"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_TransferOut).SetTitle(@Localizer["Page.调出单"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_TransferOutType).SetTitle(@Localizer["Page.调出单类型"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_Status).SetTitle(@Localizer["Page.状态"].Value),
+                //this.MakeGridHeader(x => x.InventoryTransferIn_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_DocNo, width: 100).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_BusinessDate, width: 85).SetTitle(@Localizer["Page.业务日期"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_DocType, width: 100).SetTitle(@Localizer["Page.单据类型"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_TransInOrganization, width: 165).SetTitle(@Localizer["Page.调入组织"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_TransInWh, width: 165).SetTitle(@Localizer["Page.调入存储地点"].Value),
+                //this.MakeGridHeader(x => x.InventoryTransferIn_TransferOut).SetTitle(@Localizer["Page.调出单"].Value),
+                //this.MakeGridHeader(x => x.InventoryTransferIn_TransferOutType).SetTitle(@Localizer["Page.调出单类型"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_Status, width: 85).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferIn_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferIn_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
-
+                this.MakeGridHeader(x => x.InventoryTransferIn_CreateTime, width: 130).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_CreateBy, width: 75).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_UpdateTime, width: 130).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferIn_UpdateBy, width: 75).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.InventoryTransferIn_Status != InventoryTransferInStatusEnum.AllReceive)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
                 this.MakeGridHeaderAction(width: 200)
             };
         }
@@ -79,8 +86,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                     InventoryTransferIn_BusinessDate = x.BusinessDate,
                     InventoryTransferIn_DocType = x.DocType,
                     InventoryTransferIn_DocNo = x.DocNo,
-                    InventoryTransferIn_TransInOrganization = x.TransInOrganization.SourceSystemId,
-                    InventoryTransferIn_TransInWh = x.TransInWh.SourceSystemId,
+                    InventoryTransferIn_TransInOrganization = x.TransInOrganization.Code.CodeCombinName(x.TransInOrganization.Name),
+                    InventoryTransferIn_TransInWh = x.TransInWh.Code.CodeCombinName(x.TransInWh.Name),
                     InventoryTransferIn_TransferOut = x.TransferOut,
                     InventoryTransferIn_TransferOutType = x.TransferOutType,
                     InventoryTransferIn_Status = x.Status,
