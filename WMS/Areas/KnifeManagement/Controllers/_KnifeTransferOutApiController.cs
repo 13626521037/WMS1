@@ -11,6 +11,7 @@ using WMS.Model.BaseData;
 using WMS.Model.KnifeManagement;
 using WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -156,17 +157,17 @@ namespace WMS.KnifeManagement.Controllers
         }
 
 
-        public ActionResult GetBaseWhLocations()
+        public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
-        public ActionResult Select_GetBaseWhLocationByBaseWhLocationId(List<string> id)
+        public ActionResult Select_GetBaseWareHouseByBaseWareHouseId(List<string> id)
         {
-            var rv = DC.Set<BaseWhLocation>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Code);
+            var rv = DC.Set<BaseWareHouse>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name));
             return JsonMore(rv);
         }
 
-        public ActionResult Select_GetKnifeTransferOutByBaseWhLocation(List<string> id)
+        public ActionResult Select_GetKnifeTransferOutByBaseWareHouse(List<string> id)
         {
             var rv = DC.Set<KnifeTransferOut>().CheckIDs(id, x => x.ToWhId).GetSelectListItems(Wtm,x=>x.DocNo);
             return JsonMore(rv);

@@ -17,6 +17,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         {
             return new List<GridAction>
             {
+                //this.MakeAction("KnifeTransferIn","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                //this.MakeAction("KnifeTransferIn","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("KnifeTransferIn","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                //this.MakeStandardAction("KnifeTransferIn", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "KnifeManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeStandardAction("KnifeTransferIn", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "KnifeManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("KnifeTransferIn","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("KnifeTransferIn","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                this.MakeAction("KnifeTransferIn","KnifeTransferInExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"KnifeManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
  
@@ -25,18 +33,52 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         {
             return new List<GridColumn<KnifeTransferIn_View>>{
                 
-                this.MakeGridHeaderAction(width: 200).SetHide(true)
+                this.MakeGridHeader(x => x.KnifeTransferIn_DocNo).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_Status).SetTitle(@Localizer["Page.状态"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_TransferOutDocNo).SetTitle(@Localizer["Page.调出单单号"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferIn_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+
+                this.MakeGridHeaderAction(width: 200)
             };
         }
 
         
+
         public override IOrderedQueryable<KnifeTransferIn_View> GetSearchQuery()
         {
             var query = DC.Set<KnifeTransferIn>()
-                                .Select(x => new KnifeTransferIn_View
+                
+                .CheckContain(Searcher.DocNo, x=>x.DocNo)
+                .CheckEqual(Searcher.Status, x=>x.Status)
+                .CheckBetween(Searcher.ApprovedTime?.GetStartTime(), Searcher.ApprovedTime?.GetEndTime(), x => x.ApprovedTime, includeMax: false)
+                .CheckEqual(Searcher.HandledById, x=>x.HandledById)
+                .CheckContain(Searcher.Memo, x=>x.Memo)
+                .CheckContain(Searcher.TransferOutDocNo, x=>x.TransferOutDocNo)
+                .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
+                .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
+                .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
+                .CheckContain(Searcher.UpdateBy, x=>x.UpdateBy)
+                .Select(x => new KnifeTransferIn_View
                 {
 				    ID = x.ID,
-                                    })
+                    
+                    KnifeTransferIn_DocNo = x.DocNo,
+                    KnifeTransferIn_Status = x.Status,
+                    KnifeTransferIn_ApprovedTime = x.ApprovedTime,
+                    KnifeTransferIn_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeTransferIn_Memo = x.Memo,
+                    KnifeTransferIn_TransferOutDocNo = x.TransferOutDocNo,
+                    KnifeTransferIn_CreateTime = x.CreateTime,
+                    KnifeTransferIn_UpdateTime = x.UpdateTime,
+                    KnifeTransferIn_CreateBy = x.CreateBy,
+                    KnifeTransferIn_UpdateBy = x.UpdateBy,
+                })
                 .OrderBy(x => x.ID);
             return query;
         }
@@ -46,6 +88,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
     public class KnifeTransferIn_View: KnifeTransferIn
     {
         
+        public string KnifeTransferIn_DocNo { get; set; }
+        public KnifeOrderStatusEnum? KnifeTransferIn_Status { get; set; }
+        public DateTime? KnifeTransferIn_ApprovedTime { get; set; }
+        public string KnifeTransferIn_HandledBy { get; set; }
+        public string KnifeTransferIn_Memo { get; set; }
+        public string KnifeTransferIn_TransferOutDocNo { get; set; }
+        public DateTime? KnifeTransferIn_CreateTime { get; set; }
+        public DateTime? KnifeTransferIn_UpdateTime { get; set; }
+        public string KnifeTransferIn_CreateBy { get; set; }
+        public string KnifeTransferIn_UpdateBy { get; set; }
+
     }
 
 }

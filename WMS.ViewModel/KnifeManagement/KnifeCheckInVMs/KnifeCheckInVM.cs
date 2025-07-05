@@ -18,21 +18,34 @@ using WMS.Util;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
 using WMS.ViewModel.KnifeManagement.KnifeScrapVMs;
+using WMS.ViewModel.KnifeManagement.KnifeCheckInLineVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
 {
     public partial class KnifeCheckInVM : BaseCRUDVM<KnifeCheckIn>
     {
         
         public List<string> KnifeManagementKnifeCheckInFTempSelected { get; set; }
+        public KnifeCheckInLineKnifeCheckInDetailListVM KnifeCheckInLineKnifeCheckInList { get; set; }
+        public KnifeCheckInLineKnifeCheckInDetailListVM1 KnifeCheckInLineKnifeCheckInList1 { get; set; }
+        public KnifeCheckInLineKnifeCheckInDetailListVM2 KnifeCheckInLineKnifeCheckInList2 { get; set; }
 
         public KnifeCheckInVM()
         {
-            
+            SetInclude(x => x.CheckInBy);
+            SetInclude(x => x.HandledBy);
+            KnifeCheckInLineKnifeCheckInList = new KnifeCheckInLineKnifeCheckInDetailListVM();
+            KnifeCheckInLineKnifeCheckInList.DetailGridPrix = "Entity.KnifeCheckInLine_KnifeCheckIn";
+            KnifeCheckInLineKnifeCheckInList1 = new KnifeCheckInLineKnifeCheckInDetailListVM1();
+            KnifeCheckInLineKnifeCheckInList1.DetailGridPrix = "Entity.KnifeCheckInLine_KnifeCheckIn";
+            KnifeCheckInLineKnifeCheckInList2 = new KnifeCheckInLineKnifeCheckInDetailListVM2();
+            KnifeCheckInLineKnifeCheckInList2.DetailGridPrix = "Entity.KnifeCheckInLine_KnifeCheckIn";
         }
 
         protected override void InitVM()
         {
-            
+            KnifeCheckInLineKnifeCheckInList.CopyContext(this);
+            KnifeCheckInLineKnifeCheckInList1.CopyContext(this);
+            KnifeCheckInLineKnifeCheckInList2.CopyContext(this);
         }
 
         public override DuplicatedInfo<KnifeCheckIn> SetDuplicatedCheck()

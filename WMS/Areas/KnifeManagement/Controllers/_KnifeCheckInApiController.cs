@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Mvc;
 using WalkingTec.Mvvm.Core.Extensions;
 using System.Linq;
 using System.Collections.Generic;
+using WMS.Model.BaseData;
 using WMS.Model.KnifeManagement;
 using WMS.ViewModel.KnifeManagement.KnifeCheckInVMs;
 using WMS.Model;
@@ -138,6 +139,23 @@ namespace WMS.KnifeManagement.Controllers
 
 
         
+        public ActionResult GetBaseOperators()
+        {
+            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+        }
+        public ActionResult Select_GetBaseOperatorByBaseOperatorId(List<string> id)
+        {
+            var rv = DC.Set<BaseOperator>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SourceSystemId);
+            return JsonMore(rv);
+        }
+
+        public ActionResult Select_GetKnifeCheckInByBaseOperator(List<string> id)
+        {
+            var rv = DC.Set<KnifeCheckIn>().CheckIDs(id, x => x.CheckInById).GetSelectListItems(Wtm,x=>x.DocNo);
+            return JsonMore(rv);
+        }
+
+
         public ActionResult GetFrameworkUsers()
         {
             return JsonMore(DC.Set<FrameworkUser>().GetSelectListItems(Wtm, x => x.Name, x => x.ITCode.ToString()));

@@ -35,6 +35,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
 
         
         public List<string> KnifeManagementKnifeGrindOutBTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._HandledBy")]
+        public string HandledById { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._ApprovedTime")]
+        public DateTime? ApprovedTime { get; set; }
 
         protected override void InitVM()
         {

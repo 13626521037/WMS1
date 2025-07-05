@@ -20,17 +20,29 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
 {
     public partial class KnifeTransferInVM : BaseCRUDVM<KnifeTransferIn>
     {
-        
+
         public List<string> KnifeManagementKnifeTransferInFTempSelected { get; set; }
+        public KnifeTransferInLineKnifeTransferInDetailListVM KnifeTransferInLineKnifeTransferInList { get; set; }
+        public KnifeTransferInLineKnifeTransferInDetailListVM1 KnifeTransferInLineKnifeTransferInList1 { get; set; }
+        public KnifeTransferInLineKnifeTransferInDetailListVM2 KnifeTransferInLineKnifeTransferInList2 { get; set; }
 
         public KnifeTransferInVM()
         {
-            
+            SetInclude(x => x.HandledBy);
+            KnifeTransferInLineKnifeTransferInList = new KnifeTransferInLineKnifeTransferInDetailListVM();
+            KnifeTransferInLineKnifeTransferInList.DetailGridPrix = "Entity.KnifeTransferInLine_KnifeTransferIn";
+            KnifeTransferInLineKnifeTransferInList1 = new KnifeTransferInLineKnifeTransferInDetailListVM1();
+            KnifeTransferInLineKnifeTransferInList1.DetailGridPrix = "Entity.KnifeTransferInLine_KnifeTransferIn";
+            KnifeTransferInLineKnifeTransferInList2 = new KnifeTransferInLineKnifeTransferInDetailListVM2();
+            KnifeTransferInLineKnifeTransferInList2.DetailGridPrix = "Entity.KnifeTransferInLine_KnifeTransferIn";
+
         }
 
         protected override void InitVM()
         {
-            
+            KnifeTransferInLineKnifeTransferInList.CopyContext(this);
+            KnifeTransferInLineKnifeTransferInList1.CopyContext(this);
+            KnifeTransferInLineKnifeTransferInList2.CopyContext(this);
         }
 
         public override DuplicatedInfo<KnifeTransferIn> SetDuplicatedCheck()

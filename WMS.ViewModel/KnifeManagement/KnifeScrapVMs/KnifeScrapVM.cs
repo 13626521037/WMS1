@@ -16,21 +16,34 @@ using Elsa.Activities.ControlFlow;
 using WMS.Model.BaseData;
 using WMS.Util.U9Para.Knife;
 using WMS.Util;
+using WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 {
     public partial class KnifeScrapVM : BaseCRUDVM<KnifeScrap>
     {
-        
-        public List<string> KnifeManagementKnifeScrapFTempSelected { get; set; }
 
+        public List<string> KnifeManagementKnifeScrapFTempSelected { get; set; }
+        public KnifeScrapLineKnifeScrapDetailListVM KnifeScrapLineKnifeScrapList { get; set; }
+        public KnifeScrapLineKnifeScrapDetailListVM1 KnifeScrapLineKnifeScrapList1 { get; set; }
+        public KnifeScrapLineKnifeScrapDetailListVM2 KnifeScrapLineKnifeScrapList2 { get; set; }
         public KnifeScrapVM()
         {
-            
+            SetInclude(x => x.HandledBy);
+            KnifeScrapLineKnifeScrapList = new KnifeScrapLineKnifeScrapDetailListVM();
+            KnifeScrapLineKnifeScrapList.DetailGridPrix = "Entity.KnifeScrapLine_KnifeScrap";
+            KnifeScrapLineKnifeScrapList1 = new KnifeScrapLineKnifeScrapDetailListVM1();
+            KnifeScrapLineKnifeScrapList1.DetailGridPrix = "Entity.KnifeScrapLine_KnifeScrap";
+            KnifeScrapLineKnifeScrapList2 = new KnifeScrapLineKnifeScrapDetailListVM2();
+            KnifeScrapLineKnifeScrapList2.DetailGridPrix = "Entity.KnifeScrapLine_KnifeScrap";
+
         }
 
         protected override void InitVM()
         {
-            
+
+            KnifeScrapLineKnifeScrapList.CopyContext(this);
+            KnifeScrapLineKnifeScrapList1.CopyContext(this);
+            KnifeScrapLineKnifeScrapList2.CopyContext(this);
         }
 
         public override DuplicatedInfo<KnifeScrap> SetDuplicatedCheck()

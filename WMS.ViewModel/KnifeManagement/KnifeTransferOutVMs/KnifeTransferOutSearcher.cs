@@ -8,16 +8,38 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
+using WMS.Model.BaseData;
 namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
 {
     public partial class KnifeTransferOutSearcher : BaseSearcher
     {
         
         public List<string> KnifeManagementKnifeTransferOutSTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._DocNo")]
+        public string DocNo { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._HandledBy")]
+        public string HandledById { get; set; }
+        public List<ComboSelectListItem> AllHandledBys { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._ApprovedTime")]
+        public DateRange ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._ToWH")]
+        public Guid? ToWHId { get; set; }
+        public List<ComboSelectListItem> AllToWHs { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._CreateTime")]
+        public DateRange CreateTime { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._UpdateTime")]
+        public DateRange UpdateTime { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._CreateBy")]
+        public string CreateBy { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._UpdateBy")]
+        public string UpdateBy { get; set; }
 
         protected override void InitVM()
         {
             
+
         }
     }
 

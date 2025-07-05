@@ -248,6 +248,8 @@ namespace WMS.Model.KnifeManagement
     //刀具获取刀返回参数
     public class KnifeOperationsReturn
     {
+        public string Id { get; set; }
+
         public string KnifeNo { get; set; }
         public KnifeOperationTypeEnum OperationType { get; set; }
         public string OperationTime { get; set; }
@@ -260,7 +262,10 @@ namespace WMS.Model.KnifeManagement
         public string U9SourceLineType { get; set; }
         public string ItemId { get; set; }
         public string ItemCode { get; set; }
-
+        public string DocNo { get; set; }
+        public string OperationDeptId { get; set; }
+        public string OperationDeptCode { get; set; }
+        public string OperationDeptName { get; set; }
         public string MsicShipLineID { get; set; }
     }
 

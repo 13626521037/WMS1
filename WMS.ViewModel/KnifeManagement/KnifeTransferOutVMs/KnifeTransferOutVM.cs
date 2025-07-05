@@ -15,21 +15,38 @@ using WMS.Model.BaseData;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using FluentStorage.Utils.Extensions;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
+using WMS.ViewModel.KnifeManagement.KnifeTransferOutLineVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
 {
     public partial class KnifeTransferOutVM : BaseCRUDVM<KnifeTransferOut>
     {
-        
+
         public List<string> KnifeManagementKnifeTransferOutFTempSelected { get; set; }
+        public KnifeTransferOutLineKnifeTransferOutDetailListVM KnifeTransferOutLineKnifeTransferOutList { get; set; }
+        public KnifeTransferOutLineKnifeTransferOutDetailListVM1 KnifeTransferOutLineKnifeTransferOutList1 { get; set; }
+        public KnifeTransferOutLineKnifeTransferOutDetailListVM2 KnifeTransferOutLineKnifeTransferOutList2 { get; set; }
 
         public KnifeTransferOutVM()
         {
-            
+
+            SetInclude(x => x.HandledBy);
+            SetInclude(x => x.ToWh);
+            KnifeTransferOutLineKnifeTransferOutList = new KnifeTransferOutLineKnifeTransferOutDetailListVM();
+            KnifeTransferOutLineKnifeTransferOutList.DetailGridPrix = "Entity.KnifeTransferOutLine_KnifeTransferOut";
+            KnifeTransferOutLineKnifeTransferOutList1 = new KnifeTransferOutLineKnifeTransferOutDetailListVM1();
+            KnifeTransferOutLineKnifeTransferOutList1.DetailGridPrix = "Entity.KnifeTransferOutLine_KnifeTransferOut";
+            KnifeTransferOutLineKnifeTransferOutList2 = new KnifeTransferOutLineKnifeTransferOutDetailListVM2();
+            KnifeTransferOutLineKnifeTransferOutList2.DetailGridPrix = "Entity.KnifeTransferOutLine_KnifeTransferOut";
+
         }
 
         protected override void InitVM()
         {
-            
+
+            KnifeTransferOutLineKnifeTransferOutList.CopyContext(this);
+            KnifeTransferOutLineKnifeTransferOutList1.CopyContext(this);
+            KnifeTransferOutLineKnifeTransferOutList2.CopyContext(this);
+
         }
 
         public override DuplicatedInfo<KnifeTransferOut> SetDuplicatedCheck()

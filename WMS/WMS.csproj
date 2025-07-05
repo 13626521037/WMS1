@@ -9,6 +9,21 @@
     <CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
 </PropertyGroup>
 
+  <ItemGroup>
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckIn\BatchEdit.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckIn\Create.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckIn\Details.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckIn\Edit.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckIn\Import.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckIn\Index.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckOut\BatchEdit.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckOut\Create.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckOut\Details.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckOut\Edit.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckOut\Import.cshtml" />
+    <None Include="Areas\KnifeManagement\Views\KnifeCheckOut\Index.cshtml" />
+  </ItemGroup>
+
 
 
 

@@ -1,0 +1,26 @@
+﻿
+@model WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs.KnifeGrindRequestListVM
+@using WalkingTec.Mvvm.Core.Extensions;
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:searchpanel vm="@Model" reset-btn="true" chart-prefix="Searcher"  grid-id="Gb71b2859a8804c4899dbc920b3b6b49e" id="gridGb71b2859a8804c4899dbc920b3b6b49e">
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:textbox field="Searcher.DocNo"/>
+    <wt:combobox field="Searcher.Status" empty-text="@Localizer["Sys.All"]" id="g3c3347a9e8cc4a94a0bafad82eb36be6"/>
+    <wt:combobox field="Searcher.HandledById"  item-url="/KnifeManagement/KnifeGrindRequest/GetFrameworkUsers" label-text="@Localizer["Page.经办人"].Value" empty-text="@Localizer["Sys.All"]" id="g4ad5405e6f494deca93e7dac9b17498a"/>
+  </wt:row>
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:datetime field="Searcher.ApprovedTime" range="true"/>
+    <wt:datetime field="Searcher.CreateTime" range="true"/>
+    <wt:datetime field="Searcher.UpdateTime" range="true"/>
+  </wt:row>
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:textbox field="Searcher.CreateBy"/>
+    <wt:textbox field="Searcher.UpdateBy"/>
+  </wt:row>
+
+</wt:searchpanel>
+
+<wt:grid vm="@Model" url="/KnifeManagement/KnifeGrindRequest/SearchKnifeGrindRequest"  id="Gb71b2859a8804c4899dbc920b3b6b49e" search-panel-id="gridGb71b2859a8804c4899dbc920b3b6b49e"/>
+
+

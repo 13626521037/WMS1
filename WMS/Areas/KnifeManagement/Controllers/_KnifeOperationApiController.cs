@@ -26,16 +26,16 @@ namespace WMS.KnifeManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-
+                
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-
+                
                 if (!ModelState.IsValid)
                 {
-
+                    
                     vm.DoReInit();
                     return PartialView("../KnifeOperation/Create", vm);
                 }
@@ -48,7 +48,7 @@ namespace WMS.KnifeManagement.Controllers
         #endregion
 
         #region Edit
-
+       
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -56,7 +56,7 @@ namespace WMS.KnifeManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-
+                
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -64,7 +64,7 @@ namespace WMS.KnifeManagement.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-
+                    
                     vm.DoReInit();
                     return PartialView("../KnifeOperation/Edit", vm);
                 }
@@ -75,8 +75,8 @@ namespace WMS.KnifeManagement.Controllers
             }
         }
         #endregion
-
-
+      
+                
 
 
         #region BatchEdit
@@ -120,7 +120,7 @@ namespace WMS.KnifeManagement.Controllers
             }
         }
         #endregion
-
+      
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -139,7 +139,7 @@ namespace WMS.KnifeManagement.Controllers
 
 
 
-
+        
         public ActionResult GetKnifes()
         {
             return JsonMore(DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo));

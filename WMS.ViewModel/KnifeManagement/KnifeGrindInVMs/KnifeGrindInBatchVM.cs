@@ -35,6 +35,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
 
         
         public List<string> KnifeManagementKnifeGrindInBTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeGrindIn._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeGrindIn._HandledBy")]
+        public string HandledById { get; set; }
+        [Display(Name = "_Model._KnifeGrindIn._ApprovedTime")]
+        public DateTime? ApprovedTime { get; set; }
 
         protected override void InitVM()
         {

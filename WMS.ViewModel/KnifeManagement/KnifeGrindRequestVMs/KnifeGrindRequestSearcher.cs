@@ -14,10 +14,28 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
     {
         
         public List<string> KnifeManagementKnifeGrindRequestSTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._DocNo")]
+        public string DocNo { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._HandledBy")]
+        public string HandledById { get; set; }
+        public List<ComboSelectListItem> AllHandledBys { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._ApprovedTime")]
+        public DateRange ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._CreateTime")]
+        public DateRange CreateTime { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._UpdateTime")]
+        public DateRange UpdateTime { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._CreateBy")]
+        public string CreateBy { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._UpdateBy")]
+        public string UpdateBy { get; set; }
 
         protected override void InitVM()
         {
             
+
         }
     }
 

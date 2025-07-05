@@ -14,10 +14,28 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
     {
         
         public List<string> KnifeManagementKnifeGrindOutSTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._DocNo")]
+        public string DocNo { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._HandledBy")]
+        public string HandledById { get; set; }
+        public List<ComboSelectListItem> AllHandledBys { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._ApprovedTime")]
+        public DateRange ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._CreateTime")]
+        public DateRange CreateTime { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._UpdateTime")]
+        public DateRange UpdateTime { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._CreateBy")]
+        public string CreateBy { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._UpdateBy")]
+        public string UpdateBy { get; set; }
 
         protected override void InitVM()
         {
             
+
         }
     }
 

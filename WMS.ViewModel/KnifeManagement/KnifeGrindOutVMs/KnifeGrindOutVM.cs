@@ -15,21 +15,33 @@ using Microsoft.EntityFrameworkCore.Storage;
 using Elsa;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
+using WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
 {
     public partial class KnifeGrindOutVM : BaseCRUDVM<KnifeGrindOut>
     {
-        
-        public List<string> KnifeManagementKnifeGrindOutFTempSelected { get; set; }
 
+        public List<string> KnifeManagementKnifeGrindOutFTempSelected { get; set; }
+        public KnifeGrindOutLineKnifeGrindOutDetailListVM KnifeGrindOutLineKnifeGrindOutList { get; set; }
+        public KnifeGrindOutLineKnifeGrindOutDetailListVM1 KnifeGrindOutLineKnifeGrindOutList1 { get; set; }
+        public KnifeGrindOutLineKnifeGrindOutDetailListVM2 KnifeGrindOutLineKnifeGrindOutList2 { get; set; }
         public KnifeGrindOutVM()
         {
-            
+            SetInclude(x => x.HandledBy);
+            KnifeGrindOutLineKnifeGrindOutList = new KnifeGrindOutLineKnifeGrindOutDetailListVM();
+            KnifeGrindOutLineKnifeGrindOutList.DetailGridPrix = "Entity.KnifeGrindOutLine_KnifeGrindOut";
+            KnifeGrindOutLineKnifeGrindOutList1 = new KnifeGrindOutLineKnifeGrindOutDetailListVM1();
+            KnifeGrindOutLineKnifeGrindOutList1.DetailGridPrix = "Entity.KnifeGrindOutLine_KnifeGrindOut";
+            KnifeGrindOutLineKnifeGrindOutList2 = new KnifeGrindOutLineKnifeGrindOutDetailListVM2();
+            KnifeGrindOutLineKnifeGrindOutList2.DetailGridPrix = "Entity.KnifeGrindOutLine_KnifeGrindOut";
+
         }
 
         protected override void InitVM()
         {
-            
+            KnifeGrindOutLineKnifeGrindOutList.CopyContext(this);
+            KnifeGrindOutLineKnifeGrindOutList1.CopyContext(this);
+            KnifeGrindOutLineKnifeGrindOutList2.CopyContext(this);
         }
 
         public override DuplicatedInfo<KnifeGrindOut> SetDuplicatedCheck()
@@ -58,7 +70,57 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
             await base.DoDeleteAsync();
 
         }
+        public override void Validate()
+        {
+            if (Entity.KnifeGrindOutLine_KnifeGrindOut.Count == 0)
+            {
+                MSD.AddModelError("", "请输入刀具");
+                return;
+            }
+            if (Entity.KnifeGrindOutLine_KnifeGrindOut.GroupBy(x => new { x.KnifeGrindOutId, x.KnifeId }).Any(x => x.Count() > 1))
+            {
+                MSD.AddModelError("", "刀具重复");
+                return;
+            }
 
+            base.Validate();
+        }
+
+        public override void DoAdd()
+        {
+            if (Entity.KnifeGrindOutLine_KnifeGrindOut.Count == 0)
+            {
+                MSD.AddModelError("", "请输入刀具");
+                return;
+            }
+            if (Entity.KnifeGrindOutLine_KnifeGrindOut.GroupBy(x => new { x.KnifeGrindOutId, x.KnifeId }).Any(x => x.Count() > 1))
+            {
+                MSD.AddModelError("", "刀具重复");
+                return;
+            }
+            base.DoAdd();
+
+        }
+        public override void DoEdit(bool updateAllFields = false)
+        {
+            if (Entity.Status != KnifeOrderStatusEnum.Open)
+            {
+                MSD.AddModelError("", "只有开立状态的单据可以修改");
+                return;
+            }
+            base.DoEdit();
+        }
+
+        public override void DoDelete()
+        {
+            if (Entity.Status != KnifeOrderStatusEnum.Open)
+            {
+                MSD.AddModelError("", "只有开立状态的单据可以删除");
+                return;
+            }
+            base.DoDelete();
+
+        }
         public List<KnifeGrindOutLineReturn> GetKnifesByPODocNo(string PODocNo)//修磨出库时根据po单号获取刀具列表
         {
             var result = new List<KnifeGrindOutLineReturn>();

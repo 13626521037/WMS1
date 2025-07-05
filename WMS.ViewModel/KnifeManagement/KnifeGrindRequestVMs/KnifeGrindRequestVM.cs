@@ -18,21 +18,32 @@ using WMS.ViewModel.KnifeManagement.KnifeScrapVMs;
 using WMS.Util.U9Para.Knife;
 using WMS.Util;
 using System.Xml.Linq;
+using WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
 {
     public partial class KnifeGrindRequestVM : BaseCRUDVM<KnifeGrindRequest>
     {
         
         public List<string> KnifeManagementKnifeGrindRequestFTempSelected { get; set; }
-
+        public KnifeGrindRequestLineKnifeGrindRequestDetailListVM KnifeGrindRequestLineKnifeGrindRequestList { get; set; }
+        public KnifeGrindRequestLineKnifeGrindRequestDetailListVM1 KnifeGrindRequestLineKnifeGrindRequestList1 { get; set; }
+        public KnifeGrindRequestLineKnifeGrindRequestDetailListVM2 KnifeGrindRequestLineKnifeGrindRequestList2 { get; set; }
         public KnifeGrindRequestVM()
         {
-            
+            SetInclude(x => x.HandledBy);
+            KnifeGrindRequestLineKnifeGrindRequestList = new KnifeGrindRequestLineKnifeGrindRequestDetailListVM();
+            KnifeGrindRequestLineKnifeGrindRequestList.DetailGridPrix = "Entity.KnifeGrindRequestLine_KnifeGrindRequest";
+            KnifeGrindRequestLineKnifeGrindRequestList1 = new KnifeGrindRequestLineKnifeGrindRequestDetailListVM1();
+            KnifeGrindRequestLineKnifeGrindRequestList1.DetailGridPrix = "Entity.KnifeGrindRequestLine_KnifeGrindRequest";
+            KnifeGrindRequestLineKnifeGrindRequestList2 = new KnifeGrindRequestLineKnifeGrindRequestDetailListVM2();
+            KnifeGrindRequestLineKnifeGrindRequestList2.DetailGridPrix = "Entity.KnifeGrindRequestLine_KnifeGrindRequest";
         }
 
         protected override void InitVM()
         {
-            
+            KnifeGrindRequestLineKnifeGrindRequestList.CopyContext(this);
+            KnifeGrindRequestLineKnifeGrindRequestList1.CopyContext(this);
+            KnifeGrindRequestLineKnifeGrindRequestList2.CopyContext(this);
         }
 
         public override DuplicatedInfo<KnifeGrindRequest> SetDuplicatedCheck()
@@ -59,7 +70,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
         public override void DoAdd()
         {
             //新增归还单的时候 固定值写死
-            //单号可以考虑在这里 事务转这里 必要性? 报废归还要生成报废单 还是要事务 没必要 写在外面吧
+            //单号可以考虑在这里 
             //状态写死 新建就是开立 到也没必要 都在外面过一遍 不然有漏的不好找 doadd就不加默认值了
             //Entity.Status = KnifeOrderStatusEnum.Open;
             if (Entity.KnifeGrindRequestLine_KnifeGrindRequest.Count == 0)

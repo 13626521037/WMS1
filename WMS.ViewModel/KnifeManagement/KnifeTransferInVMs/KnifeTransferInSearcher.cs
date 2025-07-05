@@ -14,10 +14,32 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
     {
         
         public List<string> KnifeManagementKnifeTransferInSTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._DocNo")]
+        public string DocNo { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._ApprovedTime")]
+        public DateRange ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._HandledBy")]
+        public string HandledById { get; set; }
+        public List<ComboSelectListItem> AllHandledBys { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._Memo")]
+        public string Memo { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._TransferOutDocNo")]
+        public string TransferOutDocNo { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._CreateTime")]
+        public DateRange CreateTime { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._UpdateTime")]
+        public DateRange UpdateTime { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._CreateBy")]
+        public string CreateBy { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._UpdateBy")]
+        public string UpdateBy { get; set; }
 
         protected override void InitVM()
         {
             
+
         }
     }
 

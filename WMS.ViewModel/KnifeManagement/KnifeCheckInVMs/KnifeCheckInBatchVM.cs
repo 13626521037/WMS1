@@ -9,6 +9,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using Microsoft.EntityFrameworkCore;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
+using WMS.Model.BaseData;
 
 namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
 {
@@ -35,6 +36,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
 
         
         public List<string> KnifeManagementKnifeCheckInBTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._DocType")]
+        public KnifeCheckInTypeEnum? DocType { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._CheckInBy")]
+        public Guid? CheckInById { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._HandledBy")]
+        public string HandledById { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._ApprovedTime")]
+        public DateTime? ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._CombineKnifeNo")]
+        public string CombineKnifeNo { get; set; }
 
         protected override void InitVM()
         {

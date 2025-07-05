@@ -14,10 +14,30 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
     {
         
         public List<string> KnifeManagementKnifeScrapSTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeScrap._DocNo")]
+        public string DocNo { get; set; }
+        [Display(Name = "_Model._KnifeScrap._DocType")]
+        public KnifeScrapTypeEnum? DocType { get; set; }
+        [Display(Name = "_Model._KnifeScrap._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeScrap._HandledBy")]
+        public string HandledById { get; set; }
+        public List<ComboSelectListItem> AllHandledBys { get; set; }
+        [Display(Name = "_Model._KnifeScrap._ApprovedTime")]
+        public DateRange ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeScrap._CreateTime")]
+        public DateRange CreateTime { get; set; }
+        [Display(Name = "_Model._KnifeScrap._UpdateTime")]
+        public DateRange UpdateTime { get; set; }
+        [Display(Name = "_Model._KnifeScrap._CreateBy")]
+        public string CreateBy { get; set; }
+        [Display(Name = "_Model._KnifeScrap._UpdateBy")]
+        public string UpdateBy { get; set; }
 
         protected override void InitVM()
         {
             
+
         }
     }
 

@@ -11,7 +11,7 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     /// <summary>
-    /// 刀具修磨归还
+    /// 刀具修磨入库
     /// </summary>
 	[Table("KnifeGrindIns")]
 

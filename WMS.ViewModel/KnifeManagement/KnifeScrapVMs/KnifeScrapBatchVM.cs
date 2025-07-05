@@ -35,6 +35,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 
         
         public List<string> KnifeManagementKnifeScrapBTempSelected { get; set; }
+        [Display(Name = "_Model._KnifeScrap._DocType")]
+        public KnifeScrapTypeEnum? DocType { get; set; }
+        [Display(Name = "_Model._KnifeScrap._Status")]
+        public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeScrap._HandledBy")]
+        public string HandledById { get; set; }
+        [Display(Name = "_Model._KnifeScrap._ApprovedTime")]
+        public DateTime? ApprovedTime { get; set; }
 
         protected override void InitVM()
         {

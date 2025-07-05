@@ -8,6 +8,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using System.Linq;
 using System.Collections.Generic;
 using WMS.Model.KnifeManagement;
+using WMS.Model.BaseData;
 using WMS.ViewModel.KnifeManagement.KnifeCheckInLineVMs;
 using WMS.Model;
 
@@ -168,6 +169,23 @@ namespace WMS.KnifeManagement.Controllers
         public ActionResult Select_GetKnifeCheckInLineByKnife(List<string> id)
         {
             var rv = DC.Set<KnifeCheckInLine>().CheckIDs(id, x => x.KnifeId).GetSelectListItems(Wtm,x=>x.ID.ToString());
+            return JsonMore(rv);
+        }
+
+
+        public ActionResult GetBaseWhLocations()
+        {
+            return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code));
+        }
+        public ActionResult Select_GetBaseWhLocationByBaseWhLocationId(List<string> id)
+        {
+            var rv = DC.Set<BaseWhLocation>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Code);
+            return JsonMore(rv);
+        }
+
+        public ActionResult Select_GetKnifeCheckInLineByBaseWhLocation(List<string> id)
+        {
+            var rv = DC.Set<KnifeCheckInLine>().CheckIDs(id, x => x.WhLocationId).GetSelectListItems(Wtm,x=>x.ID.ToString());
             return JsonMore(rv);
         }
 

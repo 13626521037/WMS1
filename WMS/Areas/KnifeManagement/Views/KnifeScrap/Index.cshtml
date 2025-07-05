@@ -1,0 +1,27 @@
+﻿
+@model WMS.ViewModel.KnifeManagement.KnifeScrapVMs.KnifeScrapListVM
+@using WalkingTec.Mvvm.Core.Extensions;
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:searchpanel vm="@Model" reset-btn="true" chart-prefix="Searcher"  grid-id="G94843890a4be402282b67cb0880928db" id="gridG94843890a4be402282b67cb0880928db">
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:textbox field="Searcher.DocNo"/>
+    <wt:combobox field="Searcher.DocType" empty-text="@Localizer["Sys.All"]" id="g9b493c81aed946f6809dbb2c40221a02"/>
+    <wt:combobox field="Searcher.Status" empty-text="@Localizer["Sys.All"]" id="g2c6e2deae3744bc8841d61578eec18d5"/>
+  </wt:row>
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:combobox field="Searcher.HandledById"  item-url="/KnifeManagement/KnifeScrap/GetFrameworkUsers" label-text="@Localizer["Page.经办人"].Value" empty-text="@Localizer["Sys.All"]" id="gfd374e0b25e64a3e994091432338af3e"/>
+    <wt:datetime field="Searcher.ApprovedTime" range="true"/>
+    <wt:datetime field="Searcher.CreateTime" range="true"/>
+  </wt:row>
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:datetime field="Searcher.UpdateTime" range="true"/>
+    <wt:textbox field="Searcher.CreateBy"/>
+    <wt:textbox field="Searcher.UpdateBy"/>
+  </wt:row>
+
+</wt:searchpanel>
+
+<wt:grid vm="@Model" url="/KnifeManagement/KnifeScrap/SearchKnifeScrap"  id="G94843890a4be402282b67cb0880928db" search-panel-id="gridG94843890a4be402282b67cb0880928db"/>
+
+

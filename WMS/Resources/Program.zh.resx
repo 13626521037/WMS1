@@ -1516,7 +1516,7 @@
 <value>刀具修磨出库单</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeGrindIn_HandledBy" xml:space="preserve">
-<value>刀具修磨归还</value>
+<value>刀具修磨入库</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeCombine_HandledBy" xml:space="preserve">
 <value>刀具组合单</value>
@@ -3907,7 +3907,7 @@
 <value>修磨出库单明细</value>
 </data>
 <data name="_Model.KnifeGrindIn" xml:space="preserve">
-<value>刀具修磨归还</value>
+<value>刀具修磨入库</value>
 </data>
 <data name="_Model._KnifeGrindIn._DocNo" xml:space="preserve">
 <value>单号</value>

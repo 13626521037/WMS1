@@ -1,0 +1,27 @@
+﻿
+@model WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs.KnifeTransferOutListVM
+@using WalkingTec.Mvvm.Core.Extensions;
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:searchpanel vm="@Model" reset-btn="true" chart-prefix="Searcher"  grid-id="G58c898b515004f44a721f15d0235510a" id="gridG58c898b515004f44a721f15d0235510a">
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:textbox field="Searcher.DocNo"/>
+    <wt:combobox field="Searcher.Status" empty-text="@Localizer["Sys.All"]" id="g50fb5d778bfb42619949384deed16eae"/>
+    <wt:combobox field="Searcher.HandledById"  item-url="/KnifeManagement/KnifeTransferOut/GetFrameworkUsers" label-text="@Localizer["Page.经办人"].Value" empty-text="@Localizer["Sys.All"]" id="g526e6c2fbb5d46ffadf649e517a43e43"/>
+  </wt:row>
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:datetime field="Searcher.ApprovedTime" range="true"/>
+    <wt:combobox field="Searcher.ToWHId"  item-url="/KnifeManagement/KnifeTransferOut/GetBaseWareHouses" label-text="@Localizer["Page.调入存储地点"].Value" empty-text="@Localizer["Sys.All"]" id="g454fa1ce5b2b45e49c9163a3dccb459a"/>
+    <wt:datetime field="Searcher.CreateTime" range="true"/>
+  </wt:row>
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+    <wt:datetime field="Searcher.UpdateTime" range="true"/>
+    <wt:textbox field="Searcher.CreateBy"/>
+    <wt:textbox field="Searcher.UpdateBy"/>
+  </wt:row>
+
+</wt:searchpanel>
+
+<wt:grid vm="@Model" url="/KnifeManagement/KnifeTransferOut/SearchKnifeTransferOut"  id="G58c898b515004f44a721f15d0235510a" search-panel-id="gridG58c898b515004f44a721f15d0235510a"/>
+
+
