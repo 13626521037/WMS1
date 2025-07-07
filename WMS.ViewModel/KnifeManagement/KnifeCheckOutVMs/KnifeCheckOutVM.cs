@@ -336,7 +336,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .Include(x=>x.WhLocation)
                         .ThenInclude(x=>x.WhArea)
                             .ThenInclude(x=>x.WareHouse)
-                    .Where(x => newKnifes_Serial.Contains(x.SerialNumber))//单次复杂查询 优于 多次简单查询
+                    .Where(x => newKnifes_Serial.Contains(x.SerialNumber)&& x.IsAbandoned!=true&&x.Qty!=0)//单次复杂查询 优于 多次简单查询
                     .ToList();
                 
                 if(NewKnifes_Inventory != null&& NewKnifes_Inventory.Count > 0)//如果有新刀
