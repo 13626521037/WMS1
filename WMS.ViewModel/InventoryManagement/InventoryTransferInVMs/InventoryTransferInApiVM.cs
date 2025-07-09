@@ -147,12 +147,41 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                     .Where(x => x.BusinessId == doc.ID)
                     .ToList();
                 result.SetSubLines(relations);
+                GetSuggestLocs(result);
                 return result;
             }
             else
             {
                 MSD.AddModelError("", "单据不存在");
                 return null;
+            }
+        }
+
+        /// <summary>
+        /// 获取推荐库位
+        /// </summary>
+        /// <param name="doc"></param>
+        public void GetSuggestLocs(TransferInReturn doc)
+        {
+            foreach (var line in doc.Lines)
+            {
+                line.SuggestLocs = new List<TransferInReturnLineSuggestLoc>();
+                List<BaseInventory> invs = this.GetItemInventory(line.ItemID, doc.WareHouseID);
+                if (invs.Count > 0)
+                {
+                    invs = invs.OrderByDescending(x => x.CreateTime).ToList(); // 降序
+                    foreach (var inv in invs)
+                    {
+                        if (!line.SuggestLocs.Exists(x => x.LocCode == inv.WhLocation.Code))
+                        {
+                            line.SuggestLocs.Add(new TransferInReturnLineSuggestLoc
+                            {
+                                AreaCode = inv.WhLocation.WhArea.Code,
+                                LocCode = inv.WhLocation.Code,
+                            });
+                        }
+                    }
+                }
             }
         }
 
@@ -251,6 +280,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
             if (transferOutDirect != null)
             {
                 result.IsG2TransferOut = true;
+                List<(string, decimal, decimal)> barCodeQtys = new List<(string, decimal, decimal)>();
                 List<BaseDocInventoryRelation> relations = DC.Set<BaseDocInventoryRelation>()
                     .AsNoTracking()
                     .Include(x => x.Inventory)
@@ -287,8 +317,26 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                                     BarCode = barCode.Code,
                                     BarcodeOccupyQty = (decimal)matchRelation.Qty,
                                 });
+                                if (barCodeQtys.Exists(x => x.Item1 == barCode.Code))
+                                {
+                                    var temp = barCodeQtys.Find(x => x.Item1 == barCode.Code);
+                                    temp.Item3 += (decimal)matchRelation.Qty;
+                                }
+                                else
+                                {
+                                    barCodeQtys.Add((barCode.Code, (decimal)barCode.Qty, (decimal)matchRelation.Qty));
+                                }
                             }
                         }
+                    }
+                }
+                // 本张单据的条码必须使用完毕
+                foreach (var barCodeQty in barCodeQtys)
+                {
+                    if (barCodeQty.Item2 != barCodeQty.Item3)
+                    {
+                        result.IsG2TransferOut = false;
+                        return;
                     }
                 }
                 return;
@@ -302,6 +350,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
             if (transferOutManual != null)
             {
                 result.IsG2TransferOut = true;
+                List<(string, decimal, decimal)> barCodeQtys = new List<(string, decimal, decimal)>();
                 List<BaseDocInventoryRelation> relations = DC.Set<BaseDocInventoryRelation>()
                     .AsNoTracking()
                     .Include(x => x.Inventory)
@@ -340,8 +389,26 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                                     BarCode = barCode.Code,
                                     BarcodeOccupyQty = (decimal)matchRelation.Qty,
                                 });
+                                if (barCodeQtys.Exists(x => x.Item1 == barCode.Code))
+                                {
+                                    var temp = barCodeQtys.Find(x => x.Item1 == barCode.Code);
+                                    temp.Item3 += (decimal)matchRelation.Qty;
+                                }
+                                else
+                                {
+                                    barCodeQtys.Add((barCode.Code, (decimal)barCode.Qty, (decimal)matchRelation.Qty));
+                                }
                             }
                         }
+                    }
+                }
+                // 本张单据的条码必须使用完毕
+                foreach (var barCodeQty in barCodeQtys)
+                {
+                    if (barCodeQty.Item2 != barCodeQty.Item3)
+                    {
+                        result.IsG2TransferOut = false;
+                        return;
                     }
                 }
                 return;

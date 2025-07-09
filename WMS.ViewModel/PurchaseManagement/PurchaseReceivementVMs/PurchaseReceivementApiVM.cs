@@ -368,12 +368,41 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     .Where(x => x.BusinessId == doc.ID)
                     .ToList();
                 result.SetSubLines(relations);
+                GetSuggestLocs(result);
                 return result;
             }
             else
             {
                 MSD.AddModelError("", "单据不存在");
                 return null;
+            }
+        }
+
+        /// <summary>
+        /// 获取推荐库位
+        /// </summary>
+        /// <param name="doc"></param>
+        public void GetSuggestLocs(PurchaseReceivementReturn doc)
+        {
+            foreach (var line in doc.Lines)
+            {
+                line.SuggestLocs = new List<PurchaseReceivementReturnLineSuggestLoc>();
+                List<BaseInventory> invs = this.GetItemInventory(line.ItemID, doc.WareHouseID);
+                if (invs.Count > 0)
+                {
+                    invs = invs.OrderByDescending(x => x.CreateTime).ToList(); // 降序
+                    foreach (var inv in invs)
+                    {
+                        if (!line.SuggestLocs.Exists(x => x.LocCode == inv.WhLocation.Code))
+                        {
+                            line.SuggestLocs.Add(new PurchaseReceivementReturnLineSuggestLoc
+                            {
+                                AreaCode = inv.WhLocation.WhArea.Code,
+                                LocCode = inv.WhLocation.Code,
+                            });
+                        }
+                    }
+                }
             }
         }
 

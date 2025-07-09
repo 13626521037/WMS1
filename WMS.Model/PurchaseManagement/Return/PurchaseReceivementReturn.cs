@@ -181,6 +181,8 @@ namespace WMS.Model.PurchaseManagement
         public int? UnqualifiedAcceptDeal { get; set; }
 
         public List<PurchaseReceivementReturnSubLine> SubLines { get; set; }
+
+        public List<PurchaseReceivementReturnLineSuggestLoc> SuggestLocs { get; set; }
     }
 
     public class PurchaseReceivementReturnSubLine
@@ -194,5 +196,15 @@ namespace WMS.Model.PurchaseManagement
         public decimal TotalQty { get; set; }
 
         public decimal OccupyQty { get; set; }
+    }
+
+    /// <summary>
+    /// 推荐库位
+    /// </summary>
+    public class PurchaseReceivementReturnLineSuggestLoc
+    {
+        public string AreaCode { get; set; }
+
+        public string LocCode { get; set; }
     }
 }

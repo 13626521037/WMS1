@@ -128,6 +128,8 @@ namespace WMS.Model.InventoryManagement.Return
         public decimal? Qty { get; set; }
 
         public List<TransferInReturnSubLine> SubLines { get; set; }
+
+        public List<TransferInReturnLineSuggestLoc> SuggestLocs { get; set; }
     }
 
     public class TransferInReturnSubLine
@@ -141,5 +143,15 @@ namespace WMS.Model.InventoryManagement.Return
         public decimal TotalQty { get; set; }
 
         public decimal OccupyQty { get; set; }
+    }
+
+    /// <summary>
+    /// 推荐库位
+    /// </summary>
+    public class TransferInReturnLineSuggestLoc
+    {
+        public string AreaCode { get; set; }
+
+        public string LocCode { get; set; }
     }
 }

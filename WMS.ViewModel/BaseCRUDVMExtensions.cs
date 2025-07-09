@@ -379,6 +379,7 @@ namespace WMS.ViewModel
                     && x.IsAbandoned == false
                     && x.Qty > 0
                     && x.FrozenStatus == FrozenStatusEnum.Normal
+                    && x.WhLocation.AreaType == WhLocationEnum.Normal   // 只看正常库位
                     && x.ItemMasterId == itemId)
                 .OrderBy(x => x.CreateTime).ToList();
             return invs;
