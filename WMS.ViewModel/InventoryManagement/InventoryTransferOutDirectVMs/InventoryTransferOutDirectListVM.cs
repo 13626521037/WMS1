@@ -32,7 +32,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
         protected override IEnumerable<IGridColumn<InventoryTransferOutDirect_View>> InitGridHeader()
         {
             return new List<GridColumn<InventoryTransferOutDirect_View>>{
-                
+
+                this.MakeGridHeader(x => x.ID).SetHide(),
                 this.MakeGridHeader(x => x.InventoryTransferOutDirect_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value).SetHide(),
                 this.MakeGridHeader(x => x.InventoryTransferOutDirect_DocNo, width: 100).SetTitle(@Localizer["Page.单号"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutDirect_BusinessDate, width: 85).SetTitle(@Localizer["Page.业务日期"].Value),
@@ -85,7 +86,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                     InventoryTransferOutDirect_CreateBy = x.CreateBy,
                     InventoryTransferOutDirect_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.InventoryTransferOutDirect_CreateTime);
             return query;
         }
 

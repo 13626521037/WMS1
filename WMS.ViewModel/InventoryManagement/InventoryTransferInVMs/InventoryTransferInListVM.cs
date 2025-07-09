@@ -34,6 +34,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
             return new List<GridColumn<InventoryTransferIn_View>>{
                 
                 //this.MakeGridHeader(x => x.InventoryTransferIn_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value),
+                this.MakeGridHeader(x => x.ID, width: 240).SetHide(),
                 this.MakeGridHeader(x => x.InventoryTransferIn_DocNo, width: 100).SetTitle(@Localizer["Page.单号"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferIn_BusinessDate, width: 85).SetTitle(@Localizer["Page.业务日期"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferIn_DocType, width: 100).SetTitle(@Localizer["Page.单据类型"].Value),
@@ -97,7 +98,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                     InventoryTransferIn_CreateBy = x.CreateBy,
                     InventoryTransferIn_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.InventoryTransferIn_CreateTime);
             return query;
         }
 

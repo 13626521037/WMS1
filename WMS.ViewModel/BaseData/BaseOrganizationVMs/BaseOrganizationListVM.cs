@@ -34,6 +34,7 @@ namespace WMS.ViewModel.BaseData.BaseOrganizationVMs
         {
             return new List<GridColumn<BaseOrganization_View>>{
 
+                this.MakeGridHeader(x => x.ID, width: 240).SetHide(),
                 this.MakeGridHeader(x => x.BaseOrganization_Code).SetTitle(@Localizer["Page.组织编码"].Value),
                 this.MakeGridHeader(x => x.BaseOrganization_Name).SetTitle(@Localizer["Page.组织名称"].Value),
                 this.MakeGridHeader(x => x.BaseOrganization_IsProduction).SetTitle(@Localizer["Page.是否生产组织"].Value),

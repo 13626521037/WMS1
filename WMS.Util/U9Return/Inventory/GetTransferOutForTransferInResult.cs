@@ -14,6 +14,11 @@ namespace WMS.Util
 
         public string TransferInWh { get; set; }
 
+        /// <summary>
+        /// 是否从G2调出
+        /// </summary>
+        public bool IsG2TransferOut { get; set; }
+
         public List<GetTransferOutForTransferInLineResult> Lines { get; set; }
     }
 
@@ -30,5 +35,23 @@ namespace WMS.Util
         public string SPECS { get; set; }
 
         public decimal Qty { get; set; }
+
+        public List<GetTransferOutForTransferInSubLineResult> SubLines { get; set; }
+    }
+
+    /// <summary>
+    /// 对应调出单中的扫码明细
+    /// </summary>
+    public class GetTransferOutForTransferInSubLineResult
+    {
+        public string BatchNumber { get; set; }
+
+        public string Seiban { get; set; }
+
+        public string SeibanRandom { get; set; }
+
+        public string BarCode { get; set; }
+
+        public decimal BarcodeOccupyQty { get; set; }
     }
 }

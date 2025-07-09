@@ -122,6 +122,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
         public void Create(InventoryTransferOutManual entity)
         {
             MSD.Clear();    // 看下是否需要判断
+            var existEntity = DC.Set<InventoryTransferOutManual>().Where(x => x.DocNo == entity.DocNo).FirstOrDefault();
+            if (existEntity != null)
+            {
+                MSD.AddModelError("", "单据编号已存在");
+                return;
+            }
             // 引用类型外部系统ID转换
             string r = this.SSIdAttrToId(entity, entity.Organization, "Organization");    // 组织
             if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }

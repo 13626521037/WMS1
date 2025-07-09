@@ -41,7 +41,7 @@ namespace WMS.Util
                 //}
                 wmsParm += "\\\"Qty\\\"" + ":" + "\\\"" + para.Qty + "\\\",";   // 数量
                 wmsParm += "\\\"BarCode\\\"" + ":" + "\\\"2@" + para.ItemCode + "@" + para.Qty + "@" + para.Sn + "\\\",";   // 二维码
-                //rr.errmsg += "2@" + para.ItemCode + "@" + para.Qty + "@" + para.Sn + ",";   // 写入返回结果★★★
+                //rr.errmsg += "2@" + para.ItemCode + "@" + para.Qty + "@" + para.Sn + ",";   // 写入返回结果
                 wmsParm += "\\\"SerialNo\\\"" + ":" + "\\\"" + para.Sn + "\\\",";   // 序列号
                 wmsParm += "\\\"StrongHoldCode\\\"" + ":" + "\\\"" + para.OrgCode + "\\\",";   // 组织编码
                 wmsParm += "\\\"StrongHoldName\\\"" + ":" + "\\\"" + para.OrgName + "\\\",";   // 组织名

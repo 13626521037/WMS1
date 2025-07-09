@@ -221,12 +221,130 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                     MSD.AddModelError("", $"单据{docNo}的调入存储地点{transInWh.Code}与当前登录用户的存储地点{loginWh.Code}不匹配");
                     return null;
                 }
+                TransferOutMatch(u9Return.Entity);
                 return u9Return.Entity;
             }
             else
             {
                 MSD.AddModelError("", u9Return.Msg);
                 return null;
+            }
+        }
+
+        /// <summary>
+        /// 匹配来源调出单的扫码数据
+        /// </summary>
+        /// <param name="result"></param>
+        private void TransferOutMatch(GetTransferOutForTransferInResult result)
+        {
+            if (result == null || string.IsNullOrEmpty(result.DocNo))
+            {
+                return;
+            }
+            result.IsG2TransferOut = false;
+            // 匹配直接调出单
+            InventoryTransferOutDirect transferOutDirect = DC.Set<InventoryTransferOutDirect>()
+                .Where(x => x.DocNo == result.DocNo)
+                .Include(x => x.InventoryTransferOutDirectLine_InventoryTransferOutDirect)
+                .AsNoTracking()
+                .FirstOrDefault();
+            if (transferOutDirect != null)
+            {
+                result.IsG2TransferOut = true;
+                List<BaseDocInventoryRelation> relations = DC.Set<BaseDocInventoryRelation>()
+                    .AsNoTracking()
+                    .Include(x => x.Inventory)
+                    .Where(x => x.BusinessId == transferOutDirect.ID)
+                    .ToList();
+                if (relations != null && relations.Count > 0)
+                {
+                    foreach(var resultLine in result.Lines)
+                    {
+                        // 直接调出单不涉及拆行操作（行号与U9一致）
+                        var transferOutDirectLine = transferOutDirect.InventoryTransferOutDirectLine_InventoryTransferOutDirect.Where(x => x.DocLineNo == resultLine.DocLineNo).FirstOrDefault();
+                        if (transferOutDirectLine == null)
+                        {
+                            result.IsG2TransferOut = false;
+                            return;
+                        }
+                        var matchRelations = relations.FindAll(x => x.BusinessLineId == transferOutDirectLine.ID);
+                        if (matchRelations != null && matchRelations.Count > 0)
+                        {
+                            resultLine.SubLines = new List<GetTransferOutForTransferInSubLineResult>();
+                            foreach (var matchRelation in matchRelations)
+                            {
+                                BaseBarCode barCode = DC.Set<BaseBarCode>().Where(y => y.Sn == matchRelation.Inventory.SerialNumber).AsNoTracking().FirstOrDefault();
+                                if(barCode == null)
+                                {
+                                    result.IsG2TransferOut = false;
+                                    return;
+                                }
+                                resultLine.SubLines.Add(new GetTransferOutForTransferInSubLineResult
+                                {
+                                    BatchNumber = matchRelation.Inventory.BatchNumber,
+                                    Seiban = matchRelation.Inventory.Seiban,
+                                    SeibanRandom = matchRelation.Inventory.SeibanRandom,
+                                    BarCode = barCode.Code,
+                                    BarcodeOccupyQty = (decimal)matchRelation.Qty,
+                                });
+                            }
+                        }
+                    }
+                }
+                return;
+            }
+            // 匹配手动调出单
+            InventoryTransferOutManual transferOutManual = DC.Set<InventoryTransferOutManual>()
+                .Where(x => x.DocNo == result.DocNo)
+                .Include(x => x.InventoryTransferOutManualLine_InventoryTransferOutManual)
+                .AsNoTracking()
+                .FirstOrDefault();
+            if (transferOutManual != null)
+            {
+                result.IsG2TransferOut = true;
+                List<BaseDocInventoryRelation> relations = DC.Set<BaseDocInventoryRelation>()
+                    .AsNoTracking()
+                    .Include(x => x.Inventory)
+                    .Where(x => x.BusinessId == transferOutManual.ID)
+                    .ToList();
+                if (relations != null && relations.Count > 0)
+                {
+                    foreach (var resultLine in result.Lines)
+                    {
+                        // 手动调出单有拆行操作（行号左匹配）
+                        var transferOutDirectLine = transferOutManual.InventoryTransferOutManualLine_InventoryTransferOutManual
+                            .Where(x => resultLine.DocLineNo.ToString().IndexOf(x.DocLineNo.ToString()) == 0) 
+                            .FirstOrDefault();
+                        if (transferOutDirectLine == null)
+                        {
+                            result.IsG2TransferOut = false;
+                            return;
+                        }
+                        var matchRelations = relations.FindAll(x => x.BusinessLineId == transferOutDirectLine.ID);
+                        if (matchRelations != null && matchRelations.Count > 0)
+                        {
+                            resultLine.SubLines = new List<GetTransferOutForTransferInSubLineResult>();
+                            foreach (var matchRelation in matchRelations)
+                            {
+                                BaseBarCode barCode = DC.Set<BaseBarCode>().Where(y => y.Sn == matchRelation.Inventory.SerialNumber).AsNoTracking().FirstOrDefault();
+                                if (barCode == null)
+                                {
+                                    result.IsG2TransferOut = false;
+                                    return;
+                                }
+                                resultLine.SubLines.Add(new GetTransferOutForTransferInSubLineResult
+                                {
+                                    BatchNumber = matchRelation.Inventory.BatchNumber,
+                                    Seiban = matchRelation.Inventory.Seiban,
+                                    SeibanRandom = matchRelation.Inventory.SeibanRandom,
+                                    BarCode = barCode.Code,
+                                    BarcodeOccupyQty = (decimal)matchRelation.Qty,
+                                });
+                            }
+                        }
+                    }
+                }
+                return;
             }
         }
 

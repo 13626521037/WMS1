@@ -119,7 +119,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                     InventoryTransferOutManual_CreateBy = x.CreateBy,
                     InventoryTransferOutManual_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.InventoryTransferOutManual_CreateTime);
             return query;
         }
 

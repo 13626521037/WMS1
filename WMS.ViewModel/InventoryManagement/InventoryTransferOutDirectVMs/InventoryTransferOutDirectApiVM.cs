@@ -128,6 +128,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
 
             InventoryTransferOutDirect entity = new InventoryTransferOutDirect
             {
+                ID = Guid.NewGuid(),
                 BusinessDate = DateTime.Now.Date,
                 DocTypeId = docType.ID,
                 DocType = docType,
@@ -147,6 +148,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
 
             List<BaseInventory> invs = new List<BaseInventory>();
             Dictionary<BaseInventory, decimal> invsQty = new Dictionary<BaseInventory, decimal>();  // 库存ID和数量的字典（记录库存流水时用）
+            List<(Guid, Guid, decimal)> lineIdToInvIdDict = new List<(Guid, Guid, decimal)>();  // 行ID与库存ID的对应关系（第一个Guid是行ID，第二个Guid是库存ID，第三个数字是本次下架数量）
             foreach (var paraLine in para.Lines)
             {
                 if (paraLine.InventoryId == null || paraLine.InventoryId == Guid.Empty)
@@ -215,6 +217,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                 inv.Qty -= paraLine.Qty;    // 库存信息数量减少
                 InventoryTransferOutDirectLine line = new InventoryTransferOutDirectLine
                 {
+                    ID = Guid.NewGuid(),
                     Inventory = inv,    // 非数据库字段
                     Qty = paraLine.Qty,
                     ItemMaster = inv.ItemMaster,
@@ -222,6 +225,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                     SerialNumber = inv.SerialNumber,
                     TransInQty = 0,
                 };
+                lineIdToInvIdDict.Add((line.ID, inv.ID, paraLine.Qty));
                 entity.InventoryTransferOutDirectLine_InventoryTransferOutDirect.Add(line);
             }
 
@@ -339,7 +343,15 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                 this.CreateInvLog(OperationTypeEnum.InventoryTransferOutDirectCreate, entity.DocNo, inv.Key.ID, null, -inv.Value, null);
             }
 
-            // 无逆向操作，单据库存关联关系可以不做
+            // 单据库存关联关系要做。调入时要支持扫调出单2次时，直接关联扫码的内容
+            foreach (var item in lineIdToInvIdDict)
+            {
+                // 创建单据库存关联关系
+                if (!this.CreateInvRelation(DocTypeEnum.InventoryTransferOutDirect, item.Item2, entity.ID, item.Item1, item.Item3))
+                {
+                    return;
+                }
+            }
 
             #endregion
 
