@@ -122,6 +122,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             .ThenInclude(x => x.WhArea)
                                .ThenInclude(x => x.WareHouse)
                         .Where(x => x.SerialNumber.Equals(serialNumber))//条码表中存在 
+                        .OrderByDescending(x=>x.CreateTime)
                         .FirstOrDefault();
                 if (inventory == null)
                 {

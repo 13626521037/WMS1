@@ -158,12 +158,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     MSD.AddModelError("", $"存在错误的刀具id 请检查输入");
                     return;
                 }
-                //校验:归还时归还的刀都是同一个人领的
+                //校验:归还时归还的刀都是同一个人领的  可以在这里加入归还人和领用人必须相同的判定
                 foreach (var knife in knifes)
                 {
                     if (knife.CurrentCheckOutById != knifes[0].CurrentCheckOutById)
                     {
                         MSD.AddModelError("", $"刀具列表中领用人不唯一 请检查");
+                        return;
+                    }
+                    if (knife.CurrentCheckOutById.ToString().ToUpper() != info.CheckInByID.ToUpper())
+                    {
+                        MSD.AddModelError("", $"{knife.KnifeNo}的领用人与当前归还人不一致");
                         return;
                     }
                 }            
