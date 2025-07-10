@@ -1815,7 +1815,7 @@
 <data name="_Model._BaseWareHouse._InventoryTransferIn_TransInWh" xml:space="preserve">
 <value>Transfer in order</value>
 </data>
-<data name="_Model._BaseWareHouse._KnifeTransferOut_ToWH" xml:space="preserve">
+<data name="_Model._BaseWareHouse._KnifeTransferOut_ToWh" xml:space="preserve">
 <value>Tool retrieval form</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
@@ -1908,8 +1908,8 @@
 <data name="_Model._BaseWhLocation._KnifeOperation_WhLocation" xml:space="preserve">
 <value>Tool operation</value>
 </data>
-<data name="_Model._BaseWhLocation._KnifeCheckOutLine_WhLocation" xml:space="preserve">
-<value>Details of Tool Requisition Form</value>
+<data name="_Model._BaseWhLocation._KnifeCheckInLine_WhLocation" xml:space="preserve">
+<value>Details of Tool Return Form</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeTransferInLine_WhLocation" xml:space="preserve">
 <value>Tool Transfer Order Details</value>
@@ -2141,6 +2141,9 @@
 </data>
 <data name="_Model._BaseInventory._FrozenStatus" xml:space="preserve">
 <value>Frozen state</value>
+</data>
+<data name="_Model._BaseInventory._SeibanRandom" xml:space="preserve">
+<value>Number random code</value>
 </data>
 <data name="_Model._BaseInventory._ID" xml:space="preserve">
 <value>id</value>
@@ -2964,6 +2967,9 @@
 <data name="_Model._BaseBarCode._BatchNumber" xml:space="preserve">
 <value>batch number</value>
 </data>
+<data name="_Model._BaseBarCode._SeibanRandom" xml:space="preserve">
+<value>Number random code</value>
+</data>
 <data name="_Model._BaseBarCode._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -3666,9 +3672,6 @@
 <data name="_Model._KnifeCheckOutLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
 </data>
-<data name="_Model._KnifeCheckOutLine._WhLocation" xml:space="preserve">
-<value>Return the storage location</value>
-</data>
 <data name="_Model._KnifeCheckOutLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -3794,6 +3797,9 @@
 </data>
 <data name="_Model._KnifeCheckInLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
+</data>
+<data name="_Model._KnifeCheckInLine._WhLocation" xml:space="preserve">
+<value>Return the storage location</value>
 </data>
 <data name="_Model._KnifeCheckInLine._ID" xml:space="preserve">
 <value>id</value>
@@ -4125,7 +4131,7 @@
 <data name="_Model._KnifeTransferOut._ApprovedTime" xml:space="preserve">
 <value>Audit time</value>
 </data>
-<data name="_Model._KnifeTransferOut._ToWH" xml:space="preserve">
+<data name="_Model._KnifeTransferOut._ToWh" xml:space="preserve">
 <value>Transfer to storage location</value>
 </data>
 <data name="_Model._KnifeTransferOut._ID" xml:space="preserve">
@@ -4238,6 +4244,63 @@
 </data>
 <data name="_Model._BaseOperator._KnifeCheckIn_CheckInBy" xml:space="preserve">
 <value>Tool Return Form</value>
+</data>
+<data name="_Model.PrintDocument" xml:space="preserve">
+<value>Printing of document labels</value>
+</data>
+<data name="_Model._PrintDocument._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._PrintDocument._DocLineNo" xml:space="preserve">
+<value>Line number</value>
+</data>
+<data name="_Model._PrintDocument._ItemID" xml:space="preserve">
+<value>Material ID</value>
+</data>
+<data name="_Model._PrintDocument._ItemCode" xml:space="preserve">
+<value>Item number</value>
+</data>
+<data name="_Model._PrintDocument._ItemName" xml:space="preserve">
+<value>Product Name</value>
+</data>
+<data name="_Model._PrintDocument._SPECS" xml:space="preserve">
+<value>specifications</value>
+</data>
+<data name="_Model._PrintDocument._Description" xml:space="preserve">
+<value>describe</value>
+</data>
+<data name="_Model._PrintDocument._UnitName" xml:space="preserve">
+<value>unit</value>
+</data>
+<data name="_Model._PrintDocument._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._PrintDocument._ReceivedQty" xml:space="preserve">
+<value>Received quantity</value>
+</data>
+<data name="_Model._PrintDocument._ValidQty" xml:space="preserve">
+<value>Operable number</value>
+</data>
+<data name="_Model._PrintDocument._Seiban" xml:space="preserve">
+<value>designation</value>
+</data>
+<data name="_Model._PrintDocument._SeibanRandom" xml:space="preserve">
+<value>Number random code</value>
+</data>
+<data name="_Model._PrintDocument._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._PrintDocument._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PrintDocument._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._PrintDocument._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._PrintDocument._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>ordinary</value>
@@ -5511,6 +5574,168 @@
 <data name="_Page.KnifeManagement.KnifeOperation.Import" xml:space="preserve">
 <value>import</value>
 </data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Index" xml:space="preserve">
+<value>List of Tool Return Orders</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Index" xml:space="preserve">
+<value>List of Tool Requisition Forms</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Index" xml:space="preserve">
+<value>Tool Grinding Return List</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Index" xml:space="preserve">
+<value>List of Tool Grinding Delivery Orders</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Index" xml:space="preserve">
+<value>List of Tool Grinding Application Forms</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Index" xml:space="preserve">
+<value>List of Tool Scrap Orders</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Index" xml:space="preserve">
+<value>Tool transfer order list</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Index" xml:space="preserve">
+<value>Tool retrieval list</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Index" xml:space="preserve">
+<value>List of document label printing</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -6036,6 +6261,42 @@
 <data name="Page.U9来源id" xml:space="preserve">
 <value>U9 source ID (receiving bank)</value>
 </data>
+<data name="Page.归还人" xml:space="preserve">
+<value>Returned by</value>
+</data>
+<data name="Page.归还库位" xml:space="preserve">
+<value>Return the storage location</value>
+</data>
+<data name="Page.领用人" xml:space="preserve">
+<value>Recipient</value>
+</data>
+<data name="Page.调出单单号" xml:space="preserve">
+<value>Retrieve the order number</value>
+</data>
+<data name="Page.行状态" xml:space="preserve">
+<value>Line Status</value>
+</data>
+<data name="Page.料品ID" xml:space="preserve">
+<value>Material ID</value>
+</data>
+<data name="Page.料号" xml:space="preserve">
+<value>Item number</value>
+</data>
+<data name="Page.品名" xml:space="preserve">
+<value>Product Name</value>
+</data>
+<data name="Page.单位" xml:space="preserve">
+<value>unit</value>
+</data>
+<data name="Page.已收数量" xml:space="preserve">
+<value>Received quantity</value>
+</data>
+<data name="Page.可操作数" xml:space="preserve">
+<value>Operable number</value>
+</data>
+<data name="Page.番号随机码" xml:space="preserve">
+<value>Number random code</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
 </data>
@@ -6081,8 +6342,32 @@
 <data name="_Model._InventoryTransferIn._InventoryTransferIn" xml:space="preserve">
 <value>InventoryTransferIn</value>
 </data>
+<data name="_Model._KnifeCheckOut._KnifeCheckOut" xml:space="preserve">
+<value>KnifeCheckOut</value>
+</data>
+<data name="_Model._KnifeScrap._KnifeScrap" xml:space="preserve">
+<value>KnifeScrap</value>
+</data>
+<data name="_Model._KnifeCheckIn._KnifeCheckIn" xml:space="preserve">
+<value>KnifeCheckIn</value>
+</data>
+<data name="_Model._KnifeGrindRequest._KnifeGrindRequest" xml:space="preserve">
+<value>KnifeGrindRequest</value>
+</data>
+<data name="_Model._KnifeGrindOut._KnifeGrindOut" xml:space="preserve">
+<value>KnifeGrindOut</value>
+</data>
+<data name="_Model._KnifeGrindIn._KnifeGrindIn" xml:space="preserve">
+<value>KnifeGrindIn</value>
+</data>
 <data name="_Model._KnifeCombine._KnifeCombine" xml:space="preserve">
 <value>KnifeCombine</value>
+</data>
+<data name="_Model._KnifeTransferIn._KnifeTransferIn" xml:space="preserve">
+<value>KnifeTransferIn</value>
+</data>
+<data name="_Model._KnifeTransferOut._KnifeTransferOut" xml:space="preserve">
+<value>KnifeTransferOut</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -6185,5 +6470,32 @@
 </data>
 <data name="_Group.KnifeOperation" xml:space="preserve">
 <value>KnifeOperation</value>
+</data>
+<data name="_Group.KnifeCheckIn" xml:space="preserve">
+<value>KnifeCheckIn</value>
+</data>
+<data name="_Group.KnifeCheckOut" xml:space="preserve">
+<value>KnifeCheckOut</value>
+</data>
+<data name="_Group.KnifeGrindIn" xml:space="preserve">
+<value>KnifeGrindIn</value>
+</data>
+<data name="_Group.KnifeGrindOut" xml:space="preserve">
+<value>KnifeGrindOut</value>
+</data>
+<data name="_Group.KnifeGrindRequest" xml:space="preserve">
+<value>KnifeGrindRequest</value>
+</data>
+<data name="_Group.KnifeScrap" xml:space="preserve">
+<value>KnifeScrap</value>
+</data>
+<data name="_Group.KnifeTransferIn" xml:space="preserve">
+<value>KnifeTransferIn</value>
+</data>
+<data name="_Group.KnifeTransferOut" xml:space="preserve">
+<value>KnifeTransferOut</value>
+</data>
+<data name="_Group.PrintDocument" xml:space="preserve">
+<value>PrintDocument</value>
 </data>
 </root>

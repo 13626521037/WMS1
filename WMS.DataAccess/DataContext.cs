@@ -15,6 +15,7 @@ using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.KnifeManagement;
+using WMS.Model.PrintManagement;
 
 namespace WMS.DataAccess
 {
@@ -103,6 +104,8 @@ namespace WMS.DataAccess
         public DbSet<KnifeTransferOutLine> KnifeTransferOutLines { get; set; }
 
         #endregion
+
+        public DbSet<PrintDocument> PrintDocuments { get; set; }
 
         public DataContext(CS cs)
              : base(cs)

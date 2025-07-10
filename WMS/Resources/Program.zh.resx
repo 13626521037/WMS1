@@ -1516,7 +1516,7 @@
 <value>刀具修磨出库单</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeGrindIn_HandledBy" xml:space="preserve">
-<value>刀具修磨入库</value>
+<value>刀具修磨归还</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeCombine_HandledBy" xml:space="preserve">
 <value>刀具组合单</value>
@@ -1821,7 +1821,7 @@
 <data name="_Model._BaseWareHouse._InventoryTransferIn_TransInWh" xml:space="preserve">
 <value>调入单</value>
 </data>
-<data name="_Model._BaseWareHouse._KnifeTransferOut_ToWH" xml:space="preserve">
+<data name="_Model._BaseWareHouse._KnifeTransferOut_ToWh" xml:space="preserve">
 <value>刀具调出单</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
@@ -1914,8 +1914,8 @@
 <data name="_Model._BaseWhLocation._KnifeOperation_WhLocation" xml:space="preserve">
 <value>刀具操作</value>
 </data>
-<data name="_Model._BaseWhLocation._KnifeCheckOutLine_WhLocation" xml:space="preserve">
-<value>刀具领用单明细</value>
+<data name="_Model._BaseWhLocation._KnifeCheckInLine_WhLocation" xml:space="preserve">
+<value>刀具归还单明细</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeTransferInLine_WhLocation" xml:space="preserve">
 <value>刀具调入单明细</value>
@@ -2147,6 +2147,9 @@
 </data>
 <data name="_Model._BaseInventory._FrozenStatus" xml:space="preserve">
 <value>冻结状态</value>
+</data>
+<data name="_Model._BaseInventory._SeibanRandom" xml:space="preserve">
+<value>番号随机码</value>
 </data>
 <data name="_Model._BaseInventory._ID" xml:space="preserve">
 <value>ID</value>
@@ -2970,6 +2973,9 @@
 <data name="_Model._BaseBarCode._BatchNumber" xml:space="preserve">
 <value>批号</value>
 </data>
+<data name="_Model._BaseBarCode._SeibanRandom" xml:space="preserve">
+<value>番号随机码</value>
+</data>
 <data name="_Model._BaseBarCode._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -3672,9 +3678,6 @@
 <data name="_Model._KnifeCheckOutLine._Knife" xml:space="preserve">
 <value>刀具</value>
 </data>
-<data name="_Model._KnifeCheckInLine._WhLocation" xml:space="preserve">
-<value>归还库位</value>
-</data>
 <data name="_Model._KnifeCheckOutLine._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -3801,6 +3804,9 @@
 <data name="_Model._KnifeCheckInLine._Knife" xml:space="preserve">
 <value>刀具</value>
 </data>
+<data name="_Model._KnifeCheckInLine._WhLocation" xml:space="preserve">
+<value>归还库位</value>
+</data>
 <data name="_Model._KnifeCheckInLine._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -3907,7 +3913,7 @@
 <value>修磨出库单明细</value>
 </data>
 <data name="_Model.KnifeGrindIn" xml:space="preserve">
-<value>刀具修磨入库</value>
+<value>刀具修磨归还</value>
 </data>
 <data name="_Model._KnifeGrindIn._DocNo" xml:space="preserve">
 <value>单号</value>
@@ -4131,7 +4137,7 @@
 <data name="_Model._KnifeTransferOut._ApprovedTime" xml:space="preserve">
 <value>审核时间</value>
 </data>
-<data name="_Model._KnifeTransferOut._ToWH" xml:space="preserve">
+<data name="_Model._KnifeTransferOut._ToWh" xml:space="preserve">
 <value>调入存储地点</value>
 </data>
 <data name="_Model._KnifeTransferOut._ID" xml:space="preserve">
@@ -4244,6 +4250,63 @@
 </data>
 <data name="_Model._BaseOperator._KnifeCheckIn_CheckInBy" xml:space="preserve">
 <value>刀具归还单</value>
+</data>
+<data name="_Model.PrintDocument" xml:space="preserve">
+<value>单据标签打印</value>
+</data>
+<data name="_Model._PrintDocument._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._PrintDocument._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._PrintDocument._ItemID" xml:space="preserve">
+<value>料品ID</value>
+</data>
+<data name="_Model._PrintDocument._ItemCode" xml:space="preserve">
+<value>料号</value>
+</data>
+<data name="_Model._PrintDocument._ItemName" xml:space="preserve">
+<value>品名</value>
+</data>
+<data name="_Model._PrintDocument._SPECS" xml:space="preserve">
+<value>规格</value>
+</data>
+<data name="_Model._PrintDocument._Description" xml:space="preserve">
+<value>描述</value>
+</data>
+<data name="_Model._PrintDocument._UnitName" xml:space="preserve">
+<value>单位</value>
+</data>
+<data name="_Model._PrintDocument._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._PrintDocument._ReceivedQty" xml:space="preserve">
+<value>已收数量</value>
+</data>
+<data name="_Model._PrintDocument._ValidQty" xml:space="preserve">
+<value>可操作数</value>
+</data>
+<data name="_Model._PrintDocument._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._PrintDocument._SeibanRandom" xml:space="preserve">
+<value>番号随机码</value>
+</data>
+<data name="_Model._PrintDocument._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PrintDocument._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PrintDocument._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PrintDocument._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PrintDocument._UpdateBy" xml:space="preserve">
+<value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
@@ -5517,6 +5580,168 @@
 <data name="_Page.KnifeManagement.KnifeOperation.Import" xml:space="preserve">
 <value>导入</value>
 </data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Index" xml:space="preserve">
+<value>刀具归还单列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckIn.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Index" xml:space="preserve">
+<value>刀具领用单列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeCheckOut.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Index" xml:space="preserve">
+<value>刀具修磨归还列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindIn.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Index" xml:space="preserve">
+<value>刀具修磨出库单列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindOut.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Index" xml:space="preserve">
+<value>刀具修磨申请单列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeGrindRequest.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Index" xml:space="preserve">
+<value>刀具报废单列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeScrap.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Index" xml:space="preserve">
+<value>刀具调入单列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferIn.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Index" xml:space="preserve">
+<value>刀具调出单列表</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.KnifeManagement.KnifeTransferOut.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Index" xml:space="preserve">
+<value>单据标签打印列表</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.PrintManagement.PrintDocument.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -6042,6 +6267,42 @@
 <data name="Page.U9来源id" xml:space="preserve">
 <value>U9来源id(收货行)</value>
 </data>
+<data name="Page.归还人" xml:space="preserve">
+<value>归还人</value>
+</data>
+<data name="Page.归还库位" xml:space="preserve">
+<value>归还库位</value>
+</data>
+<data name="Page.领用人" xml:space="preserve">
+<value>领用人</value>
+</data>
+<data name="Page.调出单单号" xml:space="preserve">
+<value>调出单单号</value>
+</data>
+<data name="Page.行状态" xml:space="preserve">
+<value>行状态</value>
+</data>
+<data name="Page.料品ID" xml:space="preserve">
+<value>料品ID</value>
+</data>
+<data name="Page.料号" xml:space="preserve">
+<value>料号</value>
+</data>
+<data name="Page.品名" xml:space="preserve">
+<value>品名</value>
+</data>
+<data name="Page.单位" xml:space="preserve">
+<value>单位</value>
+</data>
+<data name="Page.已收数量" xml:space="preserve">
+<value>已收数量</value>
+</data>
+<data name="Page.可操作数" xml:space="preserve">
+<value>可操作数</value>
+</data>
+<data name="Page.番号随机码" xml:space="preserve">
+<value>番号随机码</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
 </data>
@@ -6087,8 +6348,32 @@
 <data name="_Model._InventoryTransferIn._InventoryTransferIn" xml:space="preserve">
 <value>库存转移</value>
 </data>
+<data name="_Model._KnifeCheckOut._KnifeCheckOut" xml:space="preserve">
+<value>刀具检查</value>
+</data>
+<data name="_Model._KnifeScrap._KnifeScrap" xml:space="preserve">
+<value>刀具废料</value>
+</data>
+<data name="_Model._KnifeCheckIn._KnifeCheckIn" xml:space="preserve">
+<value>刀具登记</value>
+</data>
+<data name="_Model._KnifeGrindRequest._KnifeGrindRequest" xml:space="preserve">
+<value>刀具研磨请求</value>
+</data>
+<data name="_Model._KnifeGrindOut._KnifeGrindOut" xml:space="preserve">
+<value>磨刀</value>
+</data>
+<data name="_Model._KnifeGrindIn._KnifeGrindIn" xml:space="preserve">
+<value>磨刀石</value>
+</data>
 <data name="_Model._KnifeCombine._KnifeCombine" xml:space="preserve">
 <value>刀式联合收割机</value>
+</data>
+<data name="_Model._KnifeTransferIn._KnifeTransferIn" xml:space="preserve">
+<value>刀转移蛋白</value>
+</data>
+<data name="_Model._KnifeTransferOut._KnifeTransferOut" xml:space="preserve">
+<value>刀具转移</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -6191,5 +6476,32 @@
 </data>
 <data name="_Group.KnifeOperation" xml:space="preserve">
 <value>刀具操作</value>
+</data>
+<data name="_Group.KnifeCheckIn" xml:space="preserve">
+<value>刀具登记</value>
+</data>
+<data name="_Group.KnifeCheckOut" xml:space="preserve">
+<value>刀具检查</value>
+</data>
+<data name="_Group.KnifeGrindIn" xml:space="preserve">
+<value>磨刀石</value>
+</data>
+<data name="_Group.KnifeGrindOut" xml:space="preserve">
+<value>磨刀</value>
+</data>
+<data name="_Group.KnifeGrindRequest" xml:space="preserve">
+<value>刀具研磨请求</value>
+</data>
+<data name="_Group.KnifeScrap" xml:space="preserve">
+<value>刀具废料</value>
+</data>
+<data name="_Group.KnifeTransferIn" xml:space="preserve">
+<value>刀转移蛋白</value>
+</data>
+<data name="_Group.KnifeTransferOut" xml:space="preserve">
+<value>刀具转移</value>
+</data>
+<data name="_Group.PrintDocument" xml:space="preserve">
+<value>打印设置</value>
 </data>
 </root>

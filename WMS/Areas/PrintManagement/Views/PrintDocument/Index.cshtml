@@ -1,0 +1,23 @@
+﻿@model WMS.ViewModel.PrintManagement.PrintDocumentVMs.PrintDocumentListVM
+@using WalkingTec.Mvvm.Core.Extensions;
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:searchpanel vm="@Model" reset-btn="true" chart-prefix="Searcher" grid-id="Gfc63f582e9564cd7afb7b3876958269e" id="gridGfc63f582e9564cd7afb7b3876958269e">
+    <wt:row items-per-row="ItemsPerRowEnum.Two">
+        <wt:textbox field="Searcher.DocNo" empty-text="右模糊匹配" />
+        <wt:textbox field="Searcher.ItemCode" empty-text="精准匹配，请输入完整料号" />
+        @* <wt:textbox field="Searcher.DocLineNo" /> *@
+        @* <wt:textbox field="Searcher.ItemID" /> *@
+        @* <wt:textbox field="Searcher.UnitName" /> *@
+        @* <wt:textbox field="Searcher.Qty" /> *@
+        @* <wt:textbox field="Searcher.ReceivedQty" /> *@
+        @* <wt:textbox field="Searcher.ValidQty" /> *@
+        @* <wt:textbox field="Searcher.Seiban" /> *@
+        @* <wt:textbox field="Searcher.SeibanRandom" /> *@
+    </wt:row>
+
+</wt:searchpanel>
+
+<wt:grid vm="@Model" url="/PrintManagement/PrintDocument/SearchPrintDocument" id="Gfc63f582e9564cd7afb7b3876958269e" search-panel-id="gridGfc63f582e9564cd7afb7b3876958269e" />
+
+
