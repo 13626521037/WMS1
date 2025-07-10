@@ -535,7 +535,11 @@ namespace WMS.Model
         [Display(Name = "_Enum._KnifeOperationTypeEnum._GrindOut")]
         GrindOut,
         [Display(Name = "_Enum._KnifeOperationTypeEnum._GrindingIn")]
-        GrindingIn
+        GrindingIn,
+        [Display(Name = "月初归还")]
+        MonthlyCheckIn,
+        [Display(Name = "月初领用")]
+        MonthlyCheckOut
     }
     public enum KnifeCheckOutTypeEnum
     {

@@ -16,6 +16,7 @@ using Elsa;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
 using WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs;
+using WMS.Model.BaseData;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
 {
     public partial class KnifeGrindOutVM : BaseCRUDVM<KnifeGrindOut>
@@ -224,7 +225,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 
                 var currentTime = DateTime.Now;
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
-
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//领用人_业务员类型
 
                 //修改对象:   归还单自己  刀具的详细信息  操作记录-修磨出库
                 Entity.Status = KnifeOrderStatusEnum.Approved;
@@ -251,6 +255,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         DocNo = Entity.DocNo,
                         OperationType = KnifeOperationTypeEnum.GrindOut,
                         OperationTime = currentTime,
+                        OperationBy = handledBy_operator,
+                        OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
                         //U9SourceLineID = u9Return.Entity.Where()...

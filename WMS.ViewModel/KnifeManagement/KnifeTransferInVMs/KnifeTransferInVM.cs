@@ -357,7 +357,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
-                
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//领用人_业务员类型
                 //1.仓管员当前登录状态
                 if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
                 {
@@ -427,6 +430,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                         DocNo = Entity.DocNo,
                         OperationType = KnifeOperationTypeEnum.TransferIn,
                         OperationTime = currentTime,
+                        OperationBy = handledBy_operator,
+                        OperationById = handledBy_operator.ID,
                         HandledById = handledBy.ID.ToString(),
                         WhLocationId = inLine.WhLocationId,
 

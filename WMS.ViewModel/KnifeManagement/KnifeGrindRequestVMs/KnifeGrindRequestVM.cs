@@ -246,6 +246,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                         DocNo = Entity.DocNo,
                         OperationType = KnifeOperationTypeEnum.GrindRequest,
                         OperationTime = currentTime,
+                        OperationBy = handledBy_operator,
+                        OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
                         U9SourceLineID = u9Return.Entity.Where(x=>x.KnifeNO==knife.KnifeNo).Select(x=>x.PrlineId).First().ToString(),

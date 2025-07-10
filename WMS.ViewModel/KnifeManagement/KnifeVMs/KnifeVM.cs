@@ -53,6 +53,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             try
             {
                 DoAdd();
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
                 var currentTime = DateTime.Now;
                 //  新增刀具时 操作记录-建档
                 DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -62,7 +66,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     DocNo = "-",
                     OperationType = KnifeOperationTypeEnum.Created,
                     OperationTime = currentTime,
-
+                    OperationById = handledBy_operator.ID,
                     HandledBy = Entity.HandledBy,
                     HandledById = Entity.HandledById,
                     UsedDays = 0,//Entity.TotalUsedDays,

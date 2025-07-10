@@ -15,6 +15,7 @@ using Elsa;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
 using WMS.ViewModel.KnifeManagement.KnifeGrindInLineVMs;
+using WMS.Model.BaseData;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
 {
     public partial class KnifeGrindInVM : BaseCRUDVM<KnifeGrindIn>
@@ -165,7 +166,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //校验:非空
                 if (info is null || info.Lines is null || info.Lines.Count == 0)
                 {
-                    MSD.AddModelError("", "修磨入库刀具为空");
+                    MSD.AddModelError("", "修磨入库数据为空");
                     return;
                 }
                 //校验:有效性 刀具状态校验 
@@ -174,19 +175,39 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     .Include(x => x.WhLocation)
                         .ThenInclude(x => x.WhArea)
                             .ThenInclude(x => x.WareHouse)
-                    .CheckIDs(knifeIds).ToList(); 
+                    .CheckIDs(knifeIds).ToList();
+                if (knifes.Count != info.Lines.Count)
+                {
+                    MSD.AddModelError("", $"刀具信息有误 存在失效或重复 无法进行操作");
+                    return;
+                }
                 foreach (var k in knifes)
                 {
                     if (k.WhLocation.WhArea.WareHouseId != whid)
                     {
                         MSD.AddModelError("", $"{k.KnifeNo}不属于当前登录存储地点 无法进行操作");
-
+                        return;
                     }
                     if (k.Status != KnifeStatusEnum.GrindingOut)
                     {
                         MSD.AddModelError("", $"{k.KnifeNo}未修磨出库 无法进行修磨入库");
                         return;
                     }
+                }
+                //校验:有效性 存储地点 
+                var whlocationIds = info.Lines.Select(x => Guid.Parse(x.WhLocationId)).ToList();
+                var whlocations = DC.Set<BaseWhLocation>()
+                        .Include(x => x.WhArea)
+                            .ThenInclude(x => x.WareHouse)
+                    .Where(x=>whlocationIds.Contains(x.ID)).ToList();
+                foreach (var whlocation in whlocations)
+                {
+                    if (whlocation.WhArea.WareHouseId != whid)
+                    {
+                        MSD.AddModelError("", $"{whlocation.Name}不属于当前登录存储地点 无法进行操作");
+
+                    }
+                   
                 }
                 //生成修磨入库单
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
@@ -198,9 +219,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.KnifeGrindInLine_KnifeGrindIn = new List<KnifeGrindInLine>();
-                foreach (var knife in knifes)
+                foreach (var line in info.Lines)
                 {
-                    Entity.KnifeGrindInLine_KnifeGrindIn.Add(new KnifeGrindInLine { KnifeId = Guid.Parse(knife.ID.ToString()), Knife = knife });
+                    Entity.KnifeGrindInLine_KnifeGrindIn.Add(new KnifeGrindInLine 
+                        { KnifeId = Guid.Parse(line.KnifeId), WhLocationId= Guid.Parse(line.WhLocationId) }
+                    );
                 }
                 DC.SaveChanges();
 
@@ -218,9 +241,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
             //审核 该自己  改刀具  加操作(收货行)  审核收货单  更新刀具平均寿命表
             try
             {
+                Entity = DC.Set<KnifeGrindIn>()
+                    .Include(x=>x.KnifeGrindInLine_KnifeGrindIn).ThenInclude(x=>x.Knife)
+                    .Where(x => x.ID == Entity.ID).FirstOrDefault();
                 var currentTime = DateTime.Now;
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
-
+                var handledBy_operator = DC.Set<BaseOperator>()
+                                   .Include(x => x.Department)
+                                       .ThenInclude(x => x.Organization)
+                                   .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//操作人人_业务员类型
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
@@ -236,7 +265,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     knife.HandledBy = Entity.HandledBy;
                     knife.HandledById = Entity.HandledById;
                     knife.LastOperationDate = currentTime;
-
+                    knife.WhLocationId = line.WhLocationId;
                     knife.GrindCount += 1;
                     if (knife.GrindCount == 1)
                     {
@@ -255,9 +284,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         DocNo = Entity.DocNo,
                         OperationType = KnifeOperationTypeEnum.GrindingIn,
                         OperationTime = currentTime,
+                        OperationBy = handledBy_operator,
+                        OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
-                        UsedDays = knife.TotalUsedDays,
+                        //UsedDays = knife.TotalUsedDays,
+                        WhLocationId = line.WhLocationId,
                         RemainingDays = knife.RemainingUsedDays,
                         GrindNum = knife.GrindCount,
                         U9SourceLineID = info.Lines.Where(x => Guid.Parse(x.KnifeId) == knife.ID).Select(x => x.U9RcvLineId).FirstOrDefault(),

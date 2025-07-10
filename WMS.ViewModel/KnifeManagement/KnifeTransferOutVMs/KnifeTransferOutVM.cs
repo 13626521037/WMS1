@@ -222,7 +222,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 //审核阶段 自己 刀具 操作
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var currentTime = DateTime.Now;//当前时间
-
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//领用人_业务员类型
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
@@ -247,7 +250,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                         DocNo = Entity.DocNo,
                         OperationType = KnifeOperationTypeEnum.TransferOut,
                         OperationTime = currentTime,
-                        OperationById = handledBy.ID,
+                        OperationBy = handledBy_operator,
+                        OperationById = handledBy_operator.ID,
                         HandledById = handledBy.ID.ToString(),
                         WhLocationId = knife.WhLocationId,
                         CreateBy = LoginUserInfo.Name,

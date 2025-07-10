@@ -32,6 +32,8 @@ namespace WMS.Model.KnifeManagement
     {
         public string KnifeId { get; set; }
         public string U9RcvLineId { get; set; }
+        public string WhLocationId { get; set; }
+
 
     }
     //刀具修磨出库传入参数
