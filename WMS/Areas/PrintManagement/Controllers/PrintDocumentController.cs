@@ -9,6 +9,8 @@ using WalkingTec.Mvvm.Core.Extensions;
 using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.PrintManagement.PrintDocumentVMs;
+using WMS.Util;
+using WMS.Model.PrintManagement;
 
 namespace WMS.PrintManagement.Controllers
 {
@@ -82,7 +84,13 @@ namespace WMS.PrintManagement.Controllers
             if (ModelState.IsValid)
             {
                 vm.Searcher = searcher;
-                return Content(vm.GetJson(false));
+                vm.SearchErpData();
+                if (!ModelState.IsValid)
+                {
+                    return Content(vm.GetError());
+                }
+                string json = vm.GetJson(false);
+                return Content(json);
             }
             else
             {
@@ -97,7 +105,35 @@ namespace WMS.PrintManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+        [ActionDescription("打印")]
+        public IActionResult Print(string ID)
+        {
+            PrintDocumentVM vm = Wtm.CreateVM<PrintDocumentVM>(ID);
+            return PartialView(vm);
+        }
+
+        [ActionDescription("打印")]
+        [HttpPost]
+        public IActionResult DoPrint(PrintDocumentVM vm, IFormCollection nouse)
+        {
+            if (vm.Entity.PrintQty <= 0)
+            {
+                ModelState.AddModelError("", "打印总数必须大于0");
+                return PartialView(vm.FromView, vm);
+            }
+            if (vm.Entity.PackingQty <= 0)
+            {
+                ModelState.AddModelError("", "装箱数必须大于0");
+                return PartialView(vm.FromView, vm);
+            }
+            if (vm.Entity.ValidQty < vm.Entity.PrintQty)
+            {
+                ModelState.AddModelError("", "打印总数不能大于可操作数");
+                return PartialView(vm.FromView, vm);
+            }
+            return PartialView();
+        }
     }
 }
 

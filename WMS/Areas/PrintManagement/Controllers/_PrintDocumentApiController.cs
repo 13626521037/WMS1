@@ -24,16 +24,16 @@ namespace WMS.PrintManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-                
+
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../PrintDocument/Create", vm);
                 }
@@ -46,7 +46,7 @@ namespace WMS.PrintManagement.Controllers
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -54,7 +54,7 @@ namespace WMS.PrintManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -62,7 +62,7 @@ namespace WMS.PrintManagement.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../PrintDocument/Edit", vm);
                 }
@@ -73,8 +73,8 @@ namespace WMS.PrintManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+
 
 
         #region BatchEdit
@@ -114,11 +114,11 @@ namespace WMS.PrintManagement.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -137,5 +137,5 @@ namespace WMS.PrintManagement.Controllers
 
 
 
-            }
+    }
 }

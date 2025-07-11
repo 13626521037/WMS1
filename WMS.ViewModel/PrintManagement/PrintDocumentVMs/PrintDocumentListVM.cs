@@ -7,12 +7,16 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.PrintManagement;
 using WMS.Model;
+using WMS.Util;
+using WMS.DataAccess;
+using EFCore.BulkExtensions;
 
 namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
 {
-    public partial class PrintDocumentListVM : BasePagedListVM<PrintDocument_View, PrintDocumentSearcher>
+    public partial class PrintDocumentListVM : BasePagedListVM<PrintDocument, PrintDocumentSearcher>
     {
-        
+        //public List<PrintDocument> lists = new List<PrintDocument>();
+
         protected override List<GridAction> InitGridAction()
         {
             return new List<GridAction>
@@ -25,105 +29,141 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                 //this.MakeAction("PrintDocument","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PrintManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("PrintDocument","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PrintManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 //this.MakeAction("PrintDocument","PrintDocumentExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PrintManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                this.MakeAction("PrintDocument", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "PrintManagement").SetShowInRow(true).SetHideOnToolBar(true),
             };
         }
- 
 
-        protected override IEnumerable<IGridColumn<PrintDocument_View>> InitGridHeader()
+
+        protected override IEnumerable<IGridColumn<PrintDocument>> InitGridHeader()
         {
-            return new List<GridColumn<PrintDocument_View>>{
-                
-                this.MakeGridHeader(x => x.PrintDocument_DocNo, width: 120).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_DocLineNo, width: 80).SetTitle(@Localizer["Sys.RowIndex"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_ItemID).SetTitle(@Localizer["Page.料品ID"].Value).SetHide(),
-                this.MakeGridHeader(x => x.PrintDocument_ItemCode, width: 120).SetTitle(@Localizer["Page.料号"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_ItemName, width: 140).SetTitle(@Localizer["Page.品名"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_SPECS, width: 140).SetTitle(@Localizer["Page.规格"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_Description).SetTitle(@Localizer["Page.描述"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_UnitName, width: 80).SetTitle(@Localizer["Page.单位"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_Qty, width: 90).SetTitle(@Localizer["Page.数量"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_ReceivedQty, width: 90).SetTitle(@Localizer["Page.已收数量"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_ValidQty, width: 90).SetTitle(@Localizer["Page.可操作数"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
-                this.MakeGridHeader(x => x.PrintDocument_SeibanRandom, width: 110).SetTitle(@Localizer["Page.番号随机码"].Value),
-                //this.MakeGridHeader(x => x.PrintDocument_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                //this.MakeGridHeader(x => x.PrintDocument_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                //this.MakeGridHeader(x => x.PrintDocument_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                //this.MakeGridHeader(x => x.PrintDocument_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+            return new List<GridColumn<PrintDocument>>{
+
+                this.MakeGridHeader(x => x.DocNo, width: 120).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.DocLineNo, width: 80).SetTitle(@Localizer["Sys.RowIndex"].Value),
+                this.MakeGridHeader(x => x.ItemID).SetTitle(@Localizer["Page.料品ID"].Value).SetHide(),
+                this.MakeGridHeader(x => x.ItemCode, width: 120).SetTitle(@Localizer["Page.料号"].Value),
+                this.MakeGridHeader(x => x.ItemName, width: 140).SetTitle(@Localizer["Page.品名"].Value),
+                this.MakeGridHeader(x => x.SPECS, width: 140).SetTitle(@Localizer["Page.规格"].Value),
+                this.MakeGridHeader(x => x.Description).SetTitle(@Localizer["Page.描述"].Value),
+                this.MakeGridHeader(x => x.UnitName, width: 80).SetTitle(@Localizer["Page.单位"].Value),
+                this.MakeGridHeader(x => x.Qty, width: 90).SetTitle(@Localizer["Page.数量"].Value).SetFormat((a, b) =>
+                {
+                    return a.Qty?.ToString("0.####");
+                }),
+                this.MakeGridHeader(x => x.ReceivedQty, width: 90).SetTitle(@Localizer["Page.已收数量"].Value).SetFormat((a, b) =>
+                {
+                    return a.ReceivedQty?.ToString("0.####");
+                }),
+                this.MakeGridHeader(x => x.ValidQty, width: 90).SetTitle(@Localizer["Page.可操作数"].Value).SetFormat((a, b) =>
+                {
+                    return a.ValidQty?.ToString("0.####");
+                }),
+                this.MakeGridHeader(x => x.Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
+                this.MakeGridHeader(x => x.SeibanRandom, width: 110).SetTitle(@Localizer["Page.番号随机码"].Value),
+                //this.MakeGridHeader(x => x.CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                //this.MakeGridHeader(x => x.UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                //this.MakeGridHeader(x => x.CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                //this.MakeGridHeader(x => x.UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
                 this.MakeGridHeaderAction(width: 100)
             };
         }
 
-        
-
-        public override IOrderedQueryable<PrintDocument_View> GetSearchQuery()
+        public override IOrderedQueryable<PrintDocument> GetSearchQuery()
         {
+            //var query = lists.AsQueryable().OrderBy(x => x.CreateTime);
             var query = DC.Set<PrintDocument>()
-                
-                .CheckContain(Searcher.DocNo, x=>x.DocNo)
-                .CheckEqual(Searcher.DocLineNo, x=>x.DocLineNo)
-                .CheckEqual(Searcher.ItemID, x=>x.ItemID)
-                .CheckContain(Searcher.ItemCode, x=>x.ItemCode)
-                .CheckContain(Searcher.UnitName, x=>x.UnitName)
-                .CheckEqual(Searcher.Qty, x=>x.Qty)
-                .CheckEqual(Searcher.ReceivedQty, x=>x.ReceivedQty)
-                .CheckEqual(Searcher.ValidQty, x=>x.ValidQty)
-                .CheckContain(Searcher.Seiban, x=>x.Seiban)
-                .CheckContain(Searcher.SeibanRandom, x=>x.SeibanRandom)
-                .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
-                .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
-                .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
-                .CheckContain(Searcher.UpdateBy, x=>x.UpdateBy)
-                .Select(x => new PrintDocument_View
-                {
-				    ID = x.ID,
-                    
-                    PrintDocument_DocNo = x.DocNo,
-                    PrintDocument_DocLineNo = x.DocLineNo,
-                    PrintDocument_ItemID = x.ItemID,
-                    PrintDocument_ItemCode = x.ItemCode,
-                    PrintDocument_ItemName = x.ItemName,
-                    PrintDocument_SPECS = x.SPECS,
-                    PrintDocument_Description = x.Description,
-                    PrintDocument_UnitName = x.UnitName,
-                    PrintDocument_Qty = x.Qty,
-                    PrintDocument_ReceivedQty = x.ReceivedQty,
-                    PrintDocument_ValidQty = x.ValidQty,
-                    PrintDocument_Seiban = x.Seiban,
-                    PrintDocument_SeibanRandom = x.SeibanRandom,
-                    PrintDocument_CreateTime = x.CreateTime,
-                    PrintDocument_UpdateTime = x.UpdateTime,
-                    PrintDocument_CreateBy = x.CreateBy,
-                    PrintDocument_UpdateBy = x.UpdateBy,
-                })
+
+                //.CheckContain(Searcher.DocNo, x => x.DocNo)
+                //.CheckEqual(Searcher.DocLineNo, x => x.DocLineNo)
+                //.CheckEqual(Searcher.ItemID, x => x.ItemID)
+                //.CheckContain(Searcher.ItemCode, x => x.ItemCode)
+                //.CheckContain(Searcher.UnitName, x => x.UnitName)
+                //.CheckEqual(Searcher.Qty, x => x.Qty)
+                //.CheckEqual(Searcher.ReceivedQty, x => x.ReceivedQty)
+                //.CheckEqual(Searcher.ValidQty, x => x.ValidQty)
+                //.CheckContain(Searcher.Seiban, x => x.Seiban)
+                //.CheckContain(Searcher.SeibanRandom, x => x.SeibanRandom)
+                //.CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
+                //.CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
+                .CheckContain(LoginUserInfo.ITCode, x => x.CreateBy)
                 .OrderBy(x => x.ID);
             return query;
         }
 
-        
-    }
-    public class PrintDocument_View: PrintDocument
-    {
-        
-        public string PrintDocument_DocNo { get; set; }
-        public int? PrintDocument_DocLineNo { get; set; }
-        public long? PrintDocument_ItemID { get; set; }
-        public string PrintDocument_ItemCode { get; set; }
-        public string PrintDocument_ItemName { get; set; }
-        public string PrintDocument_SPECS { get; set; }
-        public string PrintDocument_Description { get; set; }
-        public string PrintDocument_UnitName { get; set; }
-        public decimal? PrintDocument_Qty { get; set; }
-        public decimal? PrintDocument_ReceivedQty { get; set; }
-        public decimal? PrintDocument_ValidQty { get; set; }
-        public string PrintDocument_Seiban { get; set; }
-        public string PrintDocument_SeibanRandom { get; set; }
-        public DateTime? PrintDocument_CreateTime { get; set; }
-        public DateTime? PrintDocument_UpdateTime { get; set; }
-        public string PrintDocument_CreateBy { get; set; }
-        public string PrintDocument_UpdateBy { get; set; }
+        /// <summary>
+        /// 删除当前用户的搜索数据
+        /// </summary>
+        private void DeleteUserData()
+        {
+            string sql = $"delete from PrintDocument where CreateBy = '{LoginUserInfo.ITCode}'";
+            DC.RunSQL(sql);
+        }
 
+        /// <summary>
+        /// 从ERP获取单据数据列表
+        /// </summary>
+        public void SearchErpData()
+        {
+            if (!MSD.IsValid)
+            {
+                return;
+            }
+            DeleteUserData();
+            if (!MSD.IsValid)
+            {
+                return;
+            }
+            if (!string.IsNullOrEmpty(Searcher.DocNo) || !string.IsNullOrEmpty(Searcher.ItemCode))
+            {
+                List<PrintDocument> list = new List<PrintDocument>();
+                // 调用U9接口
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0300", Wtm.LoginUserInfo.Name);
+                U9Return<List<PrintDocument>> u9Return = apiHelper.GetPrintDocument(Searcher.DocNo, Searcher.ItemCode);
+                if (u9Return.Success)
+                {
+                    list = u9Return.Entity;
+                    if (list != null && list.Count > 0)
+                    {
+                        list.ForEach(x => 
+                        { 
+                            x.ID = Guid.NewGuid();
+                            x.CreateBy = LoginUserInfo.ITCode;
+                            x.CreateTime = DateTime.Now;
+                        });
+                    }
+                    ((DataContext)DC).BulkInsert(list);
+                }
+                else
+                {
+                    MSD.AddModelError("", u9Return.Msg);
+                }
+            }
+        }
     }
+    //public class PrintDocument_View: PrintDocument
+    //{
+
+    //    public string PrintDocument_DocNo { get; set; }
+    //    public int? PrintDocument_DocLineNo { get; set; }
+    //    public long? PrintDocument_ItemID { get; set; }
+    //    public string PrintDocument_ItemCode { get; set; }
+    //    public string PrintDocument_ItemName { get; set; }
+    //    public string PrintDocument_SPECS { get; set; }
+    //    public string PrintDocument_Description { get; set; }
+    //    public string PrintDocument_UnitName { get; set; }
+    //    public decimal? PrintDocument_Qty { get; set; }
+    //    public decimal? PrintDocument_ReceivedQty { get; set; }
+    //    public decimal? PrintDocument_ValidQty { get; set; }
+    //    public string PrintDocument_Seiban { get; set; }
+    //    public string PrintDocument_SeibanRandom { get; set; }
+    //    public DateTime? PrintDocument_CreateTime { get; set; }
+    //    public DateTime? PrintDocument_UpdateTime { get; set; }
+    //    public string PrintDocument_CreateBy { get; set; }
+    //    public string PrintDocument_UpdateBy { get; set; }
+
+    //}
 
 }

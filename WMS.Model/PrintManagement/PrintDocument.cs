@@ -65,6 +65,13 @@ namespace WMS.Model.PrintManagement
         [Comment("番号随机码")]
         public string SeibanRandom { get; set; }
 
+        [Display(Name = "打印总数")]
+        [NotMapped]
+        public decimal PrintQty { get; set; }
+
+        [Display(Name = "装箱数")]
+        [NotMapped]
+        public decimal PackingQty { get; set; }
 	}
 
 }

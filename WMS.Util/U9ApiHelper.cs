@@ -4,6 +4,7 @@ using NPOI.SS.Formula.Functions;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.Model.KnifeManagement;
+using WMS.Model.PrintManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Util.U9Para.Knife;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -646,6 +647,27 @@ namespace WMS.Util
         }
         #endregion
 
+        #region 打印管理
 
+        /// <summary>
+        /// 获取单据打印数据
+        /// </summary>
+        /// <param name="docNo">单号</param>
+        /// <param name="itemCode">料号</param>
+        /// <returns></returns>
+        public U9Return<List<PrintDocument>> GetPrintDocument(string docNo, string itemCode)
+        {
+            GetPrintDocumentPara para = new GetPrintDocumentPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+            para.itemCode = itemCode;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<List<PrintDocument>> ret = GetData<List<PrintDocument>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetPrintDocument.svc"), paras);
+            return ret;
+        }
+
+        #endregion
     }
 }

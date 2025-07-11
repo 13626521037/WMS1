@@ -15,9 +15,6 @@
         @* <wt:textbox field="Searcher.Seiban" /> *@
         @* <wt:textbox field="Searcher.SeibanRandom" /> *@
     </wt:row>
-
 </wt:searchpanel>
 
-<wt:grid vm="@Model" url="/PrintManagement/PrintDocument/SearchPrintDocument" id="Gfc63f582e9564cd7afb7b3876958269e" search-panel-id="gridGfc63f582e9564cd7afb7b3876958269e" />
-
-
+<wt:grid vm="@Model" url="/PrintManagement/PrintDocument/SearchPrintDocument" limit="100" id="Gfc63f582e9564cd7afb7b3876958269e" search-panel-id="gridGfc63f582e9564cd7afb7b3876958269e" />
