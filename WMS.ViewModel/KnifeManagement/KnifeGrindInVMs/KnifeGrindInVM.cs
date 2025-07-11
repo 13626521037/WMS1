@@ -164,7 +164,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
                 //校验:非空
-                if (info is null || info.Lines is null || info.Lines.Count == 0)
+                if (info is null || info.Lines is null || info.Lines.Count == 0||string.IsNullOrEmpty(info.RcvDocNo))
                 {
                     MSD.AddModelError("", "修磨入库数据为空");
                     return;

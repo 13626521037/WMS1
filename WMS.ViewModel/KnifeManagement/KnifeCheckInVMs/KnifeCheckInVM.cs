@@ -375,10 +375,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         .GroupBy(x => x.KnifeId)
                         .Select(g => g.OrderByDescending(x => x.OperationTime).FirstOrDefault())
                         .ToList();
-                //校验:刀具的最后一次操作是领用
+                //校验:刀具的最后一次操作是领用/或者系统月初领用
                 foreach (var o in latestOperations)
                 {
-                    if (o.OperationType != KnifeOperationTypeEnum.CheckOut)
+                    if (o.OperationType != KnifeOperationTypeEnum.CheckOut&& o.OperationType != KnifeOperationTypeEnum.MonthlyCheckOut)
                     {
                         MSD.AddModelError("", $"刀具{o.Knife.KnifeNo}的最后一次操作不是领用 无法被归还");
                         return;

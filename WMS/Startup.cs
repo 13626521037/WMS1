@@ -12,6 +12,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Core.Support.FileHandlers;
 using WalkingTec.Mvvm.Mvc;
 using System;
+using SRM.CustomServer;
 
 namespace WMS
 {
@@ -61,7 +62,9 @@ namespace WMS
                 options.FileSubDirSelector = SubDirSelector;
                 options.ReloadUserFunc = ReloadUser;
             });
+           
 
+            services.AddHostedService<KnifeOperationMonthlyService>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

@@ -102,6 +102,9 @@ namespace WMS.DataAccess
         public DbSet<KnifeTransferInLine> KnifeTransferInLines { get; set; }
         public DbSet<KnifeTransferOut> KnifeTransferOuts { get; set; }
         public DbSet<KnifeTransferOutLine> KnifeTransferOutLines { get; set; }
+        public DbSet<KnifeTaskLog> KnifeTaskLogs { get; set; }
+        public DbSet<KnifeLifes> KnifeLifess { get; set; }
+
 
         #endregion
 
