@@ -110,6 +110,13 @@ namespace WMS.PrintManagement.Controllers
         public IActionResult Print(string ID)
         {
             PrintDocumentVM vm = Wtm.CreateVM<PrintDocumentVM>(ID);
+            vm.Entity.PrintQty = vm.Entity.ValidQty;
+            vm.Entity.PackingQty = vm.Entity.ValidQty;
+            vm.InitPrintModules();
+            if (!ModelState.IsValid)
+            {
+                FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
             return PartialView(vm);
         }
 
@@ -120,19 +127,45 @@ namespace WMS.PrintManagement.Controllers
             if (vm.Entity.PrintQty <= 0)
             {
                 ModelState.AddModelError("", "打印总数必须大于0");
+                vm.InitPrintModules();
                 return PartialView(vm.FromView, vm);
             }
             if (vm.Entity.PackingQty <= 0)
             {
                 ModelState.AddModelError("", "装箱数必须大于0");
+                vm.InitPrintModules();
                 return PartialView(vm.FromView, vm);
             }
             if (vm.Entity.ValidQty < vm.Entity.PrintQty)
             {
                 ModelState.AddModelError("", "打印总数不能大于可操作数");
+                vm.InitPrintModules();
                 return PartialView(vm.FromView, vm);
             }
-            return PartialView();
+            if (string.IsNullOrEmpty(vm.SelectedPrintModule))
+            {
+                ModelState.AddModelError("", "请选择打印模板");
+                vm.InitPrintModules();
+                return PartialView(vm.FromView, vm);
+            }
+            // 将数据写入打印服务的数据库（接口）
+            string id = vm.CreatePrintData();
+            if (!ModelState.IsValid)
+            {
+                vm.InitPrintModules();
+                return PartialView(vm.FromView, vm);
+            }
+            // 按照返回的ID，访问打印服务的地址，进行页面展示
+            string url = Wtm.ConfigInfo.AppSettings["PrintServer"] + "/_Admin/CPrintModule/PrintByDataId?dataId=" + id;
+            string str = @"
+                <div style='text-align:center;margin: 30px;'>
+                    请在新窗口中查看。 如无新窗口弹出，请检查是否禁用了弹出窗口
+                </div>
+                <script>
+                    window.open('" + url + @"', '_blank');
+                    $(function(){layer.closeAll();});
+                </script>";
+            return Content(str, "text/html");
         }
     }
 }

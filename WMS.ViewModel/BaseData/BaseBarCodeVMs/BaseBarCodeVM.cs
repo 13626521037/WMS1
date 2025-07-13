@@ -108,7 +108,11 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             {
                 BaseItemMaster itemMaster = DC.Set<BaseItemMaster>().AsNoTracking().Where(x => x.Code == itemCode && x.Organization.Code == orgCode).FirstOrDefault();
                 // 访问U9接口（同时需要判定料号是否与单据的料号一致）........................................
-
+                if (itemMaster == null)
+                {
+                    MSD.AddModelError("", $"未找到料号{itemCode}");
+                    return "";
+                }
                 // 构建条码信息
                 Entity = new BaseBarCode
                 {
@@ -141,7 +145,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             // 返回条码
             if (MSD.IsValid)
             {
-                return onlyCode ? Entity.Code : Entity.Sn;
+                return onlyCode ? Entity.Sn : Entity.Code;
             }
             else
             {

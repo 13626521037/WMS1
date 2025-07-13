@@ -29,7 +29,7 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                 //this.MakeAction("PrintDocument","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PrintManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("PrintDocument","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PrintManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 //this.MakeAction("PrintDocument","PrintDocumentExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PrintManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
-                this.MakeAction("PrintDocument", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "PrintManagement").SetShowInRow(true).SetHideOnToolBar(true),
+                this.MakeAction("PrintDocument", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "PrintManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
             };
         }
 
@@ -39,6 +39,7 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
             return new List<GridColumn<PrintDocument>>{
 
                 this.MakeGridHeader(x => x.DocNo, width: 120).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.OrgCode, width: 110),
                 this.MakeGridHeader(x => x.DocLineNo, width: 80).SetTitle(@Localizer["Sys.RowIndex"].Value),
                 this.MakeGridHeader(x => x.ItemID).SetTitle(@Localizer["Page.料品ID"].Value).SetHide(),
                 this.MakeGridHeader(x => x.ItemCode, width: 120).SetTitle(@Localizer["Page.料号"].Value),
@@ -60,6 +61,7 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                 }),
                 this.MakeGridHeader(x => x.Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
                 this.MakeGridHeader(x => x.SeibanRandom, width: 110).SetTitle(@Localizer["Page.番号随机码"].Value),
+                
                 //this.MakeGridHeader(x => x.CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 //this.MakeGridHeader(x => x.UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 //this.MakeGridHeader(x => x.CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),

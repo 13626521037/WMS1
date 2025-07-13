@@ -64,14 +64,18 @@ namespace WMS.Model.PrintManagement
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("番号随机码")]
         public string SeibanRandom { get; set; }
+        [Display(Name = "组织编码")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("组织编码")]
+        public string OrgCode { get; set; }
 
         [Display(Name = "打印总数")]
         [NotMapped]
-        public decimal PrintQty { get; set; }
+        public decimal? PrintQty { get; set; }
 
         [Display(Name = "装箱数")]
         [NotMapped]
-        public decimal PackingQty { get; set; }
+        public decimal? PackingQty { get; set; }
 	}
 
 }
