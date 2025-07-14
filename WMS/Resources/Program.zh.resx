@@ -1917,6 +1917,9 @@
 <data name="_Model._BaseWhLocation._KnifeCheckInLine_WhLocation" xml:space="preserve">
 <value>刀具归还单明细</value>
 </data>
+<data name="_Model._BaseWhLocation._KnifeGrindInLine_WhLocation" xml:space="preserve">
+<value>刀具修磨入库单明细</value>
+</data>
 <data name="_Model._BaseWhLocation._KnifeTransferInLine_WhLocation" xml:space="preserve">
 <value>刀具调入单明细</value>
 </data>
@@ -2117,6 +2120,12 @@
 </data>
 <data name="_Model._BaseItemMaster._InventoryTransferInLine_ItemMaster" xml:space="preserve">
 <value>调入单行</value>
+</data>
+<data name="_Model._BaseItemMaster._KnifeLifes_ItemMaster" xml:space="preserve">
+<value>刀具寿命</value>
+</data>
+<data name="_Model._BaseItemMaster._PrintSupplier_Item" xml:space="preserve">
+<value>供应商标签打印</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -2783,6 +2792,9 @@
 </data>
 <data name="_Model._BaseSupplier._PurchaseReturn_Supplier" xml:space="preserve">
 <value>采购退料单</value>
+</data>
+<data name="_Model._BaseSupplier._PrintSupplier_Supplier" xml:space="preserve">
+<value>供应商标签打印</value>
 </data>
 <data name="_Model.PurchaseReceivementLine" xml:space="preserve">
 <value>采购收货单行</value>
@@ -3954,6 +3966,9 @@
 <data name="_Model._KnifeGrindInLine._Knife" xml:space="preserve">
 <value>刀具</value>
 </data>
+<data name="_Model._KnifeGrindInLine._WhLocation" xml:space="preserve">
+<value>库位</value>
+</data>
 <data name="_Model._KnifeGrindInLine._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -4306,6 +4321,207 @@
 <value>创建人</value>
 </data>
 <data name="_Model._PrintDocument._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._KnifeTaskLog._TaskName" xml:space="preserve">
+<value>任务名称</value>
+</data>
+<data name="_Model._KnifeTaskLog._OperationTime" xml:space="preserve">
+<value>执行时间</value>
+</data>
+<data name="_Model._KnifeTaskLog._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._KnifeTaskLog._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._KnifeTaskLog._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._KnifeTaskLog._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._KnifeTaskLog._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.KnifeLifes" xml:space="preserve">
+<value>刀具寿命</value>
+</data>
+<data name="_Model._KnifeLifes._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum0" xml:space="preserve">
+<value>初始寿命统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays0" xml:space="preserve">
+<value>初始寿命统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife0" xml:space="preserve">
+<value>初始寿命平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum1" xml:space="preserve">
+<value>修磨寿命1统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays1" xml:space="preserve">
+<value>修磨寿命1统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife1" xml:space="preserve">
+<value>修磨寿命1平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum2" xml:space="preserve">
+<value>修磨寿命2统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays2" xml:space="preserve">
+<value>修磨寿命2统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife2" xml:space="preserve">
+<value>修磨寿命2平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum3" xml:space="preserve">
+<value>修磨寿命3统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays3" xml:space="preserve">
+<value>修磨寿命3统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife3" xml:space="preserve">
+<value>修磨寿命3平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum4" xml:space="preserve">
+<value>修磨寿命4统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays4" xml:space="preserve">
+<value>修磨寿命4统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife4" xml:space="preserve">
+<value>修磨寿命4平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum5" xml:space="preserve">
+<value>修磨寿命5统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays5" xml:space="preserve">
+<value>修磨寿命5统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife5" xml:space="preserve">
+<value>修磨寿命5平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum6" xml:space="preserve">
+<value>修磨寿命6统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays6" xml:space="preserve">
+<value>修磨寿命6统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife6" xml:space="preserve">
+<value>修磨寿命6平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum7" xml:space="preserve">
+<value>修磨寿命7统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays7" xml:space="preserve">
+<value>修磨寿命7统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife7" xml:space="preserve">
+<value>修磨寿命7平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum8" xml:space="preserve">
+<value>修磨寿命8统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays8" xml:space="preserve">
+<value>修磨寿命8统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife8" xml:space="preserve">
+<value>修磨寿命8平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum9" xml:space="preserve">
+<value>修磨寿命9统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays9" xml:space="preserve">
+<value>修磨寿命9统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife9" xml:space="preserve">
+<value>修磨寿命9平均值</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum10" xml:space="preserve">
+<value>修磨寿命10统计数量</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays10" xml:space="preserve">
+<value>修磨寿命10统计天数</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife10" xml:space="preserve">
+<value>修磨寿命10平均值</value>
+</data>
+<data name="_Model._KnifeLifes._IsUpdating" xml:space="preserve">
+<value>自动更新</value>
+</data>
+<data name="_Model._KnifeLifes._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._KnifeLifes._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._KnifeLifes._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._KnifeLifes._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._KnifeLifes._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.PrintSupplier" xml:space="preserve">
+<value>供应商标签打印</value>
+</data>
+<data name="_Model._PrintSupplier._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._PrintSupplier._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._PrintSupplier._Item" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._PrintSupplier._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._PrintSupplier._ReceivedQty" xml:space="preserve">
+<value>已收数量</value>
+</data>
+<data name="_Model._PrintSupplier._ValidQty" xml:space="preserve">
+<value>可操作数</value>
+</data>
+<data name="_Model._PrintSupplier._BatchNumber" xml:space="preserve">
+<value>批号</value>
+</data>
+<data name="_Model._PrintSupplier._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._PrintSupplier._SeibanRandom" xml:space="preserve">
+<value>番号随机码</value>
+</data>
+<data name="_Model._PrintSupplier._Weight" xml:space="preserve">
+<value>重量</value>
+</data>
+<data name="_Model._PrintSupplier._Supplier" xml:space="preserve">
+<value>供应商</value>
+</data>
+<data name="_Model._PrintSupplier._SyncSupplier" xml:space="preserve">
+<value>供应商同步字段</value>
+</data>
+<data name="_Model._PrintSupplier._SyncItem" xml:space="preserve">
+<value>料品同步字段</value>
+</data>
+<data name="_Model._PrintSupplier._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PrintSupplier._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PrintSupplier._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PrintSupplier._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PrintSupplier._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5742,6 +5958,24 @@
 <data name="_Page.PrintManagement.PrintDocument.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.PrintManagement.PrintSupplier.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.Index" xml:space="preserve">
+<value>供应商标签打印列表</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -6303,6 +6537,15 @@
 <data name="Page.番号随机码" xml:space="preserve">
 <value>番号随机码</value>
 </data>
+<data name="Page.重量" xml:space="preserve">
+<value>重量</value>
+</data>
+<data name="Page.供应商同步字段" xml:space="preserve">
+<value>供应商同步字段</value>
+</data>
+<data name="Page.料品同步字段" xml:space="preserve">
+<value>料品同步字段</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
 </data>
@@ -6374,6 +6617,9 @@
 </data>
 <data name="_Model._KnifeTransferOut._KnifeTransferOut" xml:space="preserve">
 <value>刀具转移</value>
+</data>
+<data name="_Model.KnifeTaskLog" xml:space="preserve">
+<value>刀具任务日志</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -6503,5 +6749,8 @@
 </data>
 <data name="_Group.PrintDocument" xml:space="preserve">
 <value>打印设置</value>
+</data>
+<data name="_Group.PrintSupplier" xml:space="preserve">
+<value>印刷供应商</value>
 </data>
 </root>

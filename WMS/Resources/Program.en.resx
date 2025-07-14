@@ -1507,7 +1507,7 @@
 <value>Tool Grinding Application Form</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeGrindOut_HandledBy" xml:space="preserve">
-<value>Tool grinding delivery order</value>
+<value>Tool Grinding Delivery Form</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeGrindIn_HandledBy" xml:space="preserve">
 <value>Return of tool grinding</value>
@@ -1911,6 +1911,9 @@
 <data name="_Model._BaseWhLocation._KnifeCheckInLine_WhLocation" xml:space="preserve">
 <value>Details of Tool Return Form</value>
 </data>
+<data name="_Model._BaseWhLocation._KnifeGrindInLine_WhLocation" xml:space="preserve">
+<value>Detail of Tool Grinding and Storage Form</value>
+</data>
 <data name="_Model._BaseWhLocation._KnifeTransferInLine_WhLocation" xml:space="preserve">
 <value>Tool Transfer Order Details</value>
 </data>
@@ -2111,6 +2114,12 @@
 </data>
 <data name="_Model._BaseItemMaster._InventoryTransferInLine_ItemMaster" xml:space="preserve">
 <value>Transfer to a single line</value>
+</data>
+<data name="_Model._BaseItemMaster._KnifeLifes_ItemMaster" xml:space="preserve">
+<value>Tool life</value>
+</data>
+<data name="_Model._BaseItemMaster._PrintSupplier_Item" xml:space="preserve">
+<value>Supplier label printing</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
@@ -2777,6 +2786,9 @@
 </data>
 <data name="_Model._BaseSupplier._PurchaseReturn_Supplier" xml:space="preserve">
 <value>Purchase Return Order</value>
+</data>
+<data name="_Model._BaseSupplier._PrintSupplier_Supplier" xml:space="preserve">
+<value>Supplier label printing</value>
 </data>
 <data name="_Model.PurchaseReceivementLine" xml:space="preserve">
 <value>Purchase Receipt Line</value>
@@ -3874,7 +3886,7 @@
 <value>Modified By</value>
 </data>
 <data name="_Model.KnifeGrindOut" xml:space="preserve">
-<value>Tool grinding delivery order</value>
+<value>Tool Grinding Delivery Form</value>
 </data>
 <data name="_Model._KnifeGrindOut._DocNo" xml:space="preserve">
 <value>odd numbers</value>
@@ -3947,6 +3959,9 @@
 </data>
 <data name="_Model._KnifeGrindInLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
+</data>
+<data name="_Model._KnifeGrindInLine._WhLocation" xml:space="preserve">
+<value>Warehouse location</value>
 </data>
 <data name="_Model._KnifeGrindInLine._ID" xml:space="preserve">
 <value>id</value>
@@ -4069,7 +4084,7 @@
 <value>Detail of Grinding Delivery Order</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._KnifeGrindOut" xml:space="preserve">
-<value>Tool grinding delivery order</value>
+<value>Tool Grinding Delivery Form</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
@@ -4300,6 +4315,207 @@
 <value>founder</value>
 </data>
 <data name="_Model._PrintDocument._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._KnifeTaskLog._TaskName" xml:space="preserve">
+<value>TASK</value>
+</data>
+<data name="_Model._KnifeTaskLog._OperationTime" xml:space="preserve">
+<value>execution time</value>
+</data>
+<data name="_Model._KnifeTaskLog._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._KnifeTaskLog._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._KnifeTaskLog._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._KnifeTaskLog._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._KnifeTaskLog._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.KnifeLifes" xml:space="preserve">
+<value>Tool life</value>
+</data>
+<data name="_Model._KnifeLifes._ItemMaster" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum0" xml:space="preserve">
+<value>Initial lifespan statistics quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays0" xml:space="preserve">
+<value>Initial lifespan statistics days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife0" xml:space="preserve">
+<value>Average initial lifespan</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum1" xml:space="preserve">
+<value>Grinding service life 1 statistical quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays1" xml:space="preserve">
+<value>Grinding service life 1 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife1" xml:space="preserve">
+<value>Grinding life 1 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum2" xml:space="preserve">
+<value>Grinding service life 2 statistics quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays2" xml:space="preserve">
+<value>Grinding service life 2 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife2" xml:space="preserve">
+<value>Grinding life 2 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum3" xml:space="preserve">
+<value>Grinding service life 3 statistical quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays3" xml:space="preserve">
+<value>Grinding service life 3 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife3" xml:space="preserve">
+<value>Grinding life 3 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum4" xml:space="preserve">
+<value>Grinding service life 4 statistics quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays4" xml:space="preserve">
+<value>Grinding service life 4 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife4" xml:space="preserve">
+<value>Grinding life 4 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum5" xml:space="preserve">
+<value>Grinding service life 5 statistical quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays5" xml:space="preserve">
+<value>Grinding service life of 5 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife5" xml:space="preserve">
+<value>Grinding life 5 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum6" xml:space="preserve">
+<value>6 statistical quantities for grinding service life</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays6" xml:space="preserve">
+<value>Grinding service life 6 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife6" xml:space="preserve">
+<value>Grinding life 6 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum7" xml:space="preserve">
+<value>Grinding service life 7 statistics quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays7" xml:space="preserve">
+<value>Grinding service life of 7 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife7" xml:space="preserve">
+<value>Grinding life 7 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum8" xml:space="preserve">
+<value>Grinding service life 8 statistical quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays8" xml:space="preserve">
+<value>Grinding service life of 8 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife8" xml:space="preserve">
+<value>Grinding life 8 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum9" xml:space="preserve">
+<value>Grinding service life 9 statistical quantity</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays9" xml:space="preserve">
+<value>Grinding service life 9 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife9" xml:space="preserve">
+<value>Grinding life 9 average value</value>
+</data>
+<data name="_Model._KnifeLifes._TotalNum10" xml:space="preserve">
+<value>Grinding lifespan of 10 statistical quantities</value>
+</data>
+<data name="_Model._KnifeLifes._TotalDays10" xml:space="preserve">
+<value>Grinding service life of 10 statistical days</value>
+</data>
+<data name="_Model._KnifeLifes._AvgLife10" xml:space="preserve">
+<value>Grinding life 10 average value</value>
+</data>
+<data name="_Model._KnifeLifes._IsUpdating" xml:space="preserve">
+<value>Automatic update</value>
+</data>
+<data name="_Model._KnifeLifes._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._KnifeLifes._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._KnifeLifes._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._KnifeLifes._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._KnifeLifes._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.PrintSupplier" xml:space="preserve">
+<value>Supplier label printing</value>
+</data>
+<data name="_Model._PrintSupplier._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._PrintSupplier._DocLineNo" xml:space="preserve">
+<value>Line number</value>
+</data>
+<data name="_Model._PrintSupplier._Item" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._PrintSupplier._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._PrintSupplier._ReceivedQty" xml:space="preserve">
+<value>Received quantity</value>
+</data>
+<data name="_Model._PrintSupplier._ValidQty" xml:space="preserve">
+<value>Operable number</value>
+</data>
+<data name="_Model._PrintSupplier._BatchNumber" xml:space="preserve">
+<value>batch number</value>
+</data>
+<data name="_Model._PrintSupplier._Seiban" xml:space="preserve">
+<value>designation</value>
+</data>
+<data name="_Model._PrintSupplier._SeibanRandom" xml:space="preserve">
+<value>Number random code</value>
+</data>
+<data name="_Model._PrintSupplier._Weight" xml:space="preserve">
+<value>weight</value>
+</data>
+<data name="_Model._PrintSupplier._Supplier" xml:space="preserve">
+<value>supplier</value>
+</data>
+<data name="_Model._PrintSupplier._SyncSupplier" xml:space="preserve">
+<value>Supplier synchronization fields</value>
+</data>
+<data name="_Model._PrintSupplier._SyncItem" xml:space="preserve">
+<value>Material synchronization field</value>
+</data>
+<data name="_Model._PrintSupplier._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._PrintSupplier._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PrintSupplier._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._PrintSupplier._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._PrintSupplier._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5736,6 +5952,24 @@
 <data name="_Page.PrintManagement.PrintDocument.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.PrintManagement.PrintSupplier.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.Index" xml:space="preserve">
+<value>Supplier label printing list</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.PrintManagement.PrintSupplier.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -6297,6 +6531,15 @@
 <data name="Page.番号随机码" xml:space="preserve">
 <value>Number random code</value>
 </data>
+<data name="Page.重量" xml:space="preserve">
+<value>weight</value>
+</data>
+<data name="Page.供应商同步字段" xml:space="preserve">
+<value>Supplier synchronization fields</value>
+</data>
+<data name="Page.料品同步字段" xml:space="preserve">
+<value>Material synchronization field</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
 </data>
@@ -6368,6 +6611,9 @@
 </data>
 <data name="_Model._KnifeTransferOut._KnifeTransferOut" xml:space="preserve">
 <value>KnifeTransferOut</value>
+</data>
+<data name="_Model.KnifeTaskLog" xml:space="preserve">
+<value>KnifeTaskLog</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -6497,5 +6743,8 @@
 </data>
 <data name="_Group.PrintDocument" xml:space="preserve">
 <value>PrintDocument</value>
+</data>
+<data name="_Group.PrintSupplier" xml:space="preserve">
+<value>PrintSupplier</value>
 </data>
 </root>

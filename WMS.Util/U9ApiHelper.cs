@@ -668,6 +668,25 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 获取供应商打印数据
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <param name="itemCode"></param>
+        /// <returns></returns>
+        public U9Return<List<PrintSupplier>> GetPrintSupplier(string docNo, string itemCode)
+        {
+            GetPrintSupplierPara para = new GetPrintSupplierPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+            para.itemCode = itemCode;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<List<PrintSupplier>> ret = GetData<List<PrintSupplier>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetPrintSupplier.svc"), paras);
+            return ret;
+        }
+
         #endregion
     }
 }

@@ -1,6 +1,7 @@
 ﻿using Esprima.Ast;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Namotion.Reflection;
 using NetBox.Extensions;
 using NPOI.SS.Formula.Functions;
 using System;
@@ -182,7 +183,7 @@ namespace WMS.ViewModel
                 var thisEntity = vm.DC.Set<T3>().AsNoTracking().Where(x => x.SourceSystemId == syncValue && x.IsValid).FirstOrDefault();
                 if (thisEntity == null)
                 {
-                    return $"数据转换出错，未找到{syncValue}实体";
+                    return $"数据转换出错，未找到{syncValue}实体({typeof(T3).GetPropertyDisplayName()})";
                 }
 
                 // 本系统ID

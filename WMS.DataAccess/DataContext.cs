@@ -108,7 +108,13 @@ namespace WMS.DataAccess
 
         #endregion
 
+        #region 打印管理
+
         public DbSet<PrintDocument> PrintDocuments { get; set; }
+
+        public DbSet<PrintSupplier> PrintSuppliers { get; set; }
+
+        #endregion
 
         public DataContext(CS cs)
              : base(cs)
@@ -432,7 +438,7 @@ namespace WMS.DataAccess
             modelBuilder.Entity<BaseWhLocation>()
                 .HasIndex(x => new { x.Code })
                 .IsUnique(true);
-            
+
 
             base.OnModelCreating(modelBuilder);
         }

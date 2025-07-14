@@ -10,6 +10,8 @@ using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.InventoryManagement;
+using WMS.Model.KnifeManagement;
+using WMS.Model.PrintManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -135,6 +137,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryTransferInLine._ItemMaster")]
         [InverseProperty("ItemMaster")]
         public List<InventoryTransferInLine> InventoryTransferInLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._KnifeLifes._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<KnifeLifes> KnifeLifes_ItemMaster { get; set; }
+        [Display(Name = "_Model._PrintSupplier._Item")]
+        [InverseProperty("Item")]
+        public List<PrintSupplier> PrintSupplier_Item { get; set; }
 
         /// <summary>
         /// 组织ID

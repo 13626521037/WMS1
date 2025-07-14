@@ -115,6 +115,12 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                 qtys.Add(printQty);
             }
             //var reloadEntity = DC.Set<PrintDocument>().Where(x => x.ID == Entity.ID).AsNoTracking().FirstOrDefault();
+            // 限制打印数量为50张
+            if (qtys.Count > 50)
+            {
+                MSD.AddModelError("", "单次打印数量不能超过50张");
+                return "";
+            }
             foreach (var qty in qtys)
             {
                 // 对每一张标签生成条码记录

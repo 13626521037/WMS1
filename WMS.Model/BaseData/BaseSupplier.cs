@@ -9,6 +9,7 @@ using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
+using WMS.Model.PrintManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -56,6 +57,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PurchaseReturn._Supplier")]
         [InverseProperty("Supplier")]
         public List<PurchaseReturn> PurchaseReturn_Supplier { get; set; }
+        [Display(Name = "_Model._PrintSupplier._Supplier")]
+        [InverseProperty("Supplier")]
+        public List<PrintSupplier> PrintSupplier_Supplier { get; set; }
     }
 
 }
