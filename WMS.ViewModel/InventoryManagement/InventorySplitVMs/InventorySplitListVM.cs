@@ -78,8 +78,9 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                     InventorySplit_OldInv_Seiban = x.OldInv.Seiban,
                     InventorySplit_OldInv_SerialNumber = Common.AddInventoryDialog(x.OldInv),
                     InventorySplit_NewInv_SerialNumber = Common.AddInventoryDialog(x.NewInv),
+                    CreateTime = x.CreateTime,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.CreateTime);
             return query;
         }
 

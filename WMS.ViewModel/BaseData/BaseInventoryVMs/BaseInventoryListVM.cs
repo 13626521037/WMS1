@@ -27,6 +27,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 this.MakeAction("BaseInventory","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("BaseInventory","BaseInventoryExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
                 //this.MakeAction("BaseInventory", "QrCode", "二维码", "二维码", GridActionParameterTypesEnum.SingleId, "BaseData", 300).SetHideOnToolBar().SetShowInRow(),   // 统一显示在详情里了
+                this.MakeAction("BaseInventory", "Split", "库存拆分", "库存拆分", GridActionParameterTypesEnum.SingleId, "BaseData", 300).SetHideOnToolBar().SetShowInRow(),
             };
         }
  

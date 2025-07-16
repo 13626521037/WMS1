@@ -44,19 +44,22 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
             base.DoDelete();
         }
 
-        public void Save(InventorySplit data)
+        public void Save(InventorySplit data, bool ignoreWhCheck = false)
         {
             if (!MSD.IsValid)
             {
                 return;
             }
-            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            Guid whid = Guid.Empty;
+            if (!ignoreWhCheck)
             {
-                MSD.AddModelError("", "登录信息已过期，请重新登录");
-                return;
+                if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+                {
+                    MSD.AddModelError("", "登录信息已过期，请重新登录");
+                    return;
+                }
+                Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
             }
-            Guid whid;
-            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
             bool isNew = false;
             // 数据有效性验证
             if (data == null)
@@ -69,7 +72,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
             // 获取原库存信息
             var oldInv = DC.Set<BaseInventory>()
                 .Include(x => x.ItemMaster)
-                .Where(x => x.ID == data.OldInvId && x.WhLocation.WhArea.WareHouseId == whid && x.IsAbandoned == false)
+                .Where(x => x.ID == data.OldInvId && (ignoreWhCheck || x.WhLocation.WhArea.WareHouseId == whid) && x.IsAbandoned == false)
                 .AsNoTracking()
                 .FirstOrDefault();
             if (oldInv == null)

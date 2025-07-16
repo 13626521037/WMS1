@@ -15,7 +15,7 @@ namespace WMS.BaseData.Controllers
 {
     public partial class BaseInventoryController : BaseController
     {
-        
+
         [ActionDescription("_Page.BaseData.BaseInventory.Create")]
         public ActionResult Create()
         {
@@ -24,7 +24,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseInventory.Edit")]
         public ActionResult Edit(string id)
         {
@@ -33,7 +33,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseInventory.Index", IsPage = true)]
         public ActionResult Index(string id)
         {
@@ -45,7 +45,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseInventory.Details")]
         public ActionResult Details(string id)
         {
@@ -56,7 +56,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseInventory.Import")]
         public ActionResult Import()
         {
@@ -65,7 +65,7 @@ namespace WMS.BaseData.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.BaseData.BaseInventory.BatchEdit")]
         [HttpPost]
         public ActionResult BatchEdit(string[] IDs)
@@ -116,6 +116,26 @@ namespace WMS.BaseData.Controllers
                 ViewBag.code = "";
                 return PartialView();
             }
+        }
+
+        [ActionDescription("库存拆分")]
+        public IActionResult Split(string id)
+        {
+            var vm = Wtm.CreateVM<BaseInventoryVM>(id);
+
+            return PartialView(vm);
+        }
+
+        [ActionDescription("库存拆分")]
+        [HttpPost]
+        public IActionResult DoSplit(BaseInventoryVM vm, IFormCollection nouse)
+        {
+            vm.Split();
+            if (!ModelState.IsValid)
+            {
+                return PartialView(vm.FromView, vm);
+            }
+            return FFResult().CloseDialog().RefreshGrid();
         }
     }
 }
