@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
 using WMS.Util;
 using Newtonsoft.Json;
+using Elsa;
 
 
 namespace WMS.Controllers
@@ -67,24 +68,36 @@ namespace WMS.Controllers
         {
             ReturnResult<List<BaseReturn>> rr = new ReturnResult<List<BaseReturn>>();
             Guid id = Guid.Empty;
-            if (!string.IsNullOrEmpty(orgId))
+            if (string.IsNullOrEmpty(orgId))
             {
-                Guid.TryParse(orgId, out id);
-                if (id == Guid.Empty)
+                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
                 {
-                    rr.SetFail("组织ID不正确");
+                    rr.SetFail("登录信息已过期，请重新登录");
                     return Ok(rr);
                 }
-                else
+                Guid whid;
+                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+                if (whid == Guid.Empty)
                 {
-                    rr.Entity = DC.Set<InventoryTransferOutDirectDocType>()
-                        .Where(x => x.OrganizationId == id && x.IsValid == true)
-                        .Select(x => new BaseReturn { ID = x.ID, Name = x.Name, Code = x.Code }).ToList();
+                    rr.SetFail("登录信息已过期，请重新登录2");
+                    return Ok(rr);
                 }
+                id = DC.Set<BaseWareHouse>().Where(x => x.ID == whid).Select(x => (Guid)x.OrganizationId).FirstOrDefault();
             }
             else
             {
-                rr.SetFail("组织参数不能为空");
+                Guid.TryParse(orgId, out id);
+            }
+            if (id == Guid.Empty)
+            {
+                rr.SetFail("组织ID不正确");
+                return Ok(rr);
+            }
+            else
+            {
+                rr.Entity = DC.Set<InventoryTransferOutDirectDocType>()
+                    .Where(x => x.OrganizationId == id && x.IsValid == true)
+                    .Select(x => new BaseReturn { ID = x.ID, Name = x.Name, Code = x.Code }).ToList();
             }
 
             return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));

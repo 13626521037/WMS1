@@ -33,7 +33,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs
         protected override IEnumerable<IGridColumn<InventoryTransferOutDirectDocType_View>> InitGridHeader()
         {
             return new List<GridColumn<InventoryTransferOutDirectDocType_View>>{
-                
+                this.MakeGridHeader(x => x.ID, width: 250),
                 this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_CreatePerson, width: 95).SetTitle(@Localizer["Page.ERP系统修改人"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_Organization, width: 220).SetTitle(@Localizer["Page.组织"].Value),
                 this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_Code, width: 85).SetTitle("单据编码"),

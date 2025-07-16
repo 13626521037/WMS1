@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
 {
@@ -64,7 +65,7 @@ namespace WMS.ViewModel.BaseData.BaseWhLocationVMs
                 {
 				    ID = x.ID,
                     
-                    BaseWhLocation_Code = x.Code,
+                    BaseWhLocation_Code = Common.AddBarCodeDialog(x.Code),
                     BaseWhLocation_Name = x.Name,
                     BaseWhLocation_WhArea = x.WhArea.Code.CodeCombinName(x.WhArea.Name),
                     BaseWhLocation_Org = x.WhArea.WareHouse.Organization.Name,
