@@ -263,6 +263,7 @@ namespace WMS.Model.KnifeManagement
         public string WhLocation { get; set; }
         public string WareHouseId { get; set; }
         public string WareHouseCode { get; set; }
+        public string WareHouseName { get; set; }
 
         public decimal GrindNum { get; set; }
         public string U9SourceLineID { get; set; }

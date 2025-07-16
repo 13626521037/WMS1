@@ -270,6 +270,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
                     .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//领用人_业务员类型
+                if (handledBy_operator is null )
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
+                    return;
+                }
                 //领用单单号
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
 
@@ -442,7 +447,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         }
                         //新增库存流水
                         this.CreateInvLog(OperationTypeEnum.InventoryOtherShipCreate, KnifeCheckOutDocNo, line.ID, null, -line.Qty, 0);//流水记录  类型其他出库  出完
-                                                                                                                                       //库存数量 一次领完  
+                        //库存数量 一次领完  
                         line.Qty = 0;
 
 

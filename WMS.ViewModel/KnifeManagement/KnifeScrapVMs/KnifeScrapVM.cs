@@ -17,6 +17,7 @@ using WMS.Model.BaseData;
 using WMS.Util.U9Para.Knife;
 using WMS.Util;
 using WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs;
+using WMS.ViewModel.BaseData.BaseInventoryVMs;
 namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 {
     public partial class KnifeScrapVM : BaseCRUDVM<KnifeScrap>
@@ -192,6 +193,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
         {
             try
             {
+                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
+                {
+                    MSD.AddModelError("", "登录信息已过期，请重新登录");
+                    return;
+                }
+                Guid whid;//当前pda持有者(仓管员)的存储地点
+                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
                 //重载entity
                 Entity = DC.Set<KnifeScrap>()
                     .Include(x=>x.KnifeScrapLine_KnifeScrap)
@@ -247,6 +255,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         .ThenInclude(x => x.Organization)
                     .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
                 var knifes = Entity.KnifeScrapLine_KnifeScrap
+                    
                     .Select(x => x.Knife)
                     .ToList();
 
@@ -299,11 +308,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 
                         }
                         //修改自身报废单  刀具信息   操作记录  U9杂收单
+                        //U9
                         string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                         U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//不良品退回固定组织
                         U9Return u9Return = (U9Return)apiHelper.CreateAndApprovedMiscRcvTrans(handledBy_operator, knifes);
-
 
                         //修改自身报废单  刀具信息   操作记录
                         Entity.Status = KnifeOrderStatusEnum.Approved;
@@ -334,6 +343,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
+                            //每一把报废的刀  新增一条对应的库存信息   一条流水记录
+                            //每个存储地点   一个不良退回库位
+                            var wareHouseCode = DC.Set<BaseWareHouse>().Where(x => x.ID == whid).FirstOrDefault().Code;
+                            var whLocationCode_DefectiveScrap = wareHouseCode + "A9999999";//
+                            //var whLocation_DefectiveScrap = DC.Set<BaseWhLocation>().Where(x => x.Code == whLocationCode_DefectiveScrap).FirstOrDefault();
+
+                            //生成对应库存信息
+                            BaseInventoryApiVM vm = Wtm.CreateVM<BaseInventoryApiVM>();
+                            vm.Create(knife.ItemMaster.Code, whLocationCode_DefectiveScrap, 1, null, false, 1, 0);//无番号 非作废 外购  非冻结 
+                            //生成对应流水记录
+                            this.CreateInvLog(OperationTypeEnum.InventoryOtherReceivementCreate, Entity.DocNo, null, vm.Entity.ID, null, 1);//流水记录  类型其他出库  出完
+
                         }
 
 
@@ -342,9 +363,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         MSD.AddModelError("", "无效的报废单类型 报废单审核失败");
                         return;
                 }
-
-
-                }
+            }
             catch (Exception ex)
             {
                 MSD.AddModelError("", "报废单审核操作失败 异常 错误信息:" + ex.Message);

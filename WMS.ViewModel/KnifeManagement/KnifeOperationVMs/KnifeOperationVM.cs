@@ -116,6 +116,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         WhLocation = x.WhLocation ==null?"":x.WhLocation.Name,
                         WareHouseId = x.WhLocation.WhArea.WareHouse.SourceSystemId,
                         WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
+                        WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                         GrindNum = x.GrindNum ==null?0:(decimal)x.GrindNum,//
                         U9SourceLineID = x.U9SourceLineID,
                         U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn || x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),
@@ -150,6 +151,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
                        WareHouseId = x.WhLocation.WhArea.WareHouse.SourceSystemId,
                        WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
+                       WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
                        U9SourceLineID = x.U9SourceLineID,
                        U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn || x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),
@@ -186,6 +188,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
                        WareHouseId = x.WhLocation.WhArea.WareHouse.SourceSystemId,
                        WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
+                       WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
                        U9SourceLineID = x.U9SourceLineID,
                        U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn|| x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),
