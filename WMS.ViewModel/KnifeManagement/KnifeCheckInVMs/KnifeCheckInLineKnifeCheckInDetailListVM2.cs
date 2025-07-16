@@ -10,11 +10,13 @@ using WMS.Model.KnifeManagement;
 using WMS.Model;
 
 using WMS.Model.KnifeManagement;
+using WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.KnifeManagement.KnifeCheckInLineVMs
 {
-    public partial class KnifeCheckInLineKnifeCheckInDetailListVM2 : BasePagedListVM<KnifeCheckInLine, KnifeCheckInLineDetailSearcher2>
+    public partial class KnifeCheckInLineKnifeCheckInDetailListVM2 : BasePagedListVM<KnifeCheckInLineDetail_View, KnifeCheckInLineDetailSearcher2>
     {
         
         protected override List<GridAction> InitGridAction()
@@ -24,26 +26,31 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInLineVMs
             };
         }
  
-        protected override IEnumerable<IGridColumn<KnifeCheckInLine>> InitGridHeader()
+        protected override IEnumerable<IGridColumn<KnifeCheckInLineDetail_View>> InitGridHeader()
         {
-            return new List<GridColumn<KnifeCheckInLine>>{
-                
-                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
+            return new List<GridColumn<KnifeCheckInLineDetail_View>>{
 
+                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
             };
         }
 
         
-        public override IOrderedQueryable<KnifeCheckInLine> GetSearchQuery()
+        public override IOrderedQueryable<KnifeCheckInLineDetail_View> GetSearchQuery()
         {
                 
             var id = (Guid?)Searcher.KnifeCheckInId.ConvertValue(typeof(Guid?));
             if (id == null)
-                return new List<KnifeCheckInLine>().AsQueryable().OrderBy(x => x.ID);
+                return new List<KnifeCheckInLineDetail_View>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<KnifeCheckInLine>()
                 .Where(x => id == x.KnifeCheckInId)
 
-                .OrderBy(x => x.ID);
+                 .Select(x => new KnifeCheckInLineDetail_View
+                 {
+                     KnifeNo = x.Knife.KnifeNo,
+                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                 })
+                .OrderBy(x => x.KnifeNo);
             return query;
         }
 
@@ -55,6 +62,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInLineVMs
         [Display(Name = "_Model._KnifeCheckInLine._KnifeCheckIn")]
         public string KnifeCheckInId { get; set; }
     }
+    public class KnifeCheckInLineDetail_View : KnifeCheckInLine
+    {
 
+        public string KnifeNo { get; set; }
+        public string BarCode { get; set; }
+
+    }
 }
 

@@ -261,6 +261,9 @@ namespace WMS.Model.KnifeManagement
         public string HandledBy { get; set; }
         public decimal? UsedDays { get; set; }
         public string WhLocation { get; set; }
+        public string WareHouseId { get; set; }
+        public string WareHouseCode { get; set; }
+
         public decimal GrindNum { get; set; }
         public string U9SourceLineID { get; set; }
         public string U9SourceLineType { get; set; }

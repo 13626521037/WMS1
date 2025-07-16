@@ -367,6 +367,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "未检测到有效的组合刀号 检查是否已关闭");
                     return;
                 }
+                //替换人和领用人要相同  任意一把刀就可以了
+                if (knifeCombine.KnifeCombineLine_KnifeCombine[0].Knife.CurrentCheckOutById !=Guid.Parse(info.KnifeReplaceByID))
+                {
+                    MSD.AddModelError("", "替换人不是领用人 无法替换");
+                    return;
+                }
                 //3.2 替换人有效性校验 
                 var KnifeReplaceBy = DC.Set<BaseOperator>().FirstOrDefault(x => x.ID.ToString() == info.KnifeReplaceByID);//替换人
                 if (knifeCombine is null)

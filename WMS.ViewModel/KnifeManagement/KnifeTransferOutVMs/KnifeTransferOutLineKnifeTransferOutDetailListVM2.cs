@@ -32,7 +32,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutLineVMs
 
                 this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
-                this.MakeGridHeader(x => x.Status).SetTitle(@Localizer["Page.行状态"].Value),
+                this.MakeGridHeader(x => x.LineStatus).SetTitle("行状态"),
 
             };
         }
@@ -49,6 +49,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutLineVMs
                  .Select(x => new KnifeTransferOutLineDetail_View
                  {
                      KnifeNo = x.Knife.KnifeNo,
+                     LineStatus = (KnifeOrderStatusEnum)x.Status,
                      BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
                  })
                 .OrderBy(x => x.KnifeNo);
@@ -69,7 +70,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutLineVMs
 
         public string KnifeNo { get; set; }
         public string BarCode { get; set; }
-
+        public KnifeOrderStatusEnum LineStatus { get; set; }
     }
 }
 

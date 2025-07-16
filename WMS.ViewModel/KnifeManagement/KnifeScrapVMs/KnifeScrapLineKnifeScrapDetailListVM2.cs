@@ -10,11 +10,13 @@ using WMS.Model.KnifeManagement;
 using WMS.Model;
 
 using WMS.Model.KnifeManagement;
+using WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
 {
-    public partial class KnifeScrapLineKnifeScrapDetailListVM2 : BasePagedListVM<KnifeScrapLine, KnifeScrapLineDetailSearcher2>
+    public partial class KnifeScrapLineKnifeScrapDetailListVM2 : BasePagedListVM<KnifeScrapLineDetail_View, KnifeScrapLineDetailSearcher2>
     {
         
         protected override List<GridAction> InitGridAction()
@@ -24,26 +26,30 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
             };
         }
  
-        protected override IEnumerable<IGridColumn<KnifeScrapLine>> InitGridHeader()
+        protected override IEnumerable<IGridColumn<KnifeScrapLineDetail_View>> InitGridHeader()
         {
-            return new List<GridColumn<KnifeScrapLine>>{
-                
-                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
+            return new List<GridColumn<KnifeScrapLineDetail_View>>{
 
+                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
             };
         }
 
         
-        public override IOrderedQueryable<KnifeScrapLine> GetSearchQuery()
+        public override IOrderedQueryable<KnifeScrapLineDetail_View> GetSearchQuery()
         {
                 
             var id = (Guid?)Searcher.KnifeScrapId.ConvertValue(typeof(Guid?));
             if (id == null)
-                return new List<KnifeScrapLine>().AsQueryable().OrderBy(x => x.ID);
+                return new List<KnifeScrapLineDetail_View>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<KnifeScrapLine>()
                 .Where(x => id == x.KnifeScrapId)
-
-                .OrderBy(x => x.ID);
+                 .Select(x => new KnifeScrapLineDetail_View
+                 {
+                     KnifeNo = x.Knife.KnifeNo,
+                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                 })
+                .OrderBy(x => x.KnifeNo);
             return query;
         }
 
@@ -55,6 +61,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
         [Display(Name = "_Model._KnifeScrapLine._KnifeScrap")]
         public string KnifeScrapId { get; set; }
     }
+    public class KnifeScrapLineDetail_View : KnifeScrapLine
+    {
 
+        public string KnifeNo { get; set; }
+        public string BarCode { get; set; }
+
+    }
 }
 

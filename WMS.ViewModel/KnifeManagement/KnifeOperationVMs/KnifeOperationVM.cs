@@ -101,7 +101,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 {
                     result = DC.Set<KnifeOperation>()
                     .Include(x => x.Knife).ThenInclude(x=>x.ItemMaster)
-                    .Include(x => x.WhLocation)
+                    .Include(x => x.WhLocation).ThenInclude(x=>x.WhArea).ThenInclude(x=>x.WareHouse)
                     .Include(x => x.OperationBy).ThenInclude(x => x.Department)
                     .Where(x => x.Knife.KnifeNo == knifeNo)
                     .Select(x => new KnifeOperationsReturn()
@@ -114,6 +114,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         HandledBy = x.HandledById,
                         UsedDays = x.UsedDays,
                         WhLocation = x.WhLocation ==null?"":x.WhLocation.Name,
+                        WareHouseId = x.WhLocation.WhArea.WareHouse.SourceSystemId,
+                        WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
                         GrindNum = x.GrindNum ==null?0:(decimal)x.GrindNum,//
                         U9SourceLineID = x.U9SourceLineID,
                         U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn || x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),
@@ -133,7 +135,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 {
                     result = DC.Set<KnifeOperation>()
                    .Include(x => x.Knife).ThenInclude(x => x.ItemMaster)
-                   .Include(x => x.WhLocation)
+                    .Include(x => x.WhLocation).ThenInclude(x => x.WhArea).ThenInclude(x => x.WareHouse)
                    .Include(x=>x.OperationBy).ThenInclude(x=>x.Department)
                    .Where(x => x.OperationTime>=begin && x.OperationTime <= end)
                    .Select(x => new KnifeOperationsReturn()
@@ -146,6 +148,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        HandledBy = x.HandledById,
                        UsedDays = x.UsedDays,
                        WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
+                       WareHouseId = x.WhLocation.WhArea.WareHouse.SourceSystemId,
+                       WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
                        U9SourceLineID = x.U9SourceLineID,
                        U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn || x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),
@@ -165,7 +169,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 {
                     result = DC.Set<KnifeOperation>()
                    .Include(x => x.Knife).ThenInclude(x => x.ItemMaster)
-                   .Include(x => x.WhLocation)
+                    .Include(x => x.WhLocation).ThenInclude(x => x.WhArea).ThenInclude(x => x.WareHouse)
                    .Include(x => x.OperationBy).ThenInclude(x => x.Department)
 
                    .Where(x => x.Knife.KnifeNo == knifeNo)
@@ -180,6 +184,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        HandledBy = x.HandledById,
                        UsedDays = x.UsedDays,
                        WhLocation = x.WhLocation == null ? "" : x.WhLocation.Name,
+                       WareHouseId = x.WhLocation.WhArea.WareHouse.SourceSystemId,
+                       WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
                        U9SourceLineID = x.U9SourceLineID,
                        U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn|| x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),

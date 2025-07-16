@@ -31,9 +31,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInLineVMs
         {
             return new List<GridColumn<KnifeTransferInLineDetail_View>>{
                 
-                this.MakeGridHeader(x => x.Knife.KnifeNo).SetTitle(@Localizer["Page.刀具"].Value),
-                this.MakeGridHeader(x => x.WhLocation.Name).SetTitle(@Localizer["Page.库位"].Value),
+                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
+                this.MakeGridHeader(x => x.WhLocationCode).SetTitle(@Localizer["Page.库位"].Value),
 
             };
         }
@@ -50,6 +50,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInLineVMs
                  .Select(x => new KnifeTransferInLineDetail_View
                  {
                      KnifeNo = x.Knife.KnifeNo,
+                     WhLocationCode = x.WhLocation.Code,
                      BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
                  })
                 .OrderBy(x => x.KnifeNo);
@@ -70,7 +71,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInLineVMs
 
         public string KnifeNo { get; set; }
         public string BarCode { get; set; }
-
+        public string WhLocationCode { get; set; }
     }
 }
 
