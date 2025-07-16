@@ -8,6 +8,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
 using WMS.Util;
+using Microsoft.EntityFrameworkCore;
 
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
@@ -33,8 +34,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 this.MakeGridHeader(x => x.Knife_Status).SetTitle("状态").SetWidth(80),
                 this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy).SetTitle("领用人").SetWidth(60).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy_Dept).SetTitle("领用部门").SetWidth(60).SetAlign(GridColumnAlignEnum.Center),
-                this.MakeGridHeader(x => x.Knife_HandledBy).SetTitle("经办人").SetWidth(80),
+                this.MakeGridHeader(x => x.Knife_HandledBy).SetTitle("经办人").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_LastOperationDate).SetTitle("最近操作日期").SetWidth(140),
+                this.MakeGridHeader(x => x.Knife_WareHouse).SetTitle("存储地点").SetWidth(120),
                 this.MakeGridHeader(x => x.Knife_WhLocation).SetTitle("库位").SetWidth(80),
                 this.MakeGridHeader(x => x.Knife_GrindCount_Int).SetTitle("修磨次数").SetWidth(60),
                 this.MakeGridHeader(x => x.Knife_InitialLife).SetTitle("初始寿命").SetWidth(60),
@@ -55,20 +57,23 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public override IOrderedQueryable<Knife_View> GetSearchQuery()
         {
             var query = DC.Set<Knife>()
-
+                .Include(x=>x.WhLocation).ThenInclude(x=>x.WhArea).ThenInclude(x=>x.WareHouse)
+                .Include(x=>x.CurrentCheckOutBy).ThenInclude(x=>x.Department)
+                .Include(x=>x.ItemMaster)
                 .CheckBetween(Searcher.CreatedDate?.GetStartTime(), Searcher.CreatedDate?.GetEndTime(), x => x.CreatedDate, includeMax: false)
                 .CheckContain(Searcher.KnifeNo, x => x.KnifeNo)
                 .CheckEqual(Searcher.Status, x => x.Status)
                 .CheckEqual(Searcher.CurrentCheckOutById, x => x.CurrentCheckOutById)
                 .CheckEqual(Searcher.HandledById, x => x.HandledById)
                 .CheckBetween(Searcher.LastOperationDate?.GetStartTime(), Searcher.LastOperationDate?.GetEndTime(), x => x.LastOperationDate, includeMax: false)
+                .CheckEqual(Searcher.WareHouseId, x => x.WhLocation.WhArea.WareHouseId)
                 .CheckEqual(Searcher.WhLocationId, x => x.WhLocationId)
                 .CheckEqual(Searcher.GrindCount, x => x.GrindCount)
                 .CheckEqual(Searcher.InitialLife, x => x.InitialLife)
                 .CheckEqual(Searcher.CurrentLife, x => x.CurrentLife)
                 .CheckEqual(Searcher.TotalUsedDays, x => x.TotalUsedDays)
                 .CheckEqual(Searcher.RemainingUsedDays, x => x.RemainingUsedDays)
-                .CheckEqual(Searcher.ItemMasterId, x => x.ItemMasterId)
+                .CheckEqual(Searcher.ItemMasterCode, x => x.ItemMaster.Code)
                 .CheckContain(Searcher.MiscShipLineID, x => x.MiscShipLineID)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
@@ -85,6 +90,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     Knife_CurrentCheckOutBy_Dept = x.CurrentCheckOutBy.Department.Name ,
                     Knife_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     Knife_LastOperationDate = x.LastOperationDate,
+                    Knife_WareHouse =x.WhLocation.WhArea.WareHouse.Name,
                     Knife_WhLocation = x.WhLocation.Code,
                     Knife_GrindCount = x.GrindCount,
                     Knife_InitialLife = x.InitialLife,
@@ -116,6 +122,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public string Knife_CurrentCheckOutBy_Dept { get; set; }
         public string Knife_HandledBy { get; set; }
         public DateTime? Knife_LastOperationDate { get; set; }
+        public string Knife_WareHouse { get; set; }
         public string Knife_WhLocation { get; set; }
         public decimal? Knife_GrindCount { get; set; }
         public int Knife_GrindCount_Int => (int)Knife_GrindCount;

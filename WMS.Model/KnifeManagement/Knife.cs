@@ -120,6 +120,11 @@ namespace WMS.Model.KnifeManagement
         [InverseProperty("Knife")]
         public List<KnifeTransferOutLine> KnifeTransferOutLine_Knife { get; set; }
 
-	}
+        [Display(Name = "料品")]
+        [Comment("料品")]
+        [NotMapped]
+        public string? ItemMasterCode_Import { get; set; }
+
+    }
 
 }

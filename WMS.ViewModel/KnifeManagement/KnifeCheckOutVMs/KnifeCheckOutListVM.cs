@@ -70,8 +70,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     
                     KnifeCheckOut_DocType = x.DocType,
                     KnifeCheckOut_DocNo = x.DocNo,
-                    KnifeCheckOut_CheckOutBy = x.CheckOutBy.SourceSystemId,
-                    KnifeCheckOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeCheckOut_CheckOutBy = x.CheckOutBy.Name,
+                    KnifeCheckOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeCheckOut_Status = x.Status,
                     KnifeCheckOut_ApprovedTime = x.ApprovedTime,
                     KnifeCheckOut_CreateTime = x.CreateTime,

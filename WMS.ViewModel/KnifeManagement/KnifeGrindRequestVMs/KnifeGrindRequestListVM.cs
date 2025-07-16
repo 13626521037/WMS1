@@ -66,7 +66,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     
                     KnifeGrindRequest_DocNo = x.DocNo,
                     KnifeGrindRequest_Status = x.Status,
-                    KnifeGrindRequest_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeGrindRequest_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeGrindRequest_ApprovedTime = x.ApprovedTime,
                     KnifeGrindRequest_CreateTime = x.CreateTime,
                     KnifeGrindRequest_UpdateTime = x.UpdateTime,

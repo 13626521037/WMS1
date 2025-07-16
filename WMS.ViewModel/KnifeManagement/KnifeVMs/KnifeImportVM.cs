@@ -9,6 +9,8 @@ using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
 using WMS.Model.BaseData;
+using Microsoft.EntityFrameworkCore;
+using NetTopologySuite.Operation.Overlay.Validate;
 
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
@@ -40,7 +42,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         [Display(Name = "_Model._Knife._RemainingUsedDays")]
         public ExcelPropety RemainingUsedDays_Excel = ExcelPropety.CreateProperty<Knife>(x => x.RemainingUsedDays);
         [Display(Name = "_Model._Knife._ItemMaster")]
-        public ExcelPropety ItemMaster_Excel = ExcelPropety.CreateProperty<Knife>(x => x.ItemMasterId);
+        public ExcelPropety ItemMaster_Excel = ExcelPropety.CreateProperty<Knife>(x => x.ItemMasterCode_Import);
         [Display(Name = "_Model._Knife._MiscShipLineID")]
         public ExcelPropety MiscShipLineID_Excel = ExcelPropety.CreateProperty<Knife>(x => x.MiscShipLineID);
         [Display(Name = "_Model._Knife._CreateTime")]
@@ -56,11 +58,19 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         {
 
             CurrentCheckOutBy_Excel.DataType = ColumnDataType.ComboBox;
-            CurrentCheckOutBy_Excel.ListItems = DC.Set<BaseOperator>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
+            CurrentCheckOutBy_Excel.ListItems = DC.Set<BaseOperator>().GetSelectListItems(Wtm, y => y.Name);
             WhLocation_Excel.DataType = ColumnDataType.ComboBox;
             WhLocation_Excel.ListItems = DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, y => y.Code.ToString());
-            ItemMaster_Excel.DataType = ColumnDataType.ComboBox;
-            ItemMaster_Excel.ListItems = DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
+            HandledBy_Excel.DataType = ColumnDataType.ComboBox;
+            HandledBy_Excel.ListItems = DC.Set<FrameworkUser>().GetSelectListItems(Wtm, y => y.Name.ToString());
+            /*ItemMaster_Excel.DataType = ColumnDataType.ComboBox;
+            ItemMaster_Excel.ListItems = DC.Set<BaseItemMaster>()
+                .Include(x => x.ItemCategory)
+                .Include(x=>x.Organization)
+                
+                .Where(x=>x.Code.StartsWith("17")&&x.Organization.Code=="0405")
+                .GetSelectListItems(Wtm, y =>  y.Code.ToString());*/
+            //ItemMaster_Excel.ListItems = DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
 
         }
 
@@ -69,6 +79,29 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
     public class KnifeImportVM : BaseImportVM<KnifeTemplateVM, Knife>
     {
         //import
+        public override bool BatchSaveData()
+        {
+            
+            return base.BatchSaveData();
+        }
+        public override void SetEntityList()
+        {
+            base.SetEntityList();
+            foreach (var entity in EntityList)
+            {
+                var item = DC.Set<BaseItemMaster>()
+                    .Include(x => x.Organization)
+                    .Where(x => x.Organization.Code == "0405" && x.Code.Equals(entity.ItemMasterCode_Import)&& x.Code.StartsWith("17")).FirstOrDefault();
+                if (item != null)
+                {
+                    entity.ItemMasterId = item.ID;
+                }
+                else
+                {
+                    MSD.AddModelError("", $"未找到组织[0405]下的刀具料号:{entity.ItemMasterCode_Import} 请先同步");
+                }
+            }
+        }
 
     }
 

@@ -71,7 +71,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     KnifeTransferIn_DocNo = x.DocNo,
                     KnifeTransferIn_Status = x.Status,
                     KnifeTransferIn_ApprovedTime = x.ApprovedTime,
-                    KnifeTransferIn_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeTransferIn_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeTransferIn_Memo = x.Memo,
                     KnifeTransferIn_TransferOutDocNo = x.TransferOutDocNo,
                     KnifeTransferIn_CreateTime = x.CreateTime,

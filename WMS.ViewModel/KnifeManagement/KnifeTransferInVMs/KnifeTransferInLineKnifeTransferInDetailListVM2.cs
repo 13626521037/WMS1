@@ -11,11 +11,13 @@ using WMS.Model;
 
 using WMS.Model.KnifeManagement;
 using WMS.Model.BaseData;
+using WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.KnifeManagement.KnifeTransferInLineVMs
 {
-    public partial class KnifeTransferInLineKnifeTransferInDetailListVM2 : BasePagedListVM<KnifeTransferInLine, KnifeTransferInLineDetailSearcher2>
+    public partial class KnifeTransferInLineKnifeTransferInDetailListVM2 : BasePagedListVM<KnifeTransferInLineDetail_View, KnifeTransferInLineDetailSearcher2>
     {
         
         protected override List<GridAction> InitGridAction()
@@ -25,27 +27,33 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInLineVMs
             };
         }
  
-        protected override IEnumerable<IGridColumn<KnifeTransferInLine>> InitGridHeader()
+        protected override IEnumerable<IGridColumn<KnifeTransferInLineDetail_View>> InitGridHeader()
         {
-            return new List<GridColumn<KnifeTransferInLine>>{
+            return new List<GridColumn<KnifeTransferInLineDetail_View>>{
                 
-                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
-                this.MakeGridHeader(x => x.WhLocationId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code,SortByName:true)).SetTitle(@Localizer["Page.库位"].Value),
+                this.MakeGridHeader(x => x.Knife.KnifeNo).SetTitle(@Localizer["Page.刀具"].Value),
+                this.MakeGridHeader(x => x.WhLocation.Name).SetTitle(@Localizer["Page.库位"].Value),
+                this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
 
             };
         }
 
         
-        public override IOrderedQueryable<KnifeTransferInLine> GetSearchQuery()
+        public override IOrderedQueryable<KnifeTransferInLineDetail_View> GetSearchQuery()
         {
                 
             var id = (Guid?)Searcher.KnifeTransferInId.ConvertValue(typeof(Guid?));
             if (id == null)
-                return new List<KnifeTransferInLine>().AsQueryable().OrderBy(x => x.ID);
+                return new List<KnifeTransferInLineDetail_View>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<KnifeTransferInLine>()
                 .Where(x => id == x.KnifeTransferInId)
+                 .Select(x => new KnifeTransferInLineDetail_View
+                 {
+                     KnifeNo = x.Knife.KnifeNo,
+                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                 })
+                .OrderBy(x => x.KnifeNo);
 
-                .OrderBy(x => x.ID);
             return query;
         }
 
@@ -57,6 +65,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInLineVMs
         [Display(Name = "_Model._KnifeTransferInLine._KnifeTransferIn")]
         public string KnifeTransferInId { get; set; }
     }
+    public class KnifeTransferInLineDetail_View : KnifeTransferInLine
+    {
 
+        public string KnifeNo { get; set; }
+        public string BarCode { get; set; }
+
+    }
 }
 

@@ -621,6 +621,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 CreateTime = currentTime,
                             });
                         }
+                        DC.SaveChanges();
 
                         //关闭刀具组合单
                         var knifeCombineVM = Wtm.CreateVM<KnifeCombineVM>();

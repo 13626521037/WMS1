@@ -69,7 +69,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     KnifeScrap_DocNo = x.DocNo,
                     KnifeScrap_DocType = x.DocType,
                     KnifeScrap_Status = x.Status,
-                    KnifeScrap_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeScrap_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeScrap_ApprovedTime = x.ApprovedTime,
                     KnifeScrap_CreateTime = x.CreateTime,
                     KnifeScrap_UpdateTime = x.UpdateTime,

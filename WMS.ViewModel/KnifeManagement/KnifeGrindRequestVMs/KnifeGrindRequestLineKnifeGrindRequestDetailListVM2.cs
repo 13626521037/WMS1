@@ -10,11 +10,14 @@ using WMS.Model.KnifeManagement;
 using WMS.Model;
 
 using WMS.Model.KnifeManagement;
+using WMS.ViewModel.KnifeManagement.KnifeGrindInLineVMs;
+using WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
 {
-    public partial class KnifeGrindRequestLineKnifeGrindRequestDetailListVM2 : BasePagedListVM<KnifeGrindRequestLine, KnifeGrindRequestLineDetailSearcher2>
+    public partial class KnifeGrindRequestLineKnifeGrindRequestDetailListVM2 : BasePagedListVM<KnifeGrindRequestLineDetail_View, KnifeGrindRequestLineDetailSearcher2>
     {
         
         protected override List<GridAction> InitGridAction()
@@ -24,26 +27,30 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
             };
         }
  
-        protected override IEnumerable<IGridColumn<KnifeGrindRequestLine>> InitGridHeader()
+        protected override IEnumerable<IGridColumn<KnifeGrindRequestLineDetail_View>> InitGridHeader()
         {
-            return new List<GridColumn<KnifeGrindRequestLine>>{
-                
-                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
+            return new List<GridColumn<KnifeGrindRequestLineDetail_View>>{
 
+                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
             };
         }
 
         
-        public override IOrderedQueryable<KnifeGrindRequestLine> GetSearchQuery()
+        public override IOrderedQueryable<KnifeGrindRequestLineDetail_View> GetSearchQuery()
         {
                 
             var id = (Guid?)Searcher.KnifeGrindRequestId.ConvertValue(typeof(Guid?));
             if (id == null)
-                return new List<KnifeGrindRequestLine>().AsQueryable().OrderBy(x => x.ID);
+                return new List<KnifeGrindRequestLineDetail_View>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<KnifeGrindRequestLine>()
                 .Where(x => id == x.KnifeGrindRequestId)
-
-                .OrderBy(x => x.ID);
+                 .Select(x => new KnifeGrindRequestLineDetail_View
+                 {
+                     KnifeNo = x.Knife.KnifeNo,
+                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                 })
+               .OrderBy(x => x.KnifeNo);
             return query;
         }
 
@@ -55,6 +62,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
         [Display(Name = "_Model._KnifeGrindRequestLine._KnifeGrindRequest")]
         public string KnifeGrindRequestId { get; set; }
     }
+    public class KnifeGrindRequestLineDetail_View : KnifeGrindRequestLine
+    {
 
+        public string KnifeNo { get; set; }
+        public string BarCode { get; set; }
+
+    }
 }
 

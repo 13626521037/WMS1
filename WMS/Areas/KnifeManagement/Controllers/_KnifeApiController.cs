@@ -165,6 +165,10 @@ namespace WMS.KnifeManagement.Controllers
         {
             return JsonMore(DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
+        public ActionResult GetBaseWareHouses()
+        {
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
+        }
         public ActionResult Select_GetBaseWhLocationByBaseWhLocationId(List<string> id)
         {
             var rv = DC.Set<BaseWhLocation>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Code);

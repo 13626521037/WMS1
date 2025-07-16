@@ -10,11 +10,13 @@ using WMS.Model.KnifeManagement;
 using WMS.Model;
 
 using WMS.Model.KnifeManagement;
+using WMS.ViewModel.KnifeManagement.KnifeGrindInLineVMs;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs
 {
-    public partial class KnifeGrindOutLineKnifeGrindOutDetailListVM2 : BasePagedListVM<KnifeGrindOutLine, KnifeGrindOutLineDetailSearcher2>
+    public partial class KnifeGrindOutLineKnifeGrindOutDetailListVM2 : BasePagedListVM<KnifeGrindOutLineDetail_View, KnifeGrindOutLineDetailSearcher2>
     {
         
         protected override List<GridAction> InitGridAction()
@@ -24,26 +26,31 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs
             };
         }
  
-        protected override IEnumerable<IGridColumn<KnifeGrindOutLine>> InitGridHeader()
+        protected override IEnumerable<IGridColumn<KnifeGrindOutLineDetail_View>> InitGridHeader()
         {
-            return new List<GridColumn<KnifeGrindOutLine>>{
-                
-                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
+            return new List<GridColumn<KnifeGrindOutLineDetail_View>>{
 
+                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
             };
         }
 
         
-        public override IOrderedQueryable<KnifeGrindOutLine> GetSearchQuery()
+        public override IOrderedQueryable<KnifeGrindOutLineDetail_View> GetSearchQuery()
         {
                 
             var id = (Guid?)Searcher.KnifeGrindOutId.ConvertValue(typeof(Guid?));
             if (id == null)
-                return new List<KnifeGrindOutLine>().AsQueryable().OrderBy(x => x.ID);
+                return new List<KnifeGrindOutLineDetail_View>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<KnifeGrindOutLine>()
                 .Where(x => id == x.KnifeGrindOutId)
+                .Select(x => new KnifeGrindOutLineDetail_View
+                {
+                    KnifeNo = x.Knife.KnifeNo,
+                    BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                })
+               .OrderBy(x => x.KnifeNo);
 
-                .OrderBy(x => x.ID);
             return query;
         }
 
@@ -55,6 +62,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs
         [Display(Name = "_Model._KnifeGrindOutLine._KnifeGrindOut")]
         public string KnifeGrindOutId { get; set; }
     }
+    public class KnifeGrindOutLineDetail_View : KnifeGrindOutLine
+    {
 
+        public string KnifeNo { get; set; }
+        public string BarCode { get; set; }
+
+    }
 }
 

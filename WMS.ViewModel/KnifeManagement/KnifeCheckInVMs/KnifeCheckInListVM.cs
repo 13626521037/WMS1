@@ -72,8 +72,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     
                     KnifeCheckIn_DocType = x.DocType,
                     KnifeCheckIn_DocNo = x.DocNo,
-                    KnifeCheckIn_CheckInBy = x.CheckInBy.SourceSystemId,
-                    KnifeCheckIn_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeCheckIn_CheckInBy = x.CheckInBy.Name,
+                    KnifeCheckIn_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeCheckIn_Status = x.Status,
                     KnifeCheckIn_ApprovedTime = x.ApprovedTime,
                     KnifeCheckIn_CombineKnifeNo = x.CombineKnifeNo,

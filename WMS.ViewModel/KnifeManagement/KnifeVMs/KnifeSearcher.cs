@@ -31,6 +31,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public DateRange LastOperationDate { get; set; }
         [Display(Name = "_Model._Knife._WhLocation")]
         public Guid? WhLocationId { get; set; }
+        [Display(Name = "存储地点")]
+        public Guid? WareHouseId { get; set; }
         public List<ComboSelectListItem> AllWhLocations { get; set; }
         [Display(Name = "_Model._Knife._GrindCount")]
         public decimal? GrindCount { get; set; }
@@ -43,7 +45,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         [Display(Name = "_Model._Knife._RemainingUsedDays")]
         public decimal? RemainingUsedDays { get; set; }
         [Display(Name = "_Model._Knife._ItemMaster")]
-        public Guid? ItemMasterId { get; set; }
+        public string? ItemMasterCode { get; set; }
         public List<ComboSelectListItem> AllItemMasters { get; set; }
         [Display(Name = "_Model._Knife._MiscShipLineID")]
         public string MiscShipLineID { get; set; }

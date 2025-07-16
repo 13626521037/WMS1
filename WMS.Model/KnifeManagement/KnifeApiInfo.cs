@@ -126,6 +126,8 @@ namespace WMS.Model.KnifeManagement
     }
     public class KnifeReplaceInputInfo_Line
     {
+        public string WhLocationId { get; set; }
+
         public string OldKnifeId { get; set; }
         public KnifeReplaceInputInfo_Knife NewKnifeInfo { get; set; }
     }

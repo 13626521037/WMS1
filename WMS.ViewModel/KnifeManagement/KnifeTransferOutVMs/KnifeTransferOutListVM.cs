@@ -68,9 +68,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     
                     KnifeTransferOut_DocNo = x.DocNo,
                     KnifeTransferOut_Status = x.Status,
-                    KnifeTransferOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeTransferOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeTransferOut_ApprovedTime = x.ApprovedTime,
-                    KnifeTransferOut_ToWh = x.ToWh.SourceSystemId,
+                    KnifeTransferOut_ToWh = x.ToWh.Name,
                     KnifeTransferOut_CreateTime = x.CreateTime,
                     KnifeTransferOut_UpdateTime = x.UpdateTime,
                     KnifeTransferOut_CreateBy = x.CreateBy,

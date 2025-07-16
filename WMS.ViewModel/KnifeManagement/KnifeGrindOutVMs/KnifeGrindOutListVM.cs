@@ -65,7 +65,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
 				    ID = x.ID,
                     
                     KnifeGrindOut_DocNo = x.DocNo,
-                    KnifeGrindOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeGrindOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeGrindOut_Status = x.Status,
                     KnifeGrindOut_ApprovedTime = x.ApprovedTime,
                     KnifeGrindOut_CreateTime = x.CreateTime,

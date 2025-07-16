@@ -1153,6 +1153,14 @@ namespace WMS.Controllers
 
                 }
                 vm_checkIn.DoAdd();
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"组合配件替换新增操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
                 vm_checkOut.DoAdd();
                 if (!ModelState.IsValid)
                 {
@@ -1163,6 +1171,14 @@ namespace WMS.Controllers
 
                 }
                 vm_checkIn.DoApproved(tran);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"组合配件替换审核操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
                 vm_checkOut.DoApproved(tran);
                 if (!ModelState.IsValid)
                 {
