@@ -90,10 +90,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                     && x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid)
                     && x.InspectStatus == PurchaseReceivementInspectStatusEnum.AllInspected;
             }
-            else if (type == 1)    // 待检验（未全部检验）。无需匹配登录用户的存储地点，可任意检验
+            else if (type == 1)    // 待检验（未全部检验）。（2025-07-16 改为检验也需要匹配登录存储地点）
             {
                 queryable = x => (x.InspectStatus == PurchaseReceivementInspectStatusEnum.NotInspect
-                    || x.InspectStatus == PurchaseReceivementInspectStatusEnum.PartInspected);
+                    || x.InspectStatus == PurchaseReceivementInspectStatusEnum.PartInspected)
+                    && x.PurchaseReceivementLine_PurchaseReceivement.Any(y => y.WareHouseId == whid);
                 //&& x.Status == PurchaseReceivementStatusEnum.AllReceive;
             }
             else
@@ -710,7 +711,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                             MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{barcode.Code}”条码与行物料不匹配");
                             return;
                         }
-                        if (barcode.DocNo != doc.DocNo)
+                        if (barcode.DocNo != doc.DocNo && barcode.DocNo != line.SrcDocNo)
                         {
                             MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{barcode.Code}”条码与单据不匹配");
                             return;

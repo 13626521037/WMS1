@@ -33,13 +33,14 @@ namespace WMS.ViewModel.BaseData.BaseUserWhRelationVMs
         {
             return new List<GridColumn<BaseUserWhRelation_View>>{
                 
-                this.MakeGridHeader(x => x.BaseUserWhRelation_User).SetTitle(@Localizer["_Admin.User"].Value),
+                this.MakeGridHeader(x => x.BaseUserWhRelation_User, width: 120).SetTitle(@Localizer["_Admin.User"].Value),
+                this.MakeGridHeader(x => x.BaseUserWhRelation_Org).SetTitle("组织"),
                 this.MakeGridHeader(x => x.BaseUserWhRelation_Wh).SetTitle(@Localizer["Page.存储地点"].Value),
                 this.MakeGridHeader(x => x.BaseUserWhRelation_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.BaseUserWhRelation_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.BaseUserWhRelation_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.BaseUserWhRelation_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.BaseUserWhRelation_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.BaseUserWhRelation_CreateTime, width: 145).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.BaseUserWhRelation_CreateBy, width: 120).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                this.MakeGridHeader(x => x.BaseUserWhRelation_UpdateTime, width: 145).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                this.MakeGridHeader(x => x.BaseUserWhRelation_UpdateBy, width: 120).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -58,6 +59,7 @@ namespace WMS.ViewModel.BaseData.BaseUserWhRelationVMs
 				    ID = x.ID,
                     BaseUserWhRelation_User = DC.Set<FrameworkUser>().Where(z0 => z0.ITCode == x.UserId).Select(y => y.Name).FirstOrDefault(),
                     BaseUserWhRelation_Wh = x.Wh.Code.CodeCombinName(x.Wh.Name),
+                    BaseUserWhRelation_Org = x.Wh.Organization.Code.CodeCombinName(x.Wh.Organization.Name),
                     BaseUserWhRelation_Memo = x.Memo,
                     BaseUserWhRelation_CreateTime = x.CreateTime,
                     BaseUserWhRelation_CreateBy = x.CreateBy,
@@ -75,6 +77,7 @@ namespace WMS.ViewModel.BaseData.BaseUserWhRelationVMs
         
         public string BaseUserWhRelation_User { get; set; }
         public string BaseUserWhRelation_Wh { get; set; }
+        public string BaseUserWhRelation_Org { get; set; }
         public string BaseUserWhRelation_Memo { get; set; }
         public DateTime? BaseUserWhRelation_CreateTime { get; set; }
         public DateTime? BaseUserWhRelation_UpdateTime { get; set; }

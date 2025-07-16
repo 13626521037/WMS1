@@ -110,6 +110,9 @@ namespace WMS.Model.PurchaseManagement
         [Display(Name = "_Model._PurchaseReceivementLine._Inspector")]
         [Comment("检验员")]
         public string InspectorId { get; set; }
+        [Display(Name = "来源单据号")]
+        [Comment("来源单据号")]
+        public string SrcDocNo { get; set; }
 
         [NotMapped]
         public string SyncWareHouse { get; set; }
