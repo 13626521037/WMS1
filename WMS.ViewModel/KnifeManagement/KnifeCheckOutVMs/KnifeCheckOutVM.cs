@@ -441,12 +441,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 
                             };
 
-                            KnifeVM.DoAdd(U9RcvLineId);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id一起传入 在新增刀具操作时写入
+                            KnifeVM.DoAdd(U9RcvLineId);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
                             Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = KnifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
 
                         }
                         //新增库存流水
-                        this.CreateInvLog(OperationTypeEnum.InventoryOtherShipCreate, KnifeCheckOutDocNo, line.ID, null, -line.Qty, 0);//流水记录  类型其他出库  出完
+                        this.CreateInvLog(OperationTypeEnum.InventoryOtherShipCreate, u9Return.Entity.DocNo, line.ID, null, -line.Qty, null);//流水记录  类型其他出库  出完
                         //库存数量 一次领完  
                         line.Qty = 0;
 

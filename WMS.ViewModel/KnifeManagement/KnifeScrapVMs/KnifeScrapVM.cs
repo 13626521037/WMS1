@@ -245,6 +245,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         MSD.AddModelError("", $"检测到刀具{scrapLine.Knife.KnifeNo}不在库 无法进行报废单审核");
                         return;
                     }
+                    if (string.IsNullOrEmpty(scrapLine.Knife.MiscShipLineID))
+                    {
+                        MSD.AddModelError("", $"检测到刀具{scrapLine.Knife.KnifeNo}的杂发行id为空 从PDA领用的刀才可以报废");
+                        return;
+                    }
                 }
 
                 //修改阶段
@@ -297,14 +302,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     case KnifeScrapTypeEnum.DefectiveScrap://不良品退回 生成杂收单
                         //准备杂收单数据
                         List<(WMS.Model.KnifeManagement.Knife, string)> knifeTuples = new List<(WMS.Model.KnifeManagement.Knife, string)> ();
+                        //杂发行id在刀上  建档操作的u9id是采购收货行id 表示新建时采用的u9Id(履历表中算初始价格用的) 
                         var knifeOperations = DC.Set<KnifeOperation>()
                             .Where(x =>  x.OperationType == KnifeOperationTypeEnum.Created)
                             .Select(x=> new{ x.KnifeId, x.U9SourceLineID })
-                            .ToList();
+                            .ToList();//无用字段
                         foreach (var knife in knifes)
                         {
+                            
                             var knifeOperation = knifeOperations.FirstOrDefault(k => k.KnifeId == knife.ID);
-                            knifeTuples.Add(( knife, knifeOperation .U9SourceLineID));
+                            knifeTuples.Add(( knife, knife.MiscShipLineID));
 
                         }
                         //修改自身报废单  刀具信息   操作记录  U9杂收单
@@ -312,7 +319,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                         U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//不良品退回固定组织
-                        U9Return u9Return = (U9Return)apiHelper.CreateAndApprovedMiscRcvTrans(handledBy_operator, knifes);
+                        U9Return<MiscRcvTransData> u9Return = apiHelper.CreateAndApprovedMiscRcvTrans(handledBy_operator, knifes);
 
                         //修改自身报废单  刀具信息   操作记录
                         Entity.Status = KnifeOrderStatusEnum.Approved;
@@ -347,8 +354,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             //每个存储地点   一个不良退回库位
                             var wareHouseCode = DC.Set<BaseWareHouse>().Where(x => x.ID == whid).FirstOrDefault().Code;
                             var whLocationCode_DefectiveScrap = wareHouseCode + "A9999999";//
-                            //var whLocation_DefectiveScrap = DC.Set<BaseWhLocation>().Where(x => x.Code == whLocationCode_DefectiveScrap).FirstOrDefault();
-
+                            var whLocation_DefectiveScrap = DC.Set<BaseWhLocation>().Where(x => x.Code == whLocationCode_DefectiveScrap).FirstOrDefault();
+                            if(whLocation_DefectiveScrap is null)
+                            {
+                                MSD.AddModelError("", "该存储地点的不良退回库位 未配置");
+                                return;
+                            }
                             //生成对应库存信息
                             BaseInventoryApiVM vm = Wtm.CreateVM<BaseInventoryApiVM>();
                             vm.Create(knife.ItemMaster.Code, whLocationCode_DefectiveScrap, 1, null, false, 1, 0);//无番号 非作废 外购  非冻结 

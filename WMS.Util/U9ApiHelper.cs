@@ -585,7 +585,7 @@ namespace WMS.Util
 
         #region 刀具管理
         //创建并审核杂发单
-        public U9Return CreateAndApprovedMiscShipment(BaseOperator handledBy_operator, List<BaseInventory> knifeInventorys)
+        public U9Return<MiscShipmentData> CreateAndApprovedMiscShipment(BaseOperator handledBy_operator, List<BaseInventory> knifeInventorys)
         {
             CreateAndApproveMiscShipmentData para = new CreateAndApproveMiscShipmentData(handledBy_operator, knifeInventorys);
             para.context.EntCode = EntCode;
@@ -597,7 +597,7 @@ namespace WMS.Util
             return ret;
         }
         //创建并审核杂收单
-        public U9Return CreateAndApprovedMiscRcvTrans(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
+        public U9Return<MiscRcvTransData> CreateAndApprovedMiscRcvTrans(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
         {
             CreateAndApproveMiscRcvTransData para = new CreateAndApproveMiscRcvTransData(handledBy_operator, knifes);
             para.context.EntCode = EntCode;
@@ -605,7 +605,7 @@ namespace WMS.Util
             para.wms_user = WmsUser;
 
             string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
-            U9Return ret = GetData<MiscRcvTransData>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateMiscRcvTrans.svc"), paras);
+            U9Return<MiscRcvTransData> ret = GetData<MiscRcvTransData>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateMiscRcvTrans.svc"), paras);
             return ret;
         }
         //创建并审核请购单

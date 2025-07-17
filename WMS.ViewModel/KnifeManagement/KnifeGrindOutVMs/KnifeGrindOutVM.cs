@@ -246,6 +246,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     knife.HandledBy = Entity.HandledBy;
                     knife.HandledById = Entity.HandledById;
                     knife.LastOperationDate = currentTime;
+                    //
                     knife.UpdateBy = LoginUserInfo.Name;
                     knife.UpdateTime = currentTime;
                     //新增 操作记录-
@@ -259,10 +260,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
+                        UsedDays = knife.RemainingUsedDays,
+                        RemainingDays = 0,
                         //U9SourceLineID = u9Return.Entity.Where()...
                         CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime,
                     });
+                    //刀具剩余天数归零
+                    knife.RemainingUsedDays = 0;
                 }
 
                 DC.SaveChanges();
