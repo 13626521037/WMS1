@@ -172,10 +172,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.KnifeScrapLine_KnifeScrap = new List<KnifeScrapLine>();
 
-                foreach (var knife in knifes)
+                foreach (var line in info.Knifes)
                 {
-                    Guid line_guid = Guid.Parse(knife.ID.ToString());
-                    Entity.KnifeScrapLine_KnifeScrap.Add(new KnifeScrapLine { KnifeId = line_guid });
+                    Guid line_guid = Guid.Parse(line.KnifeId);
+                    Entity.KnifeScrapLine_KnifeScrap.Add(new KnifeScrapLine { 
+                        KnifeId = line_guid,
+                        IsAccident = line.IsAccident ,
+                    });
                 }
                 DC.SaveChanges();
 
@@ -275,17 +278,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         Entity.UpdateBy = LoginUserInfo.Name;
                         Entity.UpdateTime = currentTime;
                         //遍历刀具列表 刀具信息和操作
-                        foreach(var knife in knifes)
+                        foreach(var line in Entity.KnifeScrapLine_KnifeScrap)
                         {
-                            knife.Status = KnifeStatusEnum.Scrapped;
-                            knife.HandledBy = Entity.HandledBy;
-                            knife.HandledById = Entity.HandledById;
-                            knife.LastOperationDate = currentTime;
-                            knife.RemainingUsedDays = 0;
+                            line.Knife.Status = KnifeStatusEnum.Scrapped;
+                            line.Knife.HandledBy = Entity.HandledBy;
+                            line.Knife.HandledById = Entity.HandledById;
+                            line.Knife.LastOperationDate = currentTime;
+                            line.Knife.RemainingUsedDays = 0;
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
                             {
-                                Knife = knife,
-                                KnifeId = knife.ID,
+                                Knife = line.Knife,
+                                KnifeId = line.Knife.ID,
                                 DocNo = Entity.DocNo,
                                 OperationType = KnifeOperationTypeEnum.Scrap,
                                 OperationTime = currentTime,
@@ -302,15 +305,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     case KnifeScrapTypeEnum.DefectiveScrap://不良品退回 生成杂收单
                         //准备杂收单数据
                         List<(WMS.Model.KnifeManagement.Knife, string)> knifeTuples = new List<(WMS.Model.KnifeManagement.Knife, string)> ();
-                        //杂发行id在刀上  建档操作的u9id是采购收货行id 表示新建时采用的u9Id(履历表中算初始价格用的) 
-                        var knifeOperations = DC.Set<KnifeOperation>()
-                            .Where(x =>  x.OperationType == KnifeOperationTypeEnum.Created)
-                            .Select(x=> new{ x.KnifeId, x.U9SourceLineID })
-                            .ToList();//无用字段
-                        foreach (var knife in knifes)
+                        
+                        foreach (var knife in knifes)//
                         {
-                            
-                            var knifeOperation = knifeOperations.FirstOrDefault(k => k.KnifeId == knife.ID);
                             knifeTuples.Add(( knife, knife.MiscShipLineID));
 
                         }

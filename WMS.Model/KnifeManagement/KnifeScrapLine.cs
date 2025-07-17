@@ -31,7 +31,9 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeScrapLine._Knife")]
         [Comment("刀具")]
         public Guid? KnifeId { get; set; }
-
-	}
+        [Display(Name = "_Model._KnifeScrapLine._IsAccident")]
+        [Comment("意外报废")]
+        public bool? IsAccident { get; set; }
+    }
 
 }
