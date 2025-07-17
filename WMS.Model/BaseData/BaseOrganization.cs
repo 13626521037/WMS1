@@ -10,6 +10,7 @@ using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.InventoryManagement;
+using WMS.Model.PrintManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -92,6 +93,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryTransferIn._TransInOrganization")]
         [InverseProperty("TransInOrganization")]
         public List<InventoryTransferIn> InventoryTransferIn_TransInOrganization { get; set; }
+        [Display(Name = "_Model._PrintMO._Org")]
+        [InverseProperty("Org")]
+        public List<PrintMO> PrintMO_Org { get; set; }
     }
 
 }

@@ -1698,6 +1698,9 @@
 <data name="_Model._BaseOrganization._InventoryTransferIn_TransInOrganization" xml:space="preserve">
 <value>调入单</value>
 </data>
+<data name="_Model._BaseOrganization._PrintMO_Org" xml:space="preserve">
+<value>生产打印</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>单位</value>
 </data>
@@ -2126,6 +2129,9 @@
 </data>
 <data name="_Model._BaseItemMaster._PrintSupplier_Item" xml:space="preserve">
 <value>供应商标签打印</value>
+</data>
+<data name="_Model._BaseItemMaster._PrintMO_Item" xml:space="preserve">
+<value>生产打印</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -2858,6 +2864,9 @@
 </data>
 <data name="_Model._PurchaseReceivementLine._Inspector" xml:space="preserve">
 <value>检验员</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._SrcDocNo" xml:space="preserve">
+<value>来源单据号</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._SourceSystemId" xml:space="preserve">
 <value>来源系统主键</value>
@@ -3750,6 +3759,9 @@
 <data name="_Model._KnifeScrapLine._Knife" xml:space="preserve">
 <value>刀具</value>
 </data>
+<data name="_Model._KnifeScrapLine._IsAccident" xml:space="preserve">
+<value>意外报废</value>
+</data>
 <data name="_Model._KnifeScrapLine._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -4522,6 +4534,66 @@
 <value>创建人</value>
 </data>
 <data name="_Model._PrintSupplier._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.PrintMO" xml:space="preserve">
+<value>生产打印</value>
+</data>
+<data name="_Model._PrintMO._CustomerCode" xml:space="preserve">
+<value>客户编码</value>
+</data>
+<data name="_Model._PrintMO._OrderWhName" xml:space="preserve">
+<value>订单存储地点</value>
+</data>
+<data name="_Model._PrintMO._CustomerSPECS" xml:space="preserve">
+<value>客户规格型号</value>
+</data>
+<data name="_Model._PrintMO._Item" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._PrintMO._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._PrintMO._SeibanRandom" xml:space="preserve">
+<value>番号随机码</value>
+</data>
+<data name="_Model._PrintMO._BatchNumber" xml:space="preserve">
+<value>批号</value>
+</data>
+<data name="_Model._PrintMO._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._PrintMO._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._PrintMO._DocNoChange" xml:space="preserve">
+<value>单号转换</value>
+</data>
+<data name="_Model._PrintMO._LocationName" xml:space="preserve">
+<value>地点</value>
+</data>
+<data name="_Model._PrintMO._Org" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._PrintMO._SyncItem" xml:space="preserve">
+<value>物料同步字段</value>
+</data>
+<data name="_Model._PrintMO._SyncOrg" xml:space="preserve">
+<value>组织同步字段</value>
+</data>
+<data name="_Model._PrintMO._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PrintMO._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PrintMO._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PrintMO._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PrintMO._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5976,6 +6048,24 @@
 <data name="_Page.PrintManagement.PrintSupplier.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.PrintManagement.PrintMO.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.Index" xml:space="preserve">
+<value>生产打印列表</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -6540,11 +6630,23 @@
 <data name="Page.重量" xml:space="preserve">
 <value>重量</value>
 </data>
-<data name="Page.供应商同步字段" xml:space="preserve">
-<value>供应商同步字段</value>
+<data name="Page.订单存储地点" xml:space="preserve">
+<value>订单存储地点</value>
 </data>
-<data name="Page.料品同步字段" xml:space="preserve">
-<value>料品同步字段</value>
+<data name="Page.客户规格型号" xml:space="preserve">
+<value>客户规格型号</value>
+</data>
+<data name="Page.单号转换" xml:space="preserve">
+<value>单号转换</value>
+</data>
+<data name="Page.地点" xml:space="preserve">
+<value>地点</value>
+</data>
+<data name="Page.物料同步字段" xml:space="preserve">
+<value>物料同步字段</value>
+</data>
+<data name="Page.组织同步字段" xml:space="preserve">
+<value>组织同步字段</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
@@ -6752,5 +6854,8 @@
 </data>
 <data name="_Group.PrintSupplier" xml:space="preserve">
 <value>印刷供应商</value>
+</data>
+<data name="_Group.PrintMO" xml:space="preserve">
+<value>printmo</value>
 </data>
 </root>

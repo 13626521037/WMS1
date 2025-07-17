@@ -1507,7 +1507,7 @@
 <value>Tool Grinding Application Form</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeGrindOut_HandledBy" xml:space="preserve">
-<value>Tool Grinding Delivery Form</value>
+<value>Tool grinding delivery order</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeGrindIn_HandledBy" xml:space="preserve">
 <value>Return of tool grinding</value>
@@ -1691,6 +1691,9 @@
 </data>
 <data name="_Model._BaseOrganization._InventoryTransferIn_TransInOrganization" xml:space="preserve">
 <value>Transfer in order</value>
+</data>
+<data name="_Model._BaseOrganization._PrintMO_Org" xml:space="preserve">
+<value>Production printing</value>
 </data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>unit</value>
@@ -2120,6 +2123,9 @@
 </data>
 <data name="_Model._BaseItemMaster._PrintSupplier_Item" xml:space="preserve">
 <value>Supplier label printing</value>
+</data>
+<data name="_Model._BaseItemMaster._PrintMO_Item" xml:space="preserve">
+<value>Production printing</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
@@ -2852,6 +2858,9 @@
 </data>
 <data name="_Model._PurchaseReceivementLine._Inspector" xml:space="preserve">
 <value>inspector</value>
+</data>
+<data name="_Model._PurchaseReceivementLine._SrcDocNo" xml:space="preserve">
+<value>Source document number</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -3744,6 +3753,9 @@
 <data name="_Model._KnifeScrapLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
 </data>
+<data name="_Model._KnifeScrapLine._IsAccident" xml:space="preserve">
+<value>Accidental scrapping</value>
+</data>
 <data name="_Model._KnifeScrapLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -3886,7 +3898,7 @@
 <value>Modified By</value>
 </data>
 <data name="_Model.KnifeGrindOut" xml:space="preserve">
-<value>Tool Grinding Delivery Form</value>
+<value>Tool grinding delivery order</value>
 </data>
 <data name="_Model._KnifeGrindOut._DocNo" xml:space="preserve">
 <value>odd numbers</value>
@@ -4084,7 +4096,7 @@
 <value>Detail of Grinding Delivery Order</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._KnifeGrindOut" xml:space="preserve">
-<value>Tool Grinding Delivery Form</value>
+<value>Tool grinding delivery order</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
@@ -4516,6 +4528,66 @@
 <value>founder</value>
 </data>
 <data name="_Model._PrintSupplier._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.PrintMO" xml:space="preserve">
+<value>Production printing</value>
+</data>
+<data name="_Model._PrintMO._CustomerCode" xml:space="preserve">
+<value>customer code</value>
+</data>
+<data name="_Model._PrintMO._OrderWhName" xml:space="preserve">
+<value>Order storage location</value>
+</data>
+<data name="_Model._PrintMO._CustomerSPECS" xml:space="preserve">
+<value>Customer specifications and models</value>
+</data>
+<data name="_Model._PrintMO._Item" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._PrintMO._Seiban" xml:space="preserve">
+<value>designation</value>
+</data>
+<data name="_Model._PrintMO._SeibanRandom" xml:space="preserve">
+<value>Number random code</value>
+</data>
+<data name="_Model._PrintMO._BatchNumber" xml:space="preserve">
+<value>batch number</value>
+</data>
+<data name="_Model._PrintMO._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._PrintMO._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._PrintMO._DocNoChange" xml:space="preserve">
+<value>Number conversion</value>
+</data>
+<data name="_Model._PrintMO._LocationName" xml:space="preserve">
+<value>location</value>
+</data>
+<data name="_Model._PrintMO._Org" xml:space="preserve">
+<value>organization</value>
+</data>
+<data name="_Model._PrintMO._SyncItem" xml:space="preserve">
+<value>Material synchronization field</value>
+</data>
+<data name="_Model._PrintMO._SyncOrg" xml:space="preserve">
+<value>Organize synchronized fields</value>
+</data>
+<data name="_Model._PrintMO._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._PrintMO._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._PrintMO._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._PrintMO._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._PrintMO._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5970,6 +6042,24 @@
 <data name="_Page.PrintManagement.PrintSupplier.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.PrintManagement.PrintMO.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.Index" xml:space="preserve">
+<value>Production Printing List</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.PrintManagement.PrintMO.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -6534,11 +6624,23 @@
 <data name="Page.重量" xml:space="preserve">
 <value>weight</value>
 </data>
-<data name="Page.供应商同步字段" xml:space="preserve">
-<value>Supplier synchronization fields</value>
+<data name="Page.订单存储地点" xml:space="preserve">
+<value>Order storage location</value>
 </data>
-<data name="Page.料品同步字段" xml:space="preserve">
+<data name="Page.客户规格型号" xml:space="preserve">
+<value>Customer specifications and models</value>
+</data>
+<data name="Page.单号转换" xml:space="preserve">
+<value>Number conversion</value>
+</data>
+<data name="Page.地点" xml:space="preserve">
+<value>location</value>
+</data>
+<data name="Page.物料同步字段" xml:space="preserve">
 <value>Material synchronization field</value>
+</data>
+<data name="Page.组织同步字段" xml:space="preserve">
+<value>Organize synchronized fields</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
@@ -6746,5 +6848,8 @@
 </data>
 <data name="_Group.PrintSupplier" xml:space="preserve">
 <value>PrintSupplier</value>
+</data>
+<data name="_Group.PrintMO" xml:space="preserve">
+<value>PrintMO</value>
 </data>
 </root>

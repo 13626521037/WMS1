@@ -114,6 +114,8 @@ namespace WMS.DataAccess
 
         public DbSet<PrintSupplier> PrintSuppliers { get; set; }
 
+        public DbSet<PrintMO> PrintMOs { get; set; }
+
         #endregion
 
         public DataContext(CS cs)
