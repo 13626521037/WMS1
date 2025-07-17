@@ -204,7 +204,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 var handledBy_operator = DC.Set<BaseOperator>()
                    .Include(x => x.Department)
                        .ThenInclude(x => x.Organization)
-                   .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode&&x.Department.Organization.Code=="0405");//领用人_业务员类型
+                   .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode&&x.Department.Organization.Code=="0405");//领用人_业务员类型 必定属于刀具中心
                 if(handledBy_operator is null)
                 {
                     MSD.AddModelError("", $"仓管员的U9业务员未配置 操作失败");

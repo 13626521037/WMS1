@@ -24,7 +24,7 @@ namespace WMS.Util.U9Para.Knife
         {
             string currentTime = DateTime.Now.ToString("yyyy-MM-dd");
 
-            docType = "PR02";
+            docType = "PR02";//刀具修磨请购
             demander = handledBy_operator.Code;
             demandDept = handledBy_operator.Department.Code;
             demandOrg = handledBy_operator.Department.Organization.Code;

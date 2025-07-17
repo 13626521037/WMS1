@@ -68,7 +68,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 .Include(x => x.ItemCategory)
                 .Include(x=>x.Organization)
                 
-                .Where(x=>x.Code.StartsWith("17")&&x.Organization.Code=="0405")
+                .Where(x=>x.ItemCategory.Code.StartsWith("17")&&x.Organization.Code=="0405")
                 .GetSelectListItems(Wtm, y =>  y.Code.ToString());*/
             //ItemMaster_Excel.ListItems = DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
 
@@ -91,7 +91,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             {
                 var item = DC.Set<BaseItemMaster>()
                     .Include(x => x.Organization)
-                    .Where(x => x.Organization.Code == "0405" && x.Code.Equals(entity.ItemMasterCode_Import)&& x.Code.StartsWith("17")).FirstOrDefault();
+                    .Include(x=>x.ItemCategory)
+                    .Where(x => x.Organization.Code == "0405" && x.Code.Equals(entity.ItemMasterCode_Import)&& x.ItemCategory.Code.StartsWith("17")).FirstOrDefault();
                 if (item != null)
                 {
                     entity.ItemMasterId = item.ID;

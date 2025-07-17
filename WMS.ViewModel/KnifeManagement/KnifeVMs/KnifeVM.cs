@@ -215,12 +215,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
                 if (!knife.ItemMaster.ItemCategory.Code.StartsWith("17"))// if (!knife.ItemMaster.ItemCategory.Code.StartsWith("17"))
                 {
-                    MSD.AddModelError("", "此刀条码的物料并非刀具 不可用");
+                    MSD.AddModelError("", "此刀条码的物料并非刀具 不可操作");
                     return null;
                 }
                 if (type!=5&&knife.WhLocation.WhArea.WareHouseId != whid)//调入单除外 其他操作时不允许仓管员扫描其他仓库的刀
                 {
-                    MSD.AddModelError("", "此刀号与仓管员不在同一存储地点 不可用");
+                    MSD.AddModelError("", "此刀号与仓管员不在同一存储地点 不可操作");
                     return null;
                 }
                 entity = new KnifeItemMasterReturn

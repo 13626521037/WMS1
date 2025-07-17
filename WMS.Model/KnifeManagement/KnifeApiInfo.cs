@@ -150,6 +150,7 @@ namespace WMS.Model.KnifeManagement
     public class KnifeScrapInputInfo_Knife
     {
         public string KnifeId { get; set; }
+        public bool IsAccident { get; set; }
     }
 
 
