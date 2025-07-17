@@ -79,7 +79,7 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
         public override IOrderedQueryable<PrintSupplier_View> GetSearchQuery()
         {
             var query = DC.Set<PrintSupplier>()
-                .CheckContain(LoginUserInfo.ITCode, x => x.CreateBy)
+                .CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy)
                 .Select(x => new PrintSupplier_View
                 {
                     ID = x.ID,
@@ -166,6 +166,35 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
                     MSD.AddModelError("", u9Return.Msg);
                 }
             }
+        }
+
+        /// <summary>
+        /// 是否需要重新加载数据
+        /// </summary>
+        /// <returns></returns>
+        public bool IsNeedReload()
+        {
+            if (!string.IsNullOrEmpty(Searcher.DocNo))  // 单号非空，则重新加载
+                return true;
+            if (string.IsNullOrEmpty(Searcher.ItemCode))    // 料号为空，则不需要重新加载
+                return true;
+            // 存在不同的料号，则重新加载
+            if (DC.Set<PrintSupplier>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Any(x => x.Item.Code != Searcher.ItemCode))
+            {
+                return true;
+            }
+            // 只有一条数据，则重新加载
+            if (DC.Set<PrintSupplier>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Count() <= 1)
+            {
+                return true;
+            }
+            // 获取一条数据，判断料号一致，且数据创建时间在2分钟以内，则不需要重新加载
+            var data = DC.Set<PrintSupplier>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Where(x => x.Item.Code == Searcher.ItemCode).FirstOrDefault();
+            if (data == null)    // 没有数据，则重新加载
+                return true;
+            if (data.CreateTime != null && DateTime.Now.Subtract((DateTime)data.CreateTime).TotalMinutes < 2)    // 数据创建时间在2分钟以内，则不需要重新加载
+                return false;
+            return true;
         }
     }
     public class PrintSupplier_View : PrintSupplier

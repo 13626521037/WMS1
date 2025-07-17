@@ -88,7 +88,7 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                 //.CheckContain(Searcher.SeibanRandom, x => x.SeibanRandom)
                 //.CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 //.CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
-                .CheckContain(LoginUserInfo.ITCode, x => x.CreateBy)
+                .CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy)
                 .OrderBy(x => x.ID);
             return query;
         }
@@ -143,6 +143,35 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                     MSD.AddModelError("", u9Return.Msg);
                 }
             }
+        }
+
+        /// <summary>
+        /// 是否需要重新加载数据
+        /// </summary>
+        /// <returns></returns>
+        public bool IsNeedReload()
+        {
+            if (!string.IsNullOrEmpty(Searcher.DocNo))  // 单号非空，则重新加载
+                return true;
+            if (string.IsNullOrEmpty(Searcher.ItemCode))    // 料号为空，则不需要重新加载
+                return true;
+            // 存在不同的料号，则重新加载
+            if (DC.Set<PrintDocument>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Any(x => x.ItemCode != Searcher.ItemCode))
+            {
+                return true;
+            }
+            // 只有一条数据，则重新加载
+            if (DC.Set<PrintDocument>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Count() <= 1)
+            {
+                return true;
+            }
+            // 获取一条数据，判断料号一致，且数据创建时间在2分钟以内，则不需要重新加载
+            var data = DC.Set<PrintDocument>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Where(x => x.ItemCode == Searcher.ItemCode).FirstOrDefault();
+            if (data == null)    // 没有数据，则重新加载
+                return true;
+            if (data.CreateTime != null && DateTime.Now.Subtract((DateTime)data.CreateTime).TotalMinutes < 2)    // 数据创建时间在2分钟以内，则不需要重新加载
+                return false;
+            return true;
         }
     }
     //public class PrintDocument_View: PrintDocument

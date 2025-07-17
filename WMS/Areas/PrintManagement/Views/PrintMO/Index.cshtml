@@ -1,42 +1,14 @@
-﻿
-@model WMS.ViewModel.PrintManagement.PrintMOVMs.PrintMOListVM
+﻿@model WMS.ViewModel.PrintManagement.PrintMOVMs.PrintMOListVM
 @using WalkingTec.Mvvm.Core.Extensions;
 @inject IStringLocalizer<Program> Localizer;
 
-<wt:searchpanel vm="@Model" reset-btn="true" chart-prefix="Searcher"  grid-id="G11a32d506f194863a6a7a5c514ba74ff" id="gridG11a32d506f194863a6a7a5c514ba74ff">
-  <wt:row  items-per-row="ItemsPerRowEnum.Three">
-    <wt:textbox field="Searcher.CustomerCode"/>
-    <wt:textbox field="Searcher.OrderWhName"/>
-    <wt:textbox field="Searcher.CustomerSPECS"/>
-  </wt:row>
-  <wt:row  items-per-row="ItemsPerRowEnum.Three">
-    <wt:combobox field="Searcher.ItemId"  item-url="/PrintManagement/PrintMO/GetBaseItemMasters" label-text="@Localizer["Page.料品"].Value" empty-text="@Localizer["Sys.All"]" id="g4ffcac7b106a4d39ac3d277d9433d560"/>
-    <wt:textbox field="Searcher.Seiban"/>
-    <wt:textbox field="Searcher.SeibanRandom"/>
-  </wt:row>
-  <wt:row  items-per-row="ItemsPerRowEnum.Three">
-    <wt:textbox field="Searcher.BatchNumber"/>
-    <wt:textbox field="Searcher.Qty"/>
-    <wt:textbox field="Searcher.DocNo"/>
-  </wt:row>
-  <wt:row  items-per-row="ItemsPerRowEnum.Three">
-    <wt:textbox field="Searcher.DocNoChange"/>
-    <wt:textbox field="Searcher.LocationName"/>
-    <wt:combobox field="Searcher.OrgId"  item-url="/PrintManagement/PrintMO/GetBaseOrganizations" label-text="@Localizer["Page.组织"].Value" empty-text="@Localizer["Sys.All"]" id="gf50e5026bcbd4e3c887e6bc012cffe21"/>
-  </wt:row>
-  <wt:row  items-per-row="ItemsPerRowEnum.Three">
-    <wt:textbox field="Searcher.SyncItem"/>
-    <wt:textbox field="Searcher.SyncOrg"/>
-    <wt:datetime field="Searcher.CreateTime" range="true"/>
-  </wt:row>
-  <wt:row  items-per-row="ItemsPerRowEnum.Three">
-    <wt:datetime field="Searcher.UpdateTime" range="true"/>
-    <wt:textbox field="Searcher.CreateBy"/>
-    <wt:textbox field="Searcher.UpdateBy"/>
-  </wt:row>
-
+<wt:searchpanel vm="@Model" reset-btn="true" chart-prefix="Searcher" grid-id="G11a32d506f194863a6a7a5c514ba74ff" id="gridG11a32d506f194863a6a7a5c514ba74ff">
+    <wt:row items-per-row="ItemsPerRowEnum.Two">
+        <wt:textbox field="Searcher.DocNo" empty-text="右模糊匹配" />
+        <wt:textbox field="Searcher.ItemCode" empty-text="精准匹配，请输入完整料号" />
+    </wt:row>
 </wt:searchpanel>
 
-<wt:grid vm="@Model" url="/PrintManagement/PrintMO/SearchPrintMO"  id="G11a32d506f194863a6a7a5c514ba74ff" search-panel-id="gridG11a32d506f194863a6a7a5c514ba74ff"/>
+<wt:grid vm="@Model" url="/PrintManagement/PrintMO/SearchPrintMO" id="G11a32d506f194863a6a7a5c514ba74ff" search-panel-id="gridG11a32d506f194863a6a7a5c514ba74ff" />
 
 

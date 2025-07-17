@@ -7,6 +7,9 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.PrintManagement;
 using WMS.Model;
+using WMS.DataAccess;
+using WMS.Util;
+using EFCore.BulkExtensions;
 
 namespace WMS.ViewModel.PrintManagement.PrintMOVMs
 {
@@ -25,6 +28,7 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
                 //this.MakeAction("PrintMO","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PrintManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("PrintMO","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PrintManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 //this.MakeAction("PrintMO","PrintMOExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PrintManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                this.MakeAction("PrintMO", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "PrintManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
             };
         }
  
@@ -33,24 +37,18 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
         {
             return new List<GridColumn<PrintMO_View>>{
                 
-                this.MakeGridHeader(x => x.PrintMO_CustomerCode).SetTitle(@Localizer["Page.客户编码"].Value),
-                this.MakeGridHeader(x => x.PrintMO_OrderWhName).SetTitle(@Localizer["Page.订单存储地点"].Value),
+                this.MakeGridHeader(x => x.PrintMO_DocNo, width: 130).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.PrintMO_ItemCode, width: 100),
                 this.MakeGridHeader(x => x.PrintMO_CustomerSPECS).SetTitle(@Localizer["Page.客户规格型号"].Value),
-                this.MakeGridHeader(x => x.PrintMO_Item).SetTitle(@Localizer["Page.料品"].Value),
-                this.MakeGridHeader(x => x.PrintMO_Seiban).SetTitle(@Localizer["Page.番号"].Value),
-                this.MakeGridHeader(x => x.PrintMO_SeibanRandom).SetTitle(@Localizer["Page.番号随机码"].Value),
-                this.MakeGridHeader(x => x.PrintMO_BatchNumber).SetTitle(@Localizer["Page.批号"].Value),
-                this.MakeGridHeader(x => x.PrintMO_Qty).SetTitle(@Localizer["Page.数量"].Value),
-                this.MakeGridHeader(x => x.PrintMO_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.PrintMO_DocNoChange).SetTitle(@Localizer["Page.单号转换"].Value),
-                this.MakeGridHeader(x => x.PrintMO_LocationName).SetTitle(@Localizer["Page.地点"].Value),
-                this.MakeGridHeader(x => x.PrintMO_Org).SetTitle(@Localizer["Page.组织"].Value),
-                this.MakeGridHeader(x => x.PrintMO_SyncItem).SetTitle(@Localizer["Page.物料同步字段"].Value),
-                this.MakeGridHeader(x => x.PrintMO_SyncOrg).SetTitle(@Localizer["Page.组织同步字段"].Value),
-                this.MakeGridHeader(x => x.PrintMO_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.PrintMO_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.PrintMO_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.PrintMO_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.PrintMO_Qty, width: 90).SetTitle(@Localizer["Page.数量"].Value),
+                this.MakeGridHeader(x => x.PrintMO_CustomerCode, width: 80).SetTitle(@Localizer["Page.客户编码"].Value),
+                this.MakeGridHeader(x => x.PrintMO_Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
+                this.MakeGridHeader(x => x.PrintMO_SeibanRandom, width: 110).SetTitle(@Localizer["Page.番号随机码"].Value),
+                this.MakeGridHeader(x => x.PrintMO_BatchNumber, width: 110).SetTitle(@Localizer["Page.批号"].Value),
+                this.MakeGridHeader(x => x.PrintMO_DocNoChange, width: 120).SetTitle(@Localizer["Page.单号转换"].Value),
+                this.MakeGridHeader(x => x.PrintMO_OrderWhName, width: 120).SetTitle(@Localizer["Page.订单存储地点"].Value),
+                this.MakeGridHeader(x => x.PrintMO_LocationName, width: 80).SetTitle(@Localizer["Page.地点"].Value),
+                //this.MakeGridHeader(x => x.PrintMO_Org).SetTitle(@Localizer["Page.组织"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -61,25 +59,7 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
         public override IOrderedQueryable<PrintMO_View> GetSearchQuery()
         {
             var query = DC.Set<PrintMO>()
-                
-                .CheckContain(Searcher.CustomerCode, x=>x.CustomerCode)
-                .CheckContain(Searcher.OrderWhName, x=>x.OrderWhName)
-                .CheckContain(Searcher.CustomerSPECS, x=>x.CustomerSPECS)
-                .CheckEqual(Searcher.ItemId, x=>x.ItemId)
-                .CheckContain(Searcher.Seiban, x=>x.Seiban)
-                .CheckContain(Searcher.SeibanRandom, x=>x.SeibanRandom)
-                .CheckContain(Searcher.BatchNumber, x=>x.BatchNumber)
-                .CheckEqual(Searcher.Qty, x=>x.Qty)
-                .CheckContain(Searcher.DocNo, x=>x.DocNo)
-                .CheckContain(Searcher.DocNoChange, x=>x.DocNoChange)
-                .CheckContain(Searcher.LocationName, x=>x.LocationName)
-                .CheckEqual(Searcher.OrgId, x=>x.OrgId)
-                .CheckEqual(Searcher.SyncItem, x=>x.SyncItem)
-                .CheckEqual(Searcher.SyncOrg, x=>x.SyncOrg)
-                .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
-                .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
-                .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
-                .CheckContain(Searcher.UpdateBy, x=>x.UpdateBy)
+                .CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy)
                 .Select(x => new PrintMO_View
                 {
 				    ID = x.ID,
@@ -88,6 +68,8 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
                     PrintMO_OrderWhName = x.OrderWhName,
                     PrintMO_CustomerSPECS = x.CustomerSPECS,
                     PrintMO_Item = x.Item.SourceSystemId,
+                    PrintMO_ItemCode = x.Item.Code,
+                    PrintMO_ItemName = x.Item.Name,
                     PrintMO_Seiban = x.Seiban,
                     PrintMO_SeibanRandom = x.SeibanRandom,
                     PrintMO_BatchNumber = x.BatchNumber,
@@ -107,7 +89,91 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
             return query;
         }
 
-        
+        /// <summary>
+        /// 删除当前用户的搜索数据
+        /// </summary>
+        private void DeleteUserData()
+        {
+            string sql = $"delete from PrintMO where CreateBy = '{LoginUserInfo.ITCode}'";
+            DC.RunSQL(sql);
+        }
+
+        /// <summary>
+        /// 从ERP获取单据数据列表
+        /// </summary>
+        public void SearchErpData()
+        {
+            if (!MSD.IsValid)
+            {
+                return;
+            }
+            DeleteUserData();
+            if (!MSD.IsValid)
+            {
+                return;
+            }
+            if (!string.IsNullOrEmpty(Searcher.DocNo) || !string.IsNullOrEmpty(Searcher.ItemCode))
+            {
+                List<PrintMO> list = new List<PrintMO>();
+                // 调用U9接口
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0300", Wtm.LoginUserInfo.Name);
+                U9Return<List<PrintMO>> u9Return = apiHelper.GetPrintMO(Searcher.DocNo, Searcher.ItemCode);
+                if (u9Return.Success)
+                {
+                    list = u9Return.Entity;
+                    PrintMOVM vm = Wtm.CreateVM<PrintMOVM>();   // 只有vm才能进行id转换。listvm没定义转换方法
+                    if (list != null && list.Count > 0)
+                    {
+                        foreach (var x in list)
+                        {
+                            x.ID = Guid.NewGuid();
+                            x.CreateBy = LoginUserInfo.ITCode;
+                            x.CreateTime = DateTime.Now;
+                            string r = vm.SSIdAttrToId(x, x.Item, "Item");    // 料号
+                            if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+                            r = vm.SSIdAttrToId(x, x.Org, "Org");    // 组织
+                            if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+                        }
+                    }
+                    ((DataContext)DC).BulkInsert(list);
+                }
+                else
+                {
+                    MSD.AddModelError("", u9Return.Msg);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 是否需要重新加载数据
+        /// </summary>
+        /// <returns></returns>
+        public bool IsNeedReload()
+        {
+            if (!string.IsNullOrEmpty(Searcher.DocNo))  // 单号非空，则重新加载
+                return true;
+            if (string.IsNullOrEmpty(Searcher.ItemCode))    // 料号为空，则不需要重新加载
+                return true;
+            // 存在不同的料号，则重新加载
+            if (DC.Set<PrintMO>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Any(x => x.Item.Code != Searcher.ItemCode))
+            {
+                return true;
+            }
+            // 只有一条数据，则重新加载
+            if(DC.Set<PrintMO>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Count() <= 1)
+            {
+                return true;
+            }
+            // 获取一条数据，判断料号一致，且数据创建时间在2分钟以内，则不需要重新加载
+            var data = DC.Set<PrintMO>().CheckEqual(LoginUserInfo.ITCode, x => x.CreateBy).Where(x => x.Item.Code == Searcher.ItemCode).FirstOrDefault();
+            if (data == null)    // 没有数据，则重新加载
+                return true;
+            if (data.CreateTime != null && DateTime.Now.Subtract((DateTime)data.CreateTime).TotalMinutes < 2)    // 数据创建时间在2分钟以内，则不需要重新加载
+                return false;
+            return true;
+        }
     }
     public class PrintMO_View: PrintMO
     {
@@ -116,6 +182,10 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
         public string PrintMO_OrderWhName { get; set; }
         public string PrintMO_CustomerSPECS { get; set; }
         public string PrintMO_Item { get; set; }
+        [Display(Name = "料号")]
+        public string PrintMO_ItemCode { get; set; }
+        [Display(Name = "品名")]
+        public string PrintMO_ItemName { get; set; }
         public string PrintMO_Seiban { get; set; }
         public string PrintMO_SeibanRandom { get; set; }
         public string PrintMO_BatchNumber { get; set; }
@@ -124,8 +194,8 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
         public string PrintMO_DocNoChange { get; set; }
         public string PrintMO_LocationName { get; set; }
         public string PrintMO_Org { get; set; }
-        public long? PrintMO_SyncItem { get; set; }
-        public long? PrintMO_SyncOrg { get; set; }
+        public string PrintMO_SyncItem { get; set; }
+        public string PrintMO_SyncOrg { get; set; }
         public DateTime? PrintMO_CreateTime { get; set; }
         public DateTime? PrintMO_UpdateTime { get; set; }
         public string PrintMO_CreateBy { get; set; }

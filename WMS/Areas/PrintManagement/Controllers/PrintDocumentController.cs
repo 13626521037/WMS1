@@ -84,7 +84,8 @@ namespace WMS.PrintManagement.Controllers
             if (ModelState.IsValid)
             {
                 vm.Searcher = searcher;
-                vm.SearchErpData();
+                if(vm.IsNeedReload())
+                    vm.SearchErpData();
                 if (!ModelState.IsValid)
                 {
                     return Content(vm.GetError());
@@ -115,7 +116,7 @@ namespace WMS.PrintManagement.Controllers
             vm.InitPrintModules();
             if (!ModelState.IsValid)
             {
-                FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
             }
             return PartialView(vm);
         }

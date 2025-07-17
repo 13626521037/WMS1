@@ -71,12 +71,19 @@ namespace WMS.Model.PrintManagement
         [Display(Name = "_Model._PrintMO._SyncItem")]
         [Comment("物料同步字段")]
         [NotMapped]
-        public long? SyncItem { get; set; }
+        public string SyncItem { get; set; }
         [Display(Name = "_Model._PrintMO._SyncOrg")]
         [Comment("组织同步字段")]
         [NotMapped]
-        public long? SyncOrg { get; set; }
+        public string SyncOrg { get; set; }
 
-	}
+        [Display(Name = "打印总数")]
+        [NotMapped]
+        public decimal? PrintQty { get; set; }
+
+        [Display(Name = "装箱数")]
+        [NotMapped]
+        public decimal? PackingQty { get; set; }
+    }
 
 }

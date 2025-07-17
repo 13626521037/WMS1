@@ -687,6 +687,25 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 获取生产订单打印数据
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <param name="itemCode"></param>
+        /// <returns></returns>
+        public U9Return<List<PrintMO>> GetPrintMO(string docNo, string itemCode)
+        {
+            GetPrintMOPara para = new GetPrintMOPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+            para.itemCode = itemCode;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<List<PrintMO>> ret = GetData<List<PrintMO>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetPrintMO.svc"), paras);
+            return ret;
+        }
+
         #endregion
     }
 }

@@ -23,6 +23,8 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
         public string CustomerSPECS { get; set; }
         [Display(Name = "_Model._PrintMO._Item")]
         public Guid? ItemId { get; set; }
+        [Display(Name = "料号")]
+        public string ItemCode { get; set; }
         public List<ComboSelectListItem> AllItems { get; set; }
         [Display(Name = "_Model._PrintMO._Seiban")]
         public string Seiban { get; set; }
