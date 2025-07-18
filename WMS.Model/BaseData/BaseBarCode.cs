@@ -67,9 +67,12 @@ namespace WMS.Model.BaseData
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("批号")]
         public string BatchNumber { get; set; }
-        [Display(Name = "_Model._BaseBarCode._ExtendedFields1")]
+        /// <summary>
+        /// 供应商编码
+        /// </summary>
+        [Display(Name = "(1)供应商编码")]
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
-        [Comment("扩展字段1")]
+        [Comment("供应商编码")]
         public string ExtendedFields1 { get; set; }
         [Display(Name = "_Model._BaseBarCode._ExtendedFields2")]
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
