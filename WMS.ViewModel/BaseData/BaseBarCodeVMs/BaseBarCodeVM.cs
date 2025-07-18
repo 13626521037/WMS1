@@ -69,7 +69,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         /// <param name="orgCode"></param>
         /// <param name="sourceType"></param>
         /// <returns></returns>
-        public string CreateBarCode(bool onlyCode, string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, string barCode = "")
+        public string CreateBarCode(bool onlyCode, string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, string barCode = "", BaseBarCode entity = null)
         {
             MSD.Clear();
             if (sourceType != 3 && sourceType != 1)
@@ -103,41 +103,31 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 }
             }
 
-            // 从U9获取单据信息
-            if (!string.IsNullOrEmpty(docNo))
+            BaseItemMaster itemMaster = DC.Set<BaseItemMaster>().AsNoTracking().Where(x => x.Code == itemCode && x.Organization.Code == orgCode).FirstOrDefault();
+            if (itemMaster == null)
             {
-                BaseItemMaster itemMaster = DC.Set<BaseItemMaster>().AsNoTracking().Where(x => x.Code == itemCode && x.Organization.Code == orgCode).FirstOrDefault();
-                // 访问U9接口（同时需要判定料号是否与单据的料号一致）........................................
-                if (itemMaster == null)
-                {
-                    MSD.AddModelError("", $"未找到料号{itemCode}");
-                    return "";
-                }
-                // 构建条码信息
-                Entity = new BaseBarCode
-                {
-                    DocNo = docNo,
-                    Code = $"{sourceType}@{itemCode}@{(int)qty}@{barCode}", // 需组合物料...................
-                    Sn = barCode,
-                    Qty = qty,
-                    ItemId = itemMaster.ID,
-                    // 从U9接口返回的各种字段信息..................................
-                };
+                MSD.AddModelError("", $"未找到料号{itemCode}");
+                return "";
             }
-            else
+            // 构建条码信息
+            Entity = new BaseBarCode
             {
-                // BaseOrganization org = DC.Set<BaseOrganization>().AsNoTracking().Where(x => x.Code == orgCode).FirstOrDefault();
-                BaseItemMaster itemMaster = DC.Set<BaseItemMaster>().AsNoTracking().Where(x => x.Code == itemCode && x.Organization.Code == orgCode).FirstOrDefault();
-                // 构建条码信息
-                Entity = new BaseBarCode
-                {
-                    DocNo = docNo,
-                    Code = $"{sourceType}@{itemCode}@{(int)qty}@{barCode}",
-                    Sn = barCode,
-                    Qty = qty,
-                    ItemId = itemMaster.ID,
-                };
-            }
+                DocNo = docNo,
+                Code = $"{sourceType}@{itemCode}@{(int)qty}@{barCode}",
+                Sn = barCode,
+                Qty = qty,
+                ItemId = itemMaster.ID,
+                ExtendedFields1 = entity?.ExtendedFields1,
+                ExtendedFields2 = entity?.ExtendedFields2,
+                ExtendedFields3 = entity?.ExtendedFields3,
+                ExtendedFields4 = entity?.ExtendedFields4,
+                ExtendedFields5 = entity?.ExtendedFields5,
+                ExtendedFields6 = entity?.ExtendedFields6,
+                ExtendedFields7 = entity?.ExtendedFields7,
+                ExtendedFields8 = entity?.ExtendedFields8,
+                ExtendedFields9 = entity?.ExtendedFields9,
+                ExtendedFields10 = entity?.ExtendedFields10,
+            };
 
             // 保存条码信息
             DoAdd();

@@ -68,7 +68,10 @@ namespace WMS.Model.PrintManagement
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("组织编码")]
         public string OrgCode { get; set; }
-
+        [Display(Name = "供应商编码")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("供应商编码")]
+        public string SupplierCode { get; set; }
         [Display(Name = "打印总数")]
         [NotMapped]
         public decimal? PrintQty { get; set; }

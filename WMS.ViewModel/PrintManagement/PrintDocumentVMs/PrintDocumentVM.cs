@@ -97,6 +97,17 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
         /// </summary>
         public string CreatePrintData()
         {
+            if (Entity == null || Entity.ID == Guid.Empty)
+            {
+                MSD.AddModelError("", "参数错误");
+                return "";
+            }
+            var doc = DC.Set<PrintDocument>().Find(Entity.ID);
+            if (doc == null)
+            {
+                MSD.AddModelError("", "数据不存在，请刷新后重试");
+                return "";
+            }
             CreatePrintDataPara data = new CreatePrintDataPara();
             data.ModuleId = SelectedPrintModule;
             data.OperatorName = LoginUserInfo.Name;
@@ -114,7 +125,6 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
             {
                 qtys.Add(printQty);
             }
-            //var reloadEntity = DC.Set<PrintDocument>().Where(x => x.ID == Entity.ID).AsNoTracking().FirstOrDefault();
             // 限制打印数量为50张
             if (qtys.Count > 50)
             {
@@ -125,7 +135,7 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
             {
                 // 对每一张标签生成条码记录
                 BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
-                string barcode = barCodeVM.CreateBarCode(false, Entity.ItemCode, qty, Entity.DocNo, Entity.DocLineNo ?? 0, Entity.OrgCode);
+                string barcode = barCodeVM.CreateBarCode(false, doc.ItemCode, qty, doc.DocNo, doc.DocLineNo ?? 0, doc.OrgCode, entity: new BaseBarCode { ExtendedFields1 = doc.SupplierCode });
                 if (!MSD.IsValid)
                 {
                     return "";
@@ -137,10 +147,10 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                 }
                 CreatePrintDataLinePara line = new CreatePrintDataLinePara();
                 line.Fields = [
-                    new CreatePrintDataSubLinePara { FieldName = "品名", FieldValue = Entity.ItemName },
-                    new CreatePrintDataSubLinePara { FieldName = "料号", FieldValue = Entity.ItemCode },
-                    new CreatePrintDataSubLinePara { FieldName = "规格", FieldValue = Entity.SPECS },
-                    new CreatePrintDataSubLinePara { FieldName = "番号", FieldValue = Entity.Seiban },
+                    new CreatePrintDataSubLinePara { FieldName = "品名", FieldValue = doc.ItemName },
+                    new CreatePrintDataSubLinePara { FieldName = "料号", FieldValue = doc.ItemCode },
+                    new CreatePrintDataSubLinePara { FieldName = "规格", FieldValue = doc.SPECS },
+                    new CreatePrintDataSubLinePara { FieldName = "番号", FieldValue = doc.Seiban },
                     new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = qty.ToString() },
                     new CreatePrintDataSubLinePara { FieldName = "序列号", FieldValue = barcode }
                 ];

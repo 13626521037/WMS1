@@ -47,7 +47,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 this.MakeGridHeader(x => x.BaseBarCode_Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_SeibanRandom, width: 110).SetTitle("番号随机码"),
                 this.MakeGridHeader(x => x.BaseBarCode_BatchNumber, width: 110).SetTitle("批号"),
-                this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields1, width: 110).SetTitle(@Localizer["Page.扩展字段1"].Value),
+                this.MakeGridHeader(x => x.ExtendedFields1, width: 110),
                 this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields2, width: 110).SetTitle(@Localizer["Page.扩展字段2"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields3, width: 110).SetTitle(@Localizer["Page.扩展字段3"].Value),
                 this.MakeGridHeader(x => x.BaseBarCode_ExtendedFields4, width: 110).SetTitle(@Localizer["Page.扩展字段4"].Value),
@@ -106,7 +106,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                     BaseBarCode_Seiban = x.Seiban,
                     BaseBarCode_SeibanRandom = x.SeibanRandom,
                     BaseBarCode_BatchNumber = x.BatchNumber,
-                    BaseBarCode_ExtendedFields1 = x.ExtendedFields1,
+                    ExtendedFields1 = x.ExtendedFields1,
                     BaseBarCode_ExtendedFields2 = x.ExtendedFields2,
                     BaseBarCode_ExtendedFields3 = x.ExtendedFields3,
                     BaseBarCode_ExtendedFields4 = x.ExtendedFields4,
@@ -126,7 +126,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                     BaseBarCode_CreateBy = x.CreateBy,
                     BaseBarCode_UpdateBy = x.UpdateBy,
                 })
-                .OrderByDescending(x => x.ID);
+                .OrderByDescending(x => x.BaseBarCode_CreateTime);
             return query;
         }
 
