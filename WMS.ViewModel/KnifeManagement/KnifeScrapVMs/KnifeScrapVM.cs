@@ -284,7 +284,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             line.Knife.HandledBy = Entity.HandledBy;
                             line.Knife.HandledById = Entity.HandledById;
                             line.Knife.LastOperationDate = currentTime;
-                            line.Knife.RemainingUsedDays = 0;
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
                             {
                                 Knife = line.Knife,
@@ -294,11 +293,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 OperationTime = currentTime,
                                 OperationBy = handledBy_operator,
                                 OperationById = handledBy_operator.ID,
+                                UsedDays = line.Knife.RemainingUsedDays,//报废 使用天数为剩余天数  方便折旧时计算
+                                RemainingDays = 0,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
+                            line.Knife.RemainingUsedDays = 0;
+
                         }
 
                         break;
@@ -332,7 +335,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledById;
                             knife.LastOperationDate = currentTime;
-                            knife.RemainingUsedDays = 0;
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
                             {
                                 Knife = knife,
@@ -342,11 +344,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 OperationTime = currentTime,
                                 OperationBy = handledBy_operator,
                                 OperationById = handledBy_operator.ID,
+                                UsedDays = knife.RemainingUsedDays,//报废 使用天数为剩余天数  方便折旧时计算
+                                RemainingDays = 0,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
+                            knife.RemainingUsedDays = 0;//剩余使用天数归零 为了操作记录里写入剩余使用天数所以后置
+
                             //每一把报废的刀  新增一条对应的库存信息   一条流水记录
                             //每个存储地点   一个不良退回库位
                             var wareHouseCode = DC.Set<BaseWareHouse>().Where(x => x.ID == whid).FirstOrDefault().Code;

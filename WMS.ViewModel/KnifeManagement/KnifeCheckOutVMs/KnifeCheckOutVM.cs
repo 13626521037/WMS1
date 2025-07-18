@@ -399,8 +399,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     for (int i = 0; i < NewKnifes_Inventory.Count; i++)
                     {
                         var line = NewKnifes_Inventory[i];
-                        //var BusinessLineId = DC.Set<BaseDocInventoryRelation>().Where(x => x.InventoryId == line.ID && x.DocType == DocTypeEnum.PurchaseReceivement).FirstOrDefault().BusinessLineId;
-                        //var U9LineID = DC.Set<PurchaseReceivementLine>().Where(X => X.ID == BusinessLineId).FirstOrDefault().SourceSystemId;//采购收货行id对应每张条码
+                        //获取关联的采购收货行id 需要条码是由采购收货行或者库存拆分操作生成 其他的比如说调入 杂收 盘盈等重新打的条码 连不上的就是null 没有重新打的不影响
                         string U9RcvLineId = GetRcvLineIdBySerialNumber(line.SerialNumber);
                         if (!MSD.IsValid)
                         {
@@ -417,7 +416,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         for (int j = 1; j <= line.Qty; j++)//一个序列号的都领走
                         {
                             var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号
-                                                                                                                            //获取此刀购买时关联的id  U9 行id  测试阶段是直接加的库存 不存在采购单行id  暂时先去除
                             var KnifeVM = Wtm.CreateVM<KnifeVM>();
                             KnifeVM.Entity = new Knife()
                             {
@@ -484,7 +482,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .First();
                 if (log_temp == null)
                 {
-                    MSD.AddModelError("", $"未找到{serialNumber}的库存信息");
+                    MSD.AddModelError("", $"未找到{serialNumber}的库存日志信息");
                     return null;
                 }
                 while (log_temp.OperationType != OperationTypeEnum.PurchaseReceivementReceive)//类型不是采购收货收货
@@ -500,11 +498,21 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             .First();
                         continue;
                     }
-                    //最早记录不是采购收货收进来的也不是拆行拆出来的
-                    MSD.AddModelError("", $"未知的刀具采购流程");
+                    /*//最早记录不是采购收货收进来的也不是拆行拆出来的
+                    //MSD.AddModelError("", $"此条码不通过采购收货/拆分生成 不能定位到他的价格");
+                    //return null;*/
+
+                    //其他存储地点调入/重新打条码的杂收/重新打条码的盘盈  不能定位 没有采购收货行
+                    log_temp = null;
+                    break;
+
+                }
+                //出了循环 为空 说明是其他方式进来的
+                if (log_temp == null)
+                {
                     return null;
                 }
-                //出了循环 说明是采购收货收货类型的日志记录了
+                //出了循环 不为空 说明是采购收货收货类型的日志记录了
                 var RcvLineId = DC.Set<BaseDocInventoryRelation>().Where(x => x.InventoryId == log_temp.TargetInventoryId && x.DocType == DocTypeEnum.PurchaseReceivement).FirstOrDefault().BusinessLineId;
                 U9RcvLineId = DC.Set<PurchaseReceivementLine>().Where(X => X.ID == RcvLineId).FirstOrDefault().SourceSystemId;//采购收货行id对应每张条码
                 return U9RcvLineId;
