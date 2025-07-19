@@ -103,7 +103,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                     PurchaseReturn_CreateBy = x.CreateBy,
                     PurchaseReturn_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 

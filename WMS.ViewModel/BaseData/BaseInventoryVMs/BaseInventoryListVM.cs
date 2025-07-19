@@ -27,7 +27,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 this.MakeAction("BaseInventory","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("BaseInventory","BaseInventoryExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
                 //this.MakeAction("BaseInventory", "QrCode", "二维码", "二维码", GridActionParameterTypesEnum.SingleId, "BaseData", 300).SetHideOnToolBar().SetShowInRow(),   // 统一显示在详情里了
-                this.MakeAction("BaseInventory", "Split", "库存拆分", "库存拆分", GridActionParameterTypesEnum.SingleId, "BaseData", 300).SetHideOnToolBar().SetShowInRow(),
+                this.MakeAction("BaseInventory", "Split", "库存拆分", "库存拆分", GridActionParameterTypesEnum.SingleId, "BaseData", 300).SetHideOnToolBar().SetShowInRow().SetBindVisiableColName("CanSplit"),
                 this.MakeAction("BaseInventory", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "BaseData", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
             };
         }
@@ -50,8 +50,15 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 this.MakeGridHeader(x => x.BaseInventory_IsAbandoned, width: 90).SetTitle(@Localizer["Page.作废标记"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_ItemSourceType, width: 95).SetTitle(@Localizer["Page.料品来源类型"].Value),
                 this.MakeGridHeader(x => x.BaseInventory_FrozenStatus, width: 90).SetTitle(@Localizer["Page.冻结状态"].Value),
-
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeader(x => "CanSplit").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.BaseInventory_WhLocation_Type == WhLocationEnum.Normal)
+                    {
+                        return "true";
+                    }
+                    return "false";
+                }),
+                this.MakeGridHeaderAction(width: 200).SetAlign(GridColumnAlignEnum.Left)
             };
         }
 
@@ -84,6 +91,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     BaseInventory_Wh = x.WhLocation.WhArea.WareHouse.Code.CodeCombinName(x.WhLocation.WhArea.WareHouse.Name),
                     BaseInventory_WhArea = x.WhLocation.WhArea.Code.CodeCombinName(x.WhLocation.WhArea.Name),
                     BaseInventory_WhLocation = Common.AddLocationDialog(x.WhLocation), //x.WhLocation.Code.CodeCombinName(x.WhLocation.Name),
+                    BaseInventory_WhLocation_Type = x.WhLocation.AreaType,
                     BaseInventory_BatchNumber = x.BatchNumber,
                     BaseInventory_SerialNumber = x.SerialNumber,
                     BaseInventory_Seiban = x.Seiban,
@@ -93,8 +101,9 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     BaseInventory_ItemSourceType = x.ItemSourceType,
                     BaseInventory_FrozenStatus = x.FrozenStatus,
                     BarCode = Common.AddBarCodeDialog($"{(int)x.ItemSourceType}@{x.ItemMaster.Code}@{(int)x.Qty}@{x.SerialNumber}"),
+                    CreateTime = x.CreateTime,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.CreateTime);
             return query;
         }
 
@@ -107,6 +116,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         public string BaseInventory_Wh { get; set; }
         public string BaseInventory_WhArea { get; set; }
         public string BaseInventory_WhLocation { get; set; }
+        public WhLocationEnum? BaseInventory_WhLocation_Type { get; set; }
         public string BaseInventory_BatchNumber { get; set; }
         public string BaseInventory_SerialNumber { get; set; }
         public string BaseInventory_Seiban { get; set; }

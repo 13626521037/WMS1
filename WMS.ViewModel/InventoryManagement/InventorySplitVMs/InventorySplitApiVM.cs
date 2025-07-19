@@ -72,12 +72,18 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
             // 获取原库存信息
             var oldInv = DC.Set<BaseInventory>()
                 .Include(x => x.ItemMaster)
+                .Include(x => x.WhLocation)
                 .Where(x => x.ID == data.OldInvId && (ignoreWhCheck || x.WhLocation.WhArea.WareHouseId == whid) && x.IsAbandoned == false)
                 .AsNoTracking()
                 .FirstOrDefault();
             if (oldInv == null)
             {
                 MSD.AddModelError("OldInvId", "库存信息不存在");
+                return;
+            }
+            if (oldInv.WhLocation.AreaType != WhLocationEnum.Normal)
+            {
+                MSD.AddModelError("OldInvId", "只允许拆分正常库位的库存");
                 return;
             }
             if (oldInv.FrozenStatus == Model.FrozenStatusEnum.Freezed)

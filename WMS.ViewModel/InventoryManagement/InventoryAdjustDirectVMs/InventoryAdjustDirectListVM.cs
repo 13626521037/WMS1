@@ -79,7 +79,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs
                     InventoryAdjustDirect_CreateTime = x.CreateTime,
                     InventoryAdjustDirect_CreateBy = x.CreateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 

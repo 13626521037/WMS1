@@ -88,12 +88,18 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 return;
             }
             BaseInventory oldEntity = DC.Set<BaseInventory>()
-               .Where(x => x.ID == Entity.ID)
-               .AsNoTracking()
-               .FirstOrDefault();
+                .Include(x => x.WhLocation)
+                .Where(x => x.ID == Entity.ID)
+                .AsNoTracking()
+                .FirstOrDefault();
             if (SplitQty >= oldEntity.Qty)
             {
                 MSD.AddModelError("", $"拆分数量必须小于原库存数量({oldEntity.Qty})");
+                return;
+            }
+            if(oldEntity.WhLocation.AreaType != WhLocationEnum.Normal)
+            {
+                MSD.AddModelError("", "只能拆分正常库位的库存");
                 return;
             }
 
