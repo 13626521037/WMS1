@@ -39,6 +39,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 this.MakeGridHeader(x => x.KnifeOperation_RemainingDays).SetTitle("剩余天数").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_WhLocation).SetTitle("库位").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.KnifeOperation_GrindNum_Int).SetTitle("修磨次数").SetWidth(80),
+                this.MakeGridHeader(x => x.KnifeOperation_IsAccident).SetTitle("意外报废").SetWidth(40),
                 this.MakeGridHeader(x => x.KnifeOperation_U9SourceLineID).SetTitle("U9来源id").SetWidth(120).SetAlign(GridColumnAlignEnum.Center),
 
 
@@ -83,6 +84,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     KnifeOperation_WhLocation = x.WhLocation.Code,
                     KnifeOperation_GrindNum = x.GrindNum,
                     KnifeOperation_U9SourceLineID = x.U9SourceLineID,
+                    KnifeOperation_IsAccident = x.IsAccident,
                     KnifeOperation_CreateTime = x.CreateTime,
                     KnifeOperation_UpdateTime = x.UpdateTime,
                     KnifeOperation_CreateBy = x.CreateBy,
@@ -111,6 +113,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
         public int? KnifeOperation_GrindNum_Int => (int?)KnifeOperation_GrindNum;
 
         public string KnifeOperation_U9SourceLineID { get; set; }
+        public bool? KnifeOperation_IsAccident { get; set; }
         public DateTime? KnifeOperation_CreateTime { get; set; }
         public DateTime? KnifeOperation_UpdateTime { get; set; }
         public string KnifeOperation_CreateBy { get; set; }

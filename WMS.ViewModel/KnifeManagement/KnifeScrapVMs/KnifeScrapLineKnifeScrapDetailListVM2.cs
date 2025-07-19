@@ -32,6 +32,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
 
                 this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
+                this.MakeGridHeader(x => x.KnifeScrapLineDetail_IsAccident).SetTitle("意外"),
             };
         }
 
@@ -48,6 +49,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
                  {
                      KnifeNo = x.Knife.KnifeNo,
                      BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                     KnifeScrapLineDetail_IsAccident= (bool)x.IsAccident,
                  })
                 .OrderBy(x => x.KnifeNo);
             return query;
@@ -66,6 +68,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
 
         public string KnifeNo { get; set; }
         public string BarCode { get; set; }
+        public bool KnifeScrapLineDetail_IsAccident { get; set; }
 
     }
 }

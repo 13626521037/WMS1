@@ -262,7 +262,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                
                 // 4. 计算初始寿命
                 var initialLifeRecord = operations.FirstOrDefault(o =>
-                    (o.GrindNum == 0 && o.OperationType == KnifeOperationTypeEnum.Scrap) ||
+                    (o.GrindNum == 0 && o.OperationType == KnifeOperationTypeEnum.Scrap && o.IsAccident == false) ||
                     (o.GrindNum == 1 && o.OperationType == KnifeOperationTypeEnum.GrindingIn));
 
                 if (initialLifeRecord != null)
@@ -277,10 +277,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         o.GrindNum == (i) && o.OperationType == KnifeOperationTypeEnum.GrindingIn);
 
                     var grindingEnd = operations.FirstOrDefault(o =>
-                        (o.GrindNum == (i ) && o.OperationType == KnifeOperationTypeEnum.Scrap) ||
+                        (o.GrindNum == (i ) && o.OperationType == KnifeOperationTypeEnum.Scrap && o.IsAccident == false) ||
                         (o.GrindNum == (i + 1) && o.OperationType == KnifeOperationTypeEnum.GrindingIn));
 
-                    if (grindingIn != null && grindingEnd != null)
+                    if (grindingIn != null && grindingEnd != null&& grindingEnd.TotalUsedDays - grindingIn.TotalUsedDays!=0)
                     {
                         if (!grindingLifeDict.ContainsKey(i))
                         {
@@ -297,7 +297,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 .OrderBy(kv => kv.Key)
                 .Where(kv => kv.Value.Any())
                 .Select(kv => new GrindLifePair(
-                    grindNum: $"第{kv.Key}次修磨",
+                    grindNum: $"{kv.Key}",
+                    //grindNum: $"第{kv.Key}次修磨",
                     grindLife: Math.Round((decimal)kv.Value.Average(), 2) // 保留2位小数
                 ))
                 .ToList();

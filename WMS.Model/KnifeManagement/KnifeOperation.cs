@@ -77,6 +77,11 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "累计使用天数")]
         [Comment("累计使用天数")]
         public decimal? TotalUsedDays { get; set; }
+
+        [Display(Name = "意外报废")]
+        [Comment("意外报废")]
+        public bool? IsAccident { get; set; }
+
     }
 
 }
