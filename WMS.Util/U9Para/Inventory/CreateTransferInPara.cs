@@ -22,6 +22,8 @@ namespace WMS.Util
 
         public List<CreateTransferInLinePara> TransferInLineDTOList { get; set; }
 
+        public string Memo { get; set; }
+
         [JsonIgnore]
         public Guid? OrgId { get; set; }
     }

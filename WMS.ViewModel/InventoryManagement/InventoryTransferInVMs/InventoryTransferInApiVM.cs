@@ -558,7 +558,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                     TransInOrganizationId = data.transferInDTOList.OrgId,
                     TransInWhId = data.transferInDTOList.TransferInLineDTOList[0].TransInWhId,
                     Status = InventoryTransferInStatusEnum.AllReceive,
-                    InventoryTransferInLine_InventoryTransferIn = new List<InventoryTransferInLine>()
+                    InventoryTransferInLine_InventoryTransferIn = new List<InventoryTransferInLine>(),
+                    Memo = data.transferInDTOList.Memo,
                 };
                 // 循环调入行参数
                 foreach (var dataLine in data.transferInDTOList.TransferInLineDTOList)

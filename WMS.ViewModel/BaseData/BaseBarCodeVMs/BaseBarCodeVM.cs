@@ -164,8 +164,14 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             // 判断条码是否已被使用
             if (DC.Set<BaseInventory>().Any(x => x.SerialNumber == arr[3]))
             {
-                MSD.AddModelError("", "此条码已被使用");
-                return null;
+                // 如果此条码的最后一个库存流水为“取消收货”，则允许重复使用。（如果为取消收货，则意味着此条码尚未被其它业务使用过）
+                var log = DC.Set<BaseInventoryLog>().Where(x => x.SourceInventory.SerialNumber == arr[3] || x.TargetInventory.SerialNumber == arr[3])
+                    .OrderByDescending(x => x.CreateTime).FirstOrDefault();
+                if (log == null || log.OperationType != OperationTypeEnum.PurchaseReceivementReceiveCancel)
+                {
+                    MSD.AddModelError("", "此条码已被使用");
+                    return null;
+                }
             }
             // 判断条码是否已存在
             BaseBarCode barCode = DC.Set<BaseBarCode>().Include(x => x.Item).AsNoTracking().Where(x => x.Code == code).FirstOrDefault();
