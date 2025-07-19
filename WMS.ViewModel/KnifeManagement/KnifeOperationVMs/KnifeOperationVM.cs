@@ -262,7 +262,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                
                 // 4. 计算初始寿命
                 var initialLifeRecord = operations.FirstOrDefault(o =>
-                    (o.GrindNum == 0 && o.OperationType == KnifeOperationTypeEnum.Scrap && o.IsAccident == false) ||
+                    (o.GrindNum == 0 && o.OperationType == KnifeOperationTypeEnum.Scrap && o.IsAccident == false) || 
                     (o.GrindNum == 1 && o.OperationType == KnifeOperationTypeEnum.GrindingIn));
 
                 if (initialLifeRecord != null)
@@ -280,7 +280,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         (o.GrindNum == (i ) && o.OperationType == KnifeOperationTypeEnum.Scrap && o.IsAccident == false) ||
                         (o.GrindNum == (i + 1) && o.OperationType == KnifeOperationTypeEnum.GrindingIn));
 
-                    if (grindingIn != null && grindingEnd != null&& grindingEnd.TotalUsedDays - grindingIn.TotalUsedDays!=0)
+                    if (grindingIn != null && grindingEnd != null)//&& grindingEnd.TotalUsedDays - grindingIn.TotalUsedDays!=0
                     {
                         if (!grindingLifeDict.ContainsKey(i))
                         {

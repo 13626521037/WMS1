@@ -256,6 +256,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 Entity.UpdateBy = LoginUserInfo.Name;
                 Entity.UpdateTime = currentTime;
 
+                //U9访问寿命接口 取寿命表 一会给刀具的修磨寿命赋值 一次访问所有料号
+
+
                 foreach (var line in Entity.KnifeGrindInLine_KnifeGrindIn)
                 {
                     var knife = line.Knife;

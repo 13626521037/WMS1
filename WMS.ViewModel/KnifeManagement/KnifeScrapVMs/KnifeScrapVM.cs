@@ -329,8 +329,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         Entity.UpdateBy = LoginUserInfo.Name;
                         Entity.UpdateTime = currentTime;
                         //遍历刀具列表 刀具信息和操作
-                        foreach (var knife in knifes)
+                        foreach (var line in Entity.KnifeScrapLine_KnifeScrap)
                         {
+                            var knife = line.Knife;
                             knife.Status = KnifeStatusEnum.DefectiveReturned;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledById;
@@ -348,6 +349,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 RemainingDays = 0,
                                 TotalUsedDays =knife.TotalUsedDays,
                                 GrindNum =knife.GrindCount,
+                                IsAccident = line.IsAccident,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
                                 CreateBy = LoginUserInfo.Name,

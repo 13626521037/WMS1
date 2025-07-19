@@ -395,9 +395,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         MSD.AddModelError("", "U9创建并审核杂发单失败:" + u9Return.Msg);
                         return;
                     }
+
+                    //U9访问寿命接口 取初始寿命 以及判断是否进台账决定是否生成刀号 记录等操作  一次访问所有料号 然后程序里进行查询
+
                     //遍历序列号 新刀进行建档 将里面的新刀做入库操作 并且写入领用单
                     for (int i = 0; i < NewKnifes_Inventory.Count; i++)
                     {
+                        
+
                         var line = NewKnifes_Inventory[i];
                         //获取关联的采购收货行id 需要条码是由采购收货行或者库存拆分操作生成 其他的比如说调入 杂收 盘盈等重新打的条码 连不上的就是null 没有重新打的不影响
                         string U9RcvLineId = GetRcvLineIdBySerialNumber(line.SerialNumber);
