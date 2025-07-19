@@ -950,12 +950,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                         {
                             existNewLine.StoreUOMQty += inventory.Qty;
                         }
+                        // 创建库存流水
+                        this.CreateInvLog(OperationTypeEnum.InventoryTransferOutManualApprove, doc.DocNo, inventory.ID, null, -inventory.Qty, null);
                         inventory.Qty = 0;
                         inventory.IsAbandoned = true;
                         inventory.UpdateBy = LoginUserInfo.ITCode;
                         inventory.UpdateTime = DateTime.Now;
-                        // 创建库存流水
-                        this.CreateInvLog(OperationTypeEnum.InventoryTransferOutManualApprove, doc.DocNo, inventory.ID, null, -inventory.Qty, null);
                     }
                     // 核对一下参数的总数量与行的总数量是否一致（不会出现。冗余校验）
                     if (newLines.Sum(x => x.StoreUOMQty) != line.Qty)

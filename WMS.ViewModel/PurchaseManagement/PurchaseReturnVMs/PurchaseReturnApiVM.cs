@@ -841,12 +841,12 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                         {
                             continue;
                         }
+                        // 创建库存流水
+                        this.CreateInvLog(OperationTypeEnum.PurchaseReturnApprove, doc.DocNo, inventory.ID, null, -inventory.Qty, null);
                         inventory.Qty = 0;
                         inventory.IsAbandoned = true;
                         inventory.UpdateBy = LoginUserInfo.ITCode;
                         inventory.UpdateTime = DateTime.Now;
-                        // 创建库存流水
-                        this.CreateInvLog(OperationTypeEnum.PurchaseReturnApprove, doc.DocNo, inventory.ID, null, -inventory.Qty, null);
                     }
                 }
                 doc.Status = PurchaseReturnStatusEnum.AllShipped;
