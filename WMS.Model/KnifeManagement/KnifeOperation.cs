@@ -74,7 +74,9 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "U9来源行id")]
         [Comment("U9来源行id")]
         public string U9SourceLineID { get; set; }
-
+        [Display(Name = "累计使用天数")]
+        [Comment("累计使用天数")]
+        public decimal? TotalUsedDays { get; set; }
     }
 
 }

@@ -346,6 +346,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 OperationById = handledBy_operator.ID,
                                 UsedDays = knife.RemainingUsedDays,//报废 使用天数为剩余天数  方便折旧时计算
                                 RemainingDays = 0,
+                                TotalUsedDays =knife.TotalUsedDays,
+                                GrindNum =knife.GrindCount,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
                                 CreateBy = LoginUserInfo.Name,

@@ -250,13 +250,15 @@ namespace WMS.Model.KnifeManagement
         public string bar { get; set; }
     }
 
-    //刀具获取刀返回参数
+    //获取刀具履历信息返回参数
     public class KnifeOperationsReturn
     {
         public string Id { get; set; }
 
         public string KnifeNo { get; set; }
         public KnifeOperationTypeEnum OperationType { get; set; }
+        public string OperationType_Trl { get; set; }
+
         public string OperationTime { get; set; }
         public string OperationBy { get; set; }
         public string HandledBy { get; set; }
@@ -277,7 +279,29 @@ namespace WMS.Model.KnifeManagement
         public string OperationDeptName { get; set; }
         public string MsicShipLineID { get; set; }
     }
+    //获取刀具料品寿命返回参数
+    public class KnifeItemLivesReturn
+    {
+        public string ItemCode { get; set; }
 
+        public string InitialLife { get; set; }
+        public List<GrindLifePair> GrindLivePairs { get; set; }
+        public KnifeItemLivesReturn()
+        {
+            GrindLivePairs = new List<GrindLifePair>();
+        }
+    }
+    public class GrindLifePair
+    {
+        public string GrindNum { get; set; }  // 修磨次数（字符串形式）
+        public decimal GrindLife { get; set; }     // 修磨寿命（整数）
+
+        public GrindLifePair(string grindNum, decimal grindLife)
+        {
+            GrindNum = grindNum;
+            GrindLife = grindLife;
+        }
+    }
     #endregion
 
 

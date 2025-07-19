@@ -109,6 +109,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         Id = x.ID.ToString(),
                         KnifeNo = x.Knife.KnifeNo,
                         OperationType = (KnifeOperationTypeEnum)x.OperationType,
+                        OperationType_Trl = x.OperationType.GetEnumDisplayName(),
                         OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
                         OperationBy = x.OperationBy.Name,
                         HandledBy = x.HandledById,
@@ -144,6 +145,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        Id = x.ID.ToString(),
                        KnifeNo = x.Knife.KnifeNo,
                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
+                       OperationType_Trl = x.OperationType.GetEnumDisplayName(),
                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
                        OperationBy = x.OperationBy.Name,
                        HandledBy = x.HandledById,
@@ -181,6 +183,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        Id = x.ID.ToString(),
                        KnifeNo = x.Knife.KnifeNo,
                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
+                       OperationType_Trl = x.OperationType.GetEnumDisplayName(),
                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
                        OperationBy = x.OperationBy.Name,
                        HandledBy = x.HandledById,
@@ -218,6 +221,88 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
             }
             return result;//
 
+        }
+
+        public List<KnifeItemLivesReturn> GetKnifeItemLives()
+        {
+            try
+            {
+                // 1. 获取所有刀具操作记录
+                var allOperations = DC.Set<KnifeOperation>()
+                    .Include(o => o.Knife).ThenInclude(x=>x.ItemMaster)
+                    .ToList();
+
+                var result =  allOperations
+                    .GroupBy(o => o.Knife.ItemMaster.Code)
+                    .Where(g => g.Key != null)
+                    .Select(itemGroup => CalculateMaterialLife(itemGroup.Key, itemGroup))
+                    .ToList();
+
+                return result;
+
+            }
+            catch (Exception ex)
+            {
+                MSD.AddModelError("", "异常:"+ ex.Message);
+                return null;
+            }
+        }
+
+        private KnifeItemLivesReturn CalculateMaterialLife(string itemCode, IGrouping<string, KnifeOperation> itemGroup)
+        {
+            var knifeGroups = itemGroup.GroupBy(o => o.Knife.KnifeNo);
+            var result = new KnifeItemLivesReturn { ItemCode = itemCode };
+            var initialLives = new List<decimal>();
+            var grindingLifeDict = new Dictionary<int, List<decimal>>();
+
+            foreach (var knifeGroup in knifeGroups)
+            {
+                var operations = knifeGroup.OrderBy(o => o.OperationTime).ToList();//排序 不排好像也行
+
+               
+                // 4. 计算初始寿命
+                var initialLifeRecord = operations.FirstOrDefault(o =>
+                    (o.GrindNum == 0 && o.OperationType == KnifeOperationTypeEnum.Scrap) ||
+                    (o.GrindNum == 1 && o.OperationType == KnifeOperationTypeEnum.GrindingIn));
+
+                if (initialLifeRecord != null)
+                {
+                    initialLives.Add((decimal)initialLifeRecord.TotalUsedDays);
+                }
+
+                // 5. 计算各次修磨寿命
+                for (int i = 1; i <= 100; i++) // 最大100次修磨
+                {
+                    var grindingIn = operations.FirstOrDefault(o =>
+                        o.GrindNum == (i) && o.OperationType == KnifeOperationTypeEnum.GrindingIn);
+
+                    var grindingEnd = operations.FirstOrDefault(o =>
+                        (o.GrindNum == (i ) && o.OperationType == KnifeOperationTypeEnum.Scrap) ||
+                        (o.GrindNum == (i + 1) && o.OperationType == KnifeOperationTypeEnum.GrindingIn));
+
+                    if (grindingIn != null && grindingEnd != null)
+                    {
+                        if (!grindingLifeDict.ContainsKey(i))
+                        {
+                            grindingLifeDict[i] = new List<decimal>();
+                        }
+                        grindingLifeDict[i].Add((decimal)(grindingEnd.TotalUsedDays - grindingIn.TotalUsedDays));
+                    }
+                }
+            }
+
+            // 6. 设置返回结果
+            result.InitialLife = initialLives.Any() ? Math.Round(initialLives.Average(), 2).ToString("0.00") : "0.00";
+            result.GrindLivePairs = grindingLifeDict
+                .OrderBy(kv => kv.Key)
+                .Where(kv => kv.Value.Any())
+                .Select(kv => new GrindLifePair(
+                    grindNum: $"第{kv.Key}次修磨",
+                    grindLife: Math.Round((decimal)kv.Value.Average(), 2) // 保留2位小数
+                ))
+                .ToList();
+            
+            return result;
         }
     }
 }

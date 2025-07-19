@@ -217,7 +217,22 @@ namespace WMS.Controllers
             return Ok(rr);//
 
         }
+        [ActionDescription("获取刀具料品寿命")]
+        [HttpPost("GetKnifeItemLives")]
+        [Public]
+        public ActionResult GetKnifeItemLives()
+        {
+            var rr = new ReturnResult<List<KnifeItemLivesReturn>>();
+            var vm = Wtm.CreateVM<KnifeOperationVM>();
+            rr.Entity = vm.GetKnifeItemLives();
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);//
 
+        }
 
 
 

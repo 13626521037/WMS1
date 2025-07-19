@@ -271,7 +271,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     {
                         //获取此刀累计使用天数(第一次修磨或者报废) 更新寿命表中数据
                     }
-                    var rate = (decimal)0.8;//修磨减值比例  取表中数据   
+                    var rate = (decimal)1.0;//修磨减值比例  取表中数据   
                     knife.CurrentLife = rate * (decimal)knife.CurrentLife;
                     knife.RemainingUsedDays = knife.CurrentLife;
 
@@ -293,6 +293,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         RemainingDays = knife.RemainingUsedDays,
                         GrindNum = knife.GrindCount,
                         U9SourceLineID = info.Lines.Where(x => Guid.Parse(x.KnifeId) == knife.ID).Select(x => x.U9RcvLineId).FirstOrDefault(),
+                        TotalUsedDays =knife.TotalUsedDays,
                         CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime,
                     });
