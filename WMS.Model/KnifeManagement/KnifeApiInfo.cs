@@ -263,6 +263,8 @@ namespace WMS.Model.KnifeManagement
         public string OperationBy { get; set; }
         public string HandledBy { get; set; }
         public decimal? UsedDays { get; set; }
+        public decimal? TotalUsedDays { get; set; }
+        public decimal? CurrentLife { get; set; }
         public string WhLocation { get; set; }
         public string WareHouseId { get; set; }
         public string WareHouseCode { get; set; }

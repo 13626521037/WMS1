@@ -81,6 +81,11 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "意外报废")]
         [Comment("意外报废")]
         public bool? IsAccident { get; set; }
+        [Display(Name = "当前寿命")]
+        [Comment("当前寿命")]
+        public decimal? CurrentLife { get; set; }
+
+
 
     }
 

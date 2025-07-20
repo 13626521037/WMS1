@@ -34,9 +34,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 this.MakeGridHeader(x => x.KnifeOperation_OperationTime).SetTitle("操作时间").SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeOperation_OperationBy).SetTitle("操作人").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_HandledBy).SetTitle("经办人").SetWidth(80),
-                this.MakeGridHeader(x => x.KnifeOperation_UsedDays).SetTitle("使用天数").SetWidth(80),
+                this.MakeGridHeader(x => x.KnifeOperation_UsedDays).SetTitle("本次使用天数").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_TotalUsedDays).SetTitle("累计使用天数").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_RemainingDays).SetTitle("剩余天数").SetWidth(80),
+                this.MakeGridHeader(x => x.KnifeOperation_CurrentLife).SetTitle("当前寿命").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_WhLocation).SetTitle("库位").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.KnifeOperation_GrindNum_Int).SetTitle("修磨次数").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_IsAccident).SetTitle("意外报废").SetWidth(40),
@@ -81,6 +82,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     KnifeOperation_UsedDays = x.UsedDays,
                     KnifeOperation_RemainingDays = x.RemainingDays,
                     KnifeOperation_TotalUsedDays = x.TotalUsedDays,
+                    KnifeOperation_CurrentLife=x.CurrentLife,
                     KnifeOperation_WhLocation = x.WhLocation.Code,
                     KnifeOperation_GrindNum = x.GrindNum,
                     KnifeOperation_U9SourceLineID = x.U9SourceLineID,
@@ -108,6 +110,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
         public decimal? KnifeOperation_UsedDays { get; set; }
         public decimal? KnifeOperation_RemainingDays { get; set; }
         public decimal? KnifeOperation_TotalUsedDays { get; set; }
+        public decimal? KnifeOperation_CurrentLife { get; set; }
         public string KnifeOperation_WhLocation { get; set; }
         public decimal? KnifeOperation_GrindNum { get; set; }
         public int? KnifeOperation_GrindNum_Int => (int?)KnifeOperation_GrindNum;

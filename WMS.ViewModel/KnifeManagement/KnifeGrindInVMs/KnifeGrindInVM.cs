@@ -297,6 +297,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         GrindNum = knife.GrindCount,
                         U9SourceLineID = info.Lines.Where(x => Guid.Parse(x.KnifeId) == knife.ID).Select(x => x.U9RcvLineId).FirstOrDefault(),
                         TotalUsedDays =knife.TotalUsedDays,
+                        CurrentLife =knife.CurrentLife,
                         CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime,
                     });

@@ -71,7 +71,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     HandledById = Entity.HandledById,
                     UsedDays = 0,//Entity.TotalUsedDays,
                     RemainingDays = Entity.RemainingUsedDays,
-
+                    CurrentLife = Entity.CurrentLife,
                     WhLocation = Entity.WhLocation,
                     WhLocationId = Entity.WhLocationId,
                     GrindNum = 0,
