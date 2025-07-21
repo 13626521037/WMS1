@@ -113,6 +113,9 @@ namespace WMS.Model.PurchaseManagement
         [Display(Name = "来源单据号")]
         [Comment("来源单据号")]
         public string SrcDocNo { get; set; }
+        [Display(Name = "跳过检验")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public bool? NoInspect { get; set; }
 
         [NotMapped]
         public string SyncWareHouse { get; set; }

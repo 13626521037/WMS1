@@ -24,6 +24,8 @@ namespace WMS.Util
             lines = new List<SaveInspectionDataLinePara>();
             foreach (var item in data.PurchaseReceivementLine_PurchaseReceivement)
             {
+                if (item.NoInspect == true)
+                    continue;
                 SaveInspectionDataLinePara line = new SaveInspectionDataLinePara();
                 line.SubLines = new List<SaveInspectionDataSubLinePara>();
                 id = 0;
