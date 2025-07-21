@@ -388,7 +388,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"领用初始化vm失败 请检查提交参数:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"领用失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -397,7 +397,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"新增领用单操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"领用失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -406,7 +406,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"审核领用单操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"领用失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -439,7 +439,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"归还初始化vm失败 :{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"归还失败 :{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -448,7 +448,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"归还单新增操作失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"归还失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -457,7 +457,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"归还单审核操作失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"归还失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -490,7 +490,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"初始化vm失败 :{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败 :{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -499,7 +499,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"新增失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -508,7 +508,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"审核失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -541,7 +541,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"初始化vm失败 :{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败 :{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -550,7 +550,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"新增失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -559,7 +559,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"审核失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -619,7 +619,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"初始化vm失败 :{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败 :{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -628,7 +628,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"新增失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -637,7 +637,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"审核失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -696,7 +696,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"报废初始化vm失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"报废失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -705,7 +705,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"报废单新增操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"报废失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -714,7 +714,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"报废单审核操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"报废失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -978,7 +978,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"调入新增失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"调入失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -987,7 +987,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"调入审核失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"调入失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1021,7 +1021,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"刀具调出初始化失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"刀具调出失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1030,7 +1030,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"刀具调出新增失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"刀具调出失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1039,7 +1039,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"刀具调出审核失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"刀具调出失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1103,7 +1103,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"刀具移库初始化失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"刀具移库失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1113,7 +1113,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"刀具移库单据新增操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"刀具移库失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1123,7 +1123,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"刀具移库审核操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"刀具移库失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1163,7 +1163,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"组合配件替换初始化失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"组合配件替换失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1172,7 +1172,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"组合配件替换新增操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"组合配件替换失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1181,7 +1181,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"组合配件替换新增操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"组合配件替换失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1190,7 +1190,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"组合配件替换审核操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"组合配件替换失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }
@@ -1199,7 +1199,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"组合配件替换审核操作失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"组合配件替换失败{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }

@@ -16,6 +16,7 @@ using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
 using WMS.ViewModel.KnifeManagement.KnifeGrindInLineVMs;
 using WMS.Model.BaseData;
+using WMS.Util.U9Para.Knife;
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
 {
     public partial class KnifeGrindInVM : BaseCRUDVM<KnifeGrindIn>
@@ -242,7 +243,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
             try
             {
                 Entity = DC.Set<KnifeGrindIn>()
-                    .Include(x=>x.KnifeGrindInLine_KnifeGrindIn).ThenInclude(x=>x.Knife)
+                    .Include(x=>x.KnifeGrindInLine_KnifeGrindIn).ThenInclude(x=>x.Knife).ThenInclude(x => x.ItemMaster)
                     .Where(x => x.ID == Entity.ID).FirstOrDefault();
                 var currentTime = DateTime.Now;
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
@@ -257,11 +258,24 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 Entity.UpdateTime = currentTime;
 
                 //U9访问寿命接口 取寿命表 一会给刀具的修磨寿命赋值 一次访问所有料号
-
+                var itemCodes = Entity.KnifeGrindInLine_KnifeGrindIn.Select(x => x.Knife.ItemMaster.Code).Distinct().ToList();
+                var itemLives = GetKnifesLivesSV.GetKnifesLives(itemCodes);
+                if (itemLives is null)
+                {
+                    MSD.AddModelError("", "获取U9刀具寿命失败");
+                    return;
+                }
+                if (itemLives.Success == false)
+                {
+                    MSD.AddModelError("", "" + itemLives.Message);
+                    return;
+                }
 
                 foreach (var line in Entity.KnifeGrindInLine_KnifeGrindIn)
                 {
                     var knife = line.Knife;
+                    int currentLife = 0;
+
 
                     //修改 刀具
                     knife.Status = KnifeStatusEnum.InStock;
@@ -270,13 +284,30 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     knife.LastOperationDate = currentTime;
                     knife.WhLocationId = line.WhLocationId;
                     knife.GrindCount += 1;
-                    if (knife.GrindCount == 1)
+                    switch (knife.GrindCount)
                     {
-                        //获取此刀累计使用天数(第一次修磨或者报废) 更新寿命表中数据
+                        case 1:
+                            currentLife = itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FirstDepreciationLife).First();
+                            break;
+                        case 2:
+                            currentLife = itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.SecondDepreciationLife).First();
+                            break;
+                        case 3:
+                            currentLife = itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.ThirdDepreciationLife).First();
+                            break;
+                        case 4:
+                            currentLife = itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FourthDepreciationLife).First();
+                            break;
+                        case 5:
+                            currentLife = itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FifthDepreciationLife).First();
+                            break;
+                        default://5次以及之后都使用第五次的数据
+                            currentLife = itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FifthDepreciationLife).First();
+                            break;
                     }
-                    var rate = (decimal)1.0;//修磨减值比例  取表中数据   
-                    knife.CurrentLife = rate * (decimal)knife.CurrentLife;
-                    knife.RemainingUsedDays = knife.CurrentLife;
+ 
+                    knife.CurrentLife = currentLife;
+                    knife.RemainingUsedDays = currentLife;
 
                     knife.UpdateBy = LoginUserInfo.Name;
                     knife.UpdateTime = currentTime;

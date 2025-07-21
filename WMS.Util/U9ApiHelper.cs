@@ -632,7 +632,6 @@ namespace WMS.Util
             U9Return<List<GetKnifeNosByPODocNoResult>> ret = GetData<List<GetKnifeNosByPODocNoResult>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.IGetKnifeNosByPODocNo.svc"), paras);
             return ret;
         }
-
         //通过收货单号获取刀具信息
         public U9Return<List<GetKnifeInfosByRcvDocNoResult>> GetKnifeInfosByRcvDocNo(string rcvDocNo)
         {

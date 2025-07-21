@@ -346,6 +346,19 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 
                 if(NewKnifes_Inventory != null&& NewKnifes_Inventory.Count > 0)//如果有新刀
                 {
+                    //获取新刀对应料号的寿命
+                    var itemCodes = NewKnifes_Inventory.Select(x => x.ItemMaster.Code).Distinct().ToList();
+                    var itemLives = GetKnifesLivesSV.GetKnifesLives(itemCodes);
+                    if(itemLives is null)
+                    {
+                        MSD.AddModelError("", "获取U9刀具寿命失败");
+                        return;
+                    }
+                    if (itemLives.Success ==false)
+                    {
+                        MSD.AddModelError("", ""+itemLives.Message);
+                        return;
+                    }
                     //新刀/条码做校验
                     foreach (var inventory in NewKnifes_Inventory)
                     {
@@ -422,6 +435,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         {
                             var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号
                             var KnifeVM = Wtm.CreateVM<KnifeVM>();
+                            var InitialLife = itemLives.Data.Where(x => x.ItemMaster == line.ItemMaster.Code).Select(x => x.CurrentLife).First();
                             KnifeVM.Entity = new Knife()
                             {
                                 CreatedDate = currentTime,
@@ -433,10 +447,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 WhLocation = line.WhLocation,
                                 WhLocationId = line.WhLocation.ID,
                                 GrindCount = 0,
-                                InitialLife = 100,//初始寿命 得换 得动态更新
-                                CurrentLife = 100,
+                                InitialLife = InitialLife,//初始寿命 得换 得动态更新
+                                CurrentLife = InitialLife,
                                 TotalUsedDays = 0,
-                                RemainingUsedDays = 100,
+                                RemainingUsedDays = InitialLife,
                                 MiscShipLineID = u9Return.Entity.Lines[i].ID,
 
                                 ItemMaster = line.ItemMaster,
