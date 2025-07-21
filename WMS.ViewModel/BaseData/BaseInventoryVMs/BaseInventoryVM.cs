@@ -137,6 +137,10 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     {
                         PrintModules.Add(new ComboSelectListItem { Text = item.ModuleName, Value = item.ID });
                     }
+                    if (PrintModules.Count > 0)
+                    {
+                        SelectedPrintModule = PrintModules[0].Value;
+                    }
                 }
             }
             else
