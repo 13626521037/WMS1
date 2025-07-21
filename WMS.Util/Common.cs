@@ -4,6 +4,8 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using WalkingTec.Mvvm.Core;
+using WalkingTec.Mvvm.Core.Support.Json;
 using WMS.Model.BaseData;
 
 namespace WMS.Util
@@ -13,6 +15,25 @@ namespace WMS.Util
     /// </summary>
     public class Common
     {
+        private static List<(string, string)> FunctionAndName = new List<(string, string)>()
+        {
+            { ("/api/purchasereceivement/saveinspectiondata", "采购收货-检验") },
+            { ("/api/PurchaseReceivement/Receiving", "采购收货-收货") },
+            { ("/api/PurchaseReceivement/ApproveAndPutaway", "采购收货-审核") },
+            { ("/api/PurchaseReturn/SaveOffDetails", "采购退货-下架") },
+            { ("/api/purchasereturn/approve/{id}", "采购退货-审核") },
+            { ("/api/InventoryTransferOutDirect/CreateTransferOut", "直接调出单-创建") },
+            { ("/api/InventoryTransferOutManual/SaveOffDetails", "手动调出单-下架") },
+            { ("/api/inventorytransferoutmanual/approve/{id}", "手动调出单-审核") },
+            { ("/api/InventoryTransferIn/CreateTransferIn", "调入单-创建") },
+            { ("/api/InventoryTransferIn/ApproveAndPutaway", "调入单-审核") },
+            { ("/api/InventoryAdjustDirect/Save", "手动调整单-创建") },
+            { ("/api/InventorySplit/Save", "库存拆分单-创建") },
+            { ("/api/InventoryUnfreeze/Save", "库存解冻单-创建") },
+            { ("/api/InventoryFreeze/Save", "库存冻结单-创建") },
+            { ("/api/InventoryFreeze/Save", "组托单-创建") },
+        };
+
         /// <summary>
         /// 添加详情弹窗
         /// </summary>
@@ -93,7 +114,7 @@ namespace WMS.Util
             string text2 = "";
             for (int num = text.Length - 1; num >= 0; num--)    // 将18位的数字反向重新排列（如果最后一位为0，则自动加1毫秒）
             {
-                if(num != text.Length - 1 || text[num] != '0')
+                if (num != text.Length - 1 || text[num] != '0')
                 {
                     text2 += text[num];
                 }
@@ -171,6 +192,36 @@ namespace WMS.Util
                 if (!string.IsNullOrEmpty(sn))
                 {
                     result.Add(sn);
+                }
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// 获取菜单权限
+        /// </summary>
+        /// <param name=""></param>
+        /// <returns></returns>
+        public static List<string> GetPrivileges(List<SimpleFunctionPri> functionPris, WTMContext Wtm)
+        {
+            List<string> result = new List<string>();
+            var functionPris2 = functionPris.Where(x => x.Allowed == true).Select(x => x.MenuItemId).ToList();
+
+            if (functionPris2 == null || functionPris2.Count == 0)
+            {
+                return result;
+            }
+            List<FrameworkMenu> menus = Wtm.DC.Set<FrameworkMenu>().Where(x => functionPris2.Contains(x.ID)).ToList();
+            if (menus == null || menus.Count == 0)
+            {
+                return result;
+            }
+
+            foreach (var item in FunctionAndName)
+            {
+                if (menus.Exists(x => x.Url == item.Item1.ToLower()))
+                {
+                    result.Add(item.Item2);
                 }
             }
             return result;

@@ -19,6 +19,7 @@ using WalkingTec.Mvvm.Core.Support.Json;
 using WalkingTec.Mvvm.Mvc;
 using WalkingTec.Mvvm.Mvc.Admin.ViewModels.FrameworkUserVms;
 using WMS.Model.BaseData;
+using WMS.Util;
 
 namespace WalkingTec.Mvvm.Admin.Api
 {
@@ -121,9 +122,10 @@ namespace WalkingTec.Mvvm.Admin.Api
             //其他属性可以通过user.Attributes["aaa"] = "bbb"方式赋值
             user.Attributes["WarehouseId"] = loginInfo.WhId;    // 因为user对象是先取的，再改变了数据库中的存储地点。所以需要在这里再赋值一次存储地点
             Wtm.LoginUserInfo = user;
+            var Privileges = Common.GetPrivileges(user.FunctionPrivileges, Wtm);   // 权限
             var authService = HttpContext.RequestServices.GetService(typeof(ITokenService)) as ITokenService;
             var token = await authService.IssueTokenAsync(Wtm.LoginUserInfo);
-            return Content(JsonSerializer.Serialize(new { Token = token, WhName = wh.Name, OrgName = wh.Organization.Name, UserName = userEntity.Name }), "application/json");
+            return Content(JsonSerializer.Serialize(new { Token = token, WhName = wh.Name, OrgName = wh.Organization.Name, UserName = userEntity.Name, Privileges = Privileges }), "application/json");
         }
 
         [AllowAnonymous]
