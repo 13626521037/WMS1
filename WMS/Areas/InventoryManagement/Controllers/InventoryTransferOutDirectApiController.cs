@@ -103,7 +103,7 @@ namespace WMS.Controllers
             return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
         }
 
-        [ActionDescription("创建WMS调出单")]
+        [ActionDescription("[PDA] 创建WMS调出单")]
         [HttpPost("CreateTransferOut")]
         public ActionResult CreateTransferOut(InventoryTransferOutDirectCreatePara para)
         {

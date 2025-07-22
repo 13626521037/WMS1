@@ -111,7 +111,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("创建调入单")]
+        [ActionDescription("[PDA] 创建调入单")]
         [HttpPost("CreateTransferIn")]
         public ActionResult CreateTransferIn(CreateTransferInPara para)
         {
@@ -126,7 +126,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("审核单据")]
+        [ActionDescription("[PDA] 审核调入单")]
         [HttpPost("ApproveAndPutaway")]
         public IActionResult ApproveAndPutaway(TransferInApprovePara data)
         {

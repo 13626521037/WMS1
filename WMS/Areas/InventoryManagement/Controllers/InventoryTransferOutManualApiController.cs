@@ -134,7 +134,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("下架操作")]
+        [ActionDescription("[PDA] 下架操作")]
         [HttpPost("SaveOffDetails")]
         public IActionResult SaveOffDetails(InventoryTransferOutManualSaveOffPara data)
         {
@@ -148,7 +148,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("审核单据")]
+        [ActionDescription("[PDA] 审核单据")]
         [HttpPost("Approve")]
         public IActionResult Approve(Guid? id)
         {

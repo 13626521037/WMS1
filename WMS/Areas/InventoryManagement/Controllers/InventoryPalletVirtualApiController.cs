@@ -207,7 +207,7 @@ namespace WMS.Controllers
         /// <param name="Code"></param>
         /// <returns></returns>
         [HttpPost("Save")]
-        [ActionDescription("保存托盘信息（增、改）")]
+        [ActionDescription("[PDA] 保存托盘信息（增、改）")]
         public ActionResult Save(InventoryPalletVirtual data)
         {
             ModelState.Clear();

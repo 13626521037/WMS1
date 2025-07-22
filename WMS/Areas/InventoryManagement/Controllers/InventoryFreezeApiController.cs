@@ -179,7 +179,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("保存库存冻结单")]
+        [ActionDescription("[PDA] 保存库存冻结单")]
         [HttpPost("Save")]
         public ActionResult Save(InventoryFreezeSavePara para)
         {

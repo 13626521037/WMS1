@@ -134,7 +134,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("保存检验数据")]
+        [ActionDescription("[PDA] 保存检验数据")]
         [HttpPost("SaveInspectionData")]
         public IActionResult SaveInspectionData(ReceivementSaveInspectionDataPara data)
         {
@@ -148,7 +148,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("收货操作")]
+        [ActionDescription("[PDA] 收货操作")]
         [HttpPost("Receiving")]
         public IActionResult Receiving(ReceivementReceivingPara data)
         {
@@ -162,21 +162,21 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("取消收货操作")]
-        [HttpPost("CancelReceive")]
-        public IActionResult CancelReceive(string id)
-        {
-            ReturnResult rr = new ReturnResult();
-            PurchaseReceivementApiVM vm = Wtm.CreateVM<PurchaseReceivementApiVM>();
-            vm.CancelReceive(Guid.Parse(id));
-            if (!ModelState.IsValid)
-            {
-                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
-            }
-            return Ok(rr);
-        }
+        //[ActionDescription("取消收货操作")]
+        //[HttpPost("CancelReceive")]
+        //public IActionResult CancelReceive(string id)
+        //{
+        //    ReturnResult rr = new ReturnResult();
+        //    PurchaseReceivementApiVM vm = Wtm.CreateVM<PurchaseReceivementApiVM>();
+        //    vm.CancelReceive(Guid.Parse(id));
+        //    if (!ModelState.IsValid)
+        //    {
+        //        rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+        //    }
+        //    return Ok(rr);
+        //}
 
-        [ActionDescription("审核单据")]
+        [ActionDescription("[PDA] 审核单据")]
         [HttpPost("ApproveAndPutaway")]
         public IActionResult ApproveAndPutaway(ReceivementApprovePara data)
         {

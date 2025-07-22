@@ -172,7 +172,7 @@ namespace WMS.Controllers
             return Ok(DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber));
         }
 
-        [ActionDescription("保存库存拆分单")]
+        [ActionDescription("[PDA] 保存库存拆分单")]
         [HttpPost("Save")]
         public ActionResult Save(InventorySplit para)
         {
