@@ -179,6 +179,23 @@ namespace WMS.Controllers
             return PartialView();
         }
 
+        [AllRights]
+        [ActionDescription("Hangfire页面")]
+        public IActionResult HangfirePage()
+        {
+            // 按照返回的ID，访问打印服务的地址，进行页面展示
+            string url = "/hangfire/servers";
+            string str = @"
+                <div style='text-align:center;margin: 30px;'>
+                    请在新窗口中查看。 如无新窗口弹出，请检查是否禁用了弹出窗口
+                </div>
+                <script>
+                    window.open('" + url + @"', '_blank');
+                </script>";
+            return Content(str, "text/html");
+        }
+
+
         public class github
         {
             public int stargazers_count { get; set; }

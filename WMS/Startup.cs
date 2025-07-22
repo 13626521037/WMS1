@@ -13,6 +13,8 @@ using WalkingTec.Mvvm.Core.Support.FileHandlers;
 using WalkingTec.Mvvm.Mvc;
 using System;
 using SRM.CustomServer;
+using Hangfire;
+using WMS.Services;
 
 namespace WMS
 {
@@ -65,6 +67,15 @@ namespace WMS
            
 
             services.AddHostedService<KnifeOperationMonthlyService>();
+
+            #region Hangfire 任务调度服务
+
+            string hangfireConnection = ConfigRoot.GetConnectionString("HangfireConnection");
+            services.AddHangfire(config => config.UseSqlServerStorage(hangfireConnection));
+            // 添加Hangfire服务器
+            services.AddHangfireServer();
+            services.AddTransient<ErpSyncTaskService>();
+            #endregion
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
@@ -95,6 +106,15 @@ namespace WMS
             });
 
             app.UseWtmContext();
+
+            // 启用Hangfire仪表板（可选）
+            app.UseHangfireDashboard();
+
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("Daily-6AM-ErpSync-Task", x => x.ExecuteDailyTaskAsync(), "0 6 * * *", new RecurringJobOptions() 
+            { 
+                TimeZone = TimeZoneInfo.Local, 
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
         }
 
         /// <summary>
