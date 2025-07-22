@@ -32,6 +32,17 @@ namespace WMS.Util
             { ("/api/InventoryUnfreeze/Save", "库存解冻单-创建") },
             { ("/api/InventoryFreeze/Save", "库存冻结单-创建") },
             { ("/api/InventoryFreeze/Save", "组托单-创建") },
+            { ("/api/Knife/KnifeCheckOut", "刀具领用") },
+            { ("/api/Knife/KnifeCheckIn", "刀具归还") },
+            { ("/api/Knife/KnifeScrap", "刀具报废") },
+            { ("/api/Knife/KnifeReplace", "组合刀具配件替换") },
+            { ("/api/Knife/KnifeTransferOut", "刀具调出") },
+            { ("/api/Knife/KnifeTransferIn", "刀具调入") },
+            { ("/api/Knife/KnifeMove", "刀具移库") },
+            { ("/api/Knife/KnifeGrindRequest", "刀具修磨申请") },
+            { ("/api/Knife/KnifeGrindOut", "刀具修磨出库") },
+            { ("/api/Knife/KnifeGrindIn", "刀具修磨入库") },
+
         };
 
         /// <summary>

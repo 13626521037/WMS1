@@ -458,7 +458,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 
                             };
 
-                            KnifeVM.DoAdd(U9RcvLineId);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
+                            KnifeVM.DoAdd(U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
                             Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = KnifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
 
                         }
@@ -486,7 +486,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 
         }
 
-        private string GetRcvLineIdBySerialNumber(string serialNumber)
+        public  string GetRcvLineIdBySerialNumber(string serialNumber)
         {
             //通过库存信息获取原来的采购收货行id
             try

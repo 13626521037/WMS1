@@ -48,7 +48,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         }
 
-        public void DoAdd(string operationU9SourceLineID)
+        public void DoAdd(string operationU9SourceLineID, string miscShipmentDocNo)
         {
             try
             {
@@ -63,7 +63,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 {
                     Knife = Entity,
                     KnifeId = Entity.ID,
-                    DocNo = "-",
+                    DocNo = miscShipmentDocNo,
                     OperationType = KnifeOperationTypeEnum.Created,
                     OperationTime = currentTime,
                     OperationById = handledBy_operator.ID,
@@ -536,6 +536,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     for (int i = 0; i < newKnifes_Inventory.Count; i++)
                     {
                         var line = newKnifes_Inventory[i];
+                        //获取关联的采购收货行id 需要条码是由采购收货行或者库存拆分操作生成 其他的比如说调入 杂收 盘盈等重新打的条码 连不上的就是null 没有重新打的不影响
+                        var knifeCheckOutVM = Wtm.CreateVM<KnifeCheckOutVM>();
+                        string U9RcvLineId = knifeCheckOutVM.GetRcvLineIdBySerialNumber(line.SerialNumber);
                         //新建刀具
                         var cateNumber = line.ItemMaster.ItemCategory.Code.Substring(0, 5);//料品主分类取五位
                         var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号
@@ -564,7 +567,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
                         };
 
-                        KnifeVM.DoAdd("-");//新增刀具  同步建档 -操作记录  把刀具的与U9价格相关的采购行关联的id一起传入 在新增刀具操作时写入
+                        KnifeVM.DoAdd(U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9价格相关的采购行关联的id一起传入 在新增刀具操作时写入
                         vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine{KnifeId = KnifeVM.Entity.ID});//这把刀完成入台账后加入领用单
                         //新增库存流水
                         this.CreateInvLog(OperationTypeEnum.InventoryOtherShipCreate, KnifeCheckOutDocNo, line.ID, null, -line.Qty, 0);//流水记录  类型其他出库  出完

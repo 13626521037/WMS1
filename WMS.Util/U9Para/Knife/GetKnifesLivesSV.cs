@@ -28,7 +28,8 @@ namespace WMS.Util.U9Para.Knife
             var rr = new U9KnifeLivesReturn();
             
             string address = "http://192.168.250.66:20002/api.php/api/U9apitest/GetToolLifeSV";
-            string paras = JsonConvert.SerializeObject(itemCodes);
+            var u9KnifeLivesPara = new U9KnifeLivesPara(itemCodes);
+            string paras = JsonConvert.SerializeObject(u9KnifeLivesPara);
             //组参数 复制post里的
             RestClient client = new RestClient(address);
             var request = new RestRequest("", Method.Post);
@@ -127,10 +128,14 @@ namespace WMS.Util.U9Para.Knife
     //刀具寿命参数 para
     public class U9KnifeLivesPara
     {
-        List<string> ItemCode { get; set; }
+        public List<string> ItemCode { get; set; }
         public U9KnifeLivesPara()
         {
             ItemCode = new List<string>();
+        }
+        public U9KnifeLivesPara(List<string> utemCode)
+        {
+            ItemCode = utemCode;
         }
     }
 }
