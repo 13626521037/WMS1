@@ -133,7 +133,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);// 固定组织
                 U9Return<List<GetKnifeInfosByRcvDocNoResult>> u9Return = (U9Return<List<GetKnifeInfosByRcvDocNoResult>>)apiHelper.GetKnifeInfosByRcvDocNo(RcvDocNo);
-                foreach(var line in u9Return.Entity)
+                if (!u9Return.Success)
+                {
+                    MSD.AddModelError("", "" + u9Return.Msg);
+                    return null;
+                }
+                foreach (var line in u9Return.Entity)
                 {
                     var knife = DC.Set<Knife>().FirstOrDefault(x => x.KnifeNo == line.KnifeNO);
                     result.Add(new KnifeGrindInLineReturn

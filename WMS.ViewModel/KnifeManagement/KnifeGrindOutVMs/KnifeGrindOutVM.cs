@@ -132,7 +132,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);// 固定组织
                 U9Return<List<GetKnifeNosByPODocNoResult>> u9Return = (U9Return<List<GetKnifeNosByPODocNoResult>>)apiHelper.GetKnifesByPODocNo(PODocNo);
-                
+                if (!u9Return.Success)
+                {
+                    MSD.AddModelError("", "" + u9Return.Msg);
+                    return null;
+                }
                 //组装刀的信息 配成list之后传出去 申请的放申请  出库的isClose true  已关闭
                 var knifeNos = u9Return.Entity.Select(x => x.KnifeNO).ToList();
                 var knifes = DC.Set<Knife>().Where(x => knifeNos.Contains(x.KnifeNo)).ToList();
@@ -142,7 +146,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     {
                         KnifeId=k.ID.ToString(),
                         KnifeNo=k.KnifeNo,
-                        IsClose=k.Status !=KnifeStatusEnum.GrindRequested
+                        IsClose=k.Status !=KnifeStatusEnum.GrindRequested//修改?
                     });
                 }
 

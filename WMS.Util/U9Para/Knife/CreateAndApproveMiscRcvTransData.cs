@@ -36,6 +36,20 @@ namespace WMS.Util.U9Para.Knife
             ownerOrg = handledBy_operator.Department.Organization.Code;
             scrap = 0;
             lines = new List<CreateAndApproveMiscRcvTransDataLine>();
+            /*var miscLines = knifes.GroupBy(x => new
+            {
+                x.MiscShipLineID,
+                ItemCode = x.ItemMaster.Code,
+                Wh = x.WhLocation.WhArea.WareHouse.Code
+            })
+            .Select(x => new CreateAndApproveMiscRcvTransDataLine()
+            {
+                SrcID=x.Key.MiscShipLineID,
+                ItemInfo_ItemCode=x.Key.ItemCode,
+                Wh=x.Key.Wh,
+                Qty= x.Count().ToString(), 
+
+            }).ToList();*/
             foreach (var knife in knifes)
             {
                 lines.Add(new CreateAndApproveMiscRcvTransDataLine
@@ -58,7 +72,7 @@ namespace WMS.Util.U9Para.Knife
         public string Wh { get; set; }
         public string Qty { get; set; }
         public string SrcID { get; set; }
-
+        public string KnifeNo { get; set; }
         
     }
 
@@ -66,7 +80,7 @@ namespace WMS.Util.U9Para.Knife
     {
         public string DocNo { get; set; }
         public string ID { get; set; }
-        public List<MiscShipmentDataLine> Lines { get; set; }
+        public List<MiscRcvTransDataLine> Lines { get; set; }
 
 
     }

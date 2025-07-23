@@ -282,7 +282,7 @@ namespace WMS.Controllers
             var knifeVM = Wtm.CreateVM<KnifeVM>();
             if (isNew)
             {
-                rr.Entity=knifeVM.GetNewKnifeInfo(bar);
+                rr.Entity=knifeVM.GetNewKnifeInfo(bar,0);
                 if (!ModelState.IsValid)
                 {
                     rr.Entity = null;
@@ -319,7 +319,7 @@ namespace WMS.Controllers
         }
         [ActionDescription("通过条码获取刀具信息")]
         [HttpPost("GetKnifeInfoByBar")]
-        public ActionResult GetKnifeInfoByBar(string bar ,int type)//0领用   1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
+        public ActionResult GetKnifeInfoByBar(string bar ,int type)//0领用  1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
         {
             ReturnResult<KnifeItemMasterReturn> rr = new ReturnResult<KnifeItemMasterReturn>();
             try
@@ -328,7 +328,7 @@ namespace WMS.Controllers
                 string[] bar_parts = bar.Trim().Split("@");
                 if (bar_parts[0] == "1") //外购条码 走新刀信息获取
                 {
-                    rr.Entity = knifeVM.GetNewKnifeInfo(bar_parts[3]);
+                    rr.Entity = knifeVM.GetNewKnifeInfo(bar_parts[3], type);
                 }
                 if (bar_parts[0] == "5") //老刀刀号 走老刀信息获取
                 {
@@ -372,7 +372,7 @@ namespace WMS.Controllers
 
         #endregion
         #region 刀具领用
-        [ActionDescription("刀具领用")]
+        [ActionDescription("[PDA] 刀具领用")]
         [HttpPost("KnifeCheckOut")]
         public  ActionResult KnifeCheckOut(KnifeCheckOutInputInfo info)
         {
@@ -425,7 +425,7 @@ namespace WMS.Controllers
         }
         #endregion
         #region 刀具归还
-        [ActionDescription("刀具归还")]
+        [ActionDescription("[PDA] 刀具归还")]
         [HttpPost("KnifeCheckIn")]
         public ActionResult KnifeCheckIn(KnifeCheckInInputInfo info)
         {
@@ -476,7 +476,7 @@ namespace WMS.Controllers
         }
         #endregion
         #region 修磨申请
-        [ActionDescription("刀具修磨申请")]
+        [ActionDescription("[PDA] 刀具修磨申请")]
         [HttpPost("KnifeGrindRequest")]
         public ActionResult KnifeGrindRequest(KnifeGrindRequestInputInfo info)
         {
@@ -527,7 +527,7 @@ namespace WMS.Controllers
         }
         #endregion
         #region 修磨出库
-        [ActionDescription("刀具修磨出库")]
+        [ActionDescription("[PDA] 刀具修磨出库")]
         [HttpPost("KnifeGrindOut")]
         public ActionResult KnifeGrindOut(KnifeGrindOutInputInfo info)
         {
@@ -589,7 +589,7 @@ namespace WMS.Controllers
                 if (!ModelState.IsValid)
                 {
                     rr.Entity = null;
-                    rr.SetFail($"获取调刀具信息失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"获取调刀具信息失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
                 }
 
@@ -605,7 +605,7 @@ namespace WMS.Controllers
 
         #endregion
         #region 修磨入库
-        [ActionDescription("刀具修磨入库")]
+        [ActionDescription("[PDA] 刀具修磨入库")]
         [HttpPost("KnifeGrindIn")]
         public ActionResult KnifeGrindIn(KnifeGrindInInputInfo info)//直接收货单号吧?1对1关系的
         {
@@ -682,7 +682,7 @@ namespace WMS.Controllers
         }
         #endregion
         #region 刀具报废
-        [ActionDescription("刀具报废")]
+        [ActionDescription("[PDA] 刀具报废")]
         [HttpPost("KnifeScrap")]
         public ActionResult KnifeScrap(KnifeScrapInputInfo info)
         {
@@ -955,7 +955,7 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
         }
-        [ActionDescription("刀具调入")]
+        [ActionDescription("[PDA] 刀具调入")]
         [HttpPost("KnifeTransferIn")]
         public ActionResult KnifeTransferIn(KnifeTransferInInputInfo info)
         {
@@ -1007,7 +1007,7 @@ namespace WMS.Controllers
         }
         #endregion
         #region 刀具调出
-        [ActionDescription("刀具调出")]
+        [ActionDescription("[PDA] 刀具调出")]
         [HttpPost("KnifeTransferOut")]
         public ActionResult KnifeTransferOut(KnifeTransferOutInputInfo info)
         {
@@ -1086,7 +1086,7 @@ namespace WMS.Controllers
 
         #endregion
         #region 刀具移库 同存储地点的调入调出 一次性完成
-        [ActionDescription("刀具移库")]
+        [ActionDescription("[PDA] 刀具移库")]
         [HttpPost("KnifeMove")]
         public ActionResult KnifeMove(KnifeMoveInputInfo info)
         {
@@ -1146,7 +1146,7 @@ namespace WMS.Controllers
         #endregion
 
         #region 配件替换
-        [ActionDescription("组合刀具配件替换")]
+        [ActionDescription("[PDA] 组合刀具配件替换")]
         [HttpPost("KnifeReplace")]
         public ActionResult KnifeReplace(KnifeReplaceInputInfo info)
         {

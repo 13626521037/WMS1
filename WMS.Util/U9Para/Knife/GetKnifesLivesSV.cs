@@ -59,7 +59,7 @@ namespace WMS.Util.U9Para.Knife
                             }
                         }
                     }
-                    if(!rr.Success && rr.Message== "无效的ItemCode参数")
+                    if(!rr.Success && (rr.Message== "无效的ItemCode参数"||rr.Message == "没有查询到数据"))
                     {
                         rr.Message = $"{itemCodes[0]}料号在U9寿命表未配置 无法获取寿命"; 
                     }

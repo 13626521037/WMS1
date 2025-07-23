@@ -321,12 +321,19 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 var transferOut = DC.Set<KnifeTransferOut>()
                     .Include(x=>x.KnifeTransferOutLine_KnifeTransferOut)
                         .ThenInclude(x=>x.Knife)
-                    .FirstOrDefault(x => x.DocNo == docNo && x.Status == KnifeOrderStatusEnum.Approved &&x.ToWhId == whid);
+                    .FirstOrDefault(x => x.DocNo == docNo && x.Status == KnifeOrderStatusEnum.Approved );
                 if (transferOut is null)
                 {
                     MSD.AddModelError("", "未找到有效的调出单");
                     return null;
                 }
+                if (transferOut.ToWhId!= whid)
+                {
+                    MSD.AddModelError("", "当前存储地点获取调出单失败");
+                    //MSD.AddModelError("", "调出单的调入存储地点与当前登录存储地点不符 调出单获取失败");
+                    return null;
+                }
+
                 var result = new List<KnifeTransferOutLineReturn>();
                 foreach ( var line in transferOut.KnifeTransferOutLine_KnifeTransferOut)
                 {

@@ -346,19 +346,32 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 
                 if(NewKnifes_Inventory != null&& NewKnifes_Inventory.Count > 0)//如果有新刀
                 {
+                    //新刀列表
+                    var newKnifeVMs = new List<(KnifeVM knifeVM,string U9RcvLineId)>();
+                    var newKnifes = new List<Knife>();
                     //获取新刀对应料号的寿命
-                    var itemCodes = NewKnifes_Inventory.Select(x => x.ItemMaster.Code).Distinct().ToList();
+                    //U9访问寿命接口 取初始寿命 以及判断是否进台账决定是否生成刀号 记录等操作  一次访问所有料号 然后程序里进行查询
+                    var itemCodes = NewKnifes_Inventory.Select(x => x.ItemMaster.Code).Distinct().ToList(); 
                     var itemLives = GetKnifesLivesSV.GetKnifesLives(itemCodes);
-                    if(itemLives is null)
-                    {
-                        MSD.AddModelError("", "获取U9刀具寿命失败");
-                        return;
-                    }
                     if (itemLives.Success ==false)
                     {
                         MSD.AddModelError("", ""+itemLives.Message);
                         return;
                     }
+                    if(itemLives is null)
+                    {
+                        MSD.AddModelError("", "获取U9刀具寿命失败");
+                        return;
+                    }
+                    foreach (var line in itemLives.Data)
+                    {
+                        if (line.LedgerIncluded == false)
+                        {
+                            MSD.AddModelError("", $"料号{line.ItemMaster}不进入台账 不可领用");
+                            return;
+                        }
+                    }
+                   
                     //新刀/条码做校验
                     foreach (var inventory in NewKnifes_Inventory)
                     {
@@ -398,28 +411,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             return;
                         }
                     }
-                    // U9生成杂发单  
-                    string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
-                    string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//新刀领用固定组织
-                    U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, NewKnifes_Inventory);
-                    if (!u9Return.Success)
-                    {
-                        MSD.AddModelError("", "U9创建并审核杂发单失败:" + u9Return.Msg);
-                        return;
-                    }
 
-                    //U9访问寿命接口 取初始寿命 以及判断是否进台账决定是否生成刀号 记录等操作  一次访问所有料号 然后程序里进行查询
-
-                    //遍历序列号 新刀进行建档 将里面的新刀做入库操作 并且写入领用单
+                    //遍历序列号 新刀进行准备数据 
                     for (int i = 0; i < NewKnifes_Inventory.Count; i++)
                     {
-                        
-
                         var line = NewKnifes_Inventory[i];
+                        var KnifeItemLife = itemLives.Data.First(x => x.ItemMaster == line.ItemMaster.Code);
                         //获取关联的采购收货行id 需要条码是由采购收货行或者库存拆分操作生成 其他的比如说调入 杂收 盘盈等重新打的条码 连不上的就是null 没有重新打的不影响
                         string U9RcvLineId = GetRcvLineIdBySerialNumber(line.SerialNumber);
-                        if (!MSD.IsValid)
+                        if (!MSD.IsValid || string.IsNullOrEmpty(U9RcvLineId))
                         {
                             MSD.AddModelError("", "新刀获取原采购行失败:" + MSD.GetFirstError());
                             return;
@@ -435,7 +435,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         {
                             var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号
                             var KnifeVM = Wtm.CreateVM<KnifeVM>();
-                            var InitialLife = itemLives.Data.Where(x => x.ItemMaster == line.ItemMaster.Code).Select(x => x.CurrentLife).First();
+                            
                             KnifeVM.Entity = new Knife()
                             {
                                 CreatedDate = currentTime,
@@ -447,28 +447,57 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 WhLocation = line.WhLocation,
                                 WhLocationId = line.WhLocation.ID,
                                 GrindCount = 0,
-                                InitialLife = InitialLife,//初始寿命 得换 得动态更新
-                                CurrentLife = InitialLife,
+                                InitialLife = KnifeItemLife.CurrentLife,//初始寿命 得换 得动态更新
+                                CurrentLife = KnifeItemLife.CurrentLife,
                                 TotalUsedDays = 0,
-                                RemainingUsedDays = InitialLife,
-                                MiscShipLineID = u9Return.Entity.Lines[i].ID,
+                                RemainingUsedDays = KnifeItemLife.CurrentLife,
+                                //MiscShipLineID = u9Return.Entity.Lines[i].ID,
 
                                 ItemMaster = line.ItemMaster,
                                 ItemMasterId = line.ItemMaster.ID
 
                             };
-
-                            KnifeVM.DoAdd(U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
-                            Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = KnifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
+                            newKnifes.Add(KnifeVM.Entity);
+                            newKnifeVMs.Add((KnifeVM, U9RcvLineId));
+                            //KnifeVM.DoAdd(U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
+                            //Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = KnifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
 
                         }
+                        //新增库存流水
+                        //this.CreateInvLog(OperationTypeEnum.InventoryOtherShipCreate, u9Return.Entity.DocNo, line.ID, null, -line.Qty, null);//流水记录  类型其他出库  出完
+                        //库存数量 一次领完  
+                        //line.Qty = 0;
+
+
+                        //
+                    }
+
+                    // U9生成杂发单  
+                    string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                    string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//新刀领用固定组织
+                    U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, newKnifes, checkOutBy);
+                    if (!u9Return.Success)
+                    {
+                        MSD.AddModelError("", "U9创建并审核杂发单失败:" + u9Return.Msg);
+                        return;
+                    }
+                    //将刀具实际新增 对应的刀具操作记录
+                    foreach (var line in newKnifeVMs)
+                    {
+                        var tempKnifeNo = line.knifeVM.Entity.KnifeNo;
+                        line.knifeVM.Entity.MiscShipLineID = u9Return.Entity.Lines.Where(x => x.KnifeNo == line.knifeVM.Entity.KnifeNo).First().ID;
+                        line.knifeVM.DoAdd(line.U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
+                        Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = line.knifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
+                    }
+                    //还有库存日志以及流水
+                    for (int i = 0; i < NewKnifes_Inventory.Count; i++)
+                    {
+                        var line = NewKnifes_Inventory[i];
                         //新增库存流水
                         this.CreateInvLog(OperationTypeEnum.InventoryOtherShipCreate, u9Return.Entity.DocNo, line.ID, null, -line.Qty, null);//流水记录  类型其他出库  出完
                         //库存数量 一次领完  
                         line.Qty = 0;
-
-
-                        //
                     }
                 }
                 
@@ -478,7 +507,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
             }
             catch (Exception e)
             {
-                MSD.AddModelError("", "领用接口初始化vm失败 错误原因:"+e.Message);
+                MSD.AddModelError("", "异常:"+e.Message);
+                return;
             }
             
 

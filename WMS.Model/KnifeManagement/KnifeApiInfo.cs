@@ -108,6 +108,7 @@ namespace WMS.Model.KnifeManagement
     public class KnifeTransferOutInputInfo
     {
         public string ToWhId { get; set; }
+        public string FromWhId { get; set; }
         public string Memo { get; set; }
         public List<KnifeTransferOutInputInfo_Knife> Knifes { get; set; }
     }
@@ -248,6 +249,10 @@ namespace WMS.Model.KnifeManagement
         public string CheckOutByID { get; set; }
         public string DeptName { get; set; }
         public string bar { get; set; }
+        public string CurrentWhLocationId { get; set; }
+        public string CurrentWhLocationCode { get; set; }
+        public string CurrentWhLocationName { get; set; }
+
     }
 
     //获取刀具履历信息返回参数

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WMS.Model.BaseData;
+using WMS.Model.KnifeManagement;
 using WMS.Model.PurchaseManagement;
 
 namespace WMS.Util.U9Para.Knife
@@ -16,7 +17,7 @@ namespace WMS.Util.U9Para.Knife
         public string stronghold_Org { get; set; }
         public List<CreateAndApproveMiscShipmentDataLine> miscShipmentLine { get; set; }
 
-        public CreateAndApproveMiscShipmentData(BaseOperator handledBy_operator, List<BaseInventory> knifeInventorys)
+        public CreateAndApproveMiscShipmentData(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
         {
             //刀具引起的杂发领用 固定类型固定组织
             org = "0405";
@@ -24,18 +25,18 @@ namespace WMS.Util.U9Para.Knife
             memo = "刀具台账领用新刀";
             stronghold_Org = "0405";
             miscShipmentLine = new List<CreateAndApproveMiscShipmentDataLine>();
-            foreach (var knifeInventory in knifeInventorys)
+            foreach (var knife in knifes)
             {
                 miscShipmentLine.Add(new CreateAndApproveMiscShipmentDataLine
                 {
-                    knifeInventoryId = knifeInventory.ID.ToString(),
-                    ItemInfo_ItemCode = knifeInventory.ItemMaster.Code,
-                    Wh = knifeInventory.WhLocation.WhArea.WareHouse.Code,
-                    StoreUOMQty =  (knifeInventory.Qty??0).ToString(),
-                    Seiban = knifeInventory.Seiban,
-                    BenefitOrg = handledBy_operator.Department.Organization.Code,
-                    BenefitDept = handledBy_operator.Department.Code,
-                    BenefitPsn = handledBy_operator.Code,
+                    knifeId = knife.ID.ToString(),
+                    ItemInfo_ItemCode = knife.ItemMaster.Code,
+                    Wh = knife.WhLocation.WhArea.WareHouse.Code,
+                    StoreUOMQty =  "1",
+                    Seiban = "",
+                    BenefitOrg = handledBy_operator.Department.Organization.SourceSystemId,
+                    BenefitDept = handledBy_operator.Department.SourceSystemId,
+                    BenefitPsn = handledBy_operator.SourceSystemId,
                 });
             }
         }
@@ -45,7 +46,7 @@ namespace WMS.Util.U9Para.Knife
     public class CreateAndApproveMiscShipmentDataLine
     {
         
-        public string knifeInventoryId { get; set; }
+        public string knifeId { get; set; }
         public string ItemInfo_ItemCode { get; set; }
         public string Wh { get; set; }
         public string StoreUOMQty { get; set; }
@@ -67,6 +68,7 @@ namespace WMS.Util.U9Para.Knife
     public class MiscShipmentDataLine
     {
         public string ID { get; set; }
+        public string KnifeNo { get; set; }
     }
 
 

@@ -320,7 +320,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                         U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//不良品退回固定组织
                         U9Return<MiscRcvTransData> u9Return = apiHelper.CreateAndApprovedMiscRcvTrans(handledBy_operator, knifes);
-
+                        if (!u9Return.Success)
+                        {
+                            MSD.AddModelError("", u9Return.Msg);
+                            return;
+                        }
                         //修改自身报废单  刀具信息   操作记录
                         Entity.Status = KnifeOrderStatusEnum.Approved;
                         Entity.HandledBy = handledBy;

@@ -217,6 +217,8 @@ namespace SRM.CustomServer
                         UsedDays = usedDays,
                         RemainingDays = knife.RemainingUsedDays- usedDays,
                         WhLocationId = knife.WhLocationId,
+                        CreateBy = "系统服务自动生成",
+                        CreateTime = DateTime.Now,
 
                     });
                     wtm.DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -224,11 +226,12 @@ namespace SRM.CustomServer
                         KnifeId = knife.ID,
                         DocNo = "月初自动领用",
                         OperationType = KnifeOperationTypeEnum.MonthlyCheckOut,
-                        OperationTime = DateTime.Now.AddHours(2),//10-11 +2 =  0-1
+                        OperationTime = DateTime.Now.AddHours(2),//(10-11) +2 =  (0-1)
                         OperationById = knife.CurrentCheckOutById,
                         HandledById = knife.HandledById,
                         WhLocationId = knife.WhLocationId,
-
+                        CreateBy = "系统服务自动生成",
+                        CreateTime = DateTime.Now,
                     });
                     knife.LastOperationDate = DateTime.Now.AddHours(2);
                     knife.TotalUsedDays = knife.TotalUsedDays + usedDays;

@@ -222,13 +222,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//刀具修磨申请 固定组织
-                U9Return<List<PrlineAndKnifeNOLine>> u9Return = (U9Return<List<PrlineAndKnifeNOLine>>)apiHelper.CreateAndApprovedPR(handledBy_operator, knifes);
+                U9Return<PRInfoReturn> u9Return = apiHelper.CreateAndApprovedPR(handledBy_operator, knifes,Entity.DocNo);
                 if (!u9Return.Success)
                 {
                     MSD.AddModelError("", "U9创建并审核请购单失败:" + u9Return.Msg);
                     return;
                 }
-
+                //Entity.U9PRDocNo = u9Return.Entity.DocNo;//修磨申请要加上u9单号
                 foreach (var line in Entity.KnifeGrindRequestLine_KnifeGrindRequest)
                 {
                     var knife = line.Knife;
@@ -250,7 +250,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                         OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
-                        U9SourceLineID = u9Return.Entity.Where(x=>x.KnifeNO==knife.KnifeNo).Select(x=>x.PrlineId).First().ToString(),
+                        U9SourceLineID = u9Return.Entity.Lines.Where(x=>x.KnifeNO==knife.KnifeNo).Select(x=>x.PrlineId).First().ToString(),
                         CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime,
                     });

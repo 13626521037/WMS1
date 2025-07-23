@@ -20,7 +20,7 @@ namespace WMS.Util.U9Para.Knife
 
         public List<CreateAndApprovedPRDataLine> lines { get; set; }
 
-        public CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes )
+        public CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes , string grindRequestDocNo)
         {
             string currentTime = DateTime.Now.ToString("yyyy-MM-dd");
 
@@ -54,6 +54,7 @@ namespace WMS.Util.U9Para.Knife
                     //KnifeName = k.ItemMaster.Name,
                     //KnifeSPECS = k.ItemMaster.SPECS,
                     //KnifeDescription = k.ItemMaster.Description,
+                    GrindRequestDocNo = grindRequestDocNo,
                 });
             }
         }
@@ -79,6 +80,7 @@ namespace WMS.Util.U9Para.Knife
         public string KnifeName { get; set; }
         public string KnifeSPECS { get; set; }
         public string KnifeDescription { get; set; }
+        public string GrindRequestDocNo { get; set; }
 
         
     }
@@ -88,6 +90,14 @@ namespace WMS.Util.U9Para.Knife
         public string KnifeNO { get; set; }
 
     }
-
+    public class PRInfoReturn
+    {
+        public string DocNo { get; set; }
+        public List<PrlineAndKnifeNOLine> Lines { get; set; }
+        public PRInfoReturn()
+        {
+            Lines = new List<PrlineAndKnifeNOLine>();
+        }
+    }
 
 }

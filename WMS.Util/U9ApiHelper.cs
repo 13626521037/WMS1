@@ -585,9 +585,9 @@ namespace WMS.Util
 
         #region 刀具管理
         //创建并审核杂发单
-        public U9Return<MiscShipmentData> CreateAndApprovedMiscShipment(BaseOperator handledBy_operator, List<BaseInventory> knifeInventorys)
+        public U9Return<MiscShipmentData> CreateAndApprovedMiscShipment(BaseOperator handledBy_operator, List<Knife> knifes,BaseOperator checkOutBy)
         {
-            CreateAndApproveMiscShipmentData para = new CreateAndApproveMiscShipmentData(handledBy_operator, knifeInventorys);
+            CreateAndApproveMiscShipmentData para = new CreateAndApproveMiscShipmentData(handledBy_operator, knifes);
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.wms_user = WmsUser;
@@ -609,15 +609,15 @@ namespace WMS.Util
             return ret;
         }
         //创建并审核请购单
-        public U9Return CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
+        public U9Return<PRInfoReturn> CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes,string grindRequestDocNo)
         {
-            CreateAndApprovedPR para = new CreateAndApprovedPR(handledBy_operator, knifes);
+            CreateAndApprovedPR para = new CreateAndApprovedPR(handledBy_operator, knifes, grindRequestDocNo);
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.wms_user = WmsUser;
 
             string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
-            U9Return<List<PrlineAndKnifeNOLine>> ret = GetData<List<PrlineAndKnifeNOLine>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.ICreateAndApprovePRForKnife.svc"), paras);
+            U9Return<PRInfoReturn> ret = GetData<PRInfoReturn>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.ICreateAndApprovePRForKnife.svc"), paras);
             return ret;
         }
         //通过采购单号获取刀具信息
