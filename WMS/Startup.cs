@@ -66,7 +66,8 @@ namespace WMS
             });
            
 
-            services.AddHostedService<KnifeOperationMonthlyService>();
+            //services.AddHostedService<KnifeOperationMonthlyService>();
+            services.AddTransient<KnifeMonthlyService>();
 
             #region Hangfire 任务调度服务
 
@@ -174,7 +175,12 @@ namespace WMS
                 TimeZone = TimeZoneInfo.Local,
                 MisfireHandling = MisfireHandlingMode.Ignorable
             });
-
+            // 刀具操作每月末归还于与领用（）
+            RecurringJob.AddOrUpdate<KnifeMonthlyService>("KnifeMonthlyService-Task", x => x.MonthlyCheckInAndOutTaskAsync(), "0/5 22 28-31 * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
             #endregion
         }
 

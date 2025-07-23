@@ -11,6 +11,7 @@ using WMS.Model.KnifeManagement;
 using WMS.Model;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
 using Microsoft.AspNetCore.Http;
+using NPOI.SS.Formula.Functions;
 namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 {
     public partial class KnifeOperationVM : BaseCRUDVM<KnifeOperation>
@@ -311,5 +312,119 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
             
             return result;
         }
+
+        public async Task MonthlyCheckInAndOutTask()
+        {
+            //判断月末
+            var currentTime = DateTime.Now;
+            var lastDayOfMonth = new DateTime(currentTime.Year, currentTime.Month, 1).AddMonths(1).AddDays(-1);
+            if(lastDayOfMonth!= currentTime.Date)
+            {
+                return;
+            }
+            //判断已执行
+            var lastSuccess =await DC.Set<KnifeTaskLog>()
+                .Where(x => x.TaskName == "MonthlyKnifeOperation")
+                .Where(k => k.OperationTime.Year == DateTime.Now.Date.Year)
+                .Where(k => k.OperationTime.Month == DateTime.Now.Date.Month)
+                .FirstOrDefaultAsync();
+            if (lastSuccess != null)
+            {
+                return;
+            }
+            //开始归还与领用
+            try
+            {
+                // 执行实际业务逻辑
+                var result = await MonthlyCheckOutAndInKnifes();
+
+                // 记录成功日志
+                DC.AddEntity(new KnifeTaskLog
+                {
+                    ID = Guid.NewGuid(),
+                    TaskName = "MonthlyKnifeOperation",
+                    OperationTime = DateTime.Now,
+                    Num = result.Count,
+
+                });
+
+                await DC.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                MSD.AddModelError("", "异常:"+ ex.Message);
+            }
+        }
+
+        private async Task<(int Count, string Message)> MonthlyCheckOutAndInKnifes()
+        {
+            int processedCount = 0;
+
+            // 统计刀数量
+            var knifes = await DC.Set<Knife>()
+                .Include(x => x.CurrentCheckOutBy)
+                .Include(x => x.WhLocation)
+                .Where(x => x.Status == KnifeStatusEnum.CheckOut)
+                .ToListAsync();
+
+
+            if (!knifes.Any())
+            {
+                return (0, "没有刀具被领用 月初不需要自动归还领用");
+            }
+
+            // 分批处理
+            const int batchSize = 100;
+            for (int i = 0; i < knifes.Count; i += batchSize)
+            {
+                var batch = knifes.Skip(i).Take(batchSize).ToList();
+
+                foreach (var knife in batch)
+                {
+                    var usedDays = (DateTime.Now.Date - knife.LastOperationDate.Date).Days + 1; // 使用天数包含当天
+                    //处理逻辑  月末自动归还 月初自动领用  刀具状态变化
+                    DC.Set<KnifeOperation>().Add(new KnifeOperation
+                    {
+                        KnifeId = knife.ID,
+                        DocNo = "月末自动归还",
+                        OperationType = KnifeOperationTypeEnum.MonthlyCheckIn,
+                        OperationTime = DateTime.Now,
+                        OperationById = knife.CurrentCheckOutById,
+                        HandledById = knife.HandledById,
+                        UsedDays = usedDays,
+                        RemainingDays = knife.RemainingUsedDays - usedDays,
+                        WhLocationId = knife.WhLocationId,
+                        CreateBy = "系统服务自动生成",
+                        CreateTime = DateTime.Now,
+
+                    });
+                    DC.Set<KnifeOperation>().Add(new KnifeOperation
+                    {
+                        KnifeId = knife.ID,
+                        DocNo = "月初自动领用",
+                        OperationType = KnifeOperationTypeEnum.MonthlyCheckOut,
+                        OperationTime = DateTime.Now.AddHours(2),//(10-11) +2 =  (0-1)
+                        OperationById = knife.CurrentCheckOutById,
+                        HandledById = knife.HandledById,
+                        WhLocationId = knife.WhLocationId,
+                        CreateBy = "系统服务自动生成",
+                        CreateTime = DateTime.Now,
+                    });
+                    knife.LastOperationDate = DateTime.Now.AddHours(2);
+                    knife.TotalUsedDays = knife.TotalUsedDays + usedDays;
+                    knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
+
+                }
+
+                await DC.SaveChangesAsync();
+
+                // 短暂延迟减轻数据库压力
+                await Task.Delay(200);
+            }
+            processedCount = knifes.Count;
+            return (processedCount, $"成功处理了{processedCount} 把刀");
+        }
+
+
     }
 }
