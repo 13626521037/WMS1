@@ -92,14 +92,14 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
             BaseSysParaVM baseSysParaVM = Wtm.CreateVM<BaseSysParaVM>();
             if (string.IsNullOrEmpty(code))
             {
-                //// 全量同步时，以系统参数中的最后更新时间为准进行同步
-                //lastUpdateTime = baseSysParaVM.GetParaDateTimeValue("BaseItemCategoryLastUpdateTime");
-                //if (lastUpdateTime == null)
-                //{
-                //    MSD.AddModelError("SysParaError", "获取系统参数BaseItemCategoryLastUpdateTime失败，请联系系统管理员");
-                //    return;
-                //}
-                lastUpdateTime = new DateTime(2000, 1, 1);  // 参数暂时不参与业务逻辑。当前只有料品使用参数控制，否则U9删除的数据无法同步状态到WMS
+                // 全量同步时，以系统参数中的最后更新时间为准进行同步
+                lastUpdateTime = baseSysParaVM.GetParaDateTimeValue("BaseItemCategoryLastUpdateTime");
+                if (lastUpdateTime == null)
+                {
+                    MSD.AddModelError("SysParaError", "获取系统参数BaseItemCategoryLastUpdateTime失败，请联系系统管理员");
+                    return;
+                }
+                // lastUpdateTime = new DateTime(2000, 1, 1);  // 参数暂时不参与业务逻辑。当前只有料品使用参数控制，否则U9删除的数据无法同步状态到WMS
             }
             else
             {
@@ -258,7 +258,7 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
                         // 更新系统参数，记录最后同步时间。仅在code为空时更新（即：仅全量同步时更新。单个编码更新时不更新）
                         if (MSD.IsValid && string.IsNullOrEmpty(code))
                         {
-                            baseSysParaVM.SetParaValue("BaseItemCategoryLastUpdateTime", u9Return.Entity.Max(x => x.LastUpdateTime).ToString());
+                            baseSysParaVM.SetParaValue("BaseItemCategoryLastUpdateTime", u9Return.Entity.Max(x => x.LastUpdateTime)?.ToString("yyyy-MM-dd HH:mm:ss.fff"));
                         }
                         if (MSD.IsValid)
                         {

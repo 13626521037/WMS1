@@ -331,7 +331,7 @@ namespace WMS.ViewModel.BaseData.BaseItemMasterVMs
                         // 更新系统参数，记录最后同步时间。仅在code为空时更新（即：仅全量同步时更新。单个编码更新时不更新）
                         if (MSD.IsValid && string.IsNullOrEmpty(code))
                         {
-                            baseSysParaVM.SetParaValue("BaseItemMasterLastUpdateTime", u9Return.Entity.Max(x => x.LastUpdateTime).ToString());
+                            baseSysParaVM.SetParaValue("BaseItemMasterLastUpdateTime", u9Return.Entity.Max(x => x.LastUpdateTime)?.ToString("yyyy-MM-dd HH:mm:ss.fff"));
                         }
                         if (MSD.IsValid)
                         {

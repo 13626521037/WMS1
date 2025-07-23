@@ -281,7 +281,7 @@ namespace WMS.Util
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.code = code;
-            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss");
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss.fff");
 
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<BaseItemCategory>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncItemCategory.svc"), paras);
@@ -299,7 +299,7 @@ namespace WMS.Util
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.code = code;
-            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss");
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss.fff");
 
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<BaseUnit>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncUOM.svc"), paras);
@@ -317,7 +317,7 @@ namespace WMS.Util
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.code = code;
-            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss");
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss.fff");
 
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<BaseWareHouse>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncWh.svc"), paras);
@@ -335,7 +335,7 @@ namespace WMS.Util
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.code = code;
-            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss");
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss.fff");
 
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<BaseItemMaster>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncItem.svc"), paras);
