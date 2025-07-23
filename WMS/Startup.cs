@@ -110,11 +110,72 @@ namespace WMS
             // 启用Hangfire仪表板（可选）
             app.UseHangfireDashboard();
 
-            RecurringJob.AddOrUpdate<ErpSyncTaskService>("Daily-6AM-ErpSync-Task", x => x.ExecuteDailyTaskAsync(), "0 6 * * *", new RecurringJobOptions() 
-            { 
-                TimeZone = TimeZoneInfo.Local, 
+            #region 在此处添加Hangfire定时任务（添加或更新任务）
+
+            // 同步组织（每小时00分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-Organization-Hour-0-Task", x => x.SyncOrgTaskAsync(), "0 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
                 MisfireHandling = MisfireHandlingMode.Ignorable
             });
+
+            // 同步部门（每小时01分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-Department-Hour-1-Task", x => x.SyncDeptTaskAsync(), "1 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            // 同步存储地点（每小时02分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-WareHouse-Hour-2-Task", x => x.SyncWhTaskAsync(), "2 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            // 同步供应商（每小时03分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-Supplier-Hour-3-Task", x => x.SyncSupplierTaskAsync(), "3 * * * *", new RecurringJobOptions() 
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            // 同步单位（每小时04分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-Unit-Hour-4-Task", x => x.SyncUnitTaskAsync(), "4 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            // 同步料品分析类别（每小时05分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-AnalysisType-Hour-5-Task", x => x.SyncAnalysisTypeTaskAsync(), "5 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            // 同步料品分类（每小时06分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-ItemCategory-Hour-6-Task", x => x.SyncItemCategoryTaskAsync(), "6 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            // 同步业务员（每小时07分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-Operator-Hour-7-Task", x => x.SyncOperatorTaskAsync(), "7 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            // 同步料品（每小时10分）。料品比较慢，放在最后
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-ItemMaster-Hour-10-Task", x => x.SyncItemMasterTaskAsync(), "10 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            #endregion
         }
 
         /// <summary>
