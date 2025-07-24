@@ -286,7 +286,7 @@ namespace WMS.Controllers
                 if (!ModelState.IsValid)
                 {
                     rr.Entity = null;
-                    rr.SetFail("新刀获取信息失败:"+ModelState.GetErrorJson().GetFirstError());
+                    rr.SetFail("条码刀获取信息失败:"+ModelState.GetErrorJson().GetFirstError());
                 }
             }
             else
@@ -295,7 +295,7 @@ namespace WMS.Controllers
                 if (!ModelState.IsValid)
                 {
                     rr.Entity = null;
-                    rr.SetFail("老刀获取信息失败:" + ModelState.GetErrorJson().GetFirstError());
+                    rr.SetFail("台账刀获取信息失败:" + ModelState.GetErrorJson().GetFirstError());
                 }
             }
             return Ok(rr);

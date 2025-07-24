@@ -11,7 +11,7 @@ using WalkingTec.Mvvm.Core;
 using WMS.Model;
 using WMS.Model.KnifeManagement;
 
-namespace SRM.CustomServer
+namespace WMS.Services
 {
     public class KnifeOperationMonthlyService : BackgroundService
     {
