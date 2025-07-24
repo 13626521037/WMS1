@@ -417,6 +417,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     {
                         var line = NewKnifes_Inventory[i];
                         var KnifeItemLife = itemLives.Data.First(x => x.ItemMaster == line.ItemMaster.Code);
+                        if(KnifeItemLife.CurrentLife == 0)
+                        {
+                            MSD.AddModelError("", $"{line.ItemMaster.Code}初始寿命为零 领用失败");
+                            return;
+                        }
                         //获取关联的采购收货行id 需要条码是由采购收货行或者库存拆分操作生成 其他的比如说调入 杂收 盘盈等重新打的条码 连不上的就是null 没有重新打的不影响
                         string U9RcvLineId = GetRcvLineIdBySerialNumber(line.SerialNumber);
                         if (!MSD.IsValid || string.IsNullOrEmpty(U9RcvLineId))
