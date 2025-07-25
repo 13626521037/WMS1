@@ -33,18 +33,19 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
         {
             return new List<GridColumn<KnifeCheckOut_View>>{
                 
-                this.MakeGridHeader(x => x.KnifeCheckOut_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckOut_DocType).SetTitle(@Localizer["Page.单据类型"].Value).SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeCheckOut_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckOut_CheckOutBy).SetTitle(@Localizer["Page.领用人"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckOut_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckOut_Status).SetTitle(@Localizer["Page.状态"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckOut_CheckOutBy).SetTitle(@Localizer["Page.领用人"].Value).SetWidth(60),
+                this.MakeGridHeader(x => x.KnifeCheckOut_HandledBy).SetTitle(@Localizer["Page.经办人"].Value).SetWidth(60),
+                this.MakeGridHeader(x => x.KnifeCheckOut_Status).SetTitle(@Localizer["Page.状态"].Value).SetWidth(60),
                 this.MakeGridHeader(x => x.KnifeCheckOut_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckOut_OrderNum).SetTitle("数量").SetWidth(40),
                 this.MakeGridHeader(x => x.KnifeCheckOut_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckOut_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckOut_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckOut_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckOut_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value).SetWidth(80),
+                this.MakeGridHeader(x => x.KnifeCheckOut_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value).SetWidth(80),
 
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeaderAction(width: 80)
             };
         }
 
@@ -74,6 +75,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     KnifeCheckOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeCheckOut_Status = x.Status,
                     KnifeCheckOut_ApprovedTime = x.ApprovedTime,
+                    KnifeCheckOut_OrderNum = x.KnifeCheckOutLine_KnifeCheckOut.Count.ToString(),
                     KnifeCheckOut_CreateTime = x.CreateTime,
                     KnifeCheckOut_UpdateTime = x.UpdateTime,
                     KnifeCheckOut_CreateBy = x.CreateBy,
@@ -94,10 +96,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
         public string KnifeCheckOut_HandledBy { get; set; }
         public KnifeOrderStatusEnum? KnifeCheckOut_Status { get; set; }
         public DateTime? KnifeCheckOut_ApprovedTime { get; set; }
+        public string KnifeCheckOut_OrderNum { get; set; }
         public DateTime? KnifeCheckOut_CreateTime { get; set; }
         public DateTime? KnifeCheckOut_UpdateTime { get; set; }
         public string KnifeCheckOut_CreateBy { get; set; }
         public string KnifeCheckOut_UpdateBy { get; set; }
+
 
     }
 

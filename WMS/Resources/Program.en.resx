@@ -1818,7 +1818,16 @@
 <data name="_Model._BaseWareHouse._InventoryTransferIn_TransInWh" xml:space="preserve">
 <value>Transfer in order</value>
 </data>
+<data name="_Model._BaseWareHouse._KnifeTransferIn_FromWH" xml:space="preserve">
+<value>Tool transfer order</value>
+</data>
+<data name="_Model._BaseWareHouse._KnifeTransferIn_ToWH" xml:space="preserve">
+<value>Tool transfer order</value>
+</data>
 <data name="_Model._BaseWareHouse._KnifeTransferOut_ToWh" xml:space="preserve">
+<value>Tool retrieval form</value>
+</data>
+<data name="_Model._BaseWareHouse._KnifeTransferOut_FromWH" xml:space="preserve">
 <value>Tool retrieval form</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
@@ -1911,14 +1920,50 @@
 <data name="_Model._BaseWhLocation._KnifeOperation_WhLocation" xml:space="preserve">
 <value>Tool operation</value>
 </data>
-<data name="_Model._BaseWhLocation._KnifeCheckInLine_WhLocation" xml:space="preserve">
+<data name="_Model._BaseWhLocation._KnifeCheckOutLine_FromWhLocation" xml:space="preserve">
+<value>Details of Tool Requisition Form</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeScrapLine_FromWhLocation" xml:space="preserve">
+<value>Details of tool scrap list</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeScrapLine_ToWhLocation" xml:space="preserve">
+<value>Details of tool scrap list</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeCheckInLine_ToWhLocation" xml:space="preserve">
 <value>Details of Tool Return Form</value>
 </data>
-<data name="_Model._BaseWhLocation._KnifeGrindInLine_WhLocation" xml:space="preserve">
+<data name="_Model._BaseWhLocation._KnifeCheckInLine_FromWhLocation" xml:space="preserve">
+<value>Details of Tool Return Form</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeGrindRequestLine_FromWhLocation" xml:space="preserve">
+<value>Details of Tool Grinding Application Form</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeGrindInLine_ToWhLocation" xml:space="preserve">
 <value>Detail of Tool Grinding and Storage Form</value>
 </data>
-<data name="_Model._BaseWhLocation._KnifeTransferInLine_WhLocation" xml:space="preserve">
+<data name="_Model._BaseWhLocation._KnifeGrindInLine_FromWhLocation" xml:space="preserve">
+<value>Detail of Tool Grinding and Storage Form</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeCombineLine_FromWhLocation" xml:space="preserve">
+<value>Tool combination list details</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeCombineLine_ToWhLocation" xml:space="preserve">
+<value>Tool combination list details</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeGrindOutLine_FromWhLocation" xml:space="preserve">
+<value>Detail of Grinding Delivery Order</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeTransferInLine_ToWhLocation" xml:space="preserve">
 <value>Tool Transfer Order Details</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeTransferInLine_FromWhLocation" xml:space="preserve">
+<value>Tool Transfer Order Details</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeTransferOutLine_FromWhLocation" xml:space="preserve">
+<value>Tool retrieval order details</value>
+</data>
+<data name="_Model._BaseWhLocation._KnifeTransferOutLine_ToWhLocation" xml:space="preserve">
+<value>Tool retrieval order details</value>
 </data>
 <data name="_Model.BaseItemCategory" xml:space="preserve">
 <value>Material classification</value>
@@ -2862,6 +2907,9 @@
 <data name="_Model._PurchaseReceivementLine._SrcDocNo" xml:space="preserve">
 <value>Source document number</value>
 </data>
+<data name="_Model._PurchaseReceivementLine._NoInspect" xml:space="preserve">
+<value>Skip inspection</value>
+</data>
 <data name="_Model._PurchaseReceivementLine._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
 </data>
@@ -3669,6 +3717,15 @@
 <data name="_Model._KnifeOperation._U9SourceLineID" xml:space="preserve">
 <value>U9 source ID</value>
 </data>
+<data name="_Model._KnifeOperation._TotalUsedDays" xml:space="preserve">
+<value>Accumulated usage days</value>
+</data>
+<data name="_Model._KnifeOperation._IsAccident" xml:space="preserve">
+<value>Accidental scrapping</value>
+</data>
+<data name="_Model._KnifeOperation._CurrentLife" xml:space="preserve">
+<value>Current lifespan</value>
+</data>
 <data name="_Model._KnifeOperation._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -3692,6 +3749,9 @@
 </data>
 <data name="_Model._KnifeCheckOutLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
+</data>
+<data name="_Model._KnifeCheckOutLine._FromWhLocation" xml:space="preserve">
+<value>Requisition warehouse location</value>
 </data>
 <data name="_Model._KnifeCheckOutLine._ID" xml:space="preserve">
 <value>id</value>
@@ -3726,6 +3786,9 @@
 <data name="_Model._KnifeScrap._ApprovedTime" xml:space="preserve">
 <value>Audit time</value>
 </data>
+<data name="_Model._KnifeScrap._U9MiscRcvDocNo" xml:space="preserve">
+<value>U9 miscellaneous receipt number</value>
+</data>
 <data name="_Model._KnifeScrap._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -3755,6 +3818,12 @@
 </data>
 <data name="_Model._KnifeScrapLine._IsAccident" xml:space="preserve">
 <value>Accidental scrapping</value>
+</data>
+<data name="_Model._KnifeScrapLine._FromWhLocation" xml:space="preserve">
+<value>Pre scrapping storage location</value>
+</data>
+<data name="_Model._KnifeScrapLine._ToWhLocation" xml:space="preserve">
+<value>Warehouse location after scrapping</value>
 </data>
 <data name="_Model._KnifeScrapLine._ID" xml:space="preserve">
 <value>id</value>
@@ -3822,8 +3891,11 @@
 <data name="_Model._KnifeCheckInLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
 </data>
-<data name="_Model._KnifeCheckInLine._WhLocation" xml:space="preserve">
+<data name="_Model._KnifeCheckInLine._ToWhLocation" xml:space="preserve">
 <value>Return the storage location</value>
+</data>
+<data name="_Model._KnifeCheckInLine._FromWhLocation" xml:space="preserve">
+<value>Requisition warehouse location</value>
 </data>
 <data name="_Model._KnifeCheckInLine._ID" xml:space="preserve">
 <value>id</value>
@@ -3855,6 +3927,9 @@
 <data name="_Model._KnifeGrindRequest._ApprovedTime" xml:space="preserve">
 <value>Audit time</value>
 </data>
+<data name="_Model._KnifeGrindRequest._U9PRDocNo" xml:space="preserve">
+<value>U9 purchase requisition number</value>
+</data>
 <data name="_Model._KnifeGrindRequest._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -3881,6 +3956,12 @@
 </data>
 <data name="_Model._KnifeGrindRequestLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
+</data>
+<data name="_Model._KnifeGrindRequestLine._Status" xml:space="preserve">
+<value>Line Status</value>
+</data>
+<data name="_Model._KnifeGrindRequestLine._FromWhLocation" xml:space="preserve">
+<value>Apply for storage location</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._ID" xml:space="preserve">
 <value>id</value>
@@ -3911,6 +3992,9 @@
 </data>
 <data name="_Model._KnifeGrindOut._ApprovedTime" xml:space="preserve">
 <value>Audit time</value>
+</data>
+<data name="_Model._KnifeGrindOut._U9PODocNo" xml:space="preserve">
+<value>Purchase Order Number</value>
 </data>
 <data name="_Model._KnifeGrindOut._ID" xml:space="preserve">
 <value>id</value>
@@ -3945,6 +4029,9 @@
 <data name="_Model._KnifeGrindIn._ApprovedTime" xml:space="preserve">
 <value>Audit time</value>
 </data>
+<data name="_Model._KnifeGrindIn._U9RcvDocNo" xml:space="preserve">
+<value>Receipt number</value>
+</data>
 <data name="_Model._KnifeGrindIn._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -3972,8 +4059,11 @@
 <data name="_Model._KnifeGrindInLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
 </data>
-<data name="_Model._KnifeGrindInLine._WhLocation" xml:space="preserve">
-<value>Warehouse location</value>
+<data name="_Model._KnifeGrindInLine._ToWhLocation" xml:space="preserve">
+<value>Storage location</value>
+</data>
+<data name="_Model._KnifeGrindInLine._FromWhLocation" xml:space="preserve">
+<value>Outbound warehouse location</value>
 </data>
 <data name="_Model._KnifeGrindInLine._ID" xml:space="preserve">
 <value>id</value>
@@ -4011,6 +4101,9 @@
 <data name="_Model._KnifeCombine._CombineKnifeNo" xml:space="preserve">
 <value>Combination knife number</value>
 </data>
+<data name="_Model._KnifeCombine._CheckOutBy" xml:space="preserve">
+<value>Recipient</value>
+</data>
 <data name="_Model._KnifeCombine._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -4037,6 +4130,12 @@
 </data>
 <data name="_Model._KnifeCombineLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
+</data>
+<data name="_Model._KnifeCombineLine._FromWhLocation" xml:space="preserve">
+<value>Requisition warehouse location</value>
+</data>
+<data name="_Model._KnifeCombineLine._ToWhLocation" xml:space="preserve">
+<value>Return the storage location</value>
 </data>
 <data name="_Model._KnifeCombineLine._ID" xml:space="preserve">
 <value>id</value>
@@ -4074,6 +4173,12 @@
 <data name="_Model._KnifeTransferIn._TransferOutDocNo" xml:space="preserve">
 <value>Retrieve the order number</value>
 </data>
+<data name="_Model._KnifeTransferIn._FromWH" xml:space="preserve">
+<value>Retrieve storage location</value>
+</data>
+<data name="_Model._KnifeTransferIn._ToWH" xml:space="preserve">
+<value>Transfer to storage location</value>
+</data>
 <data name="_Model._KnifeTransferIn._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -4101,6 +4206,9 @@
 <data name="_Model._KnifeGrindOutLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
 </data>
+<data name="_Model._KnifeGrindOutLine._FromWhLocation" xml:space="preserve">
+<value>Outbound warehouse location</value>
+</data>
 <data name="_Model._KnifeGrindOutLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -4125,8 +4233,11 @@
 <data name="_Model._KnifeTransferInLine._Knife" xml:space="preserve">
 <value>cutting tool</value>
 </data>
-<data name="_Model._KnifeTransferInLine._WhLocation" xml:space="preserve">
-<value>Warehouse location</value>
+<data name="_Model._KnifeTransferInLine._ToWhLocation" xml:space="preserve">
+<value>Transfer to storage location</value>
+</data>
+<data name="_Model._KnifeTransferInLine._FromWhLocation" xml:space="preserve">
+<value>Retrieve storage location</value>
 </data>
 <data name="_Model._KnifeTransferInLine._ID" xml:space="preserve">
 <value>id</value>
@@ -4161,6 +4272,12 @@
 <data name="_Model._KnifeTransferOut._ToWh" xml:space="preserve">
 <value>Transfer to storage location</value>
 </data>
+<data name="_Model._KnifeTransferOut._FromWH" xml:space="preserve">
+<value>Retrieve storage location</value>
+</data>
+<data name="_Model._KnifeTransferOut._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
 <data name="_Model._KnifeTransferOut._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -4190,6 +4307,12 @@
 </data>
 <data name="_Model._KnifeTransferOutLine._Status" xml:space="preserve">
 <value>Line Status</value>
+</data>
+<data name="_Model._KnifeTransferOutLine._FromWhLocation" xml:space="preserve">
+<value>Retrieve storage location</value>
+</data>
+<data name="_Model._KnifeTransferOutLine._ToWhLocation" xml:space="preserve">
+<value>Transfer to storage location</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._ID" xml:space="preserve">
 <value>id</value>
@@ -4272,6 +4395,9 @@
 <data name="_Model._BaseOperator._KnifeCheckIn_CheckInBy" xml:space="preserve">
 <value>Tool Return Form</value>
 </data>
+<data name="_Model._BaseOperator._KnifeCombine_CheckOutBy" xml:space="preserve">
+<value>Tool combination sheet</value>
+</data>
 <data name="_Model.PrintDocument" xml:space="preserve">
 <value>Printing of document labels</value>
 </data>
@@ -4313,6 +4439,12 @@
 </data>
 <data name="_Model._PrintDocument._SeibanRandom" xml:space="preserve">
 <value>Number random code</value>
+</data>
+<data name="_Model._PrintDocument._OrgCode" xml:space="preserve">
+<value>Organizational code</value>
+</data>
+<data name="_Model._PrintDocument._SupplierCode" xml:space="preserve">
+<value>supplier code</value>
 </data>
 <data name="_Model._PrintDocument._ID" xml:space="preserve">
 <value>id</value>
@@ -4588,6 +4720,30 @@
 <value>founder</value>
 </data>
 <data name="_Model._PrintMO._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.BaseItemMasterTemp" xml:space="preserve">
+<value>Temporary Material List</value>
+</data>
+<data name="_Model._BaseItemMasterTemp._ModifiedOn" xml:space="preserve">
+<value>last-modified</value>
+</data>
+<data name="_Model._BaseItemMasterTemp._U9ID" xml:space="preserve">
+<value>u9id</value>
+</data>
+<data name="_Model._BaseItemMasterTemp._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._BaseItemMasterTemp._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._BaseItemMasterTemp._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._BaseItemMasterTemp._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._BaseItemMasterTemp._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -6635,12 +6791,6 @@
 </data>
 <data name="Page.地点" xml:space="preserve">
 <value>location</value>
-</data>
-<data name="Page.物料同步字段" xml:space="preserve">
-<value>Material synchronization field</value>
-</data>
-<data name="Page.组织同步字段" xml:space="preserve">
-<value>Organize synchronized fields</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>

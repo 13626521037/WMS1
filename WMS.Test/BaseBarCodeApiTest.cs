@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using WalkingTec.Mvvm.Core;
 using WMS.Controllers;
-using WMS.ViewModel.Base.BaseBarCodeVMs;
+using WMS.ViewModel.BaseData.BaseBarCodeVMs;
 using WMS.Model.BaseData;
 using WMS.DataAccess;
 

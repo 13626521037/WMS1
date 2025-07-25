@@ -37,6 +37,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 this.MakeGridHeader(x => x.KnifeGrindRequest_Status).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeGrindRequest_OrderNum).SetTitle("数量"),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
@@ -68,6 +69,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     KnifeGrindRequest_Status = x.Status,
                     KnifeGrindRequest_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeGrindRequest_ApprovedTime = x.ApprovedTime,
+                    KnifeGrindRequest_OrderNum = x.KnifeGrindRequestLine_KnifeGrindRequest.Count.ToString(),
                     KnifeGrindRequest_CreateTime = x.CreateTime,
                     KnifeGrindRequest_UpdateTime = x.UpdateTime,
                     KnifeGrindRequest_CreateBy = x.CreateBy,
@@ -86,6 +88,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
         public KnifeOrderStatusEnum? KnifeGrindRequest_Status { get; set; }
         public string KnifeGrindRequest_HandledBy { get; set; }
         public DateTime? KnifeGrindRequest_ApprovedTime { get; set; }
+        public string KnifeGrindRequest_OrderNum { get; set; }
         public DateTime? KnifeGrindRequest_CreateTime { get; set; }
         public DateTime? KnifeGrindRequest_UpdateTime { get; set; }
         public string KnifeGrindRequest_CreateBy { get; set; }

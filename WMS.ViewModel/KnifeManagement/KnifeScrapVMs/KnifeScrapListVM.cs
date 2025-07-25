@@ -38,6 +38,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 this.MakeGridHeader(x => x.KnifeScrap_Status).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeScrap_OrderNum).SetTitle("数量"),
                 this.MakeGridHeader(x => x.KnifeScrap_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
@@ -71,6 +72,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     KnifeScrap_Status = x.Status,
                     KnifeScrap_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeScrap_ApprovedTime = x.ApprovedTime,
+                    KnifeScrap_OrderNum = x.KnifeScrapLine_KnifeScrap.Count.ToString(),
                     KnifeScrap_CreateTime = x.CreateTime,
                     KnifeScrap_UpdateTime = x.UpdateTime,
                     KnifeScrap_CreateBy = x.CreateBy,
@@ -90,6 +92,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
         public KnifeOrderStatusEnum? KnifeScrap_Status { get; set; }
         public string KnifeScrap_HandledBy { get; set; }
         public DateTime? KnifeScrap_ApprovedTime { get; set; }
+        public string KnifeScrap_OrderNum { get; set; }
         public DateTime? KnifeScrap_CreateTime { get; set; }
         public DateTime? KnifeScrap_UpdateTime { get; set; }
         public string KnifeScrap_CreateBy { get; set; }

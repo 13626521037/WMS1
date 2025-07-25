@@ -34,6 +34,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 this.MakeGridHeader(x => x.KnifeCombine_ApprovedTime).SetTitle("审核时间").SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeCombine_CloseTime).SetTitle("关闭时间").SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeCombine_CombineKnifeNo).SetTitle("组合刀号").SetWidth(120),
+                this.MakeGridHeader(x => x.KnifeCombine_OrderNum).SetTitle("数量").SetWidth(60),
 
 
                 this.MakeGridHeaderAction(width: 60)
@@ -66,6 +67,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                     KnifeCombine_ApprovedTime = x.ApprovedTime,
                     KnifeCombine_CloseTime = x.CloseTime,
                     KnifeCombine_CombineKnifeNo = x.CombineKnifeNo,
+                    KnifeCombine_OrderNum = x.KnifeCombineLine_KnifeCombine.Count.ToString(),
                     KnifeCombine_CreateTime = x.CreateTime,
                     KnifeCombine_UpdateTime = x.UpdateTime,
                     KnifeCombine_CreateBy = x.CreateBy,
@@ -86,6 +88,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
         public DateTime? KnifeCombine_ApprovedTime { get; set; }
         public DateTime? KnifeCombine_CloseTime { get; set; }
         public string KnifeCombine_CombineKnifeNo { get; set; }
+        public string KnifeCombine_OrderNum { get; set; }
         public DateTime? KnifeCombine_CreateTime { get; set; }
         public DateTime? KnifeCombine_UpdateTime { get; set; }
         public string KnifeCombine_CreateBy { get; set; }

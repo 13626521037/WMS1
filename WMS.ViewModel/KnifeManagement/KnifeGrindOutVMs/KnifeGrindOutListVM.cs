@@ -37,6 +37,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 this.MakeGridHeader(x => x.KnifeGrindOut_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindOut_Status).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindOut_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeGrindOut_OrderNum).SetTitle("数量"),
                 this.MakeGridHeader(x => x.KnifeGrindOut_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindOut_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindOut_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
@@ -68,6 +69,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     KnifeGrindOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeGrindOut_Status = x.Status,
                     KnifeGrindOut_ApprovedTime = x.ApprovedTime,
+                    KnifeGrindOut_OrderNum = x.KnifeGrindOutLine_KnifeGrindOut.Count.ToString(),
                     KnifeGrindOut_CreateTime = x.CreateTime,
                     KnifeGrindOut_UpdateTime = x.UpdateTime,
                     KnifeGrindOut_CreateBy = x.CreateBy,
@@ -86,6 +88,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
         public string KnifeGrindOut_HandledBy { get; set; }
         public KnifeOrderStatusEnum? KnifeGrindOut_Status { get; set; }
         public DateTime? KnifeGrindOut_ApprovedTime { get; set; }
+        public string KnifeGrindOut_OrderNum { get; set; }
         public DateTime? KnifeGrindOut_CreateTime { get; set; }
         public DateTime? KnifeGrindOut_UpdateTime { get; set; }
         public string KnifeGrindOut_CreateBy { get; set; }

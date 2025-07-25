@@ -40,6 +40,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 this.MakeGridHeader(x => x.KnifeCheckIn_Status).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckIn_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckIn_CombineKnifeNo).SetTitle(@Localizer["Page.组合刀号"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckIn_OrderNum).SetTitle("数量").SetWidth(60),
                 this.MakeGridHeader(x => x.KnifeCheckIn_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckIn_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckIn_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
@@ -77,6 +78,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     KnifeCheckIn_Status = x.Status,
                     KnifeCheckIn_ApprovedTime = x.ApprovedTime,
                     KnifeCheckIn_CombineKnifeNo = x.CombineKnifeNo,
+                    KnifeCheckIn_OrderNum = x.KnifeCheckInLine_KnifeCheckIn.Count.ToString(),
                     KnifeCheckIn_CreateTime = x.CreateTime,
                     KnifeCheckIn_UpdateTime = x.UpdateTime,
                     KnifeCheckIn_CreateBy = x.CreateBy,
@@ -98,6 +100,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
         public KnifeOrderStatusEnum? KnifeCheckIn_Status { get; set; }
         public DateTime? KnifeCheckIn_ApprovedTime { get; set; }
         public string KnifeCheckIn_CombineKnifeNo { get; set; }
+        public string KnifeCheckIn_OrderNum { get; set; }
         public DateTime? KnifeCheckIn_CreateTime { get; set; }
         public DateTime? KnifeCheckIn_UpdateTime { get; set; }
         public string KnifeCheckIn_CreateBy { get; set; }

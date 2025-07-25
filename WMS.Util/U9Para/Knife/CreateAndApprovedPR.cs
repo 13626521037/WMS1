@@ -17,10 +17,12 @@ namespace WMS.Util.U9Para.Knife
         public string demandOrg { get; set; }
         public string demandDate { get; set; }
         public string businessType { get; set; }
+        public string grindRequestDocNo { get; set; }
+
 
         public List<CreateAndApprovedPRDataLine> lines { get; set; }
 
-        public CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes , string grindRequestDocNo)
+        public CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes , string docNo)
         {
             string currentTime = DateTime.Now.ToString("yyyy-MM-dd");
 
@@ -30,6 +32,7 @@ namespace WMS.Util.U9Para.Knife
             demandOrg = handledBy_operator.Department.Organization.Code;
             demandDate = currentTime;
             businessType = "0";
+            grindRequestDocNo = docNo;
             lines = new List<CreateAndApprovedPRDataLine>();
             foreach (var k in knifes)
             {
@@ -54,7 +57,6 @@ namespace WMS.Util.U9Para.Knife
                     //KnifeName = k.ItemMaster.Name,
                     //KnifeSPECS = k.ItemMaster.SPECS,
                     //KnifeDescription = k.ItemMaster.Description,
-                    GrindRequestDocNo = grindRequestDocNo,
                 });
             }
         }
@@ -80,7 +82,6 @@ namespace WMS.Util.U9Para.Knife
         public string KnifeName { get; set; }
         public string KnifeSPECS { get; set; }
         public string KnifeDescription { get; set; }
-        public string GrindRequestDocNo { get; set; }
 
         
     }

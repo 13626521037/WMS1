@@ -38,6 +38,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 this.MakeGridHeader(x => x.KnifeTransferOut_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferOut_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferOut_ToWh).SetTitle(@Localizer["Page.调入存储地点"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferOut_OrderNum).SetTitle("数量"),
                 this.MakeGridHeader(x => x.KnifeTransferOut_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferOut_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferOut_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
@@ -71,6 +72,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     KnifeTransferOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeTransferOut_ApprovedTime = x.ApprovedTime,
                     KnifeTransferOut_ToWh = x.ToWh.Name,
+                    KnifeTransferOut_OrderNum = x.KnifeTransferOutLine_KnifeTransferOut.Count.ToString(),
                     KnifeTransferOut_CreateTime = x.CreateTime,
                     KnifeTransferOut_UpdateTime = x.UpdateTime,
                     KnifeTransferOut_CreateBy = x.CreateBy,
@@ -90,6 +92,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
         public string KnifeTransferOut_HandledBy { get; set; }
         public DateTime? KnifeTransferOut_ApprovedTime { get; set; }
         public string KnifeTransferOut_ToWh { get; set; }
+        public string KnifeTransferOut_OrderNum { get; set; }
         public DateTime? KnifeTransferOut_CreateTime { get; set; }
         public DateTime? KnifeTransferOut_UpdateTime { get; set; }
         public string KnifeTransferOut_CreateBy { get; set; }
