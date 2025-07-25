@@ -14,6 +14,7 @@ using WalkingTec.Mvvm.Mvc;
 using System;
 using Hangfire;
 using WMS.Services;
+using Hangfire.Dashboard;
 
 namespace WMS
 {
@@ -108,7 +109,10 @@ namespace WMS
             app.UseWtmContext();
 
             // 启用Hangfire仪表板（可选）
-            app.UseHangfireDashboard();
+            app.UseHangfireDashboard("/hangfire", new DashboardOptions
+            {
+                Authorization = new[] { new HangfireAuthorizationFilter() }
+            });
 
             #region 在此处添加Hangfire定时任务（添加或更新任务）
 
@@ -232,6 +236,19 @@ namespace WMS
         public LoginUserInfo ReloadUser(WTMContext context, string account)
         {
             return null;
+        }
+    }
+
+    public class HangfireAuthorizationFilter : IDashboardAuthorizationFilter
+    {
+        public bool Authorize(DashboardContext context)
+        {
+            // 这里可以添加你的授权逻辑
+            List<string> users = new List<string>() { "周鑫", "林杰", "陈嗣医", "陈浩敏" };
+            var httpContext = context.GetHttpContext();
+            bool ret = httpContext.User.Identity.IsAuthenticated
+                   && users.Contains(httpContext.User.Identity.Name);
+            return ret;
         }
     }
 }
