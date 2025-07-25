@@ -86,7 +86,7 @@ namespace WalkingTec.Mvvm.Admin.Api
                         ModelState.AddModelError("", $"存储地点{loginInfo.WhId}不存在");
                         return BadRequest(ModelState.GetErrorJson());
                     }
-                    if(!wh.IsValid || wh.IsEffective == WMS.Model.EffectiveEnum.Ineffective)
+                    if (!wh.IsValid || wh.IsEffective == WMS.Model.EffectiveEnum.Ineffective)
                     {
                         ModelState.AddModelError("", $"存储地点{loginInfo.WhId}已禁用");
                         return BadRequest(ModelState.GetErrorJson());
@@ -126,6 +126,20 @@ namespace WalkingTec.Mvvm.Admin.Api
             var authService = HttpContext.RequestServices.GetService(typeof(ITokenService)) as ITokenService;
             var token = await authService.IssueTokenAsync(Wtm.LoginUserInfo);
             return Content(JsonSerializer.Serialize(new { Token = token, WhName = wh.Name, OrgName = wh.Organization.Name, UserName = userEntity.Name, Privileges = Privileges }), "application/json");
+        }
+
+        [AllowAnonymous]
+        [HttpPost("GetCurrentLoginWh")]
+        public IActionResult GetCurrentLoginWh()
+        {
+            if (Wtm != null && Wtm.LoginUserInfo != null && Wtm.LoginUserInfo.Attributes != null && Wtm.LoginUserInfo.Attributes["WarehouseId"] != null)
+            {
+                return Ok(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString());
+            }
+            else
+            {
+                return Ok("无");
+            }
         }
 
         [AllowAnonymous]

@@ -12,5 +12,10 @@ namespace WMS.Util
         /// 编码
         /// </summary>
         public string code { get; set; }
+
+        /// <summary>
+        /// 料品ID集合（逗号分隔）
+        /// </summary>
+        public string iDS { get; set; }
     }
 }

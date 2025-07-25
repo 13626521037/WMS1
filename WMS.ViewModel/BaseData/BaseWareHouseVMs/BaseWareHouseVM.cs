@@ -179,30 +179,30 @@ namespace WMS.ViewModel.BaseData.BaseWareHouseVMs
                             ((DataContext)DC).BulkUpdate(updateDatas);
                         }
                         // 遍历原来的数据，如果U9返回的数据中不存在，则设置为无效（不能真删除）
-                        foreach (var originalWh in originalWhs)
-                        {
-                            if (!MSD.IsValid)
-                            {
-                                break;
-                            }
-                            BaseWareHouse matchWh = null;
-                            if (u9Return.Entity != null && u9Return.Entity.Count > 0)
-                            {
-                                matchWh = u9Return.Entity.Find(x => x.SourceSystemId == originalWh.SourceSystemId);
-                            }
-                            if (matchWh == null)
-                            {
-                                Entity = originalWh;
-                                Entity.IsValid = false;
-                                deleteDatas.Add(Entity);
-                                DeleteQty++;
-                            }
-                        }
-                        if (deleteDatas.Count > 0)
-                        {
-                            // 批量失效（假删除）数据
-                            ((DataContext)DC).BulkUpdate(deleteDatas);
-                        }
+                        //foreach (var originalWh in originalWhs)
+                        //{
+                        //    if (!MSD.IsValid)
+                        //    {
+                        //        break;
+                        //    }
+                        //    BaseWareHouse matchWh = null;
+                        //    if (u9Return.Entity != null && u9Return.Entity.Count > 0)
+                        //    {
+                        //        matchWh = u9Return.Entity.Find(x => x.SourceSystemId == originalWh.SourceSystemId);
+                        //    }
+                        //    if (matchWh == null)
+                        //    {
+                        //        Entity = originalWh;
+                        //        Entity.IsValid = false;
+                        //        deleteDatas.Add(Entity);
+                        //        DeleteQty++;
+                        //    }
+                        //}
+                        //if (deleteDatas.Count > 0)
+                        //{
+                        //    // 批量失效（假删除）数据
+                        //    ((DataContext)DC).BulkUpdate(deleteDatas);
+                        //}
                         // 更新系统参数，记录最后同步时间。仅在code为空时更新（即：仅全量同步时更新。单个编码更新时不更新）
                         if (MSD.IsValid && string.IsNullOrEmpty(code))
                         {

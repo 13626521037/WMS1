@@ -396,7 +396,7 @@ namespace WMS.Services
             await Task.Run(() =>
             {
                 BaseItemMasterVM vm = _wtm.CreateVM<BaseItemMasterVM>();
-                vm.SyncData("");
+                vm.SyncDataByBatch();
             });
         }
 

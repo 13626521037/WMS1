@@ -324,18 +324,33 @@ namespace WMS.Util
         }
 
         /// <summary>
+        /// 同步前获取料品最后更新时间
+        /// </summary>
+        /// <returns></returns>
+        public U9Return<List<BaseItemMasterTemp>> BeforeSyncGetItemTime()
+        {
+            U9ApiBasePara para = new U9ApiBasePara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseItemMasterTemp>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IBeforeSyncGetItemTime.svc"), paras);
+        }
+
+        /// <summary>
         /// 获取料品
         /// </summary>
         /// <param name="code"></param>
         /// <param name="lastUpdateTime"></param>
         /// <returns></returns>
-        public U9Return<List<BaseItemMaster>> GetItems(string code, DateTime? lastUpdateTime)
+        public U9Return<List<BaseItemMaster>> GetItems(string code, DateTime? lastUpdateTime, string ids = "")
         {
             GetItemsPara para = new GetItemsPara();
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.code = code;
             para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            para.iDS = ids;
 
             string paras = JsonConvert.SerializeObject(para);
             return GetData<List<BaseItemMaster>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncItem.svc"), paras);

@@ -41,7 +41,7 @@ namespace WMS.ViewModel.BaseData.BaseItemCategoryVMs
                 this.MakeGridHeader(x => x.BaseItemCategory_Department).SetTitle(@Localizer["Page.生产部门"].Value),
                 this.MakeGridHeader(x => x.BaseItemCategory_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value).SetWidth(152),
                 this.MakeGridHeader(x => x.BaseItemCategory_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value).SetWidth(160),
-                this.MakeGridHeader(x => x.BaseItemCategory_IsValid).SetTitle(@Localizer["_Admin.IsValid"].Value).SetWidth(90),
+                this.MakeGridHeader(x => x.BaseItemCategory_IsValid).SetTitle("ERP是否存在").SetWidth(90),
                 this.MakeGridHeaderAction(width: 120)
             };
         }

@@ -82,7 +82,10 @@ namespace WMS.BaseData.Controllers
         {
             BaseItemMasterVM vm = Wtm.CreateVM<BaseItemMasterVM>();
             DateTime start = DateTime.Now;
-            vm.SyncData(Code);
+            if(!string.IsNullOrEmpty(Code))
+                vm.SyncData(Code);
+            else
+                vm.SyncDataByBatch();
             if (ModelState.IsValid)
             {
                 DateTime end = DateTime.Now;

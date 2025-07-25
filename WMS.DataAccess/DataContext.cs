@@ -31,6 +31,7 @@ namespace WMS.DataAccess
         public DbSet<BaseItemCategory> BaseItemCategorys { get; set; }
         public DbSet<BaseAnalysisType> BaseAnalysisTypes { get; set; }
         public DbSet<BaseItemMaster> BaseItemMasters { get; set; }
+        public DbSet<BaseItemMasterTemp> BaseItemMasterTemps { get; set; }
         public DbSet<BaseInventory> BaseInventorys { get; set; }
         public DbSet<BaseInventoryLog> BaseInventoryLogs { get; set; }
         public DbSet<BaseUserWhRelation> BaseUserWhRelations { get; set; }
