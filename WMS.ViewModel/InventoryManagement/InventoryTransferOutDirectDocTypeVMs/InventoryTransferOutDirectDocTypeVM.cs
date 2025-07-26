@@ -128,6 +128,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs
                                     Entity.Code = syncEntity.Code;
                                     Entity.Name = syncEntity.Name;
                                     Entity.LastUpdateTime = syncEntity.LastUpdateTime;
+                                    Entity.IsEffective = syncEntity.IsEffective;
                                     Entity.IsValid = true;
 
                                     FC.Clear();
@@ -135,6 +136,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs
                                     FC.Add("Entity.Name", syncEntity.Name);
                                     FC.Add("Entity.LastUpdateTime", syncEntity.LastUpdateTime);
                                     FC.Add("Entity.IsValid", Entity.IsValid);
+                                    FC.Add("Entity.IsEffective", Entity.IsEffective);
                                     DoEdit();
                                     UpdateQty++;
                                 }

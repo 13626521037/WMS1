@@ -948,11 +948,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                         }
                         else
                         {
-                            existNewLine.StoreUOMQty += inventory.Qty;
+                            existNewLine.StoreUOMQty += relation.Qty;
                         }
                         // 创建库存流水
-                        this.CreateInvLog(OperationTypeEnum.InventoryTransferOutManualApprove, doc.DocNo, inventory.ID, null, -inventory.Qty, null);
-                        inventory.Qty = 0;
+                        this.CreateInvLog(OperationTypeEnum.InventoryTransferOutManualApprove, doc.DocNo, inventory.ID, null, -relation.Qty, null);
+                        inventory.Qty -= relation.Qty;
                         inventory.IsAbandoned = true;
                         inventory.UpdateBy = LoginUserInfo.ITCode;
                         inventory.UpdateTime = DateTime.Now;

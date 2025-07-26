@@ -45,7 +45,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs
                 //this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 //this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 //this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_IsValid, width: 75).SetTitle(@Localizer["_Admin.IsValid"].Value),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_IsEffective, width: 75).SetTitle("是否生效"),
+                this.MakeGridHeader(x => x.InventoryTransferOutDirectDocType_IsValid, width: 75).SetTitle("ERP已删除"),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -83,6 +84,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs
                     InventoryTransferOutDirectDocType_CreateBy = x.CreateBy,
                     InventoryTransferOutDirectDocType_UpdateBy = x.UpdateBy,
                     InventoryTransferOutDirectDocType_IsValid = x.IsValid,
+                    InventoryTransferOutDirectDocType_IsEffective = x.IsEffective,
                 })
                 .OrderBy(x => x.ID);
             return query;
@@ -105,6 +107,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs
         public string InventoryTransferOutDirectDocType_CreateBy { get; set; }
         public string InventoryTransferOutDirectDocType_UpdateBy { get; set; }
         public bool? InventoryTransferOutDirectDocType_IsValid { get; set; }
+        public EffectiveEnum? InventoryTransferOutDirectDocType_IsEffective { get; set; }
 
     }
 

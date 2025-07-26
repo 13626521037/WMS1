@@ -46,25 +46,27 @@ namespace WMS
             {
                 options.UseWtmMvcOptions();
             })
-            .AddJsonOptions(options => {
+            .AddJsonOptions(options =>
+            {
                 options.UseWtmJsonOptions(); // 使用系统默认的json序列化配置时，会忽略空值属性。下面对忽略的进行重写。这句不能直接注销掉，会影响大小写，影响系统功能。添加下面的代码是否有其它影响未知
                 options.JsonSerializerOptions.DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.Never;
             })
-            
+
             .ConfigureApiBehaviorOptions(options =>
             {
                 options.UseWtmApiOptions();
             })
             .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
             .AddWtmDataAnnotationsLocalization(typeof(Program));
-            
-            services.AddWtmContext(ConfigRoot, (options)=> {
+
+            services.AddWtmContext(ConfigRoot, (options) =>
+            {
                 options.DataPrivileges = DataPrivilegeSettings();
                 options.CsSelector = CSSelector;
                 options.FileSubDirSelector = SubDirSelector;
                 options.ReloadUserFunc = ReloadUser;
             });
-           
+
 
             //services.AddHostedService<KnifeOperationMonthlyService>();
             services.AddTransient<KnifeMonthlyService>();
@@ -82,7 +84,7 @@ namespace WMS
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IOptionsMonitor<Configs> configs)
         {
-            IconFontsHelper.GenerateIconFont("wwwroot/layui","wwwroot/font-awesome");
+            IconFontsHelper.GenerateIconFont("wwwroot/layui", "wwwroot/font-awesome");
 
             app.UseExceptionHandler(configs.CurrentValue.ErrorHandler);
             app.UseStaticFiles();
@@ -138,7 +140,7 @@ namespace WMS
             });
 
             // 同步供应商（每小时03分）
-            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-Supplier-Hour-3-Task", x => x.SyncSupplierTaskAsync(), "3 * * * *", new RecurringJobOptions() 
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-Supplier-Hour-3-Task", x => x.SyncSupplierTaskAsync(), "3 * * * *", new RecurringJobOptions()
             {
                 TimeZone = TimeZoneInfo.Local,
                 MisfireHandling = MisfireHandlingMode.Ignorable
@@ -167,6 +169,13 @@ namespace WMS
 
             // 同步业务员（每小时07分）
             RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-Operator-Hour-7-Task", x => x.SyncOperatorTaskAsync(), "7 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
+            // 同步调出单单据类型（每小时08分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-TransferOutType-Hour-8-Task", x => x.SyncTransferOutTypeTaskAsync(), "8 * * * *", new RecurringJobOptions()
             {
                 TimeZone = TimeZoneInfo.Local,
                 MisfireHandling = MisfireHandlingMode.Ignorable
@@ -211,7 +220,7 @@ namespace WMS
             List<IDataPrivilege> pris = new List<IDataPrivilege>();
             //Add data privilege to specific type
             //指定哪些模型需要数据权限
-            
+
             return pris;
         }
 

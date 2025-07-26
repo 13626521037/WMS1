@@ -96,7 +96,7 @@ namespace WMS.Controllers
             else
             {
                 rr.Entity = DC.Set<InventoryTransferOutDirectDocType>()
-                    .Where(x => x.OrganizationId == id && x.IsValid == true)
+                    .Where(x => x.OrganizationId == id && x.IsValid == true && x.IsEffective == Model.EffectiveEnum.Effective)
                     .Select(x => new BaseReturn { ID = x.ID, Name = x.Name, Code = x.Code }).ToList();
             }
 

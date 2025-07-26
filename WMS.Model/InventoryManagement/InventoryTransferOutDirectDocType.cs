@@ -32,6 +32,10 @@ namespace WMS.Model.InventoryManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         [Comment("组织")]
         public Guid? OrganizationId { get; set; }
+        [Display(Name = "是否生效")]
+        [Comment("是否生效")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public EffectiveEnum? IsEffective { get; set; }
         //[Display(Name = "_Model._InventoryTransferOutDirectDocType._DocNo")]
         //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         //[Comment("单据编码")]
