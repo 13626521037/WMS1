@@ -32,7 +32,8 @@
         <wt:hidden field="Entity.Qty" />
         <wt:hidden field="Entity.ReceivedQty" />
         <wt:container align="AlignEnum.Right" style="margin-top:50px">
-            <wt:submitbutton text="打印" />
+            <wt:submitbutton text="打印" submit-url="/PrintManagement/PrintSupplier/DoPrint?type=1" />
+            <wt:submitbutton text="PDF自适应打印" submit-url="/PrintManagement/PrintSupplier/DoPrint?type=2" />
             @* <wt:closebutton text="@Localizer["Sys.Close"].Value" /> *@
         </wt:container>
     </wt:form>
