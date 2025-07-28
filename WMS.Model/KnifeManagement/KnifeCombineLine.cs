@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.KnifeManagement;
+using WMS.Model.BaseData;
 
 namespace WMS.Model.KnifeManagement
 {
@@ -31,7 +32,20 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeCombineLine._Knife")]
         [Comment("刀具")]
         public Guid? KnifeId { get; set; }
+        [Display(Name = "_Model._KnifeCombineLine._FromWhLocation")]
+        [Comment("领用库位")]
+        public BaseWhLocation FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCombineLine._FromWhLocation")]
+        [Comment("领用库位")]
+        public Guid? FromWhLocationId { get; set; }
+        [Display(Name = "_Model._KnifeCombineLine._ToWhLocation")]
+        [Comment("归还库位")]
+        public BaseWhLocation ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCombineLine._ToWhLocation")]
+        [Comment("归还库位")]
+        public Guid? ToWhLocationId { get; set; }
 
-	}
+
+    }
 
 }

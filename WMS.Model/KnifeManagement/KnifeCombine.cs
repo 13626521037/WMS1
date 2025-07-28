@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.KnifeManagement;
+using WMS.Model.BaseData;
 
 namespace WMS.Model.KnifeManagement
 {
@@ -45,6 +46,13 @@ namespace WMS.Model.KnifeManagement
         [Comment("组合刀号")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public string CombineKnifeNo { get; set; }
+        [Display(Name = "_Model._KnifeCombine._CheckOutBy")]
+        [Comment("领用人")]
+        public BaseOperator CheckOutBy { get; set; }
+        [Display(Name = "_Model._KnifeCombine._CheckOutBy")]
+        [Comment("领用人")]
+        public Guid? CheckOutById { get; set; }
+
         [Display(Name = "_Model._KnifeCombineLine._KnifeCombine")]
         [InverseProperty("KnifeCombine")]
         public List<KnifeCombineLine> KnifeCombineLine_KnifeCombine { get; set; }

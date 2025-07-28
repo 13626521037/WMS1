@@ -46,6 +46,12 @@ namespace WMS.Model.KnifeManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         [Comment("调入存储地点")]
         public Guid? ToWhId { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._FromWH")]
+        [Comment("调出存储地点")]
+        public BaseWareHouse FromWH { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._FromWH")]
+        [Comment("调出存储地点")]
+        public Guid? FromWHId { get; set; }
         [Display(Name = "备注")]
         [Comment("备注")]
         public string Memo { get; set; }

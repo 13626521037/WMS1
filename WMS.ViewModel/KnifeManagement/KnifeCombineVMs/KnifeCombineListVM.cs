@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 {
@@ -30,6 +31,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 
                 this.MakeGridHeader(x => x.KnifeCombine_DocNo).SetTitle("单号").SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeCombine_HandledBy).SetTitle("经办人").SetWidth(50).SetAlign(GridColumnAlignEnum.Center),
+                this.MakeGridHeader(x => x.KnifeCombine_CheckOutBy).SetTitle("领用人").SetWidth(50).SetAlign(GridColumnAlignEnum.Center),
+                this.MakeGridHeader(x => x.KnifeCombine_CheckOutByDept).SetTitle("领用部门").SetWidth(150).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.KnifeCombine_Status).SetTitle("状态").SetWidth(70),
                 this.MakeGridHeader(x => x.KnifeCombine_ApprovedTime).SetTitle("审核时间").SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeCombine_CloseTime).SetTitle("关闭时间").SetWidth(120),
@@ -64,9 +67,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                     KnifeCombine_DocNo = x.DocNo,
                     KnifeCombine_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeCombine_Status = x.Status,
+                    KnifeCombine_CheckOutBy = x.CheckOutBy.Name,
+                    KnifeCombine_CheckOutByDept = x.CheckOutBy.Department.Name,
                     KnifeCombine_ApprovedTime = x.ApprovedTime,
                     KnifeCombine_CloseTime = x.CloseTime,
-                    KnifeCombine_CombineKnifeNo = x.CombineKnifeNo,
+                    KnifeCombine_CombineKnifeNo = Common.AddBarCodeDialog($"{x.CombineKnifeNo}"),
                     KnifeCombine_OrderNum = x.KnifeCombineLine_KnifeCombine.Count.ToString(),
                     KnifeCombine_CreateTime = x.CreateTime,
                     KnifeCombine_UpdateTime = x.UpdateTime,
@@ -89,6 +94,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
         public DateTime? KnifeCombine_CloseTime { get; set; }
         public string KnifeCombine_CombineKnifeNo { get; set; }
         public string KnifeCombine_OrderNum { get; set; }
+        public string KnifeCombine_CheckOutBy { get; set; }
+        public string KnifeCombine_CheckOutByDept { get; set; }
         public DateTime? KnifeCombine_CreateTime { get; set; }
         public DateTime? KnifeCombine_UpdateTime { get; set; }
         public string KnifeCombine_CreateBy { get; set; }

@@ -39,7 +39,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 this.MakeGridHeader(x => x.KnifeTransferIn_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferIn_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferIn_TransferOutDocNo).SetTitle(@Localizer["Page.调出单单号"].Value),
-                this.MakeGridHeader(x => x.KnifeTransferIn_OrderNum).SetTitle("数量"),
+                this.MakeGridHeader(x => x.KnifeTransferIn_OrderNum).SetTitle("数量").SetWidth(50),
+                this.MakeGridHeader(x => x.KnifeTransferIn_FromWH).SetTitle("调出存储地点"),
+                this.MakeGridHeader(x => x.KnifeTransferIn_ToWH).SetTitle("调入存储地点"),
                 this.MakeGridHeader(x => x.KnifeTransferIn_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferIn_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferIn_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
@@ -76,6 +78,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     KnifeTransferIn_Memo = x.Memo,
                     KnifeTransferIn_TransferOutDocNo = x.TransferOutDocNo,
                     KnifeTransferIn_OrderNum = x.KnifeTransferInLine_KnifeTransferIn.Count.ToString(),
+                    KnifeTransferIn_FromWH =x.FromWH.Name,
+                    KnifeTransferIn_ToWH = x.ToWH.Name,
                     KnifeTransferIn_CreateTime = x.CreateTime,
                     KnifeTransferIn_UpdateTime = x.UpdateTime,
                     KnifeTransferIn_CreateBy = x.CreateBy,
@@ -97,6 +101,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         public string KnifeTransferIn_Memo { get; set; }
         public string KnifeTransferIn_TransferOutDocNo { get; set; }
         public string KnifeTransferIn_OrderNum { get; set; }
+        public string KnifeTransferIn_FromWH { get; set; }
+        public string KnifeTransferIn_ToWH { get; set; }
         public DateTime? KnifeTransferIn_CreateTime { get; set; }
         public DateTime? KnifeTransferIn_UpdateTime { get; set; }
         public string KnifeTransferIn_CreateBy { get; set; }

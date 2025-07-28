@@ -37,6 +37,10 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeGrindRequest._ApprovedTime")]
         [Comment("审核时间")]
         public DateTime? ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._U9PRDocNo")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("U9请购单单号")]
+        public string U9PRDocNo { get; set; }
         [Display(Name = "_Model._KnifeGrindRequestLine._KnifeGrindRequest")]
         [InverseProperty("KnifeGrindRequest")]
         public List<KnifeGrindRequestLine> KnifeGrindRequestLine_KnifeGrindRequest { get; set; }

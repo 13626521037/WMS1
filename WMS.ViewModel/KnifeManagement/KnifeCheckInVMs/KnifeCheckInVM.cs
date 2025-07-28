@@ -275,10 +275,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 {
                     
                     Guid KnifeId_guid = Guid.Parse(line.KnifeId);
-                    Guid WhLocationId_guid = Guid.Parse(line.WhLocationId);
+                    var knife = knifes.Where(x => x.ID ==KnifeId_guid).FirstOrDefault();
+                    Guid ToWhLocationId_guid = Guid.Parse(line.WhLocationId);
                     Entity.KnifeCheckInLine_KnifeCheckIn.Add(new KnifeCheckInLine {
                         KnifeId = KnifeId_guid,
-                        WhLocationId = WhLocationId_guid
+                        FromWhLocationId = knife.WhLocationId,
+                        ToWhLocationId = ToWhLocationId_guid,
                     });
                 }
                 DC.SaveChanges();
@@ -300,7 +302,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     .Include(x => x.KnifeCheckInLine_KnifeCheckIn)
                         .ThenInclude(line => line.Knife) // 加载刀具
                     .Include(x => x.KnifeCheckInLine_KnifeCheckIn)
-                        .ThenInclude(line => line.WhLocation) // 加载库位
+                        .ThenInclude(line => line.ToWhLocation) // 加载库位
                     .FirstOrDefault(x => x.ID == Entity.ID);
                 //校验: 归还单 单据状态需要未审核  
                 if (Entity.Status != KnifeOrderStatusEnum.Open)
@@ -415,8 +417,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.CurrentCheckOutById = null;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledBy.ID.ToString();
-                            knife.WhLocation = checkInline.WhLocation;
-                            knife.WhLocationId = checkInline.WhLocationId;
+                            knife.WhLocation = checkInline.ToWhLocation;
+                            knife.WhLocationId = checkInline.ToWhLocationId;
                             knife.LastOperationDate = currentTime;
 
                             knife.TotalUsedDays += usedDays;//累计使用天数
@@ -434,8 +436,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 OperationTime = currentTime,
                                 OperationBy = Entity.CheckInBy,//操作人=归还人
                                 OperationById = Entity.CheckInById,//操作人=归还人
-                                WhLocation = checkInline.WhLocation,
-                                WhLocationId = checkInline.WhLocationId,
+                                WhLocation = checkInline.ToWhLocation,
+                                WhLocationId = checkInline.ToWhLocationId,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
                                 UsedDays = usedDays,
@@ -466,8 +468,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledById;
                             knife.LastOperationDate = currentTime;
-                            knife.WhLocation = checkInline.WhLocation;
-                            knife.WhLocationId = checkInline.WhLocationId;
+                            knife.WhLocation = checkInline.ToWhLocation;
+                            knife.WhLocationId = checkInline.ToWhLocationId;
 
                             knife.UpdateBy = LoginUserInfo.Name;
                             knife.UpdateTime = currentTime;
@@ -484,8 +486,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 HandledById = Entity.HandledById,
                                 RemainingDays = knife.RemainingUsedDays,
                                 UsedDays = 0,
-                                WhLocation = checkInline.WhLocation,
-                                WhLocationId = checkInline.WhLocationId,
+                                WhLocation = checkInline.ToWhLocation,
+                                WhLocationId = checkInline.ToWhLocationId,
 
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
@@ -515,8 +517,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledBy.ID.ToString();
                             knife.LastOperationDate = currentTime;
-                            knife.WhLocation = checkInline.WhLocation;
-                            knife.WhLocationId = checkInline.WhLocationId;
+                            knife.WhLocation = checkInline.ToWhLocation;
+                            knife.WhLocationId = checkInline.ToWhLocationId;
 
                             knife.TotalUsedDays += usedDays;//累计使用天数
                             knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
@@ -535,8 +537,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 OperationById = Entity.CheckInById,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
-                                WhLocation = checkInline.WhLocation,
-                                WhLocationId = checkInline.WhLocationId,
+                                WhLocation = checkInline.ToWhLocation,
+                                WhLocationId = checkInline.ToWhLocationId,
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
                                 
@@ -563,7 +565,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         {
                             scrapVm.Entity.KnifeScrapLine_KnifeScrap.Add(new KnifeScrapLine
                             {
-                                KnifeId = checkInline.KnifeId
+                                KnifeId = checkInline.KnifeId,
+                                FromWhLocationId =checkInline.ToWhLocationId,
+                                ToWhLocationId =checkInline .ToWhLocationId,
                             });
                         }
                         scrapVm.DoAdd();
@@ -591,8 +595,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.CurrentCheckOutById = null;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledBy.ID.ToString();
-                            knife.WhLocation = checkInline.WhLocation;
-                            knife.WhLocationId = checkInline.WhLocationId;
+                            knife.WhLocation = checkInline.ToWhLocation;
+                            knife.WhLocationId = checkInline.ToWhLocationId;
                             knife.LastOperationDate = currentTime;
 
                             knife.TotalUsedDays += usedDays;//累计使用天数
@@ -613,8 +617,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 OperationById = Entity.CheckInById,//操作人=归还人
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
-                                WhLocation = checkInline.WhLocation,
-                                WhLocationId = checkInline.WhLocationId,
+                                WhLocation = checkInline.ToWhLocation,
+                                WhLocationId = checkInline.ToWhLocationId,
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
                                 CreateBy = LoginUserInfo.Name,
@@ -630,7 +634,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 //.Include(x => x.KnifeCombineLine_KnifeCombine)
                                 .FirstOrDefault(x => x.CombineKnifeNo == Entity.CombineKnifeNo);
                         knifeCombineVM.Entity = combineOrder;
-                        knifeCombineVM.DoClose(); 
+                        knifeCombineVM.DoClose(Entity.KnifeCheckInLine_KnifeCheckIn); 
                         break;//组合归还
                     default:
                         MSD.AddModelError("", "未被记录的归还单单据类型 操作中止 数据已回滚");

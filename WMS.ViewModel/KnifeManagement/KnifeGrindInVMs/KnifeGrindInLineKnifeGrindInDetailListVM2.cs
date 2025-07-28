@@ -32,6 +32,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInLineVMs
                 
                 this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
+                this.MakeGridHeader(x => x.KnifeGrindInLine_FromWhLocation).SetTitle("出库库位").SetWidth(250),
+                this.MakeGridHeader(x => x.KnifeGrindInLine_ToWhLocation).SetTitle("入库库位").SetWidth(250),
 
             };
         }
@@ -49,6 +51,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInLineVMs
                 {
                      KnifeNo = x.Knife.KnifeNo,
                      BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                     KnifeGrindInLine_FromWhLocation = x.FromWhLocation.Code,
+                     KnifeGrindInLine_ToWhLocation = x.ToWhLocation.Code,
                 })
                .OrderBy(x => x.KnifeNo);
             return query;
@@ -67,6 +71,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInLineVMs
 
         public string KnifeNo { get; set; }
         public string BarCode { get; set; }
+        public string KnifeGrindInLine_FromWhLocation { get; set; }
+        public string KnifeGrindInLine_ToWhLocation { get; set; }
 
     }
 }

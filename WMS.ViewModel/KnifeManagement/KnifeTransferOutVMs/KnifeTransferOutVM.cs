@@ -111,6 +111,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
                 //2.info非空检验
                 if (string.IsNullOrEmpty(info.ToWhId) 
+                    //|| string.IsNullOrEmpty(info.FromWhId) //泽宇周六不在没得改 调出单的调出存储地点先用系统里的
                     || info.Knifes is null || info.Knifes.Count == 0
                     )
                 {
@@ -124,6 +125,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     MSD.AddModelError("", "调出单的目标调入存储地点不可与当前登录的存储地点一致");
                     return;
                 }
+               /* var FromWh = DC.Set<BaseWareHouse>().FirstOrDefault(x => x.ID.ToString() == info.FromWhId);
+                if (FromWh.ID != whid)
+                {
+                    MSD.AddModelError("", "调出单的调出存储地点只能是当前登录的存储地点");
+                    return;
+                }*/
                 //4.调出单的刀具的存储地点与当前登录用户的存储地点一致 刀具都是在库的
                 var knifeIds = info.Knifes.Select(x => x.KnifeId).ToList();
                 var knifes = DC.Set<Knife>()
@@ -154,12 +161,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ToWhId =Guid.Parse(info.ToWhId);
+                //Entity.FromWHId =Guid.Parse(info.FromWhId);
+                Entity.FromWHId =whid;
+
                 Entity.Memo =info.Memo;
 
                 Entity.KnifeTransferOutLine_KnifeTransferOut = new List<KnifeTransferOutLine>();
                 foreach( var line in info.Knifes)
                 {
-                    Entity.KnifeTransferOutLine_KnifeTransferOut.Add( new KnifeTransferOutLine { KnifeId= Guid.Parse(line.KnifeId),Status=KnifeOrderStatusEnum.Open }) ;
+                    var knife = knifes.FirstOrDefault(x => x.ID == Guid.Parse(line.KnifeId));
+                    Entity.KnifeTransferOutLine_KnifeTransferOut.Add( new KnifeTransferOutLine { 
+                        KnifeId= Guid.Parse(line.KnifeId),
+                        Status=KnifeOrderStatusEnum.Open ,
+                        FromWhLocationId = knife.WhLocationId,
+                    }) ;
                 }
                 DC.SaveChanges();
 

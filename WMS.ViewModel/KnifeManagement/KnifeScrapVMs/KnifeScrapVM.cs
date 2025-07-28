@@ -174,10 +174,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 
                 foreach (var line in info.Knifes)
                 {
-                    Guid line_guid = Guid.Parse(line.KnifeId);
+                    var knife = knifes.FirstOrDefault(x => x.ID == Guid.Parse(line.KnifeId));
                     Entity.KnifeScrapLine_KnifeScrap.Add(new KnifeScrapLine { 
-                        KnifeId = line_guid,
+                        KnifeId = knife.ID,
                         IsAccident = line.IsAccident ,
+                        FromWhLocationId =knife.WhLocationId,
+                        ToWhLocationId = knife.WhLocationId,
                     });
                 }
                 DC.SaveChanges();
@@ -330,6 +332,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         Entity.HandledBy = handledBy;
                         Entity.HandledById = handledBy.ID.ToString();
                         Entity.ApprovedTime = currentTime;
+                        //Entity.U9MiscRcvDocNo = u9Return.Entity.DocNo;//杂收单单号 目前放在msg里
+                        Entity.U9MiscRcvDocNo = u9Return.Msg;//杂收单单号 目前放在msg里
                         Entity.UpdateBy = LoginUserInfo.Name;
                         Entity.UpdateTime = currentTime;
                         //遍历刀具列表 刀具信息和操作
@@ -371,6 +375,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 MSD.AddModelError("", "该存储地点的不良退回库位 未配置");
                                 return;
                             }
+                            line.ToWhLocationId = whLocation_DefectiveScrap.ID;
                             //生成对应库存信息
                             BaseInventoryApiVM vm = Wtm.CreateVM<BaseInventoryApiVM>();
                             vm.Create(knife.ItemMaster.Code, whLocationCode_DefectiveScrap, 1, null, false, 1, 0);//无番号 非作废 外购  非冻结 

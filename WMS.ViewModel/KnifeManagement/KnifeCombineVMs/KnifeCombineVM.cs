@@ -114,7 +114,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
             Entity.ApprovedTime = DateTime.Now;
             DC.SaveChanges();
         }
-        internal void DoClose()
+        internal void DoClose(List<KnifeCheckInLine> knifeCheckInLines)
         {
             if (Entity.Status != KnifeOrderStatusEnum.Approved)
             {
@@ -123,6 +123,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
             }
             Entity.Status = KnifeOrderStatusEnum.Close;
             Entity.CloseTime = DateTime.Now;
+            foreach (var line in Entity.KnifeCombineLine_KnifeCombine)
+            {
+                var knifeCheckInline = knifeCheckInLines.FirstOrDefault(x => x.KnifeId == line.KnifeId);
+                line.ToWhLocationId = knifeCheckInline.ToWhLocationId;
+            }
             DC.SaveChanges();
         }
 

@@ -32,12 +32,19 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeTransferInLine._Knife")]
         [Comment("刀具")]
         public Guid? KnifeId { get; set; }
-        [Display(Name = "库位")]
-        [Comment("库位")]
-        public BaseWhLocation WhLocation { get; set; }
-        [Display(Name = "库位")]
-        [Comment("库位")]
-        public Guid? WhLocationId { get; set; }
+        [Display(Name = "_Model._KnifeTransferInLine._ToWhLocation")]
+        [Comment("调入库位")]
+        public BaseWhLocation ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeTransferInLine._ToWhLocation")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        [Comment("调入库位")]
+        public Guid? ToWhLocationId { get; set; }
+        [Display(Name = "_Model._KnifeTransferInLine._FromWhLocation")]
+        [Comment("调出库位")]
+        public BaseWhLocation FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeTransferInLine._FromWhLocation")]
+        [Comment("调出库位")]
+        public Guid? FromWhLocationId { get; set; }
     }
 
 }

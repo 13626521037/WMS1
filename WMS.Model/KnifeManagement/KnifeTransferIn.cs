@@ -45,7 +45,19 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "调出单单号")]
         [Comment("调出单单号")]
         public string TransferOutDocNo { get; set; }
-        
+        [Display(Name = "_Model._KnifeTransferIn._FromWH")]
+        [Comment("调出存储地点")]
+        public BaseWareHouse FromWH { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._FromWH")]
+        [Comment("调出存储地点")]
+        public Guid? FromWHId { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._ToWH")]
+        [Comment("调入存储地点")]
+        public BaseWareHouse ToWH { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._ToWH")]
+        [Comment("调入存储地点")]
+        public Guid? ToWHId { get; set; }
+
         [Display(Name = "_Model._KnifeTransferInLine._KnifeTransferIn")]
         [InverseProperty("KnifeTransferIn")]
         public List<KnifeTransferInLine> KnifeTransferInLine_KnifeTransferIn { get; set; }

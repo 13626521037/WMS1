@@ -180,6 +180,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             HandledById = Entity.HandledById,
                             Status = KnifeOrderStatusEnum.Open,//
                             CombineKnifeNo = baseSequenceDefineVM.SetProperty("ItemCategory", "ZHDH").GetSequence("KnifeNoRule", tran),//组合刀号就前缀不同 组合刀号的首拼音
+                            CheckOutBy =Entity.CheckOutBy,
+                            CheckOutById =Entity.CheckOutById,
                             KnifeCombineLine_KnifeCombine = new List<KnifeCombineLine>(),
                         };
                         //头和明细
@@ -187,7 +189,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         {
                             knifeCombineVM.Entity.KnifeCombineLine_KnifeCombine.Add(new KnifeCombineLine
                             {
-                                KnifeId = checkOutLine.KnifeId
+                                KnifeId = checkOutLine.KnifeId,
+                                FromWhLocationId = checkOutLine.FromWhLocationId,
                             });
                         }
                         knifeCombineVM.DoAdd();
@@ -322,15 +325,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     }
                 }
                 //给领用单写入 老刀
-                foreach (var line in oldKnifes)
+                foreach (var knife in oldKnifes)
                 {
-                    if(line.Status != KnifeStatusEnum.InStock)
+                    if(knife.Status != KnifeStatusEnum.InStock)
                     {
-                        MSD.AddModelError("",$"{line.KnifeNo}不在库 不可领用");
+                        MSD.AddModelError("",$"{knife.KnifeNo}不在库 不可领用");
                         return;
                     }
-                    Guid line_guid = Guid.Parse(line.ID.ToString());
-                    Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = line_guid,KnifeCheckOutId = Entity.ID });
+                    Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { 
+                        KnifeId = knife.ID,
+                        KnifeCheckOutId = Entity.ID ,
+                        FromWhLocationId = knife.WhLocationId,
+                    });
                 }
 
                 // 获取刀具库存信息  
@@ -493,7 +499,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         var tempKnifeNo = line.knifeVM.Entity.KnifeNo;
                         line.knifeVM.Entity.MiscShipLineID = u9Return.Entity.Lines.Where(x => x.KnifeNo == line.knifeVM.Entity.KnifeNo).First().ID;
                         line.knifeVM.DoAdd(line.U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
-                        Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = line.knifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
+                        Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { 
+                            KnifeId = line.knifeVM.Entity.ID,
+                            KnifeCheckOutId = Entity.ID ,
+                            FromWhLocationId =line.knifeVM.Entity.WhLocationId,
+                        });
                     }
                     //还有库存日志以及流水
                     for (int i = 0; i < NewKnifes_Inventory.Count; i++)

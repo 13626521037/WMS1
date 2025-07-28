@@ -176,7 +176,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 Entity.KnifeGrindRequestLine_KnifeGrindRequest = new List<KnifeGrindRequestLine>();
                 foreach (var knife in knifes)
                 {             
-                        Entity.KnifeGrindRequestLine_KnifeGrindRequest.Add(new KnifeGrindRequestLine { KnifeId = Guid.Parse(knife.ID.ToString()) });
+                        Entity.KnifeGrindRequestLine_KnifeGrindRequest.Add(new KnifeGrindRequestLine { 
+                            KnifeId = knife.ID ,
+                            Status = KnifeOrderStatusEnum.Open,
+                            FromWhLocationId = knife.WhLocationId,
+
+                        });
                 }
                 DC.SaveChanges();
             }
@@ -228,11 +233,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     MSD.AddModelError("", "U9创建并审核请购单失败:" + u9Return.Msg);
                     return;
                 }
-                //Entity.U9PRDocNo = u9Return.Entity.DocNo;//修磨申请要加上u9单号
+                Entity.U9PRDocNo = u9Return.Entity.DocNo;//修磨申请要加上u9单号
                 foreach (var line in Entity.KnifeGrindRequestLine_KnifeGrindRequest)
                 {
+                    line.Status = KnifeOrderStatusEnum.Approved;
                     var knife = line.Knife;
-                    
                     //修改 刀具
                     knife.Status = KnifeStatusEnum.GrindRequested;
                     knife.HandledById = Entity.HandledById;

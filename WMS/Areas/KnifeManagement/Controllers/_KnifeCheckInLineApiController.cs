@@ -185,7 +185,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeCheckInLineByBaseWhLocation(List<string> id)
         {
-            var rv = DC.Set<KnifeCheckInLine>().CheckIDs(id, x => x.WhLocationId).GetSelectListItems(Wtm,x=>x.ID.ToString());
+            var rv = DC.Set<KnifeCheckInLine>().CheckIDs(id, x => x.ToWhLocationId).GetSelectListItems(Wtm,x=>x.ID.ToString());
             return JsonMore(rv);
         }
 

@@ -405,9 +405,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                         return;
                     }
                     //库位
-                    if (!whLocationIds.Contains((Guid)line.WhLocationId))
+                    if (!whLocationIds.Contains((Guid)line.ToWhLocationId))
                     {
-                        MSD.AddModelError("", "检测无效的库位 调入失败");
+                        MSD.AddModelError("", "检测无效的调入库位 调入失败");
                         return;
                     }
                 }
@@ -423,7 +423,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     inLine.Knife.Status = KnifeStatusEnum.InStock;
                     inLine.Knife.HandledById = handledBy.ID.ToString();
                     inLine.Knife.LastOperationDate = currentTime;
-                    inLine.Knife.WhLocationId = inLine.WhLocationId;
+                    inLine.Knife.WhLocationId = inLine.ToWhLocationId;
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
                     {
                         KnifeId = inLine.Knife.ID,
@@ -433,7 +433,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                         OperationBy = handledBy_operator,
                         OperationById = handledBy_operator.ID,
                         HandledById = handledBy.ID.ToString(),
-                        WhLocationId = inLine.WhLocationId,
+                        WhLocationId = inLine.ToWhLocationId,
 
                         CreateBy = handledBy.Name,
                         CreateTime = currentTime,
@@ -525,13 +525,19 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.TransferOutDocNo = info.TransferOutDocNo;
+                Entity.FromWHId = transferOut.FromWHId;
+                Entity.ToWHId = transferOut.ToWhId;
+
                 Entity.KnifeTransferInLine_KnifeTransferIn = new List<KnifeTransferInLine>();
                 foreach(var line in info.Lines)
                 {
+                    var knife = unCloseKnifes.FirstOrDefault(x => x.ID == Guid.Parse(line.KnifeId));
                     Entity.KnifeTransferInLine_KnifeTransferIn.Add(new KnifeTransferInLine
                     {
-                        KnifeId = Guid.Parse(line.KnifeId),WhLocationId = Guid.Parse(line.WhLocationId),
-                        
+                        KnifeId = Guid.Parse(line.KnifeId),
+                        ToWhLocationId = Guid.Parse(line.WhLocationId),
+                        FromWhLocationId = knife.WhLocationId,
+
                     });
                 }
                 DC.SaveChanges();

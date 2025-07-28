@@ -137,16 +137,21 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     MSD.AddModelError("", "" + u9Return.Msg);
                     return null;
                 }
-                //组装刀的信息 配成list之后传出去 申请的放申请  出库的isClose true  已关闭
+                // 配成list之后传出去 申请的放申请  出库的isClose true  已关闭
                 var knifeNos = u9Return.Entity.Select(x => x.KnifeNO).ToList();
                 var knifes = DC.Set<Knife>().Where(x => knifeNos.Contains(x.KnifeNo)).ToList();
-                foreach(var k in knifes)
+                var grindRequestLines = DC.Set<KnifeGrindRequestLine>()
+                    .Include(x=>x.Knife)
+                    .Where(x => knifes.Contains(x.Knife)&&x.Status == KnifeOrderStatusEnum.Approved)//已审核未关闭的
+                    .ToList();
+                foreach (var k in knifes)
                 {
+                    var grindRequestLine = grindRequestLines.FirstOrDefault(x => x.Knife.ID == k.ID);
                     result.Add(new KnifeGrindOutLineReturn()
                     {
                         KnifeId=k.ID.ToString(),
                         KnifeNo=k.KnifeNo,
-                        IsClose=k.Status !=KnifeStatusEnum.GrindRequested//修改?
+                        IsClose=( grindRequestLine==null)//null 没有找到 说明修磨申请关闭了 说明这一单里这一条已经出过库了  不能再用了 
                     });
                 }
 
@@ -172,9 +177,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
                 //校验:非空
-                if (info is null || info.Lines is null || info.Lines.Count == 0)
+                if (info is null || info.Lines is null || info.Lines.Count == 0|| string.IsNullOrEmpty(info.PODocNO))
                 {
-                    MSD.AddModelError("", "修磨出库参数为空 请填写刀具信息" );
+                    MSD.AddModelError("", "修磨出库参数不足 请填写刀具信息" );
                     return ;
                 }
                 //校验:有效性 刀具状态校验 
@@ -206,10 +211,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 Entity.HandledBy = handledBy;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
+                Entity.U9PODocNo = info.PODocNO;
                 Entity.KnifeGrindOutLine_KnifeGrindOut = new List<KnifeGrindOutLine>();
                 foreach (var knife in knifes)
                 {
-                    Entity.KnifeGrindOutLine_KnifeGrindOut.Add(new KnifeGrindOutLine { KnifeId = Guid.Parse(knife.ID.ToString()),Knife=knife });
+                    Entity.KnifeGrindOutLine_KnifeGrindOut.Add(new KnifeGrindOutLine {
+                        KnifeId = knife.ID,
+                        Knife=knife ,
+                        FromWhLocationId = knife.WhLocationId,
+                    });
                 }
                 DC.SaveChanges();
 
@@ -226,7 +236,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
         {
             try
             {
-                
+                Entity = DC.Set<KnifeGrindOut>()
+                       .Include(x => x.KnifeGrindOutLine_KnifeGrindOut).ThenInclude(x => x.Knife)
+                       //.Include(x=>x.HandledBy)
+                       .First(x => x.ID == Entity.ID);
                 var currentTime = DateTime.Now;
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var handledBy_operator = DC.Set<BaseOperator>()
@@ -273,6 +286,39 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     //刀具剩余天数归零
                     knife.RemainingUsedDays = 0;
                 }
+                //回写修改修磨申请的行  
+                //修磨出库单涉及的刀
+                var knifes = Entity.KnifeGrindOutLine_KnifeGrindOut.Select(x => x.Knife).ToList();
+                // 修磨出库单涉及的刀对应的未关闭的修磨申请行
+                var grindRequestLines = DC.Set<KnifeGrindRequestLine>()
+                   .Include(x => x.Knife)
+                   .Include(x=>x.KnifeGrindRequest).ThenInclude(x=>x.KnifeGrindRequestLine_KnifeGrindRequest).ThenInclude(x=>x.Knife)
+                   .Where(x => knifes.Contains(x.Knife) && x.Status == KnifeOrderStatusEnum.Approved)//已审核未关闭的
+                   .ToList();
+                if(knifes.Count!= grindRequestLines.Count)
+                {
+                    MSD.AddModelError("", "修磨出库的刀无法与未关闭的修磨申请行的刀一一对应 修磨出库失败" );
+                    return;
+                }
+                //修磨申请行关闭
+                foreach (var line in grindRequestLines)
+                {
+                    line.Status = KnifeOrderStatusEnum.Close;
+                }
+                //如果所有行都已被回写 关闭单
+                var grindRequests = grindRequestLines
+                   .Select(x=>x.KnifeGrindRequest)
+                   .Distinct()
+                   .ToList();
+                foreach(var grindRequest in grindRequests)
+                {
+                    var unCloseLines = grindRequest.KnifeGrindRequestLine_KnifeGrindRequest.Where(x => x.Status != KnifeOrderStatusEnum.Close).ToList();
+                    if (unCloseLines.Count == 0)
+                    {
+                        grindRequest.Status = KnifeOrderStatusEnum.Close;
+                    }
+                }
+                
 
                 DC.SaveChanges();
                 if (!MSD.IsValid)

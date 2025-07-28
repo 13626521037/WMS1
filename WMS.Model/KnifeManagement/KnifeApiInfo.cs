@@ -39,6 +39,7 @@ namespace WMS.Model.KnifeManagement
     //刀具修磨出库传入参数
     public class KnifeGrindOutInputInfo
     {
+        public string PODocNO { get; set; }
         public List<KnifeGrindOutInputInfo_Line> Lines { get; set; }
     }
     //刀具修磨出库传入参数_行
@@ -110,9 +111,9 @@ namespace WMS.Model.KnifeManagement
         public string ToWhId { get; set; }
         public string FromWhId { get; set; }
         public string Memo { get; set; }
-        public List<KnifeTransferOutInputInfo_Knife> Knifes { get; set; }
+        public List<KnifeTransferOutInputInfo_Line> Knifes { get; set; }
     }
-    public class KnifeTransferOutInputInfo_Knife
+    public class KnifeTransferOutInputInfo_Line
     {
         public string KnifeId { get; set; }
 

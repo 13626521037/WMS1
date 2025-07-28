@@ -172,7 +172,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //校验:非空
                 if (info is null || info.Lines is null || info.Lines.Count == 0||string.IsNullOrEmpty(info.RcvDocNo))
                 {
-                    MSD.AddModelError("", "修磨入库数据为空");
+                    MSD.AddModelError("", "修磨入库参数不足");
                     return;
                 }
                 //校验:有效性 刀具状态校验 
@@ -224,11 +224,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 Entity.HandledBy = handledBy;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
+                Entity.U9RcvDocNo = info.RcvDocNo;
                 Entity.KnifeGrindInLine_KnifeGrindIn = new List<KnifeGrindInLine>();
                 foreach (var line in info.Lines)
                 {
-                    Entity.KnifeGrindInLine_KnifeGrindIn.Add(new KnifeGrindInLine 
-                        { KnifeId = Guid.Parse(line.KnifeId), WhLocationId= Guid.Parse(line.WhLocationId) }
+                    var knife = knifes.FirstOrDefault(x => x.ID == Guid.Parse(line.KnifeId));
+                    Entity.KnifeGrindInLine_KnifeGrindIn.Add(new KnifeGrindInLine { 
+                        KnifeId = Guid.Parse(line.KnifeId),
+                        ToWhLocationId= Guid.Parse(line.WhLocationId),
+                        FromWhLocationId = knife.WhLocationId,
+                    }
                     );
                 }
                 DC.SaveChanges();
@@ -287,7 +292,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     knife.HandledBy = Entity.HandledBy;
                     knife.HandledById = Entity.HandledById;
                     knife.LastOperationDate = currentTime;
-                    knife.WhLocationId = line.WhLocationId;
+                    knife.WhLocationId = line.ToWhLocationId;
                     knife.GrindCount += 1;
                     switch (knife.GrindCount)
                     {
@@ -328,7 +333,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
                         //UsedDays = knife.TotalUsedDays,
-                        WhLocationId = line.WhLocationId,
+                        WhLocationId = line.ToWhLocationId,
                         RemainingDays = knife.RemainingUsedDays,
                         GrindNum = knife.GrindCount,
                         U9SourceLineID = info.Lines.Where(x => Guid.Parse(x.KnifeId) == knife.ID).Select(x => x.U9RcvLineId).FirstOrDefault(),

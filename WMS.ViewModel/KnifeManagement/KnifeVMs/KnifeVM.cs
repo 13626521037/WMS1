@@ -531,10 +531,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 vm_checkIn.Entity.KnifeCheckInLine_KnifeCheckIn = new List<KnifeCheckInLine>();
                 foreach (var line in info.Lines)//被换的刀库位从info里取  不换的刀被换到原来的库位再被领用
                 {
+                    var knife = combineKnifes.Where(x => x.ID == Guid.Parse(line.OldKnifeId)).FirstOrDefault();
                     vm_checkIn.Entity.KnifeCheckInLine_KnifeCheckIn.Add(new KnifeCheckInLine
                     {
                         KnifeId = Guid.Parse(line.OldKnifeId),
-                        WhLocationId = Guid.Parse(line.WhLocationId),
+                        ToWhLocationId = Guid.Parse(line.WhLocationId),
+                        FromWhLocationId = knife.WhLocationId,
                     });
                 }
                 foreach (var knife in unChangeOldKnifes)//组合单 里没有被换的刀  库位是原库位
@@ -542,7 +544,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     vm_checkIn.Entity.KnifeCheckInLine_KnifeCheckIn.Add(new KnifeCheckInLine
                     {
                         KnifeId = knife.ID,
-                        WhLocationId = knife.WhLocationId,
+                        FromWhLocationId = knife.WhLocationId,
+                        ToWhLocationId = knife.WhLocationId,
                     });
                 }
 
@@ -554,18 +557,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 vm_checkOut.Entity.HandledById = handledBy.ID.ToString();
                 vm_checkOut.Entity.Status = KnifeOrderStatusEnum.Open;
                 vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut = new List<KnifeCheckOutLine>();
-                foreach (var unChangeOldKnifeId in unChangeOldKnifeIds)
+                foreach (var unChangeOldKnife in unChangeOldKnifes)
                 {
                     vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine
                     {
-                        KnifeId = Guid.Parse(unChangeOldKnifeId)
+                        KnifeId = unChangeOldKnife.ID,
+                        FromWhLocationId = unChangeOldKnife.WhLocationId,
+
                     });
                 }
-                foreach (var newKnifeId_instock in newKnifeIds_instock)
+                foreach (var newKnife_instock in newKnifes_instock)
                 {
                     vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine
                     {
-                        KnifeId = Guid.Parse(newKnifeId_instock)
+                        KnifeId = newKnife_instock.ID,
+                        FromWhLocationId = newKnife_instock.WhLocationId,
+
                     });
                 }
                 if ( newKnifes_Inventory is not null && newKnifes_Inventory.Count!=0)//台账外 先进行u9杂发 然后wtm生成库存流水  然后再进行新刀入台账建档 在之后再来组进领用单里
@@ -655,7 +662,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     {
                         line.knifeVM.Entity.MiscShipLineID = u9Return.Entity.Lines.Where(x => x.KnifeNo == line.knifeVM.Entity.KnifeNo).First().ID;
                         line.knifeVM.DoAdd(line.U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
-                        vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = line.knifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
+                        vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { 
+                            KnifeId = line.knifeVM.Entity.ID,
+                            KnifeCheckOutId = Entity.ID ,
+                            FromWhLocationId = line.knifeVM.Entity.WhLocationId,
+                        });
                     }
                     //还有库存日志以及流水
                     for (int i = 0; i < newKnifes_Inventory.Count; i++)
@@ -750,12 +761,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 vm_transferOut.Entity.Status = KnifeOrderStatusEnum.Open;
                 vm_transferOut.Entity.HandledById = handledBy.ID.ToString();
                 vm_transferOut.Entity.ToWhId =whid;
+                vm_transferOut.Entity.FromWHId =whid;
                 vm_transferOut.Entity.KnifeTransferOutLine_KnifeTransferOut = new List<KnifeTransferOutLine>();
-                foreach (var knifeid in knifeIds)
+                foreach (var knife in knifes)
                 {
                     vm_transferOut.Entity.KnifeTransferOutLine_KnifeTransferOut.Add(new KnifeTransferOutLine
                     {
-                        KnifeId = Guid.Parse(knifeid),Status=KnifeOrderStatusEnum.Open
+                        KnifeId =knife.ID,
+                        Status=KnifeOrderStatusEnum.Open,
+                        FromWhLocationId = knife.WhLocationId,
                     });
                 }
                 //再调入
@@ -763,13 +777,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 vm_transferIn.Entity.Status = KnifeOrderStatusEnum.Open;
                 vm_transferIn.Entity.HandledById = handledBy.ID.ToString();
                 vm_transferIn.Entity.TransferOutDocNo = KnifeTransferOutDocNo;
+                vm_transferIn.Entity.FromWHId = whid;
+                vm_transferIn.Entity.ToWHId = whid;
+
                 vm_transferIn.Entity.KnifeTransferInLine_KnifeTransferIn = new List<KnifeTransferInLine>();
                 foreach (var line in info.Lines)
                 {
+                    var knife = knifes.FirstOrDefault(x => x.ID== Guid.Parse(line.KnifeId));
                     vm_transferIn.Entity.KnifeTransferInLine_KnifeTransferIn.Add(new KnifeTransferInLine
                     {
                         KnifeId = Guid.Parse(line.KnifeId),
-                        WhLocationId= Guid.Parse(line.WhLocationId)
+                        FromWhLocationId = knife.WhLocationId,
+                        ToWhLocationId= Guid.Parse(line.WhLocationId),
                     });
                 }
                

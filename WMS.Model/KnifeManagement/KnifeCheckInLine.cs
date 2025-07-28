@@ -32,12 +32,19 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeCheckInLine._Knife")]
         [Comment("刀具")]
         public Guid? KnifeId { get; set; }
-        [Display(Name = "_Model._KnifeCheckOutLine._WhLocation")]
+        [Display(Name = "_Model._KnifeCheckInLine._ToWhLocation")]
         [Comment("归还库位")]
-        public BaseWhLocation WhLocation { get; set; }
-        [Display(Name = "_Model._KnifeCheckOutLine._WhLocation")]
+        public BaseWhLocation ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCheckInLine._ToWhLocation")]
         [Comment("归还库位")]
-        public Guid? WhLocationId { get; set; }
+        public Guid? ToWhLocationId { get; set; }
+        [Display(Name = "_Model._KnifeCheckInLine._FromWhLocation")]
+        [Comment("领用库位")]
+        public BaseWhLocation FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCheckInLine._FromWhLocation")]
+        [Comment("领用库位")]
+        public Guid? FromWhLocationId { get; set; }
+
     }
 
 }

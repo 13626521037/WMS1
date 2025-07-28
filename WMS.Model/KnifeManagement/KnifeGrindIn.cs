@@ -38,6 +38,10 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeGrindIn._ApprovedTime")]
         [Comment("审核时间")]
         public DateTime? ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeGrindIn._U9RcvDocNo")]
+        [Comment("收货单号")]
+        public string U9RcvDocNo { get; set; }
+
         [Display(Name = "_Model._KnifeGrindInLine._KnifeGrindIn")]
         [InverseProperty("KnifeGrindIn")]
         public List<KnifeGrindInLine> KnifeGrindInLine_KnifeGrindIn { get; set; }

@@ -42,6 +42,9 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeScrap._ApprovedTime")]
         [Comment("审核时间")]
         public DateTime? ApprovedTime { get; set; }
+        [Display(Name = "_Model._KnifeScrap._U9MiscRcvDocNo")]
+        [Comment("U9杂收单单号")]
+        public string U9MiscRcvDocNo { get; set; }
         [Display(Name = "_Model._KnifeScrapLine._KnifeScrap")]
         [InverseProperty("KnifeScrap")]
         public List<KnifeScrapLine> KnifeScrapLine_KnifeScrap { get; set; }

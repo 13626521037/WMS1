@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.KnifeManagement;
+using WMS.Model.BaseData;
 
 namespace WMS.Model.KnifeManagement
 {
@@ -35,6 +36,18 @@ namespace WMS.Model.KnifeManagement
         [Comment("行状态")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public KnifeOrderStatusEnum? Status { get; set; }
+        [Display(Name = "_Model._KnifeTransferOutLine._FromWhLocation")]
+        [Comment("调出库位")]
+        public BaseWhLocation FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeTransferOutLine._FromWhLocation")]
+        [Comment("调出库位")]
+        public Guid? FromWhLocationId { get; set; }
+        [Display(Name = "_Model._KnifeTransferOutLine._ToWhLocation")]
+        [Comment("调入库位")]
+        public BaseWhLocation ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeTransferOutLine._ToWhLocation")]
+        [Comment("调入库位")]
+        public Guid? ToWhLocationId { get; set; }
     }
 
 }
