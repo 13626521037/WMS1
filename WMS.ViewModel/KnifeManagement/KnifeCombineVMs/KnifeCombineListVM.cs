@@ -21,6 +21,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 this.MakeAction("KnifeCombine","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
                 //this.MakeAction("KnifeCombine","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("KnifeCombine","KnifeCombineExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"KnifeManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                this.MakeAction("KnifeCombine","Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "KnifeManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
+
             };
         }
 
@@ -40,7 +42,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 this.MakeGridHeader(x => x.KnifeCombine_OrderNum).SetTitle("数量").SetWidth(60),
 
 
-                this.MakeGridHeaderAction(width: 60)
+                this.MakeGridHeaderAction(width: 150)
             };
         }
 

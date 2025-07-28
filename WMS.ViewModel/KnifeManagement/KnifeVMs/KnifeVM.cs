@@ -28,6 +28,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         public List<string> KnifeManagementKnifeFTempSelected { get; set; }
 
+        public List<ComboSelectListItem> PrintModules { get; set; }
+
+        [Display(Name = "打印模板")]
+        public string SelectedPrintModule { get; set; }
+
+
+
         public KnifeVM()
         {
             SetInclude(x => x.CurrentCheckOutBy);
@@ -800,6 +807,105 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 return;
             }
         }
+
+
+        /// <summary>
+        /// 初始化打印模板选项
+        /// </summary>
+        public void InitPrintModules()
+        {
+            // 获取打印模板（从打印服务器）
+            string printServer = Wtm.ConfigInfo.AppSettings["PrintServer"];
+            string printBusinessName = Wtm.ConfigInfo.AppSettings["KnifeBarCodePrintBusinessName"];
+            PrintApiHelper apiHelper = new PrintApiHelper(printServer);
+            ReturnResult<List<GetPrintModuleResult>> rr = apiHelper.GetPrintModule(printBusinessName);
+            if (rr.Success)
+            {
+                if (rr.Entity == null)
+                {
+                    MSD.AddModelError("", "未找到打印模板");
+                }
+                else
+                {
+                    PrintModules = new List<ComboSelectListItem>();
+                    foreach (var item in rr.Entity)
+                    {
+                        PrintModules.Add(new ComboSelectListItem { Text = item.ModuleName, Value = item.ID });
+                    }
+                    if (PrintModules.Count > 0)
+                    {
+                        SelectedPrintModule = PrintModules[0].Value;
+                    }
+                }
+            }
+            else
+            {
+                MSD.AddModelError("", rr.Msg);
+            }
+        }
+
+        /// <summary>
+        /// 生成打印数据
+        /// </summary>
+        public string CreatePrintData()
+        {
+            if (Entity == null || Entity.ID == Guid.Empty)
+            {
+                MSD.AddModelError("", "参数错误");
+                return "";
+            }
+            Entity = DC.Set<Knife>().Include(x=>x.ItemMaster).FirstOrDefault(x=>x.ID==Entity.ID);
+            if (Entity == null)
+            {
+                MSD.AddModelError("", "数据不存在，请刷新后重试");
+                return "";
+            }
+            CreatePrintDataPara data = new CreatePrintDataPara();
+            data.ModuleId = SelectedPrintModule;
+            data.OperatorName = LoginUserInfo.Name;
+            data.Records = new List<CreatePrintDataLinePara>();
+
+            if (Entity.Status == KnifeStatusEnum.Scrapped)
+            {
+                MSD.AddModelError("",$"{Entity.KnifeNo}刀已报废 不可打印");
+                return "";    
+            }
+            if (Entity.Status == KnifeStatusEnum.DefectiveReturned)
+            {
+                MSD.AddModelError("", $"{Entity.KnifeNo}刀已不良退回 不可打印");
+                return "";
+            }
+            BaseItemMaster item = DC.Set<BaseItemMaster>().Include(x => x.Organization).Include(x => x.StockUnit).Where(x => x.ID == Entity.ItemMasterId).AsNoTracking().FirstOrDefault();
+            // 获取条码记录
+            string BarCode = $"5@{Entity.ItemMaster.Code}@1@{Entity.KnifeNo}";
+
+            CreatePrintDataLinePara line = new CreatePrintDataLinePara();
+            line.Fields = [
+                new CreatePrintDataSubLinePara { FieldName = "条码", FieldValue = BarCode },
+                new CreatePrintDataSubLinePara { FieldName = "刀具料号", FieldValue = item.Code },
+                new CreatePrintDataSubLinePara { FieldName = "刀具规格", FieldValue = item.SPECS },
+                
+            ];
+            data.Records.Add(line);
+
+            string printServer = Wtm.ConfigInfo.AppSettings["PrintServer"];
+            PrintApiHelper apiHelper = new PrintApiHelper(printServer);
+            ReturnResult rr = apiHelper.CreatePrintData(data);
+            if (rr.Success)
+            {
+                if (string.IsNullOrEmpty(rr.Msg))
+                {
+                    MSD.AddModelError("", "生成打印数据失败");
+                }
+                return rr.Msg;
+            }
+            else
+            {
+                MSD.AddModelError("", rr.Msg);
+                return "";
+            }
+        }
+
     }
 }
 
