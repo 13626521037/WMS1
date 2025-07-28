@@ -589,7 +589,7 @@ namespace WMS.Controllers
                 if (!ModelState.IsValid)
                 {
                     rr.Entity = null;
-                    rr.SetFail($"获取调刀具信息失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"获取刀具信息失败:{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
                 }
 

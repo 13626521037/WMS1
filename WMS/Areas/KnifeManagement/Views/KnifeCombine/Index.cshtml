@@ -14,7 +14,9 @@
     <wt:datetime field="Searcher.CloseTime" range="true"/>
     <wt:textbox field="Searcher.CombineKnifeNo"/>
   </wt:row>
-
+  <wt:row  items-per-row="ItemsPerRowEnum.Three">
+        <wt:combobox field="Searcher.CheckOutById" item-url="/KnifeManagement/KnifeCheckOut/GetBaseOperators" label-text="@Localizer["Page.领用人"].Value" empty-text="@Localizer["Sys.All"]" />
+  </wt:row>
 
 </wt:searchpanel>
 

@@ -10,6 +10,8 @@ using System.Collections.Generic;
 using WMS.Model.KnifeManagement;
 using WMS.ViewModel.KnifeManagement.KnifeCombineVMs;
 using WMS.Model;
+using WMS.Model.BaseData;
+using WMS.ViewModel;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -141,6 +143,10 @@ namespace WMS.KnifeManagement.Controllers
         public ActionResult GetFrameworkUsers()
         {
             return JsonMore(DC.Set<FrameworkUser>().GetSelectListItems(Wtm, x => x.Name, x => x.ITCode.ToString()));
+        }
+        public ActionResult GetBaseOperators()
+        {
+            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.Department.Organization.Name.CodeCombinName(x.Department.Name.CodeCombinName(x.Name))));
         }
         public ActionResult Select_GetFrameworkUserByFrameworkUserId(List<string> id)
         {

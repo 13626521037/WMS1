@@ -16,6 +16,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
         public List<string> KnifeManagementKnifeCombineSTempSelected { get; set; }
         [Display(Name = "_Model._KnifeCombine._DocNo")]
         public string DocNo { get; set; }
+        [Display(Name = "_Model._KnifeCombine._CheckOutBy")]
+        public Guid? CheckOutById { get; set; }
         [Display(Name = "_Model._KnifeCombine._HandledBy")]
         public string HandledById { get; set; }
         public List<ComboSelectListItem> AllHandledBys { get; set; }

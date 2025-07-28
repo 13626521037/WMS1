@@ -23,6 +23,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         [Display(Name = "_Model._KnifeTransferIn._HandledBy")]
         public string HandledById { get; set; }
         public List<ComboSelectListItem> AllHandledBys { get; set; }
+
+
+        [Display(Name = "调入存储地点")]
+        public Guid? ToWHId { get; set; }
+        [Display(Name = "调出存储地点")]
+        public Guid? FromWHId { get; set; }
+        public List<ComboSelectListItem> AllFromWHs { get; set; }
+        public List<ComboSelectListItem> AllToWHs { get; set; }
+
+
         [Display(Name = "_Model._KnifeTransferIn._Memo")]
         public string Memo { get; set; }
         [Display(Name = "_Model._KnifeTransferIn._TransferOutDocNo")]

@@ -11,6 +11,7 @@ using WMS.Model.BaseData;
 using WMS.Model.KnifeManagement;
 using WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -141,7 +142,9 @@ namespace WMS.KnifeManagement.Controllers
         
         public ActionResult GetBaseOperators()
         {
-            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.Name));
+            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.Department.Organization.Name.CodeCombinName(x.Department.Name.CodeCombinName(x.Name))));
+
+            //return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x =>x.Department.Organization.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOperatorByBaseOperatorId(List<string> id)
         {

@@ -62,6 +62,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 .CheckBetween(Searcher.ApprovedTime?.GetStartTime(), Searcher.ApprovedTime?.GetEndTime(), x => x.ApprovedTime, includeMax: false)
                 .CheckEqual(Searcher.HandledById, x=>x.HandledById)
                 .CheckContain(Searcher.Memo, x=>x.Memo)
+                .CheckEqual(Searcher.FromWHId, x=>x.FromWHId)
+                .CheckEqual(Searcher.ToWHId, x=>x.ToWHId)
                 .CheckContain(Searcher.TransferOutDocNo, x=>x.TransferOutDocNo)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)

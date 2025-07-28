@@ -137,6 +137,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     MSD.AddModelError("", "" + u9Return.Msg);
                     return null;
                 }
+                if (u9Return.Entity.Count==0)
+                {
+                    MSD.AddModelError("", $"{PODocNo}采购单所有行均已关闭");
+                    return null;
+                }
                 // 配成list之后传出去 申请的放申请  出库的isClose true  已关闭
                 var knifeNos = u9Return.Entity.Select(x => x.KnifeNO).ToList();
                 var knifes = DC.Set<Knife>().Where(x => knifeNos.Contains(x.KnifeNo)).ToList();

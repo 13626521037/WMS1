@@ -52,6 +52,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 
                 .CheckContain(Searcher.DocNo, x => x.DocNo)
                 .CheckEqual(Searcher.HandledById, x => x.HandledById)
+                .CheckEqual(Searcher.CheckOutById, x => x.CheckOutById)
                 .CheckEqual(Searcher.Status, x => x.Status)
                 .CheckBetween(Searcher.ApprovedTime?.GetStartTime(), Searcher.ApprovedTime?.GetEndTime(), x => x.ApprovedTime, includeMax: false)
                 .CheckBetween(Searcher.CloseTime?.GetStartTime(), Searcher.CloseTime?.GetEndTime(), x => x.CloseTime, includeMax: false)
