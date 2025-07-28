@@ -78,6 +78,8 @@ namespace WMS.KnifeManagement.Controllers
         public IActionResult Print(string ID)
         {
             KnifeCombineVM vm = Wtm.CreateVM<KnifeCombineVM>(ID);
+            //vm.KnifeCombineLineKnifeCombineList.Searcher.KnifeCombineId = ID;
+
             if (vm.Entity.Status == KnifeOrderStatusEnum.Close)
             {
                 return FFResult().Message("该组合刀已关闭，无法打印！");
@@ -94,7 +96,7 @@ namespace WMS.KnifeManagement.Controllers
             return PartialView(vm);
         }
 
-        /*[ActionDescription("打印")]
+        [ActionDescription("打印")]
         [HttpPost]
         public IActionResult DoPrint(KnifeCombineVM vm, IFormCollection nouse)
         {
@@ -125,7 +127,7 @@ namespace WMS.KnifeManagement.Controllers
                     $(function(){layer.closeAll();});
                 </script>";
             return Content(str, "text/html");
-        }*/
+        }
     }
 }
 

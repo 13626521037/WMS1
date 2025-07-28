@@ -70,15 +70,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
 
         public override void Validate()
         {
+            
+            base.Validate();
+
+        }
+        public override void DoAdd()
+        {
             if (Entity.KnifeCombineLine_KnifeCombine.GroupBy(x => new { x.KnifeCombineId, x.KnifeId }).Any(x => x.Count() > 1))
             {
                 MSD.AddModelError("", "刀具重复");
                 return;
             }
-            base.Validate();
-        }
-        public override void DoAdd()
-        {
             if (Entity.KnifeCombineLine_KnifeCombine.Count == 0)
             {
                 MSD.AddModelError("", "请输入刀具");
@@ -88,6 +90,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
         }
         public override void DoEdit(bool updateAllFields = false)
         {
+            if (Entity.KnifeCombineLine_KnifeCombine.GroupBy(x => new { x.KnifeCombineId, x.KnifeId }).Any(x => x.Count() > 1))
+            {
+                MSD.AddModelError("", "刀具重复");
+                return;
+            }
             if (Entity.Status != KnifeOrderStatusEnum.Open)
             {
                 MSD.AddModelError("", "只有开立状态的单据可以修改");
