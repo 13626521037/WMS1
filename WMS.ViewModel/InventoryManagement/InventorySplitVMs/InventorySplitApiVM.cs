@@ -12,12 +12,14 @@ using Microsoft.EntityFrameworkCore;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.Model;
+using NetTopologySuite.Index.HPRtree;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
 {
     public partial class InventorySplitApiVM : BaseCRUDVM<InventorySplit>
     {
+        public string SplitBarcode { get; set; }
 
         public InventorySplitApiVM()
         {
@@ -154,9 +156,9 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                     Entity = data;
                     DoAdd();
                     // 更新条码表
-                    this.SetBarCodeQty(oldInv.ItemMaster, oldInv.SerialNumber, (decimal)oldInv.Qty);
-                    this.SetBarCodeQty(oldInv.ItemMaster, invVm.Entity.SerialNumber, (decimal)data.SplitQty);
-
+                    this.SetBarCodeQty(oldInv.ItemMaster, oldInv.SerialNumber, (decimal)oldInv.Qty, (int)oldInv.ItemSourceType);
+                    this.SetBarCodeQty(oldInv.ItemMaster, invVm.Entity.SerialNumber, (decimal)data.SplitQty, (int)invVm.Entity.ItemSourceType);
+                    SplitBarcode = $"{(int)invVm.Entity.ItemSourceType}@{oldInv.ItemMaster.Code}@{(int)data.SplitQty}@{invVm.Entity.SerialNumber.Trim()}";
                     if (!MSD.IsValid)
                     {
                         return;

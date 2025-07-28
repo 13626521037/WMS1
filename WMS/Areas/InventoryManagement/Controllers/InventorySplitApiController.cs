@@ -184,6 +184,10 @@ namespace WMS.Controllers
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
+            else
+            {
+                rr.Msg = vm.SplitBarcode;
+            }
             return Ok(rr);
         }
     }

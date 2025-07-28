@@ -429,7 +429,7 @@ namespace WMS.ViewModel
         /// <param name="vm"></param>
         /// <param name="serialNumber"></param>
         /// <param name="qty"></param>
-        public static void SetBarCodeQty<T>(this BaseCRUDVM<T> vm, BaseItemMaster item, string serialNumber, decimal qty) where T : TopBasePoco, new()
+        public static void SetBarCodeQty<T>(this BaseCRUDVM<T> vm, BaseItemMaster item, string serialNumber, decimal qty, int type = 3) where T : TopBasePoco, new()
         {
             if (string.IsNullOrEmpty(serialNumber) || item == null)
             {
@@ -443,7 +443,7 @@ namespace WMS.ViewModel
                 {
                     ID = Guid.NewGuid(),
                     ItemId = item.ID,
-                    Code = $"3@{item.Code}@{(int)qty}@{serialNumber.Trim()}",
+                    Code = $"{type}@{item.Code}@{(int)qty}@{serialNumber.Trim()}",
                     Sn = serialNumber.Trim(),
                     Qty = qty,
                     CreateTime = DateTime.Now,

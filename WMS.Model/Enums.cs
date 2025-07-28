@@ -9,6 +9,9 @@ namespace WMS.Model
         [Display(Name = "外购")]
         Buy = 1,
 
+        [Display(Name = "原WMS")]
+        OldWms = 2,
+
         [Display(Name = "自制")]
         Make = 3,
     }
