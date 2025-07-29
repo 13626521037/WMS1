@@ -96,6 +96,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseDocInventoryRelation._Inventory")]
         [InverseProperty("Inventory")]
         public List<BaseDocInventoryRelation> BaseDocInventoryRelation_Inventory { get; set; }
+        [Display(Name = "_Model._InventoryMoveLocationLine._BaseInventory")]
+        [InverseProperty("BaseInventory")]
+        public List<InventoryMoveLocationLine> InventoryMoveLocationLine_BaseInventory { get; set; }
     }
 
 }

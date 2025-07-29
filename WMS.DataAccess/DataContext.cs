@@ -61,6 +61,9 @@ namespace WMS.DataAccess
         public DbSet<InventorySplit> InventorySplits { get; set; }
         public DbSet<InventoryAdjustDirect> InventoryAdjustDirects { get; set; }
 
+        public DbSet<InventoryMoveLocation> InventoryMoveLocations { get; set; }
+        public DbSet<InventoryMoveLocationLine> InventoryMoveLocationLines { get; set; }
+
         // 调入、调出
         public DbSet<InventoryTransferOutDirectDocType> InventoryTransferOutDirectDocTypes { get; set; }
         public DbSet<InventoryTransferOutDirect> InventoryTransferOutDirects { get; set; }

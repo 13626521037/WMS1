@@ -7,6 +7,8 @@ using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
+using WMS.Model.KnifeManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -54,7 +56,69 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseInventory._WhLocation")]
         [InverseProperty("WhLocation")]
         public List<BaseInventory> BaseInventory_WhLocation { get; set; }
-
-	}
+        [Display(Name = "_Model._InventoryPalletVirtual._Location")]
+        [InverseProperty("Location")]
+        public List<InventoryPalletVirtual> InventoryPalletVirtual_Location { get; set; }
+        [Display(Name = "_Model._Knife._WhLocation")]
+        [InverseProperty("WhLocation")]
+        public List<Knife> Knife_WhLocation { get; set; }
+        [Display(Name = "_Model._KnifeOperation._WhLocation")]
+        [InverseProperty("WhLocation")]
+        public List<KnifeOperation> KnifeOperation_WhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCheckOutLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeCheckOutLine> KnifeCheckOutLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeScrapLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeScrapLine> KnifeScrapLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeScrapLine._ToWhLocation")]
+        [InverseProperty("ToWhLocation")]
+        public List<KnifeScrapLine> KnifeScrapLine_ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCheckInLine._ToWhLocation")]
+        [InverseProperty("ToWhLocation")]
+        public List<KnifeCheckInLine> KnifeCheckInLine_ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCheckInLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeCheckInLine> KnifeCheckInLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequestLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeGrindRequestLine> KnifeGrindRequestLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeGrindInLine._ToWhLocation")]
+        [InverseProperty("ToWhLocation")]
+        public List<KnifeGrindInLine> KnifeGrindInLine_ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeGrindInLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeGrindInLine> KnifeGrindInLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCombineLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeCombineLine> KnifeCombineLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeCombineLine._ToWhLocation")]
+        [InverseProperty("ToWhLocation")]
+        public List<KnifeCombineLine> KnifeCombineLine_ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeGrindOutLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeGrindOutLine> KnifeGrindOutLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeTransferInLine._ToWhLocation")]
+        [InverseProperty("ToWhLocation")]
+        public List<KnifeTransferInLine> KnifeTransferInLine_ToWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeTransferInLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeTransferInLine> KnifeTransferInLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeTransferOutLine._FromWhLocation")]
+        [InverseProperty("FromWhLocation")]
+        public List<KnifeTransferOutLine> KnifeTransferOutLine_FromWhLocation { get; set; }
+        [Display(Name = "_Model._KnifeTransferOutLine._ToWhLocation")]
+        [InverseProperty("ToWhLocation")]
+        public List<KnifeTransferOutLine> KnifeTransferOutLine_ToWhLocation { get; set; }
+        [Display(Name = "_Model._InventoryMoveLocation._InWhLocation")]
+        [InverseProperty("InWhLocation")]
+        public List<InventoryMoveLocation> InventoryMoveLocation_InWhLocation { get; set; }
+        [Display(Name = "_Model._InventoryMoveLocationLine._OutWhLocation")]
+        [InverseProperty("OutWhLocation")]
+        public List<InventoryMoveLocationLine> InventoryMoveLocationLine_OutWhLocation { get; set; }
+        [Display(Name = "_Model._InventoryMoveLocationLine._InWhLocation")]
+        [InverseProperty("InWhLocation")]
+        public List<InventoryMoveLocationLine> InventoryMoveLocationLine_InWhLocation { get; set; }
+    }
 
 }

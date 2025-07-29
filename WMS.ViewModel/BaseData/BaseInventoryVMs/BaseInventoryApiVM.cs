@@ -139,7 +139,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         /// <param name="locationType">库位类型（-1：不限，0：正常库位）</param>
         /// <param name="takingType">盘点类型（-1：不限，0：未盘点锁定， 1：已盘点锁定）</param>
         /// <returns></returns>
-        public InvOrPalletReturn GetInvOrPalletData(string code, int type, int locationType, int takingType)
+        public InvOrPalletReturn GetInvOrPalletData(string code, int type, int locationType, int takingType, bool isFreeze = false)
         {
             if (type < 0 || type > 6)
             {
@@ -172,6 +172,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     .AsNoTracking()
                     .Where(x => x.WhLocation.WhArea.WareHouseId == whid && x.IsAbandoned == false)
                     .Where(x => locationType == -1 || (locationType == 0 && x.WhLocation.AreaType == WhLocationEnum.Normal))
+                    .Where(x => x.FrozenStatus == (isFreeze ? FrozenStatusEnum.Freezed : FrozenStatusEnum.Normal))
                     .Include(x => x.ItemMaster)
                     .Include(x => x.WhLocation.WhArea.WareHouse)
                     .FirstOrDefault(x => x.SerialNumber == code);
@@ -215,6 +216,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     .Include(x => x.Location)
                     .Where(x => x.Code == code && x.Location.WhArea.WareHouseId == whid)
                     .Where(x => locationType == -1 || (locationType == 0 && x.Location.AreaType == WhLocationEnum.Normal))
+                    .Where(x => x.Status == (isFreeze ? FrozenStatusEnum.Freezed : FrozenStatusEnum.Normal))
                     .FirstOrDefault();
 
                 if (data != null)
