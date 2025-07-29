@@ -19,7 +19,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryMoveLocationVMs
             {
                 this.MakeAction("InventoryMoveLocation","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 this.MakeAction("InventoryMoveLocation","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("InventoryMoveLocation","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeAction("InventoryMoveLocation","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1200).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
                 this.MakeStandardAction("InventoryMoveLocation", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 this.MakeStandardAction("InventoryMoveLocation", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 this.MakeAction("InventoryMoveLocation","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
@@ -37,9 +37,9 @@ namespace WMS.ViewModel.InventoryManagement.InventoryMoveLocationVMs
                 this.MakeGridHeader(x => x.InventoryMoveLocation_InWhLocation).SetTitle(@Localizer["Page.入库库位"].Value),
                 this.MakeGridHeader(x => x.InventoryMoveLocation_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
                 this.MakeGridHeader(x => x.InventoryMoveLocation_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryMoveLocation_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                //this.MakeGridHeader(x => x.InventoryMoveLocation_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.InventoryMoveLocation_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryMoveLocation_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                //this.MakeGridHeader(x => x.InventoryMoveLocation_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -69,7 +69,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryMoveLocationVMs
                     InventoryMoveLocation_CreateBy = x.CreateBy,
                     InventoryMoveLocation_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.InventoryMoveLocation_CreateTime);
             return query;
         }
 
