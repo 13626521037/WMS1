@@ -52,7 +52,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         /// </summary>
         /// <param name="sn">条码</param>
         /// <returns></returns>
-        public BaseInventoryReturn GetDataBySn(string sn)
+        public BaseInventoryReturn GetDataBySn(string sn, bool includeBarCode = false)
         {
             if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
             {
@@ -72,8 +72,13 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 MSD.AddModelError("", "条码在当前存储地点中无效");
                 return null;
             }
+            BaseBarCode barCode = null;
+            if (includeBarCode)
+            {
+                barCode = DC.Set<BaseBarCode>().AsNoTracking().Where(x => x.Sn == data.SerialNumber).FirstOrDefault();
+            }
 
-            return new BaseInventoryReturn(data, false);
+            return new BaseInventoryReturn(data, false, barCode);
         }
 
         /// <summary>
@@ -345,7 +350,9 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
         /// </summary>
         public bool IsScanPallet { get; set; }
 
-        public BaseInventoryReturn(BaseInventory inventory, bool isScanPallet)
+        public BaseBarCode BarCode { get; set; }
+
+        public BaseInventoryReturn(BaseInventory inventory, bool isScanPallet, BaseBarCode barCode = null)
         {
             ID = inventory?.ID;
             ItemID = inventory?.ItemMaster.ID;
@@ -368,6 +375,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
             BatchNumber = inventory?.BatchNumber;
             Seiban = inventory?.Seiban;
             IsScanPallet = isScanPallet;
+            BarCode = barCode;
         }
     }
 }

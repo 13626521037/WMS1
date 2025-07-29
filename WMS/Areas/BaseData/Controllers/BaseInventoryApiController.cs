@@ -189,7 +189,7 @@ namespace WMS.Controllers
         /// <returns></returns>
         [HttpPost("GetDataBySn")]
         [ActionDescription("根据序列号获取库存信息")]
-        public ActionResult GetDataBySn(string sn)
+        public ActionResult GetDataBySn(string sn, bool includeBarCode = false)
         {
             ReturnResult<BaseInventoryReturn> rr = new ReturnResult<BaseInventoryReturn>();
             if (string.IsNullOrEmpty(sn))
@@ -198,7 +198,7 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
             var vm = Wtm.CreateVM<BaseInventoryApiVM>();
-            rr.Entity = vm.GetDataBySn(sn);
+            rr.Entity = vm.GetDataBySn(sn, includeBarCode);
             if (rr.Entity == null)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());

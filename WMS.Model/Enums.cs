@@ -327,6 +327,8 @@ namespace WMS.Model
         InventoryUnfreezeCreate = 59,
         [Display(Name = "调入单删除")]
         InventoryTransferInDelete = 60,
+        [Display(Name = "移库")]
+        InventoryMoveLocation = 61,
     }
 
     public enum PurchaseReceivementInspectStatusEnum

@@ -429,12 +429,12 @@ namespace WMS.ViewModel
         /// <param name="vm"></param>
         /// <param name="serialNumber"></param>
         /// <param name="qty"></param>
-        public static void SetBarCodeQty<T>(this BaseCRUDVM<T> vm, BaseItemMaster item, string serialNumber, decimal qty, int type = 3) where T : TopBasePoco, new()
+        public static BaseBarCode SetBarCodeQty<T>(this BaseCRUDVM<T> vm, BaseItemMaster item, string serialNumber, decimal qty, int type = 3, string docNo = "") where T : TopBasePoco, new()
         {
             if (string.IsNullOrEmpty(serialNumber) || item == null)
             {
                 vm.MSD.AddModelError("", "条码表操作失败，条码或物料编码不能为空");
-                return;
+                return null;
             }
             BaseBarCode entity = vm.DC.Set<BaseBarCode>().Include(x => x.Item).Where(x => x.Sn == serialNumber.Trim()).FirstOrDefault();
             if (entity == null)
@@ -446,6 +446,7 @@ namespace WMS.ViewModel
                     Code = $"{type}@{item.Code}@{(int)qty}@{serialNumber.Trim()}",
                     Sn = serialNumber.Trim(),
                     Qty = qty,
+                    DocNo = docNo,
                     CreateTime = DateTime.Now,
                     CreateBy = vm.LoginUserInfo.ITCode,
                 };
@@ -456,7 +457,7 @@ namespace WMS.ViewModel
                 if (entity.Item.Code != item.Code)
                 {
                     vm.MSD.AddModelError("", "条码表操作失败，已存在的条码与物料编码不匹配");
-                    return;
+                    return null;
                 }
                 entity.Code = $"{entity.Code.Substring(0, 1)}@{item.Code}@{(int)qty}@{serialNumber.Trim()}";
                 entity.Qty = qty;
@@ -464,6 +465,7 @@ namespace WMS.ViewModel
                 entity.UpdateBy = vm.LoginUserInfo.ITCode;
                 vm.DC.Set<BaseBarCode>().Update(entity);
             }
+            return entity;
         }
     }
 }

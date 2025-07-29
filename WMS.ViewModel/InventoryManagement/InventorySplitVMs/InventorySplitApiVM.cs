@@ -156,9 +156,9 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                     Entity = data;
                     DoAdd();
                     // 更新条码表
-                    this.SetBarCodeQty(oldInv.ItemMaster, oldInv.SerialNumber, (decimal)oldInv.Qty, (int)oldInv.ItemSourceType);
-                    this.SetBarCodeQty(oldInv.ItemMaster, invVm.Entity.SerialNumber, (decimal)data.SplitQty, (int)invVm.Entity.ItemSourceType);
-                    SplitBarcode = $"{(int)invVm.Entity.ItemSourceType}@{oldInv.ItemMaster.Code}@{(int)data.SplitQty}@{invVm.Entity.SerialNumber.Trim()}";
+                    var oldBarCode = this.SetBarCodeQty(oldInv.ItemMaster, oldInv.SerialNumber, (decimal)oldInv.Qty, (int)oldInv.ItemSourceType);
+                    var newBarCode = this.SetBarCodeQty(oldInv.ItemMaster, invVm.Entity.SerialNumber, (decimal)data.SplitQty, (int)invVm.Entity.ItemSourceType, docNo: oldBarCode.DocNo);
+                    SplitBarcode = newBarCode.Code;
                     if (!MSD.IsValid)
                     {
                         return;

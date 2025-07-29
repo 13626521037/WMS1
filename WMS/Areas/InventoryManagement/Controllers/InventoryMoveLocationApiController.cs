@@ -8,6 +8,7 @@ using WalkingTec.Mvvm.Mvc;
 using WMS.ViewModel.InventoryManagement.InventoryMoveLocationVMs;
 using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.Controllers
@@ -19,5 +20,18 @@ namespace WMS.Controllers
     [Route("api/InventoryMoveLocation")]
     public partial class InventoryMoveLocationApiController : BaseApiController
     {
+        [ActionDescription("[PDA] 保存库存移库单")]
+        [HttpPost("Save")]
+        public ActionResult Save(InventoryMoveLocationSavePara para)
+        {
+            ReturnResult rr = new ReturnResult();
+            var vm = Wtm.CreateVM<InventoryMoveLocationApiVM>();
+            vm.Save(para);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }
