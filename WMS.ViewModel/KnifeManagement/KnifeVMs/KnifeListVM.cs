@@ -35,7 +35,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 this.MakeGridHeader(x => x.Knife_KnifeNo).SetTitle("刀号").SetWidth(120),
                 this.MakeGridHeader(x => x.Knife_Status).SetTitle("状态").SetWidth(80),
                 this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy).SetTitle("领用人").SetWidth(60).SetAlign(GridColumnAlignEnum.Center),
-                this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy_Dept).SetTitle("领用部门").SetWidth(60).SetAlign(GridColumnAlignEnum.Center),
+                this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy_Dept).SetTitle("领用部门").SetWidth(150).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_HandledBy).SetTitle("经办人").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_LastOperationDate).SetTitle("最近操作日期").SetWidth(140),
                 this.MakeGridHeader(x => x.Knife_WareHouse).SetTitle("存储地点").SetWidth(120),

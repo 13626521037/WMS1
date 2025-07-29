@@ -50,6 +50,12 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeCheckOut._ApprovedTime")]
         [Comment("审核时间")]
         public DateTime? ApprovedTime { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public BaseWareHouse WareHouse { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public Guid? WareHouseId { get; set; }
         [Display(Name = "_Model._KnifeCheckOutLine._KnifeCheckOut")]
         [InverseProperty("KnifeCheckOut")]
         public List<KnifeCheckOutLine> KnifeCheckOutLine_KnifeCheckOut { get; set; }

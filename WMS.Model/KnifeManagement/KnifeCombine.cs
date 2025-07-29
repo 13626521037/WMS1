@@ -52,6 +52,12 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeCombine._CheckOutBy")]
         [Comment("领用人")]
         public Guid? CheckOutById { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public BaseWareHouse WareHouse { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public Guid? WareHouseId { get; set; }
 
         [Display(Name = "_Model._KnifeCombineLine._KnifeCombine")]
         [InverseProperty("KnifeCombine")]

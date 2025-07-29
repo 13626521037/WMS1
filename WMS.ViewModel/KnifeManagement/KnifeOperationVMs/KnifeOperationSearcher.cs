@@ -36,6 +36,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
         public decimal? RemainingDays { get; set; }
         [Display(Name = "_Model._KnifeOperation._WhLocation")]
         public Guid? WhLocationId { get; set; }
+        [Display(Name = "存储地点")]
+        public Guid? WareHouseId { get; set; }
         public List<ComboSelectListItem> AllWhLocations { get; set; }
         [Display(Name = "_Model._KnifeOperation._GrindNum")]
         public decimal? GrindNum { get; set; }

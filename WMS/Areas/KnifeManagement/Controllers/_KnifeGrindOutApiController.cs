@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using WMS.Model.KnifeManagement;
 using WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs;
 using WMS.Model;
+using WMS.Model.BaseData;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -137,7 +138,11 @@ namespace WMS.KnifeManagement.Controllers
 
 
 
-        
+
+        public ActionResult GetBaseWareHouses()
+        {
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Name));
+        }
         public ActionResult GetFrameworkUsers()
         {
             return JsonMore(DC.Set<FrameworkUser>().GetSelectListItems(Wtm, x => x.Name, x => x.ITCode.ToString()));

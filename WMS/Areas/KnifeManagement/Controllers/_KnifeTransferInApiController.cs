@@ -139,7 +139,7 @@ namespace WMS.KnifeManagement.Controllers
 
 
 
-        
+
         public ActionResult GetFrameworkUsers()
         {
             return JsonMore(DC.Set<FrameworkUser>().GetSelectListItems(Wtm, x => x.Name, x => x.ITCode.ToString()));

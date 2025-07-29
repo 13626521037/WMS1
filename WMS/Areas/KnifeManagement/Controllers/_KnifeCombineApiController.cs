@@ -148,6 +148,10 @@ namespace WMS.KnifeManagement.Controllers
         {
             return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.Department.Organization.Name.CodeCombinName(x.Department.Name.CodeCombinName(x.Name))));
         }
+        public ActionResult GetBaseWareHouses()
+        {
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Name));
+        }
         public ActionResult Select_GetFrameworkUserByFrameworkUserId(List<string> id)
         {
             var rv = DC.Set<FrameworkUser>().CheckIDs(id).GetSelectListItems(Wtm, x => x.Name, x => x.ITCode.ToString());

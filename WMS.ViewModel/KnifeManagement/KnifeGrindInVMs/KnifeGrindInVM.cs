@@ -225,6 +225,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.U9RcvDocNo = info.RcvDocNo;
+                Entity.WareHouseId = whid;
                 Entity.KnifeGrindInLine_KnifeGrindIn = new List<KnifeGrindInLine>();
                 foreach (var line in info.Lines)
                 {

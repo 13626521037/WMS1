@@ -535,6 +535,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 vm_checkIn.Entity.HandledById = handledBy.ID.ToString();
                 vm_checkIn.Entity.Status = KnifeOrderStatusEnum.Open;
                 vm_checkIn.Entity.CombineKnifeNo = info.CombineKnifeNo;
+                vm_checkIn.Entity.WareHouseId = whid;
                 vm_checkIn.Entity.KnifeCheckInLine_KnifeCheckIn = new List<KnifeCheckInLine>();
                 foreach (var line in info.Lines)//被换的刀库位从info里取  不换的刀被换到原来的库位再被领用
                 {
@@ -563,6 +564,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 vm_checkOut.Entity.CheckOutById = KnifeReplaceBy.ID;//领用人就是替换人
                 vm_checkOut.Entity.HandledById = handledBy.ID.ToString();
                 vm_checkOut.Entity.Status = KnifeOrderStatusEnum.Open;
+                vm_checkOut.Entity.WareHouseId = whid;
                 vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut = new List<KnifeCheckOutLine>();
                 foreach (var unChangeOldKnife in unChangeOldKnifes)
                 {
@@ -769,6 +771,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 vm_transferOut.Entity.HandledById = handledBy.ID.ToString();
                 vm_transferOut.Entity.ToWhId =whid;
                 vm_transferOut.Entity.FromWHId =whid;
+                vm_transferOut.Entity.WareHouseId = whid;
                 vm_transferOut.Entity.KnifeTransferOutLine_KnifeTransferOut = new List<KnifeTransferOutLine>();
                 foreach (var knife in knifes)
                 {
@@ -786,7 +789,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 vm_transferIn.Entity.TransferOutDocNo = KnifeTransferOutDocNo;
                 vm_transferIn.Entity.FromWHId = whid;
                 vm_transferIn.Entity.ToWHId = whid;
-
+                vm_transferIn.Entity.WareHouseId = whid;
                 vm_transferIn.Entity.KnifeTransferInLine_KnifeTransferIn = new List<KnifeTransferInLine>();
                 foreach (var line in info.Lines)
                 {

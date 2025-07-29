@@ -33,6 +33,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
         {
             SetInclude(x => x.CheckInBy);
             SetInclude(x => x.HandledBy);
+            SetInclude(x => x.WareHouse);
+            SetInclude(x => x.KnifeCheckInLine_KnifeCheckIn);
+            
             KnifeCheckInLineKnifeCheckInList = new KnifeCheckInLineKnifeCheckInDetailListVM();
             KnifeCheckInLineKnifeCheckInList.DetailGridPrix = "Entity.KnifeCheckInLine_KnifeCheckIn";
             KnifeCheckInLineKnifeCheckInList1 = new KnifeCheckInLineKnifeCheckInDetailListVM1();
@@ -269,6 +272,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.CombineKnifeNo = info.CombineKnifeNo;
+                Entity.WareHouseId = whid;
                 Entity.KnifeCheckInLine_KnifeCheckIn = new List<KnifeCheckInLine>();
 
                 foreach (var line in info.Lines)

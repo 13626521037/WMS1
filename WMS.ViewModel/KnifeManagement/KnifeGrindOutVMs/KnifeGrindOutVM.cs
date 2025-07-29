@@ -217,6 +217,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.U9PODocNo = info.PODocNO;
+                Entity.WareHouseId = whid;
                 Entity.KnifeGrindOutLine_KnifeGrindOut = new List<KnifeGrindOutLine>();
                 foreach (var knife in knifes)
                 {

@@ -33,15 +33,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
         {
             return new List<GridColumn<KnifeScrap_View>>{
                 
-                this.MakeGridHeader(x => x.KnifeScrap_DocNo).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.KnifeScrap_DocNo).SetTitle(@Localizer["Page.单号"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeScrap_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_Status).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
-                this.MakeGridHeader(x => x.KnifeScrap_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeScrap_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeScrap_OrderNum).SetTitle("数量").SetWidth(50),
-                this.MakeGridHeader(x => x.KnifeScrap_U9MiscRcvDocNo).SetTitle("杂收单"),
-                this.MakeGridHeader(x => x.KnifeScrap_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.KnifeScrap_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                this.MakeGridHeader(x => x.KnifeScrap_U9MiscRcvDocNo).SetTitle("杂收单").SetWidth(120),
+                this.MakeGridHeader(x => x.KnifeScrap_WareHouse ).SetTitle("存储地点"),
+                this.MakeGridHeader(x => x.KnifeScrap_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value).SetWidth(120),
+                this.MakeGridHeader(x => x.KnifeScrap_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeScrap_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
@@ -59,6 +60,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 .CheckEqual(Searcher.DocType, x=>x.DocType)
                 .CheckEqual(Searcher.Status, x=>x.Status)
                 .CheckEqual(Searcher.HandledById, x=>x.HandledById)
+                .CheckEqual(Searcher.WareHouseId, x => x.WareHouseId)
                 .CheckBetween(Searcher.ApprovedTime?.GetStartTime(), Searcher.ApprovedTime?.GetEndTime(), x => x.ApprovedTime, includeMax: false)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
@@ -75,6 +77,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     KnifeScrap_ApprovedTime = x.ApprovedTime,
                     KnifeScrap_OrderNum = x.KnifeScrapLine_KnifeScrap.Count.ToString(),
                     KnifeScrap_U9MiscRcvDocNo = x.U9MiscRcvDocNo,
+                    KnifeScrap_WareHouse = x.WareHouse.Name,
                     KnifeScrap_CreateTime = x.CreateTime,
                     KnifeScrap_UpdateTime = x.UpdateTime,
                     KnifeScrap_CreateBy = x.CreateBy,
@@ -96,6 +99,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
         public DateTime? KnifeScrap_ApprovedTime { get; set; }
         public string KnifeScrap_OrderNum { get; set; }
         public string KnifeScrap_U9MiscRcvDocNo { get; set; }
+        public string KnifeScrap_WareHouse { get; set; }
         public DateTime? KnifeScrap_CreateTime { get; set; }
         public DateTime? KnifeScrap_UpdateTime { get; set; }
         public string KnifeScrap_CreateBy { get; set; }

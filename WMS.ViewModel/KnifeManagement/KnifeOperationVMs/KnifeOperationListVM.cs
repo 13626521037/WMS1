@@ -30,16 +30,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 
                 this.MakeGridHeader(x => x.KnifeOperation_Knife).SetTitle("刀具").SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeOperation_DocNo).SetTitle("操作单号").SetWidth(120),
-                this.MakeGridHeader(x => x.KnifeOperation_OperationType).SetTitle("刀具操作类型").SetWidth(120),
+                this.MakeGridHeader(x => x.KnifeOperation_OperationType).SetTitle("类型").SetWidth(60),
                 this.MakeGridHeader(x => x.KnifeOperation_OperationTime).SetTitle("操作时间").SetWidth(120),
-                this.MakeGridHeader(x => x.KnifeOperation_OperationBy).SetTitle("操作人").SetWidth(80),
-                this.MakeGridHeader(x => x.KnifeOperation_HandledBy).SetTitle("经办人").SetWidth(80),
+                this.MakeGridHeader(x => x.KnifeOperation_OperationBy).SetTitle("操作人").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
+                this.MakeGridHeader(x => x.KnifeOperation_HandledBy).SetTitle("经办人").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.KnifeOperation_UsedDays).SetTitle("本次使用天数").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_TotalUsedDays).SetTitle("累计使用天数").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_RemainingDays).SetTitle("剩余天数").SetWidth(80),
                 this.MakeGridHeader(x => x.KnifeOperation_CurrentLife).SetTitle("当前寿命").SetWidth(80),
+                this.MakeGridHeader(x => x.KnifeOperation_WareHouse).SetTitle("存储地点").SetWidth(150).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.KnifeOperation_WhLocation).SetTitle("库位").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
-                this.MakeGridHeader(x => x.KnifeOperation_GrindNum_Int).SetTitle("修磨次数").SetWidth(80),
+                this.MakeGridHeader(x => x.KnifeOperation_GrindNum_Int).SetTitle("修磨次数").SetWidth(60),
                 this.MakeGridHeader(x => x.KnifeOperation_IsAccident).SetTitle("意外报废").SetWidth(40),
                 this.MakeGridHeader(x => x.KnifeOperation_U9SourceLineID).SetTitle("U9来源id").SetWidth(120).SetAlign(GridColumnAlignEnum.Center),
 
@@ -63,6 +64,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 .CheckEqual(Searcher.UsedDays, x => x.UsedDays)
                 .CheckEqual(Searcher.RemainingDays, x => x.RemainingDays)
                 .CheckEqual(Searcher.WhLocationId, x => x.WhLocationId)
+                .CheckEqual(Searcher.WareHouseId, x => x.WhLocation.WhArea.WareHouse.ID)
                 .CheckEqual(Searcher.GrindNum, x => x.GrindNum)
                 .CheckContain(Searcher.U9SourceLineID, x => x.U9SourceLineID)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
@@ -84,6 +86,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     KnifeOperation_TotalUsedDays = x.TotalUsedDays,
                     KnifeOperation_CurrentLife=x.CurrentLife,
                     KnifeOperation_WhLocation = x.WhLocation.Code,
+                    KnifeOperation_WareHouse = x.WhLocation.WhArea.WareHouse.Name,
                     KnifeOperation_GrindNum = x.GrindNum,
                     KnifeOperation_U9SourceLineID = x.U9SourceLineID,
                     KnifeOperation_IsAccident = x.IsAccident,
@@ -112,6 +115,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
         public decimal? KnifeOperation_TotalUsedDays { get; set; }
         public decimal? KnifeOperation_CurrentLife { get; set; }
         public string KnifeOperation_WhLocation { get; set; }
+        public string KnifeOperation_WareHouse { get; set; }
         public decimal? KnifeOperation_GrindNum { get; set; }
         public int? KnifeOperation_GrindNum_Int => (int?)KnifeOperation_GrindNum;
 

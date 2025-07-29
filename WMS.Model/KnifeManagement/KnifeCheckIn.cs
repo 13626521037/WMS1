@@ -54,6 +54,12 @@ namespace WMS.Model.KnifeManagement
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("组合刀号")]
         public string CombineKnifeNo { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public BaseWareHouse WareHouse { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public Guid? WareHouseId { get; set; }
         [Display(Name = "_Model._KnifeCheckInLine._KnifeCheckIn")]
         [InverseProperty("KnifeCheckIn")]
         public List<KnifeCheckInLine> KnifeCheckInLine_KnifeCheckIn { get; set; }

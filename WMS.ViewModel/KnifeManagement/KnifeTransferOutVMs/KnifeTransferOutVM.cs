@@ -163,8 +163,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 Entity.ToWhId =Guid.Parse(info.ToWhId);
                 //Entity.FromWHId =Guid.Parse(info.FromWhId);
                 Entity.FromWHId =whid;
-
                 Entity.Memo =info.Memo;
+                Entity.WareHouseId = whid;
 
                 Entity.KnifeTransferOutLine_KnifeTransferOut = new List<KnifeTransferOutLine>();
                 foreach( var line in info.Knifes)

@@ -39,6 +39,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 this.MakeGridHeader(x => x.KnifeCheckOut_HandledBy).SetTitle(@Localizer["Page.经办人"].Value).SetWidth(60),
                 this.MakeGridHeader(x => x.KnifeCheckOut_Status).SetTitle(@Localizer["Page.状态"].Value).SetWidth(60),
                 this.MakeGridHeader(x => x.KnifeCheckOut_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckOut_WareHouse ).SetTitle("存储地点"),
+
                 this.MakeGridHeader(x => x.KnifeCheckOut_OrderNum).SetTitle("数量").SetWidth(40),
                 this.MakeGridHeader(x => x.KnifeCheckOut_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckOut_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
@@ -61,6 +63,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 .CheckEqual(Searcher.HandledById, x=>x.HandledById)
                 .CheckEqual(Searcher.Status, x=>x.Status)
                 .CheckBetween(Searcher.ApprovedTime?.GetStartTime(), Searcher.ApprovedTime?.GetEndTime(), x => x.ApprovedTime, includeMax: false)
+                .CheckEqual(Searcher.WareHouseId, x => x.WareHouseId)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
                 .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
@@ -75,6 +78,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     KnifeCheckOut_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
                     KnifeCheckOut_Status = x.Status,
                     KnifeCheckOut_ApprovedTime = x.ApprovedTime,
+                    KnifeCheckOut_WareHouse = x.WareHouse.Name,
                     KnifeCheckOut_OrderNum = x.KnifeCheckOutLine_KnifeCheckOut.Count.ToString(),
                     KnifeCheckOut_CreateTime = x.CreateTime,
                     KnifeCheckOut_UpdateTime = x.UpdateTime,
@@ -96,6 +100,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
         public string KnifeCheckOut_HandledBy { get; set; }
         public KnifeOrderStatusEnum? KnifeCheckOut_Status { get; set; }
         public DateTime? KnifeCheckOut_ApprovedTime { get; set; }
+        public string KnifeCheckOut_WareHouse { get; set; }
         public string KnifeCheckOut_OrderNum { get; set; }
         public DateTime? KnifeCheckOut_CreateTime { get; set; }
         public DateTime? KnifeCheckOut_UpdateTime { get; set; }

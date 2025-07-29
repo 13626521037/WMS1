@@ -26,6 +26,9 @@
 
   </wt:row>
 
+    <wt:row items-per-row="ItemsPerRowEnum.Three">
+        <wt:combobox field="Searcher.WareHouseId" item-url="/KnifeManagement/KnifeTransferIn/GetBaseWareHouses" label-text="存储地点" empty-text="@Localizer["Sys.All"]" />
+    </wt:row>
 </wt:searchpanel>
 
 <wt:grid vm="@Model" url="/KnifeManagement/KnifeTransferIn/SearchKnifeTransferIn"  id="Gf9bfcec413f44f1aa20efdc3ea0c74f1" search-panel-id="gridGf9bfcec413f44f1aa20efdc3ea0c74f1"/>

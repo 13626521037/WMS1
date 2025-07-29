@@ -146,6 +146,10 @@ namespace WMS.KnifeManagement.Controllers
 
             //return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x =>x.Department.Organization.Code.CodeCombinName(x.Name)));
         }
+        public ActionResult GetBaseWareHouses()
+        {
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Name));
+        }
         public ActionResult Select_GetBaseOperatorByBaseOperatorId(List<string> id)
         {
             var rv = DC.Set<BaseOperator>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SourceSystemId);

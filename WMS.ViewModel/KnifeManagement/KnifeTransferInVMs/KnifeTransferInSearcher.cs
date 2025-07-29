@@ -37,6 +37,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         public string Memo { get; set; }
         [Display(Name = "_Model._KnifeTransferIn._TransferOutDocNo")]
         public string TransferOutDocNo { get; set; }
+        [Display(Name = "存储地点")]
+        public Guid? WareHouseId { get; set; }
         [Display(Name = "_Model._KnifeTransferIn._CreateTime")]
         public DateRange CreateTime { get; set; }
         [Display(Name = "_Model._KnifeTransferIn._UpdateTime")]

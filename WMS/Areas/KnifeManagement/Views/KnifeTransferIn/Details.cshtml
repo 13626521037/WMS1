@@ -25,6 +25,9 @@
       <wt:display field="Entity.CreateBy" disabled="true"/>
       <wt:display field="Entity.UpdateBy" disabled="true"/>
     </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:display field="Entity.WareHouse.Name" disabled="true" />
+        </wt:row>
 
     <wt:container align="AlignEnum.Right">
       <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400"  vm="KnifeTransferInLineKnifeTransferInList2" disabled="true" label-text="@Localizer["Page.刀具调入单"].Value" hide-label="true"/>

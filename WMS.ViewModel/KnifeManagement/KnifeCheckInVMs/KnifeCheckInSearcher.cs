@@ -31,6 +31,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
         public DateRange ApprovedTime { get; set; }
         [Display(Name = "_Model._KnifeCheckIn._CombineKnifeNo")]
         public string CombineKnifeNo { get; set; }
+        [Display(Name = "存储地点")]
+        public Guid? WareHouseId { get; set; }
+
         [Display(Name = "_Model._KnifeCheckIn._CreateTime")]
         public DateRange CreateTime { get; set; }
         [Display(Name = "_Model._KnifeCheckIn._UpdateTime")]

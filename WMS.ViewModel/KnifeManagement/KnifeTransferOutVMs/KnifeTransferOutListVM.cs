@@ -33,15 +33,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
         {
             return new List<GridColumn<KnifeTransferOut_View>>{
                 
-                this.MakeGridHeader(x => x.KnifeTransferOut_DocNo).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferOut_DocNo).SetTitle(@Localizer["Page.单号"].Value).SetWidth(140),
                 this.MakeGridHeader(x => x.KnifeTransferOut_Status).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferOut_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
-                this.MakeGridHeader(x => x.KnifeTransferOut_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferOut_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value).SetWidth(140),
                 this.MakeGridHeader(x => x.KnifeTransferOut_FromWh).SetTitle("调出存储地点"),
                 this.MakeGridHeader(x => x.KnifeTransferOut_ToWh).SetTitle(@Localizer["Page.调入存储地点"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferOut_WareHouse).SetTitle("存储地点"),
                 this.MakeGridHeader(x => x.KnifeTransferOut_OrderNum).SetTitle("数量").SetWidth(50),
-                this.MakeGridHeader(x => x.KnifeTransferOut_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.KnifeTransferOut_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                this.MakeGridHeader(x => x.KnifeTransferOut_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value).SetWidth(120),
+                this.MakeGridHeader(x => x.KnifeTransferOut_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeTransferOut_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 this.MakeGridHeader(x => x.KnifeTransferOut_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
@@ -61,6 +62,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 .CheckBetween(Searcher.ApprovedTime?.GetStartTime(), Searcher.ApprovedTime?.GetEndTime(), x => x.ApprovedTime, includeMax: false)
                 .CheckEqual(Searcher.ToWHId, x=>x.ToWhId)
                 .CheckEqual(Searcher.FromWHId, x=>x.FromWHId)
+                .CheckEqual(Searcher.WareHouseId, x => x.WareHouseId)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
                 .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
@@ -75,6 +77,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     KnifeTransferOut_ApprovedTime = x.ApprovedTime,
                     KnifeTransferOut_ToWh = x.ToWh.Name,
                     KnifeTransferOut_FromWh = x.FromWH.Name,
+                    KnifeTransferOut_WareHouse = x.WareHouse.Name,
                     KnifeTransferOut_OrderNum = x.KnifeTransferOutLine_KnifeTransferOut.Count.ToString(),
                     KnifeTransferOut_CreateTime = x.CreateTime,
                     KnifeTransferOut_UpdateTime = x.UpdateTime,
@@ -97,6 +100,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
         public string KnifeTransferOut_ToWh { get; set; }
         public string KnifeTransferOut_FromWh { get; set; }
         public string KnifeTransferOut_OrderNum { get; set; }
+        public string KnifeTransferOut_WareHouse { get; set; }
         public DateTime? KnifeTransferOut_CreateTime { get; set; }
         public DateTime? KnifeTransferOut_UpdateTime { get; set; }
         public string KnifeTransferOut_CreateBy { get; set; }

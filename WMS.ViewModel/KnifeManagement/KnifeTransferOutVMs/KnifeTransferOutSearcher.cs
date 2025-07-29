@@ -31,6 +31,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
         public List<ComboSelectListItem> AllFromWHs { get; set; }
 
         public List<ComboSelectListItem> AllToWHs { get; set; }
+        [Display(Name = "存储地点")]
+        public Guid? WareHouseId { get; set; }
         [Display(Name = "_Model._KnifeTransferOut._CreateTime")]
         public DateRange CreateTime { get; set; }
         [Display(Name = "_Model._KnifeTransferOut._UpdateTime")]

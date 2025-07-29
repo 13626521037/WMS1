@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.KnifeManagement;
+using WMS.Model.BaseData;
 
 namespace WMS.Model.KnifeManagement
 {
@@ -41,6 +42,12 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeGrindOut._U9PODocNo")]
         [Comment("采购单号")]
         public string U9PODocNo { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public BaseWareHouse WareHouse { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public Guid? WareHouseId { get; set; }
         [Display(Name = "_Model._KnifeGrindOutLine._KnifeGrindOut")]
         [InverseProperty("KnifeGrindOut")]
         public List<KnifeGrindOutLine> KnifeGrindOutLine_KnifeGrindOut { get; set; }

@@ -22,6 +22,8 @@
   <wt:row  items-per-row="ItemsPerRowEnum.Three">
     <wt:textbox field="Searcher.CreateBy"/>
     <wt:textbox field="Searcher.UpdateBy"/>
+        <wt:combobox field="Searcher.WareHouseId" item-url="/KnifeManagement/KnifeCheckIn/GetBaseWareHouses" label-text="存储地点" empty-text="@Localizer["Sys.All"]" />
+
   </wt:row>
 
 </wt:searchpanel>

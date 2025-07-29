@@ -57,6 +57,12 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeTransferIn._ToWH")]
         [Comment("调入存储地点")]
         public Guid? ToWHId { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public BaseWareHouse WareHouse { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public Guid? WareHouseId { get; set; }
 
         [Display(Name = "_Model._KnifeTransferInLine._KnifeTransferIn")]
         [InverseProperty("KnifeTransferIn")]

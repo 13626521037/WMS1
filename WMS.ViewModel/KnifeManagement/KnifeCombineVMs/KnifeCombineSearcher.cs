@@ -29,6 +29,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
         public DateRange CloseTime { get; set; }
         [Display(Name = "_Model._KnifeCombine._CombineKnifeNo")]
         public string CombineKnifeNo { get; set; }
+        [Display(Name = "存储地点")]
+        public Guid? WareHouseId { get; set; }
         [Display(Name = "_Model._KnifeCombine._CreateTime")]
         public DateRange CreateTime { get; set; }
         [Display(Name = "_Model._KnifeCombine._UpdateTime")]

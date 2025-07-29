@@ -55,6 +55,12 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "备注")]
         [Comment("备注")]
         public string Memo { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public BaseWareHouse WareHouse { get; set; }
+        [Display(Name = "存储地点")]
+        [Comment("存储地点")]
+        public Guid? WareHouseId { get; set; }
         [Display(Name = "_Model._KnifeTransferOutLine._KnifeTransferOut")]
         [InverseProperty("KnifeTransferOut")]
         public List<KnifeTransferOutLine> KnifeTransferOutLine_KnifeTransferOut { get; set; }

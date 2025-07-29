@@ -34,15 +34,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
             return new List<GridColumn<KnifeCheckIn_View>>{
                 
                 this.MakeGridHeader(x => x.KnifeCheckIn_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckIn_DocNo).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckIn_DocNo).SetTitle(@Localizer["Page.单号"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeCheckIn_CheckInBy).SetTitle(@Localizer["Page.归还人"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckIn_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckIn_Status).SetTitle(@Localizer["Page.状态"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckIn_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckIn_CombineKnifeNo).SetTitle(@Localizer["Page.组合刀号"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckIn_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value).SetWidth(120),
+                this.MakeGridHeader(x => x.KnifeCheckIn_CombineKnifeNo).SetTitle(@Localizer["Page.组合刀号"].Value).SetWidth(120),
+                this.MakeGridHeader(x => x.KnifeCheckIn_WareHouse).SetTitle("存储地点"),
                 this.MakeGridHeader(x => x.KnifeCheckIn_OrderNum).SetTitle("数量").SetWidth(60),
-                this.MakeGridHeader(x => x.KnifeCheckIn_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.KnifeCheckIn_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                this.MakeGridHeader(x => x.KnifeCheckIn_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value).SetWidth(120),
+                this.MakeGridHeader(x => x.KnifeCheckIn_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeCheckIn_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 this.MakeGridHeader(x => x.KnifeCheckIn_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
@@ -63,6 +64,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 .CheckEqual(Searcher.Status, x=>x.Status)
                 .CheckBetween(Searcher.ApprovedTime?.GetStartTime(), Searcher.ApprovedTime?.GetEndTime(), x => x.ApprovedTime, includeMax: false)
                 .CheckContain(Searcher.CombineKnifeNo, x=>x.CombineKnifeNo)
+                .CheckEqual(Searcher.WareHouseId,x=>x.WareHouseId)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
                 .CheckContain(Searcher.CreateBy, x=>x.CreateBy)
@@ -78,6 +80,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     KnifeCheckIn_Status = x.Status,
                     KnifeCheckIn_ApprovedTime = x.ApprovedTime,
                     KnifeCheckIn_CombineKnifeNo = x.CombineKnifeNo,
+                    KnifeCheckIn_WareHouse = x.WareHouse.Name,
                     KnifeCheckIn_OrderNum = x.KnifeCheckInLine_KnifeCheckIn.Count.ToString(),
                     KnifeCheckIn_CreateTime = x.CreateTime,
                     KnifeCheckIn_UpdateTime = x.UpdateTime,
@@ -100,6 +103,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
         public KnifeOrderStatusEnum? KnifeCheckIn_Status { get; set; }
         public DateTime? KnifeCheckIn_ApprovedTime { get; set; }
         public string KnifeCheckIn_CombineKnifeNo { get; set; }
+        public string KnifeCheckIn_WareHouse { get; set; }
         public string KnifeCheckIn_OrderNum { get; set; }
         public DateTime? KnifeCheckIn_CreateTime { get; set; }
         public DateTime? KnifeCheckIn_UpdateTime { get; set; }

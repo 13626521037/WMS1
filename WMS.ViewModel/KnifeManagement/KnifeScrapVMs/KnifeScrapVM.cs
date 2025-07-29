@@ -170,6 +170,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 Entity.HandledBy = handledBy;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
+                Entity.WareHouseId = whid;
                 Entity.KnifeScrapLine_KnifeScrap = new List<KnifeScrapLine>();
 
                 foreach (var line in info.Knifes)

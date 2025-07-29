@@ -25,6 +25,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
         public List<ComboSelectListItem> AllHandledBys { get; set; }
         [Display(Name = "_Model._KnifeScrap._ApprovedTime")]
         public DateRange ApprovedTime { get; set; }
+        [Display(Name = "存储地点")]
+        public Guid? WareHouseId { get; set; }
         [Display(Name = "_Model._KnifeScrap._CreateTime")]
         public DateRange CreateTime { get; set; }
         [Display(Name = "_Model._KnifeScrap._UpdateTime")]

@@ -333,7 +333,12 @@ namespace WMS.Controllers
                 if (bar_parts[0] == "5") //老刀刀号 走老刀信息获取
                 {
                     rr.Entity = knifeVM.GetOldKnifeInfo(bar_parts[3], type);//0领用   1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
-                }                                                   
+                }
+                if (bar_parts[0] == "3") //
+                {
+                    rr.Entity = null;
+                    rr.SetFail("此条码来源类型为自制 不可用");
+                }
                 if (!ModelState.IsValid)
                 {
                     rr.Entity = null;
@@ -1219,10 +1224,6 @@ namespace WMS.Controllers
         #endregion
         #endregion
 
-
-        #region 接口传入参数设置
-
-        #endregion
 
 
 

@@ -173,6 +173,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 Entity.HandledBy = handledBy;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
+                Entity.WareHouseId = whid;
                 Entity.KnifeGrindRequestLine_KnifeGrindRequest = new List<KnifeGrindRequestLine>();
                 foreach (var knife in knifes)
                 {             

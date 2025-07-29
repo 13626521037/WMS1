@@ -33,12 +33,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
         {
             return new List<GridColumn<KnifeGrindIn_View>>{
                 
-                this.MakeGridHeader(x => x.KnifeGrindIn_DocNo).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.KnifeGrindIn_DocNo).SetTitle(@Localizer["Page.单号"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeGrindIn_Status).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindIn_HandledBy).SetTitle(@Localizer["Page.经办人"].Value),
-                this.MakeGridHeader(x => x.KnifeGrindIn_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.KnifeGrindIn_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeGrindIn_OrderNum).SetTitle("数量").SetWidth(50),
                 this.MakeGridHeader(x => x.KnifeGrindIn_U9RcvDocNo).SetTitle("收货单号"),
+                this.MakeGridHeader(x => x.KnifeGrindIn_WareHouse).SetTitle("存储地点"),
                 this.MakeGridHeader(x => x.KnifeGrindIn_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindIn_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindIn_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
@@ -57,6 +58,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 .CheckContain(Searcher.DocNo, x=>x.DocNo)
                 .CheckEqual(Searcher.Status, x=>x.Status)
                 .CheckEqual(Searcher.HandledById, x=>x.HandledById)
+                .CheckEqual(Searcher.WareHouseId, x => x.WareHouseId)
                 .CheckBetween(Searcher.ApprovedTime?.GetStartTime(), Searcher.ApprovedTime?.GetEndTime(), x => x.ApprovedTime, includeMax: false)
                 .CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
@@ -72,6 +74,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     KnifeGrindIn_ApprovedTime = x.ApprovedTime,
                     KnifeGrindIn_OrderNum = x.KnifeGrindInLine_KnifeGrindIn.Count.ToString(),
                     KnifeGrindIn_U9RcvDocNo = x.U9RcvDocNo,
+                    KnifeGrindIn_WareHouse = x.WareHouse.Name,
                     KnifeGrindIn_CreateTime = x.CreateTime,
                     KnifeGrindIn_UpdateTime = x.UpdateTime,
                     KnifeGrindIn_CreateBy = x.CreateBy,
@@ -92,6 +95,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
         public DateTime? KnifeGrindIn_ApprovedTime { get; set; }
         public string KnifeGrindIn_OrderNum { get; set; }
         public string KnifeGrindIn_U9RcvDocNo { get; set; }
+        public string KnifeGrindIn_WareHouse { get; set; }
         public DateTime? KnifeGrindIn_CreateTime { get; set; }
         public DateTime? KnifeGrindIn_UpdateTime { get; set; }
         public string KnifeGrindIn_CreateBy { get; set; }

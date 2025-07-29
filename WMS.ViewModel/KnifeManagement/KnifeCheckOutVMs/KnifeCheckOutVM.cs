@@ -306,6 +306,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 Entity.HandledBy = handledBy;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
+                Entity.WareHouseId = whid;
                 Entity.KnifeCheckOutLine_KnifeCheckOut = new List<KnifeCheckOutLine>();
                 //老刀初步校验 刀存在  都属于当前存储地点
                 var oldKnifesID = info.Knifes.Where(x => !x.IsNew).Select(x => x.KnifeId).ToList();

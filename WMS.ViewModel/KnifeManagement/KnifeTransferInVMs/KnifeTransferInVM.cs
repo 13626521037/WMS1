@@ -527,7 +527,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 Entity.TransferOutDocNo = info.TransferOutDocNo;
                 Entity.FromWHId = transferOut.FromWHId;
                 Entity.ToWHId = transferOut.ToWhId;
-
+                Entity.WareHouseId = whid;
                 Entity.KnifeTransferInLine_KnifeTransferIn = new List<KnifeTransferInLine>();
                 foreach(var line in info.Lines)
                 {
