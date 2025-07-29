@@ -11,6 +11,7 @@ using WMS.Model.KnifeManagement;
 using WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs;
 using WMS.Model;
 using WMS.Model.BaseData;
+using WMS.ViewModel;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -140,7 +141,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Name));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult GetFrameworkUsers()
         {
