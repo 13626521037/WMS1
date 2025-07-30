@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -19,16 +20,6 @@ namespace WMS.Model.BaseData
     [Display(Name = "_Model.BaseDepartment")]
     public class BaseDepartment : BaseExternal
     {
-        //[Display(Name = "_Model._BaseDepartment._Code")]
-        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        //[Comment("部门编码")]
-        //[Required(ErrorMessage = "Validate.{0}required")]
-        //public string Code { get; set; }
-        //[Display(Name = "_Model._BaseDepartment._Name")]
-        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        //[Comment("部门名称")]
-        //[Required(ErrorMessage = "Validate.{0}required")]
-        //public string Name { get; set; }
         [Display(Name = "_Model._BaseDepartment._Organization")]
         [Comment("组织")]
         public BaseOrganization Organization { get; set; }
@@ -57,6 +48,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseOperator._Department")]
         [InverseProperty("Department")]
         public List<BaseOperator> BaseOperator_Department { get; set; }
+        [Display(Name = "_Model._InventoryOtherShip._BenefitDepartment")]
+        [InverseProperty("BenefitDepartment")]
+        public List<InventoryOtherShip> InventoryOtherShip_BenefitDepartment { get; set; }
 
         #region 非数据库字段
 

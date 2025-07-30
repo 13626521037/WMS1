@@ -1536,6 +1536,12 @@
 <data name="_Model._BaseExternal._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
 </data>
+<data name="_Model._BaseExternal._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseExternal._Name" xml:space="preserve">
+<value>名称</value>
+</data>
 <data name="_Model._BaseExternal._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -1557,12 +1563,6 @@
 <data name="_Model.BaseDepartment" xml:space="preserve">
 <value>部门</value>
 </data>
-<data name="_Model._BaseDepartment._Code" xml:space="preserve">
-<value>部门编码</value>
-</data>
-<data name="_Model._BaseDepartment._Name" xml:space="preserve">
-<value>部门名称</value>
-</data>
 <data name="_Model._BaseDepartment._Organization" xml:space="preserve">
 <value>组织</value>
 </data>
@@ -1580,6 +1580,12 @@
 </data>
 <data name="_Model._BaseDepartment._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._BaseDepartment._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseDepartment._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._BaseDepartment._ID" xml:space="preserve">
 <value>ID</value>
@@ -1608,14 +1614,11 @@
 <data name="_Model._BaseDepartment._BaseOperator_Department" xml:space="preserve">
 <value>业务员</value>
 </data>
+<data name="_Model._BaseDepartment._InventoryOtherShip_BenefitDepartment" xml:space="preserve">
+<value>其它出库单</value>
+</data>
 <data name="_Model.BaseOrganization" xml:space="preserve">
 <value>组织</value>
-</data>
-<data name="_Model._BaseOrganization._Code" xml:space="preserve">
-<value>组织编码</value>
-</data>
-<data name="_Model._BaseOrganization._Name" xml:space="preserve">
-<value>组织名称</value>
 </data>
 <data name="_Model._BaseOrganization._IsProduction" xml:space="preserve">
 <value>是否生产组织</value>
@@ -1634,6 +1637,12 @@
 </data>
 <data name="_Model._BaseOrganization._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._BaseOrganization._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseOrganization._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._BaseOrganization._ID" xml:space="preserve">
 <value>ID</value>
@@ -1701,14 +1710,17 @@
 <data name="_Model._BaseOrganization._PrintMO_Org" xml:space="preserve">
 <value>生产打印</value>
 </data>
+<data name="_Model._BaseOrganization._InventoryOtherShipDocType_Organization" xml:space="preserve">
+<value>其它出库单单据类型</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryOtherShip_BenefitOrganization" xml:space="preserve">
+<value>其它出库单</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryOtherShip_OwnerOrganization" xml:space="preserve">
+<value>其它出库单</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>单位</value>
-</data>
-<data name="_Model._BaseUnit._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseUnit._Name" xml:space="preserve">
-<value>名称</value>
 </data>
 <data name="_Model._BaseUnit._IsEffective" xml:space="preserve">
 <value>是否生效</value>
@@ -1721,6 +1733,12 @@
 </data>
 <data name="_Model._BaseUnit._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._BaseUnit._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseUnit._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._BaseUnit._ID" xml:space="preserve">
 <value>ID</value>
@@ -1746,12 +1764,6 @@
 <data name="_Model.BaseWareHouse" xml:space="preserve">
 <value>存储地点</value>
 </data>
-<data name="_Model._BaseWareHouse._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseWareHouse._Name" xml:space="preserve">
-<value>名称</value>
-</data>
 <data name="_Model._BaseWareHouse._Organization" xml:space="preserve">
 <value>组织</value>
 </data>
@@ -1775,6 +1787,12 @@
 </data>
 <data name="_Model._BaseWareHouse._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._BaseWareHouse._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseWareHouse._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._BaseWareHouse._ID" xml:space="preserve">
 <value>ID</value>
@@ -1862,6 +1880,9 @@
 </data>
 <data name="_Model._BaseWareHouse._KnifeTransferOut_WareHouse" xml:space="preserve">
 <value>刀具调出单</value>
+</data>
+<data name="_Model._BaseWareHouse._InventoryOtherShip_Wh" xml:space="preserve">
+<value>其它出库单</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
@@ -2013,12 +2034,6 @@
 <data name="_Model._BaseItemCategory._Organization" xml:space="preserve">
 <value>组织</value>
 </data>
-<data name="_Model._BaseItemCategory._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseItemCategory._Name" xml:space="preserve">
-<value>分类名称</value>
-</data>
 <data name="_Model._BaseItemCategory._AnalysisType" xml:space="preserve">
 <value>分析类别</value>
 </data>
@@ -2030,6 +2045,12 @@
 </data>
 <data name="_Model._BaseItemCategory._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._BaseItemCategory._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseItemCategory._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._BaseItemCategory._ID" xml:space="preserve">
 <value>ID</value>
@@ -2055,17 +2076,17 @@
 <data name="_Model.BaseAnalysisType" xml:space="preserve">
 <value>料品分析类别</value>
 </data>
-<data name="_Model._BaseAnalysisType._Code" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="_Model._BaseAnalysisType._Name" xml:space="preserve">
-<value>名称</value>
-</data>
 <data name="_Model._BaseAnalysisType._SourceSystemId" xml:space="preserve">
 <value>来源系统主键</value>
 </data>
 <data name="_Model._BaseAnalysisType._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._BaseAnalysisType._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseAnalysisType._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._BaseAnalysisType._ID" xml:space="preserve">
 <value>ID</value>
@@ -2099,12 +2120,6 @@
 </data>
 <data name="_Model._BaseItemMaster._ItemCategory" xml:space="preserve">
 <value>分类</value>
-</data>
-<data name="_Model._BaseItemMaster._Code" xml:space="preserve">
-<value>物料编码</value>
-</data>
-<data name="_Model._BaseItemMaster._Name" xml:space="preserve">
-<value>物料名称</value>
 </data>
 <data name="_Model._BaseItemMaster._SPECS" xml:space="preserve">
 <value>规格</value>
@@ -2162,6 +2177,12 @@
 </data>
 <data name="_Model._BaseItemMaster._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._BaseItemMaster._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseItemMaster._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._BaseItemMaster._ID" xml:space="preserve">
 <value>ID</value>
@@ -2288,6 +2309,9 @@
 </data>
 <data name="_Model._BaseInventory._InventoryMoveLocationLine_BaseInventory" xml:space="preserve">
 <value>移库单行</value>
+</data>
+<data name="_Model._BaseInventory._InventoryOtherShipLine_Inventory" xml:space="preserve">
+<value>其它出库单行</value>
 </data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>用户存储地点对照关系</value>
@@ -2835,12 +2859,6 @@
 <data name="_Model.BaseSupplier" xml:space="preserve">
 <value>供应商</value>
 </data>
-<data name="_Model._BaseSupplier._Code" xml:space="preserve">
-<value>供应商编码</value>
-</data>
-<data name="_Model._BaseSupplier._Name" xml:space="preserve">
-<value>供应商名称</value>
-</data>
 <data name="_Model._BaseSupplier._ShortName" xml:space="preserve">
 <value>供应商简称</value>
 </data>
@@ -2858,6 +2876,12 @@
 </data>
 <data name="_Model._BaseSupplier._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._BaseSupplier._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseSupplier._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._BaseSupplier._ID" xml:space="preserve">
 <value>ID</value>
@@ -2975,9 +2999,6 @@
 </data>
 <data name="_Model._PurchaseReceivementLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
-</data>
-<data name="_Model._PurchaseReceivementLine._IsValid" xml:space="preserve">
-<value>是否有效</value>
 </data>
 <data name="_Model.BaseDocExternal" xml:space="preserve">
 <value>外部数据单据基类</value>
@@ -3342,12 +3363,6 @@
 <data name="_Model._InventoryTransferOutDirectDocType._Organization" xml:space="preserve">
 <value>组织</value>
 </data>
-<data name="_Model._InventoryTransferOutDirectDocType._Code" xml:space="preserve">
-<value>单据编码</value>
-</data>
-<data name="_Model._InventoryTransferOutDirectDocType._Name" xml:space="preserve">
-<value>单据名称</value>
-</data>
 <data name="_Model._InventoryTransferOutDirectDocType._Memo" xml:space="preserve">
 <value>备注</value>
 </data>
@@ -3359,6 +3374,12 @@
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._Name" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._ID" xml:space="preserve">
 <value>ID</value>
@@ -4440,6 +4461,12 @@
 <data name="_Model._BaseOperator._LastUpdateTime" xml:space="preserve">
 <value>最后修改时间</value>
 </data>
+<data name="_Model._BaseOperator._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseOperator._Name" xml:space="preserve">
+<value>名称</value>
+</data>
 <data name="_Model._BaseOperator._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -4472,6 +4499,9 @@
 </data>
 <data name="_Model._BaseOperator._KnifeCombine_CheckOutBy" xml:space="preserve">
 <value>刀具组合单</value>
+</data>
+<data name="_Model._BaseOperator._InventoryOtherShip_BenefitPerson" xml:space="preserve">
+<value>其它出库单</value>
 </data>
 <data name="_Model.PrintDocument" xml:space="preserve">
 <value>单据标签打印</value>
@@ -4885,6 +4915,144 @@
 <value>创建人</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventoryOtherShipDocType" xml:space="preserve">
+<value>其它出库单单据类型</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._CreatePerson" xml:space="preserve">
+<value>ERP系统修改人</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._IsEffective" xml:space="preserve">
+<value>是否生效</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._Name" xml:space="preserve">
+<value>名称</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._IsValid" xml:space="preserve">
+<value>是否有效</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._InventoryOtherShip_DocType" xml:space="preserve">
+<value>其它出库单</value>
+</data>
+<data name="_Model.InventoryOtherShip" xml:space="preserve">
+<value>其它出库单</value>
+</data>
+<data name="_Model._InventoryOtherShip._ErpID" xml:space="preserve">
+<value>ERP单据ID</value>
+</data>
+<data name="_Model._InventoryOtherShip._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._InventoryOtherShip._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventoryOtherShip._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._InventoryOtherShip._BenefitOrganization" xml:space="preserve">
+<value>受益组织</value>
+</data>
+<data name="_Model._InventoryOtherShip._BenefitDepartment" xml:space="preserve">
+<value>受益部门</value>
+</data>
+<data name="_Model._InventoryOtherShip._BenefitPerson" xml:space="preserve">
+<value>受益人</value>
+</data>
+<data name="_Model._InventoryOtherShip._Wh" xml:space="preserve">
+<value>存储地点</value>
+</data>
+<data name="_Model._InventoryOtherShip._OwnerOrganization" xml:space="preserve">
+<value>货主组织</value>
+</data>
+<data name="_Model._InventoryOtherShip._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryOtherShip._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryOtherShip._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryOtherShip._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryOtherShip._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryOtherShip._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryOtherShip._InventoryOtherShipLine_InventoryOtherShip" xml:space="preserve">
+<value>其它出库单行</value>
+</data>
+<data name="_Model.InventoryOtherShipLine" xml:space="preserve">
+<value>其它出库单行</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._InventoryOtherShip" xml:space="preserve">
+<value>其它出库单</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._ErpID" xml:space="preserve">
+<value>ERP行ID</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._Inventory" xml:space="preserve">
+<value>库存信息</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._RcvQty" xml:space="preserve">
+<value>已入库数量</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5315,6 +5483,9 @@
 </data>
 <data name="_Enum._OperationTypeEnum._InventoryTransferInDelete" xml:space="preserve">
 <value>调入单删除</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryMoveLocation" xml:space="preserve">
+<value>移库</value>
 </data>
 <data name="_Enum._PurchaseReceivementInspectStatusEnum._NotInspect" xml:space="preserve">
 <value>未检验</value>
@@ -6375,14 +6546,44 @@
 <data name="_Page.InventoryManagement.InventoryMoveLocation.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
-<data name="Page.详情" xml:space="preserve">
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Index" xml:space="preserve">
+<value>其它出库单单据类型列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Details" xml:space="preserve">
 <value>详情</value>
 </data>
-<data name="Page.组织编码" xml:space="preserve">
-<value>组织编码</value>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Import" xml:space="preserve">
+<value>导入</value>
 </data>
-<data name="Page.组织名称" xml:space="preserve">
-<value>组织名称</value>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Index" xml:space="preserve">
+<value>其它出库单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="Page.详情" xml:space="preserve">
+<value>详情</value>
 </data>
 <data name="Page.是否生产组织" xml:space="preserve">
 <value>是否生产组织</value>
@@ -6399,20 +6600,8 @@
 <data name="Page.最后修改时间" xml:space="preserve">
 <value>最后修改时间</value>
 </data>
-<data name="Page.部门编码" xml:space="preserve">
-<value>部门编码</value>
-</data>
-<data name="Page.部门名称" xml:space="preserve">
-<value>部门名称</value>
-</data>
 <data name="Page.组织" xml:space="preserve">
 <value>组织</value>
-</data>
-<data name="Page.编码" xml:space="preserve">
-<value>编码</value>
-</data>
-<data name="Page.名称" xml:space="preserve">
-<value>名称</value>
 </data>
 <data name="Page.是否成品仓库" xml:space="preserve">
 <value>是否成品仓库</value>
@@ -6422,6 +6611,12 @@
 </data>
 <data name="Page.是否上架" xml:space="preserve">
 <value>是否上架</value>
+</data>
+<data name="Page.编码" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="Page.名称" xml:space="preserve">
+<value>名称</value>
 </data>
 <data name="Page.存储地点" xml:space="preserve">
 <value>存储地点</value>
@@ -6440,9 +6635,6 @@
 </data>
 <data name="Page.描述" xml:space="preserve">
 <value>描述</value>
-</data>
-<data name="Page.分类名称" xml:space="preserve">
-<value>分类名称</value>
 </data>
 <data name="Page.分析类别" xml:space="preserve">
 <value>分析类别</value>
@@ -6494,12 +6686,6 @@
 </data>
 <data name="Page.分类" xml:space="preserve">
 <value>分类</value>
-</data>
-<data name="Page.物料编码" xml:space="preserve">
-<value>物料编码</value>
-</data>
-<data name="Page.物料名称" xml:space="preserve">
-<value>物料名称</value>
 </data>
 <data name="Page.规格" xml:space="preserve">
 <value>规格</value>
@@ -6620,12 +6806,6 @@
 </data>
 <data name="Page.目标数量变化" xml:space="preserve">
 <value>目标数量变化</value>
-</data>
-<data name="Page.供应商编码" xml:space="preserve">
-<value>供应商编码</value>
-</data>
-<data name="Page.供应商名称" xml:space="preserve">
-<value>供应商名称</value>
 </data>
 <data name="Page.供应商简称" xml:space="preserve">
 <value>供应商简称</value>
@@ -6807,12 +6987,6 @@
 <data name="Page.ERP系统修改人" xml:space="preserve">
 <value>ERP系统修改人</value>
 </data>
-<data name="Page.单据编码" xml:space="preserve">
-<value>单据编码</value>
-</data>
-<data name="Page.单据名称" xml:space="preserve">
-<value>单据名称</value>
-</data>
 <data name="Page.工号" xml:space="preserve">
 <value>工号</value>
 </data>
@@ -6957,6 +7131,18 @@
 <data name="Page.出库库位" xml:space="preserve">
 <value>出库库位</value>
 </data>
+<data name="Page.受益组织" xml:space="preserve">
+<value>受益组织</value>
+</data>
+<data name="Page.受益部门" xml:space="preserve">
+<value>受益部门</value>
+</data>
+<data name="Page.受益人" xml:space="preserve">
+<value>受益人</value>
+</data>
+<data name="Page.货主组织" xml:space="preserve">
+<value>货主组织</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
 </data>
@@ -7034,6 +7220,9 @@
 </data>
 <data name="_Model._InventoryMoveLocation._InventoryMoveLocation" xml:space="preserve">
 <value>库存移动位置</value>
+</data>
+<data name="_Model._InventoryOtherShip._InventoryOtherShip" xml:space="preserve">
+<value>库存其他船舶</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -7172,5 +7361,11 @@
 </data>
 <data name="_Group.InventoryMoveLocation" xml:space="preserve">
 <value>库存移动位置</value>
+</data>
+<data name="_Group.InventoryOtherShipDocType" xml:space="preserve">
+<value>库存其他船舶文件类型</value>
+</data>
+<data name="_Group.InventoryOtherShip" xml:space="preserve">
+<value>库存其他船舶</value>
 </data>
 </root>

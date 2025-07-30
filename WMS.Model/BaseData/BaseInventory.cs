@@ -99,6 +99,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryMoveLocationLine._BaseInventory")]
         [InverseProperty("BaseInventory")]
         public List<InventoryMoveLocationLine> InventoryMoveLocationLine_BaseInventory { get; set; }
+        [Display(Name = "_Model._InventoryOtherShipLine._Inventory")]
+        [InverseProperty("Inventory")]
+        public List<InventoryOtherShipLine> InventoryOtherShipLine_Inventory { get; set; }
     }
 
 }

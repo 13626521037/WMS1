@@ -10,6 +10,7 @@ using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.InventoryManagement;
+using WMS.Model.KnifeManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -21,16 +22,6 @@ namespace WMS.Model.BaseData
     [Display(Name = "_Model.BaseWareHouse")]
     public class BaseWareHouse : BaseExternal
     {
-        //[Display(Name = "_Model._BaseWareHouse._Code")]
-        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        //[Comment("编码")]
-        //[Required(ErrorMessage = "Validate.{0}required")]
-        //public string Code { get; set; }
-        //[Display(Name = "_Model._BaseWareHouse._Name")]
-        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        //[Comment("名称")]
-        //[Required(ErrorMessage = "Validate.{0}required")]
-        //public string Name { get; set; }
         [Display(Name = "_Model._BaseWareHouse._Organization")]
         [Comment("组织")]
         public BaseOrganization Organization { get; set; }
@@ -87,6 +78,49 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryTransferIn._TransInWh")]
         [InverseProperty("TransInWh")]
         public List<InventoryTransferIn> InventoryTransferIn_TransInWh { get; set; }
+        [Display(Name = "_Model._KnifeCheckOut._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeCheckOut> KnifeCheckOut_WareHouse { get; set; }
+        [Display(Name = "_Model._KnifeScrap._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeScrap> KnifeScrap_WareHouse { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeCheckIn> KnifeCheckIn_WareHouse { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeGrindRequest> KnifeGrindRequest_WareHouse { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeGrindOut> KnifeGrindOut_WareHouse { get; set; }
+        [Display(Name = "_Model._KnifeGrindIn._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeGrindIn> KnifeGrindIn_WareHouse { get; set; }
+        [Display(Name = "_Model._KnifeCombine._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeCombine> KnifeCombine_WareHouse { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._FromWH")]
+        [InverseProperty("FromWH")]
+        public List<KnifeTransferIn> KnifeTransferIn_FromWH { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._ToWH")]
+        [InverseProperty("ToWH")]
+        public List<KnifeTransferIn> KnifeTransferIn_ToWH { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeTransferIn> KnifeTransferIn_WareHouse { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._ToWh")]
+        [InverseProperty("ToWh")]
+        public List<KnifeTransferOut> KnifeTransferOut_ToWh { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._FromWH")]
+        [InverseProperty("FromWH")]
+        public List<KnifeTransferOut> KnifeTransferOut_FromWH { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<KnifeTransferOut> KnifeTransferOut_WareHouse { get; set; }
+        [Display(Name = "_Model._InventoryOtherShip._Wh")]
+        [InverseProperty("Wh")]
+        public List<InventoryOtherShip> InventoryOtherShip_Wh { get; set; }
+
         /// <summary>
         /// U9同步时传递的组织ID
         /// </summary>

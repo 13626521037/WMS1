@@ -8,6 +8,8 @@ using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
+using WMS.Model.KnifeManagement;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -57,7 +59,25 @@ namespace WMS.Model.BaseData
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("备注")]
         public string Memo { get; set; }
+        [Display(Name = "_Model._Knife._CurrentCheckOutBy")]
+        [InverseProperty("CurrentCheckOutBy")]
+        public List<Knife> Knife_CurrentCheckOutBy { get; set; }
+        [Display(Name = "_Model._KnifeCheckOut._CheckOutBy")]
+        [InverseProperty("CheckOutBy")]
+        public List<KnifeCheckOut> KnifeCheckOut_CheckOutBy { get; set; }
+        [Display(Name = "_Model._KnifeOperation._OperationBy")]
+        [InverseProperty("OperationBy")]
+        public List<KnifeOperation> KnifeOperation_OperationBy { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._CheckInBy")]
+        [InverseProperty("CheckInBy")]
+        public List<KnifeCheckIn> KnifeCheckIn_CheckInBy { get; set; }
+        [Display(Name = "_Model._KnifeCombine._CheckOutBy")]
+        [InverseProperty("CheckOutBy")]
+        public List<KnifeCombine> KnifeCombine_CheckOutBy { get; set; }
+        [Display(Name = "_Model._InventoryOtherShip._BenefitPerson")]
+        [InverseProperty("BenefitPerson")]
+        public List<InventoryOtherShip> InventoryOtherShip_BenefitPerson { get; set; }
 
-	}
+    }
 
 }

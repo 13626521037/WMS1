@@ -1530,6 +1530,12 @@
 <data name="_Model._BaseExternal._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
 </data>
+<data name="_Model._BaseExternal._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseExternal._Name" xml:space="preserve">
+<value>name</value>
+</data>
 <data name="_Model._BaseExternal._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -1551,12 +1557,6 @@
 <data name="_Model.BaseDepartment" xml:space="preserve">
 <value>department</value>
 </data>
-<data name="_Model._BaseDepartment._Code" xml:space="preserve">
-<value>Department Code</value>
-</data>
-<data name="_Model._BaseDepartment._Name" xml:space="preserve">
-<value>Department Name</value>
-</data>
 <data name="_Model._BaseDepartment._Organization" xml:space="preserve">
 <value>organization</value>
 </data>
@@ -1574,6 +1574,12 @@
 </data>
 <data name="_Model._BaseDepartment._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._BaseDepartment._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseDepartment._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._BaseDepartment._ID" xml:space="preserve">
 <value>id</value>
@@ -1602,14 +1608,11 @@
 <data name="_Model._BaseDepartment._BaseOperator_Department" xml:space="preserve">
 <value>salesman</value>
 </data>
+<data name="_Model._BaseDepartment._InventoryOtherShip_BenefitDepartment" xml:space="preserve">
+<value>Other outbound orders</value>
+</data>
 <data name="_Model.BaseOrganization" xml:space="preserve">
 <value>organization</value>
-</data>
-<data name="_Model._BaseOrganization._Code" xml:space="preserve">
-<value>Organizational code</value>
-</data>
-<data name="_Model._BaseOrganization._Name" xml:space="preserve">
-<value>Organization Name</value>
 </data>
 <data name="_Model._BaseOrganization._IsProduction" xml:space="preserve">
 <value>Is it a production organization</value>
@@ -1628,6 +1631,12 @@
 </data>
 <data name="_Model._BaseOrganization._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._BaseOrganization._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseOrganization._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._BaseOrganization._ID" xml:space="preserve">
 <value>id</value>
@@ -1695,14 +1704,17 @@
 <data name="_Model._BaseOrganization._PrintMO_Org" xml:space="preserve">
 <value>Production printing</value>
 </data>
+<data name="_Model._BaseOrganization._InventoryOtherShipDocType_Organization" xml:space="preserve">
+<value>Other types of outbound documents</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryOtherShip_BenefitOrganization" xml:space="preserve">
+<value>Other outbound orders</value>
+</data>
+<data name="_Model._BaseOrganization._InventoryOtherShip_OwnerOrganization" xml:space="preserve">
+<value>Other outbound orders</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>unit</value>
-</data>
-<data name="_Model._BaseUnit._Code" xml:space="preserve">
-<value>code</value>
-</data>
-<data name="_Model._BaseUnit._Name" xml:space="preserve">
-<value>name</value>
 </data>
 <data name="_Model._BaseUnit._IsEffective" xml:space="preserve">
 <value>Is it effective</value>
@@ -1715,6 +1727,12 @@
 </data>
 <data name="_Model._BaseUnit._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._BaseUnit._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseUnit._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._BaseUnit._ID" xml:space="preserve">
 <value>id</value>
@@ -1740,12 +1758,6 @@
 <data name="_Model.BaseWareHouse" xml:space="preserve">
 <value>storage location</value>
 </data>
-<data name="_Model._BaseWareHouse._Code" xml:space="preserve">
-<value>code</value>
-</data>
-<data name="_Model._BaseWareHouse._Name" xml:space="preserve">
-<value>name</value>
-</data>
 <data name="_Model._BaseWareHouse._Organization" xml:space="preserve">
 <value>organization</value>
 </data>
@@ -1769,6 +1781,12 @@
 </data>
 <data name="_Model._BaseWareHouse._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._BaseWareHouse._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseWareHouse._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._BaseWareHouse._ID" xml:space="preserve">
 <value>id</value>
@@ -1856,6 +1874,9 @@
 </data>
 <data name="_Model._BaseWareHouse._KnifeTransferOut_WareHouse" xml:space="preserve">
 <value>Tool retrieval form</value>
+</data>
+<data name="_Model._BaseWareHouse._InventoryOtherShip_Wh" xml:space="preserve">
+<value>Other outbound orders</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>Warehouse area</value>
@@ -2007,12 +2028,6 @@
 <data name="_Model._BaseItemCategory._Organization" xml:space="preserve">
 <value>organization</value>
 </data>
-<data name="_Model._BaseItemCategory._Code" xml:space="preserve">
-<value>code</value>
-</data>
-<data name="_Model._BaseItemCategory._Name" xml:space="preserve">
-<value>Classification name</value>
-</data>
 <data name="_Model._BaseItemCategory._AnalysisType" xml:space="preserve">
 <value>Analysis category</value>
 </data>
@@ -2024,6 +2039,12 @@
 </data>
 <data name="_Model._BaseItemCategory._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._BaseItemCategory._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseItemCategory._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._BaseItemCategory._ID" xml:space="preserve">
 <value>id</value>
@@ -2049,17 +2070,17 @@
 <data name="_Model.BaseAnalysisType" xml:space="preserve">
 <value>Category of Material Analysis</value>
 </data>
-<data name="_Model._BaseAnalysisType._Code" xml:space="preserve">
-<value>code</value>
-</data>
-<data name="_Model._BaseAnalysisType._Name" xml:space="preserve">
-<value>name</value>
-</data>
 <data name="_Model._BaseAnalysisType._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
 </data>
 <data name="_Model._BaseAnalysisType._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._BaseAnalysisType._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseAnalysisType._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._BaseAnalysisType._ID" xml:space="preserve">
 <value>id</value>
@@ -2093,12 +2114,6 @@
 </data>
 <data name="_Model._BaseItemMaster._ItemCategory" xml:space="preserve">
 <value>classification</value>
-</data>
-<data name="_Model._BaseItemMaster._Code" xml:space="preserve">
-<value>material code</value>
-</data>
-<data name="_Model._BaseItemMaster._Name" xml:space="preserve">
-<value>Material name</value>
 </data>
 <data name="_Model._BaseItemMaster._SPECS" xml:space="preserve">
 <value>specifications</value>
@@ -2156,6 +2171,12 @@
 </data>
 <data name="_Model._BaseItemMaster._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._BaseItemMaster._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseItemMaster._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._BaseItemMaster._ID" xml:space="preserve">
 <value>id</value>
@@ -2282,6 +2303,9 @@
 </data>
 <data name="_Model._BaseInventory._InventoryMoveLocationLine_BaseInventory" xml:space="preserve">
 <value>Single line transfer of inventory</value>
+</data>
+<data name="_Model._BaseInventory._InventoryOtherShipLine_Inventory" xml:space="preserve">
+<value>Other outbound single line</value>
 </data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>User storage location comparison relationship</value>
@@ -2653,7 +2677,7 @@
 <value>notes</value>
 </data>
 <data name="_Model._BaseInventoryLog._TargetDiffQty" xml:space="preserve">
-<value>Target quantity change</value>
+<value>Change in target quantity</value>
 </data>
 <data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
 <value>id</value>
@@ -2829,12 +2853,6 @@
 <data name="_Model.BaseSupplier" xml:space="preserve">
 <value>supplier</value>
 </data>
-<data name="_Model._BaseSupplier._Code" xml:space="preserve">
-<value>supplier code</value>
-</data>
-<data name="_Model._BaseSupplier._Name" xml:space="preserve">
-<value>Supplier Name</value>
-</data>
 <data name="_Model._BaseSupplier._ShortName" xml:space="preserve">
 <value>Supplier abbreviation</value>
 </data>
@@ -2852,6 +2870,12 @@
 </data>
 <data name="_Model._BaseSupplier._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._BaseSupplier._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseSupplier._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._BaseSupplier._ID" xml:space="preserve">
 <value>id</value>
@@ -2969,9 +2993,6 @@
 </data>
 <data name="_Model._PurchaseReceivementLine._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
-</data>
-<data name="_Model._PurchaseReceivementLine._IsValid" xml:space="preserve">
-<value>Valid or not</value>
 </data>
 <data name="_Model.BaseDocExternal" xml:space="preserve">
 <value>External data document base class</value>
@@ -3336,12 +3357,6 @@
 <data name="_Model._InventoryTransferOutDirectDocType._Organization" xml:space="preserve">
 <value>organization</value>
 </data>
-<data name="_Model._InventoryTransferOutDirectDocType._Code" xml:space="preserve">
-<value>Document code</value>
-</data>
-<data name="_Model._InventoryTransferOutDirectDocType._Name" xml:space="preserve">
-<value>Document Name</value>
-</data>
 <data name="_Model._InventoryTransferOutDirectDocType._Memo" xml:space="preserve">
 <value>notes</value>
 </data>
@@ -3353,6 +3368,12 @@
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._InventoryTransferOutDirectDocType._Name" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._ID" xml:space="preserve">
 <value>id</value>
@@ -4434,6 +4455,12 @@
 <data name="_Model._BaseOperator._LastUpdateTime" xml:space="preserve">
 <value>last-modified</value>
 </data>
+<data name="_Model._BaseOperator._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._BaseOperator._Name" xml:space="preserve">
+<value>name</value>
+</data>
 <data name="_Model._BaseOperator._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -4466,6 +4493,9 @@
 </data>
 <data name="_Model._BaseOperator._KnifeCombine_CheckOutBy" xml:space="preserve">
 <value>Tool combination sheet</value>
+</data>
+<data name="_Model._BaseOperator._InventoryOtherShip_BenefitPerson" xml:space="preserve">
+<value>Other outbound orders</value>
 </data>
 <data name="_Model.PrintDocument" xml:space="preserve">
 <value>Printing of document labels</value>
@@ -4879,6 +4909,144 @@
 <value>founder</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.InventoryOtherShipDocType" xml:space="preserve">
+<value>Other types of outbound documents</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._CreatePerson" xml:space="preserve">
+<value>ERP system modifier</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._Organization" xml:space="preserve">
+<value>organization</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._IsEffective" xml:space="preserve">
+<value>Is it effective</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._SourceSystemId" xml:space="preserve">
+<value>Source system primary key</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._LastUpdateTime" xml:space="preserve">
+<value>last-modified</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._Code" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._Name" xml:space="preserve">
+<value>name</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._IsValid" xml:space="preserve">
+<value>Valid or not</value>
+</data>
+<data name="_Model._InventoryOtherShipDocType._InventoryOtherShip_DocType" xml:space="preserve">
+<value>Other outbound orders</value>
+</data>
+<data name="_Model.InventoryOtherShip" xml:space="preserve">
+<value>Other outbound orders</value>
+</data>
+<data name="_Model._InventoryOtherShip._ErpID" xml:space="preserve">
+<value>ERP document ID</value>
+</data>
+<data name="_Model._InventoryOtherShip._BusinessDate" xml:space="preserve">
+<value>Business Date</value>
+</data>
+<data name="_Model._InventoryOtherShip._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._InventoryOtherShip._DocType" xml:space="preserve">
+<value>Document type</value>
+</data>
+<data name="_Model._InventoryOtherShip._BenefitOrganization" xml:space="preserve">
+<value>Beneficial organizations</value>
+</data>
+<data name="_Model._InventoryOtherShip._BenefitDepartment" xml:space="preserve">
+<value>benefiting department</value>
+</data>
+<data name="_Model._InventoryOtherShip._BenefitPerson" xml:space="preserve">
+<value>beneficiary</value>
+</data>
+<data name="_Model._InventoryOtherShip._Wh" xml:space="preserve">
+<value>storage location</value>
+</data>
+<data name="_Model._InventoryOtherShip._OwnerOrganization" xml:space="preserve">
+<value>Shipper organization</value>
+</data>
+<data name="_Model._InventoryOtherShip._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventoryOtherShip._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryOtherShip._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryOtherShip._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryOtherShip._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryOtherShip._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._InventoryOtherShip._InventoryOtherShipLine_InventoryOtherShip" xml:space="preserve">
+<value>Other outbound single line</value>
+</data>
+<data name="_Model.InventoryOtherShipLine" xml:space="preserve">
+<value>Other outbound single line</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._InventoryOtherShip" xml:space="preserve">
+<value>Other outbound orders</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._ErpID" xml:space="preserve">
+<value>ERP line ID</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._DocLineNo" xml:space="preserve">
+<value>Line number</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._Inventory" xml:space="preserve">
+<value>Inventory information</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._RcvQty" xml:space="preserve">
+<value>Quantity already in stock</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryOtherShipLine._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5309,6 +5477,9 @@
 </data>
 <data name="_Enum._OperationTypeEnum._InventoryTransferInDelete" xml:space="preserve">
 <value>Transfer in order deletion</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryMoveLocation" xml:space="preserve">
+<value>Moving inventory</value>
 </data>
 <data name="_Enum._PurchaseReceivementInspectStatusEnum._NotInspect" xml:space="preserve">
 <value>Unchecked</value>
@@ -6369,14 +6540,44 @@
 <data name="_Page.InventoryManagement.InventoryMoveLocation.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
-<data name="Page.详情" xml:space="preserve">
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Index" xml:space="preserve">
+<value>List of other types of outbound documents</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Details" xml:space="preserve">
 <value>details</value>
 </data>
-<data name="Page.组织编码" xml:space="preserve">
-<value>Organizational code</value>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.Import" xml:space="preserve">
+<value>import</value>
 </data>
-<data name="Page.组织名称" xml:space="preserve">
-<value>Organization Name</value>
+<data name="_Page.InventoryManagement.InventoryOtherShipDocType.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Index" xml:space="preserve">
+<value>List of other outbound orders</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherShip.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="Page.详情" xml:space="preserve">
+<value>details</value>
 </data>
 <data name="Page.是否生产组织" xml:space="preserve">
 <value>Is it a production organization</value>
@@ -6393,20 +6594,8 @@
 <data name="Page.最后修改时间" xml:space="preserve">
 <value>last-modified</value>
 </data>
-<data name="Page.部门编码" xml:space="preserve">
-<value>Department Code</value>
-</data>
-<data name="Page.部门名称" xml:space="preserve">
-<value>Department Name</value>
-</data>
 <data name="Page.组织" xml:space="preserve">
 <value>organization</value>
-</data>
-<data name="Page.编码" xml:space="preserve">
-<value>code</value>
-</data>
-<data name="Page.名称" xml:space="preserve">
-<value>name</value>
 </data>
 <data name="Page.是否成品仓库" xml:space="preserve">
 <value>Is it a finished product warehouse</value>
@@ -6416,6 +6605,12 @@
 </data>
 <data name="Page.是否上架" xml:space="preserve">
 <value>Is it listed</value>
+</data>
+<data name="Page.编码" xml:space="preserve">
+<value>code</value>
+</data>
+<data name="Page.名称" xml:space="preserve">
+<value>name</value>
 </data>
 <data name="Page.存储地点" xml:space="preserve">
 <value>storage location</value>
@@ -6434,9 +6629,6 @@
 </data>
 <data name="Page.描述" xml:space="preserve">
 <value>describe</value>
-</data>
-<data name="Page.分类名称" xml:space="preserve">
-<value>Classification name</value>
 </data>
 <data name="Page.分析类别" xml:space="preserve">
 <value>Analysis category</value>
@@ -6488,12 +6680,6 @@
 </data>
 <data name="Page.分类" xml:space="preserve">
 <value>classification</value>
-</data>
-<data name="Page.物料编码" xml:space="preserve">
-<value>material code</value>
-</data>
-<data name="Page.物料名称" xml:space="preserve">
-<value>Material name</value>
 </data>
 <data name="Page.规格" xml:space="preserve">
 <value>specifications</value>
@@ -6613,13 +6799,7 @@
 <value>Change in the number of sources</value>
 </data>
 <data name="Page.目标数量变化" xml:space="preserve">
-<value>Target quantity change</value>
-</data>
-<data name="Page.供应商编码" xml:space="preserve">
-<value>supplier code</value>
-</data>
-<data name="Page.供应商名称" xml:space="preserve">
-<value>Supplier Name</value>
+<value>Change in target quantity</value>
 </data>
 <data name="Page.供应商简称" xml:space="preserve">
 <value>Supplier abbreviation</value>
@@ -6801,12 +6981,6 @@
 <data name="Page.ERP系统修改人" xml:space="preserve">
 <value>ERP system modifier</value>
 </data>
-<data name="Page.单据编码" xml:space="preserve">
-<value>Document code</value>
-</data>
-<data name="Page.单据名称" xml:space="preserve">
-<value>Document Name</value>
-</data>
 <data name="Page.工号" xml:space="preserve">
 <value>work number</value>
 </data>
@@ -6951,6 +7125,18 @@
 <data name="Page.出库库位" xml:space="preserve">
 <value>Outbound warehouse location</value>
 </data>
+<data name="Page.受益组织" xml:space="preserve">
+<value>Beneficial organizations</value>
+</data>
+<data name="Page.受益部门" xml:space="preserve">
+<value>benefiting department</value>
+</data>
+<data name="Page.受益人" xml:space="preserve">
+<value>beneficiary</value>
+</data>
+<data name="Page.货主组织" xml:space="preserve">
+<value>Shipper organization</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
 </data>
@@ -7028,6 +7214,9 @@
 </data>
 <data name="_Model._InventoryMoveLocation._InventoryMoveLocation" xml:space="preserve">
 <value>InventoryMoveLocation</value>
+</data>
+<data name="_Model._InventoryOtherShip._InventoryOtherShip" xml:space="preserve">
+<value>InventoryOtherShip</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -7166,5 +7355,11 @@
 </data>
 <data name="_Group.InventoryMoveLocation" xml:space="preserve">
 <value>InventoryMoveLocation</value>
+</data>
+<data name="_Group.InventoryOtherShipDocType" xml:space="preserve">
+<value>InventoryOtherShipDocType</value>
+</data>
+<data name="_Group.InventoryOtherShip" xml:space="preserve">
+<value>InventoryOtherShip</value>
 </data>
 </root>

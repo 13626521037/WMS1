@@ -22,16 +22,6 @@ namespace WMS.Model.BaseData
     [Display(Name = "_Model.BaseOrganization")]
     public class BaseOrganization : BaseExternal
     {
-        //[Display(Name = "_Model._BaseOrganization._Code")]
-        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        //[Comment("组织编码")]
-        //[Required(ErrorMessage = "Validate.{0}required")]
-        //public string Code { get; set; }
-        //[Display(Name = "_Model._BaseOrganization._Name")]
-        //[StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        //[Comment("组织名称")]
-        //[Required(ErrorMessage = "Validate.{0}required")]
-        //public string Name { get; set; }
         [Display(Name = "_Model._BaseOrganization._IsProduction")]
         [Comment("是否生产组织")]
         [Required(ErrorMessage = "Validate.{0}required")]
@@ -96,6 +86,15 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PrintMO._Org")]
         [InverseProperty("Org")]
         public List<PrintMO> PrintMO_Org { get; set; }
+        [Display(Name = "_Model._InventoryOtherShipDocType._Organization")]
+        [InverseProperty("Organization")]
+        public List<InventoryOtherShipDocType> InventoryOtherShipDocType_Organization { get; set; }
+        [Display(Name = "_Model._InventoryOtherShip._BenefitOrganization")]
+        [InverseProperty("BenefitOrganization")]
+        public List<InventoryOtherShip> InventoryOtherShip_BenefitOrganization { get; set; }
+        [Display(Name = "_Model._InventoryOtherShip._OwnerOrganization")]
+        [InverseProperty("OwnerOrganization")]
+        public List<InventoryOtherShip> InventoryOtherShip_OwnerOrganization { get; set; }
     }
 
 }

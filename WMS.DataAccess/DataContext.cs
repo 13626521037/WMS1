@@ -49,18 +49,21 @@ namespace WMS.DataAccess
 
         #region 库存管理
 
+        // 组托
         public DbSet<InventoryPalletVirtual> InventoryPalletVirtuals { get; set; }
         public DbSet<InventoryPalletVirtualLine> InventoryPalletVirtualLines { get; set; }
 
+        // 冻结、解冻
         public DbSet<InventoryFreeze> InventoryFreezes { get; set; }
         public DbSet<InventoryFreezeLine> InventoryFreezeLines { get; set; }
-
         public DbSet<InventoryUnfreeze> InventoryUnfreezes { get; set; }
         public DbSet<InventoryUnfreezeLine> InventoryUnfreezeLines { get; set; }
 
+        // 库存拆分
         public DbSet<InventorySplit> InventorySplits { get; set; }
         public DbSet<InventoryAdjustDirect> InventoryAdjustDirects { get; set; }
 
+        // 移库
         public DbSet<InventoryMoveLocation> InventoryMoveLocations { get; set; }
         public DbSet<InventoryMoveLocationLine> InventoryMoveLocationLines { get; set; }
 
@@ -72,6 +75,11 @@ namespace WMS.DataAccess
         public DbSet<InventoryTransferOutManualLine> InventoryTransferOutManualLines { get; set; }
         public DbSet<InventoryTransferIn> InventoryTransferIns { get; set; }
         public DbSet<InventoryTransferInLine> InventoryTransferInLines { get; set; }
+
+        // 杂发、杂收
+        public DbSet<InventoryOtherShipDocType> InventoryOtherShipDocTypes { get; set; }
+        public DbSet<InventoryOtherShip> InventoryOtherShips { get; set; }
+        public DbSet<InventoryOtherShipLine> InventoryOtherShipLines { get; set; }
 
         #endregion
 
