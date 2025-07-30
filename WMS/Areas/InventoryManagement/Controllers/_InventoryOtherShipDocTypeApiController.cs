@@ -75,8 +75,25 @@ namespace WMS.InventoryManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+        [ActionDescription("同步数据")]
+        [HttpPost]
+        public ActionResult SyncData(string Code)
+        {
+            InventoryOtherShipDocTypeVM vm = Wtm.CreateVM<InventoryOtherShipDocTypeVM>();
+            DateTime start = DateTime.Now;
+            vm.SyncData(Code);
+            if (ModelState.IsValid)
+            {
+                DateTime end = DateTime.Now;
+                return FFResult().CloseDialog().RefreshGrid()
+                    .Alert($"同步成功<br/>新增：{vm.InsertQty}条<br/>修改：{vm.UpdateQty}条<br/>删除（失效）：{vm.DeleteQty}条<br/>耗时：{(int)((end - start).TotalSeconds)}秒");
+            }
+            else
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
 
 
         #region BatchEdit

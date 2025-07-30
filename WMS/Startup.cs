@@ -181,6 +181,13 @@ namespace WMS
                 MisfireHandling = MisfireHandlingMode.Ignorable
             });
 
+            // 同步杂发单单据类型（每小时09分）
+            RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-TransferOutType-Hour-9-Task", x => x.SyncOtherShipDocTypeTaskAsync(), "9 * * * *", new RecurringJobOptions()
+            {
+                TimeZone = TimeZoneInfo.Local,
+                MisfireHandling = MisfireHandlingMode.Ignorable
+            });
+
             // 同步料品（每小时10分）。料品比较慢，放在最后
             RecurringJob.AddOrUpdate<ErpSyncTaskService>("ErpSync-ItemMaster-Hour-10-Task", x => x.SyncItemMasterTaskAsync(), "10 * * * *", new RecurringJobOptions()
             {

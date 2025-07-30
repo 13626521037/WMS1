@@ -17,13 +17,14 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipDocTypeVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("InventoryOtherShipDocType","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                this.MakeAction("InventoryOtherShipDocType","SyncData",@Localizer["同步数据"].Value,@Localizer["同步数据"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",900,500).SetShowInRow(false).SetHideOnToolBar(false),
+                //this.MakeAction("InventoryOtherShipDocType","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 this.MakeAction("InventoryOtherShipDocType","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("InventoryOtherShipDocType","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("InventoryOtherShipDocType", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("InventoryOtherShipDocType", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("InventoryOtherShipDocType","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                this.MakeAction("InventoryOtherShipDocType","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                //this.MakeAction("InventoryOtherShipDocType","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                //this.MakeStandardAction("InventoryOtherShipDocType", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeStandardAction("InventoryOtherShipDocType", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("InventoryOtherShipDocType","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("InventoryOtherShipDocType","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("InventoryOtherShipDocType","InventoryOtherShipDocTypeExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"InventoryManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
@@ -32,20 +33,20 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipDocTypeVMs
         protected override IEnumerable<IGridColumn<InventoryOtherShipDocType_View>> InitGridHeader()
         {
             return new List<GridColumn<InventoryOtherShipDocType_View>>{
-                
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_CreatePerson).SetTitle(@Localizer["Page.ERP系统修改人"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_Organization).SetTitle(@Localizer["Page.组织"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_IsEffective).SetTitle(@Localizer["Page.是否生效"].Value),
+                this.MakeGridHeader(x => x.ID, width: 250),
+                this.MakeGridHeader(x => x.InventoryOtherShipDocType_CreatePerson, width: 95).SetTitle(@Localizer["Page.ERP系统修改人"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShipDocType_Organization, width: 220).SetTitle(@Localizer["Page.组织"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShipDocType_Code, width: 85).SetTitle(@Localizer["Page.编码"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShipDocType_Name, width: 100).SetTitle(@Localizer["Page.名称"].Value),
                 this.MakeGridHeader(x => x.InventoryOtherShipDocType_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_Code).SetTitle(@Localizer["Page.编码"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_Name).SetTitle(@Localizer["Page.名称"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShipDocType_IsValid).SetTitle(@Localizer["_Admin.IsValid"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShipDocType_SourceSystemId, width: 125).SetTitle(@Localizer["Page.来源系统主键"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShipDocType_LastUpdateTime, width: 135).SetTitle(@Localizer["Page.最后修改时间"].Value),
+                //this.MakeGridHeader(x => x.InventoryOtherShipDocType_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                //this.MakeGridHeader(x => x.InventoryOtherShipDocType_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                //this.MakeGridHeader(x => x.InventoryOtherShipDocType_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                //this.MakeGridHeader(x => x.InventoryOtherShipDocType_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShipDocType_IsEffective).SetTitle(@Localizer["Page.是否生效"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShipDocType_IsValid).SetTitle("ERP已删除"),
 
                 this.MakeGridHeaderAction(width: 200)
             };

@@ -14,7 +14,7 @@ namespace WMS.InventoryManagement.Controllers
 {
     public partial class InventoryOtherShipDocTypeController : BaseController
     {
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryOtherShipDocType.Create")]
         public ActionResult Create()
         {
@@ -23,7 +23,7 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryOtherShipDocType.Edit")]
         public ActionResult Edit(string id)
         {
@@ -32,7 +32,7 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryOtherShipDocType.Index", IsPage = true)]
         public ActionResult Index(string id)
         {
@@ -44,7 +44,7 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryOtherShipDocType.Details")]
         public ActionResult Details(string id)
         {
@@ -53,7 +53,7 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryOtherShipDocType.Import")]
         public ActionResult Import()
         {
@@ -62,7 +62,7 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryOtherShipDocType.BatchEdit")]
         [HttpPost]
         public ActionResult BatchEdit(string[] IDs)
@@ -97,7 +97,12 @@ namespace WMS.InventoryManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+        [ActionDescription("同步数据")]
+        public ActionResult SyncData()
+        {
+            return PartialView();
+        }
     }
 }
 

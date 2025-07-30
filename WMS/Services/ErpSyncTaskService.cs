@@ -17,6 +17,7 @@ using WMS.ViewModel.BaseData.BaseItemCategoryVMs;
 using WMS.ViewModel.BaseData.BaseOperatorVMs;
 using WMS.ViewModel.BaseData.BaseItemMasterVMs;
 using WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectDocTypeVMs;
+using WMS.ViewModel.InventoryManagement.InventoryOtherShipDocTypeVMs;
 
 namespace WMS.Services
 {
@@ -397,6 +398,45 @@ namespace WMS.Services
             await Task.Run(() =>
             {
                 InventoryTransferOutDirectDocTypeVM vm = _wtm.CreateVM<InventoryTransferOutDirectDocTypeVM>();
+                vm.SyncData("");
+            });
+        }
+
+        #endregion
+
+        #region 同步杂发单单据类型业务（依赖：组织）
+
+        /// <summary>
+        /// 同步杂发单单据类型业务
+        /// </summary>
+        /// <returns></returns>
+        public async Task SyncOtherShipDocTypeTaskAsync()
+        {
+            try
+            {
+                _logger.LogInformation("任务开始执行 - {Time}", DateTime.Now);
+
+                // 任务逻辑
+                await DoSyncOtherShipDocTypeAsync();
+
+                _logger.LogInformation("任务执行完成 - {Time}", DateTime.Now);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "任务执行失败");
+                throw;  // Hangfire会自动重试
+            }
+        }
+
+        /// <summary>
+        /// 实际执行同步杂发单单据类型业务的逻辑
+        /// </summary>
+        /// <returns></returns>
+        private async Task DoSyncOtherShipDocTypeAsync()
+        {
+            await Task.Run(() =>
+            {
+                InventoryOtherShipDocTypeVM vm = _wtm.CreateVM<InventoryOtherShipDocTypeVM>();
                 vm.SyncData("");
             });
         }

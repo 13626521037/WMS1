@@ -478,6 +478,22 @@ namespace WMS.Util
         }
 
         /// <summary>
+        /// （其它调出单——杂发）获取调出单单据类型
+        /// </summary>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        public U9Return<List<InventoryOtherShipDocType>> GetMiscShipDocTypes(string code)
+        {
+            GetTransferOutDocTypePara para = new GetTransferOutDocTypePara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.code = code;
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<InventoryOtherShipDocType>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncMiscShipDocType.svc"), paras);
+        }
+
+        /// <summary>
         /// （直接调出单）创建调出单
         /// </summary>
         /// <param name="data"></param>
