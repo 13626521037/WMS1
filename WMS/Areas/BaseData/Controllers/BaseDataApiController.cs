@@ -1,11 +1,14 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Elsa;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Mvc;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 using WMS.Util;
 using WMS.ViewModel.BaseData.BaseSysParaVMs;
 
@@ -205,5 +208,132 @@ namespace WMS.Areas.BaseData.Controllers
             }
             return Ok(rr);
         }
+        
+        /// <summary>
+        /// 获取组织列表（参数type：0-全部，1-生产组织，2-销售组织，3-生产+销售）
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        [HttpPost("GetListOrg")]
+        [ActionDescription("获取组织列表")]
+        public ActionResult GetListOrg(int type = 0)
+        {
+            ReturnResult<List<BaseOrganizationReturn>> rr = new ReturnResult<List<BaseOrganizationReturn>>();
+            List<BaseOrganization> orgs = DC.Set<BaseOrganization>()
+                .Where(x => x.IsEffective == Model.EffectiveEnum.Effective && x.IsValid)
+                .Where(x => type == 0 || (type == 1 && x.IsProduction == true) || (type == 2 && x.IsSale == true) || (type == 3 && (x.IsProduction == true || x.IsSale == true)))
+                .AsNoTracking()
+                .Select(x => new BaseOrganization
+                {
+                    ID = x.ID,
+                    Name = x.Name,
+                    Code = x.Code,
+                })
+                .ToList();
+            List<BaseOrganizationReturn> orgrs = new List<BaseOrganizationReturn>();
+            foreach (var org in orgs)
+            {
+                BaseOrganizationReturn orgr = new BaseOrganizationReturn();
+                orgr.ID = org.ID;
+                orgr.Name = org.Name;
+                orgr.Code = org.Code;
+                orgrs.Add(orgr);
+            }
+            rr.Entity = orgrs;
+            return Ok(rr);
+        }
+
+        /// <summary>
+        /// 获取部门列表
+        /// </summary>
+        /// <param name="orgId"></param>
+        /// <returns></returns>
+        [HttpPost("GetListDept")]
+        [ActionDescription("获取部门列表")]
+        public ActionResult GetListDept(string orgId)
+        {
+            // 进行类型转换，是为了节省流量
+            ReturnResult<List<BaseDepartmentReturn>> rr = new ReturnResult<List<BaseDepartmentReturn>>();
+            Guid id = Guid.Empty;
+            if (!string.IsNullOrEmpty(orgId))
+            {
+                Guid.TryParse(orgId, out id);
+                if (id == Guid.Empty)
+                {
+                    rr.SetFail("组织ID格式不正确");
+                    return Ok(rr);
+                }
+            }
+            List<BaseDepartment> depts = DC.Set<BaseDepartment>()
+                .Where(x => x.IsEffective == Model.EffectiveEnum.Effective && x.IsValid == true && (id == Guid.Empty || x.OrganizationId == id))
+                .AsNoTracking()
+                .Select(x => new BaseDepartment
+                {
+                    ID = x.ID,
+                    Name = x.Name,
+                    Code = x.Code,
+                    OrganizationId = x.OrganizationId
+                })
+                .ToList();
+            List<BaseDepartmentReturn> deptrs = new List<BaseDepartmentReturn>();
+            foreach (var dept in depts)
+            {
+                BaseDepartmentReturn deptr = new BaseDepartmentReturn();
+                deptr.ID = dept.ID;
+                deptr.Name = dept.Name;
+                deptr.Code = dept.Code;
+                deptr.OrgId = dept.OrganizationId;
+                deptrs.Add(deptr);
+            }
+            rr.Entity = deptrs;
+            return Ok(rr);
+        }
+
+        /// <summary>
+        /// 获取业务员列表
+        /// </summary>
+        /// <param name="deptId"></param>
+        /// <returns></returns>
+        [HttpPost("GetListOperator")]
+        [ActionDescription("获取业务员列表")]
+        public ActionResult GetListOperator(string deptId)
+        {
+            // 进行类型转换，是为了节省流量
+            ReturnResult<List<BaseOperatorReturn>> rr = new ReturnResult<List<BaseOperatorReturn>>();
+            Guid id = Guid.Empty;
+            if (!string.IsNullOrEmpty(deptId))
+            {
+                Guid.TryParse(deptId, out id);
+                if (id == Guid.Empty)
+                {
+                    rr.SetFail("部门ID格式不正确");
+                    return Ok(rr);
+                }
+            }
+            List<BaseOperator> operators = DC.Set<BaseOperator>()
+                .Where(x => x.IsEffective == Model.EffectiveEnum.Effective && x.IsValid == true && (id == Guid.Empty || x.DepartmentId == id))
+                .AsNoTracking()
+                .Select(x => new BaseOperator
+                {
+                    ID = x.ID,
+                    Name = x.Name,
+                    Code = x.Code,
+                    DepartmentId = x.DepartmentId
+                })
+                .ToList();
+            List<BaseOperatorReturn> oprs = new List<BaseOperatorReturn>();
+            foreach (var operator1 in operators)
+            {
+                BaseOperatorReturn opr = new BaseOperatorReturn();
+                opr.ID = operator1.ID;
+                opr.Name = operator1.Name;
+                opr.Code = operator1.Code;
+                opr.DeptId = operator1.DepartmentId;
+                oprs.Add(opr);
+            }
+            rr.Entity = oprs;
+            return Ok(rr);
+        }
+
     }
 }
