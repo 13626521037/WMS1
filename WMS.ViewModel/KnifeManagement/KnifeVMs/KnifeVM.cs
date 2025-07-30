@@ -188,7 +188,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     SPECS = inventory.ItemMaster.SPECS,
                     Qty = inventory.Qty,
                     SerialNumber=inventory.SerialNumber,
-
+                    bar = "1@" + inventory.ItemMaster.Code + "@"+ inventory.Qty + "@" + inventory.SerialNumber,
                 };
                 return entity;
 
@@ -252,6 +252,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     CurrentWhLocationId = knife.WhLocationId.ToString(),
                     CurrentWhLocationCode = knife.WhLocation.Code,
                     CurrentWhLocationName = knife.WhLocation.Name,
+                    bar = "1@" + knife.ItemMaster.Code + "@" + "1" + "@" + knife.KnifeNo,
+
 
                 };
                 if (type == 0)//领用时
