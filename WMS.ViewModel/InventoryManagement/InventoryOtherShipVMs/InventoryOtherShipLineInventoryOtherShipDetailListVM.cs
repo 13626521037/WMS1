@@ -14,7 +14,7 @@ using WMS.Model.BaseData;
 
 namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipLineVMs
 {
-    public partial class InventoryOtherShipLineInventoryOtherShipDetailListVM : BasePagedListVM<InventoryOtherShipLine, InventoryOtherShipLineDetailSearcher>
+    public partial class InventoryOtherShipLineInventoryOtherShipDetailListVM : BasePagedListVM<InventoryOtherShipLine_DetailView, InventoryOtherShipLineDetailSearcher>
     {
         
         protected override List<GridAction> InitGridAction()
@@ -24,31 +24,48 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipLineVMs
             };
         }
  
-        protected override IEnumerable<IGridColumn<InventoryOtherShipLine>> InitGridHeader()
+        protected override IEnumerable<IGridColumn<InventoryOtherShipLine_DetailView>> InitGridHeader()
         {
-            return new List<GridColumn<InventoryOtherShipLine>>{
+            return new List<GridColumn<InventoryOtherShipLine_DetailView>>{
                 
-                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.ID"].Value),
-                this.MakeGridHeader(x => x.ErpID).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.ERP行ID"].Value),
-                this.MakeGridHeader(x => x.DocLineNo).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Sys.RowIndex"].Value),
-                this.MakeGridHeader(x => x.InventoryId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber,SortByName:true)).SetTitle(@Localizer["Page.库存信息"].Value),
-                this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.数量"].Value),
-                this.MakeGridHeader(x => x.RcvQty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.已入库数量"].Value),
-                this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["_Admin.Remark"].Value),
+                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.ID"].Value).SetHide(),
+                this.MakeGridHeader(x => x.ErpID).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.ERP行ID"].Value).SetHide(),
+                this.MakeGridHeader(x => x.DocLineNo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Sys.RowIndex"].Value),
+                this.MakeGridHeader(x => x.ItemCode).SetEditType(EditTypeEnum.Text).SetTitle("料号"),
+                this.MakeGridHeader(x => x.SerialNumber).SetEditType(EditTypeEnum.Text).SetTitle("序列号"),
+                this.MakeGridHeader(x => x.Seiban).SetEditType(EditTypeEnum.Text).SetTitle("番号"),
+                this.MakeGridHeader(x => x.Batch).SetEditType(EditTypeEnum.Text).SetTitle("批号"),
+                //this.MakeGridHeader(x => x.InventoryId).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库存信息"].Value),
+                this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.数量"].Value),
+                //this.MakeGridHeader(x => x.RcvQty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.已入库数量"].Value),
+                //this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["_Admin.Remark"].Value),
 
             };
         }
 
         
-        public override IOrderedQueryable<InventoryOtherShipLine> GetSearchQuery()
+        public override IOrderedQueryable<InventoryOtherShipLine_DetailView> GetSearchQuery()
         {
                 
             var id = (Guid?)Searcher.InventoryOtherShipId.ConvertValue(typeof(Guid?));
             if (id == null)
-                return new List<InventoryOtherShipLine>().AsQueryable().OrderBy(x => x.ID);
+                return new List<InventoryOtherShipLine_DetailView>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<InventoryOtherShipLine>()
                 .Where(x => id == x.InventoryOtherShipId)
-
+                .Select(x => new InventoryOtherShipLine_DetailView
+                {
+                    ID = x.ID,
+                    ErpID = x.ErpID,
+                    DocLineNo = x.DocLineNo,
+                    InventoryId = x.InventoryId,
+                    Qty = x.Qty,
+                    RcvQty = x.RcvQty,
+                    Memo = x.Memo,
+                    ItemCode = x.Inventory.ItemMaster.Code,
+                    SerialNumber = x.Inventory.SerialNumber,
+                    Seiban = x.Inventory.Seiban,
+                    Batch = x.Inventory.BatchNumber
+                })
                 .OrderBy(x => x.ID);
             return query;
         }
@@ -62,5 +79,15 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipLineVMs
         public string InventoryOtherShipId { get; set; }
     }
 
+    public class InventoryOtherShipLine_DetailView : InventoryOtherShipLine
+    {
+        public string ItemCode { get; set; }
+
+        public string SerialNumber { get; set; }
+
+        public string Seiban { get; set; }
+
+        public string Batch { get; set; }
+    }
 }
 

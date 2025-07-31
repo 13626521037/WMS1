@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 using WMS.Model.KnifeManagement;
 using WMS.Model.PurchaseManagement;
 
@@ -32,7 +33,7 @@ namespace WMS.Util.U9Para.Knife
                     knifeId = knife.ID.ToString(),
                     ItemInfo_ItemCode = knife.ItemMaster.Code,
                     Wh = knife.WhLocation.WhArea.WareHouse.Code,
-                    StoreUOMQty =  "1",
+                    StoreUOMQty = "1",
                     Seiban = "",
                     BenefitOrg = handledBy_operator.Department.Organization.SourceSystemId,
                     BenefitDept = handledBy_operator.Department.SourceSystemId,
@@ -43,11 +44,34 @@ namespace WMS.Util.U9Para.Knife
             }
         }
 
-
+        public CreateAndApproveMiscShipmentData(InventoryOtherShip data)
+        {
+            org = data.OwnerOrganization.Code;
+            miscShipDocType = data.DocType.Code;
+            memo = data.Memo;
+            stronghold_Org = data.OwnerOrganization.Code;
+            miscShipmentLine = new List<CreateAndApproveMiscShipmentDataLine>();
+            foreach (var line in data.InventoryOtherShipLine_InventoryOtherShip)
+            {
+                miscShipmentLine.Add(new CreateAndApproveMiscShipmentDataLine
+                {
+                    knifeId = "",
+                    ItemInfo_ItemCode = line.Inventory.ItemMaster.Code,
+                    Wh = data.Wh.Code,
+                    StoreUOMQty = line.Qty.ToString() ?? "0",
+                    Seiban = line.Inventory.Seiban,
+                    BenefitOrg = data.BenefitOrganization.SourceSystemId,
+                    BenefitDept = data.BenefitDepartment.SourceSystemId,
+                    BenefitPsn = data.BenefitPerson.SourceSystemId,
+                    KnifeNo = "",
+                    CheckOutBy = "",
+                });
+            }
+        }
     }
     public class CreateAndApproveMiscShipmentDataLine
     {
-        
+
         public string knifeId { get; set; }
         public string ItemInfo_ItemCode { get; set; }
         public string Wh { get; set; }
@@ -59,9 +83,9 @@ namespace WMS.Util.U9Para.Knife
         public string KnifeNo { get; set; }
         public string CheckOutBy { get; set; }
 
-        
+
     }
-    public class MiscShipmentData 
+    public class MiscShipmentData
     {
         public string DocNo { get; set; }
         public string ID { get; set; }
@@ -72,7 +96,10 @@ namespace WMS.Util.U9Para.Knife
     public class MiscShipmentDataLine
     {
         public string ID { get; set; }
+        public string ItemCode { get; set; }
+        public decimal Qty { get; set; }
         public string KnifeNo { get; set; }
+        public int DocLineNo { get; set; }
     }
 
 

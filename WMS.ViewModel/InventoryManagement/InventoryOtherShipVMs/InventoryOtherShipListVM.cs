@@ -17,13 +17,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("InventoryOtherShip","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("InventoryOtherShip","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("InventoryOtherShip","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("InventoryOtherShip", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("InventoryOtherShip", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("InventoryOtherShip","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                this.MakeAction("InventoryOtherShip","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                //this.MakeAction("InventoryOtherShip","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                //this.MakeAction("InventoryOtherShip","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("InventoryOtherShip","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                //this.MakeStandardAction("InventoryOtherShip", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeStandardAction("InventoryOtherShip", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("InventoryOtherShip","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("InventoryOtherShip","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("InventoryOtherShip","InventoryOtherShipExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"InventoryManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
@@ -32,21 +32,19 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipVMs
         protected override IEnumerable<IGridColumn<InventoryOtherShip_View>> InitGridHeader()
         {
             return new List<GridColumn<InventoryOtherShip_View>>{
-                
-                this.MakeGridHeader(x => x.InventoryOtherShip_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_BusinessDate).SetTitle(@Localizer["Page.业务日期"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_BenefitOrganization).SetTitle(@Localizer["Page.受益组织"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_BenefitDepartment).SetTitle(@Localizer["Page.受益部门"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_BenefitPerson).SetTitle(@Localizer["Page.受益人"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_Wh).SetTitle(@Localizer["Page.存储地点"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_OwnerOrganization).SetTitle(@Localizer["Page.货主组织"].Value),
+                this.MakeGridHeader(x => x.ID).SetHide(),
+                this.MakeGridHeader(x => x.InventoryOtherShip_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value).SetHide(),
+                this.MakeGridHeader(x => x.InventoryOtherShip_DocNo, width: 110).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_BusinessDate, width: 85).SetTitle(@Localizer["Page.业务日期"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_DocType, width: 100).SetTitle(@Localizer["Page.单据类型"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_BenefitOrganization, width: 165).SetTitle(@Localizer["Page.受益组织"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_BenefitDepartment, width: 165).SetTitle(@Localizer["Page.受益部门"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_BenefitPerson, width: 165).SetTitle(@Localizer["Page.受益人"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_Wh, width: 165).SetTitle(@Localizer["Page.存储地点"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_OwnerOrganization, width: 165).SetTitle(@Localizer["Page.货主组织"].Value),
                 this.MakeGridHeader(x => x.InventoryOtherShip_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryOtherShip_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_CreateTime, width: 130).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryOtherShip_CreateBy, width: 75).SetTitle(@Localizer["_Admin.CreateBy"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -78,12 +76,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipVMs
                     InventoryOtherShip_ErpID = x.ErpID,
                     InventoryOtherShip_BusinessDate = x.BusinessDate,
                     InventoryOtherShip_DocNo = x.DocNo,
-                    InventoryOtherShip_DocType = x.DocType.SourceSystemId,
-                    InventoryOtherShip_BenefitOrganization = x.BenefitOrganization.SourceSystemId,
-                    InventoryOtherShip_BenefitDepartment = x.BenefitDepartment.SourceSystemId,
-                    InventoryOtherShip_BenefitPerson = x.BenefitPerson.SourceSystemId,
-                    InventoryOtherShip_Wh = x.Wh.SourceSystemId,
-                    InventoryOtherShip_OwnerOrganization = x.OwnerOrganization.SourceSystemId,
+                    InventoryOtherShip_DocType = x.DocType.Name,
+                    InventoryOtherShip_BenefitOrganization = x.BenefitOrganization.Code.CodeCombinName(x.BenefitOrganization.Name),
+                    InventoryOtherShip_BenefitDepartment = x.BenefitDepartment.Code.CodeCombinName(x.BenefitDepartment.Name),
+                    InventoryOtherShip_BenefitPerson = x.BenefitPerson.Name,
+                    InventoryOtherShip_Wh = x.Wh.Code.CodeCombinName(x.Wh.Name),
+                    InventoryOtherShip_OwnerOrganization = x.OwnerOrganization.Code.CodeCombinName(x.OwnerOrganization.Name),
                     InventoryOtherShip_Memo = x.Memo,
                     InventoryOtherShip_CreateTime = x.CreateTime,
                     InventoryOtherShip_UpdateTime = x.UpdateTime,

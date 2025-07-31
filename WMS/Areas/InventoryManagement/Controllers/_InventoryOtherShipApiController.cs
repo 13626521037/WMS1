@@ -11,6 +11,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
 using WMS.ViewModel.InventoryManagement.InventoryOtherShipVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.InventoryManagement.Controllers
 {
@@ -25,16 +26,16 @@ namespace WMS.InventoryManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
             {
                 await vm.DoAddAsync();
-                
+
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../InventoryOtherShip/Create", vm);
                 }
@@ -47,7 +48,7 @@ namespace WMS.InventoryManagement.Controllers
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -55,7 +56,7 @@ namespace WMS.InventoryManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -63,7 +64,7 @@ namespace WMS.InventoryManagement.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../InventoryOtherShip/Edit", vm);
                 }
@@ -74,8 +75,8 @@ namespace WMS.InventoryManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+
 
 
         #region BatchEdit
@@ -115,11 +116,11 @@ namespace WMS.InventoryManagement.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -138,10 +139,10 @@ namespace WMS.InventoryManagement.Controllers
 
 
 
-        
+
         public ActionResult GetInventoryOtherShipDocTypes()
         {
-            return JsonMore(DC.Set<InventoryOtherShipDocType>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<InventoryOtherShipDocType>().GetSelectListItems(Wtm, x => x.Organization.Code.CodeCombinName(x.Code.CodeCombinName(x.Name))));
         }
         public ActionResult Select_GetInventoryOtherShipDocTypeByInventoryOtherShipDocTypeId(List<string> id)
         {
@@ -151,14 +152,14 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryOtherShipByInventoryOtherShipDocType(List<string> id)
         {
-            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.DocTypeId).GetSelectListItems(Wtm,x=>x.ErpID);
+            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.DocTypeId).GetSelectListItems(Wtm, x => x.ErpID);
             return JsonMore(rv);
         }
 
 
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
@@ -168,14 +169,14 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryOtherShipByBaseOrganization(List<string> id)
         {
-            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.BenefitOrganizationId).GetSelectListItems(Wtm,x=>x.ErpID);
+            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.BenefitOrganizationId).GetSelectListItems(Wtm, x => x.ErpID);
             return JsonMore(rv);
         }
 
 
         public ActionResult GetBaseDepartments()
         {
-            return JsonMore(DC.Set<BaseDepartment>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseDepartment>().GetSelectListItems(Wtm, x => x.Organization.Code.CodeCombinName(x.Code.CodeCombinName(x.Name))));
         }
         public ActionResult Select_GetBaseDepartmentByBaseDepartmentId(List<string> id)
         {
@@ -185,14 +186,14 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryOtherShipByBaseDepartment(List<string> id)
         {
-            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.BenefitDepartmentId).GetSelectListItems(Wtm,x=>x.ErpID);
+            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.BenefitDepartmentId).GetSelectListItems(Wtm, x => x.ErpID);
             return JsonMore(rv);
         }
 
 
         public ActionResult GetBaseOperators()
         {
-            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOperator>().GetSelectListItems(Wtm, x => x.Department.Organization.Code.CodeCombinName(x.Code.CodeCombinName(x.Name))));
         }
         public ActionResult Select_GetBaseOperatorByBaseOperatorId(List<string> id)
         {
@@ -202,14 +203,14 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryOtherShipByBaseOperator(List<string> id)
         {
-            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.BenefitPersonId).GetSelectListItems(Wtm,x=>x.ErpID);
+            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.BenefitPersonId).GetSelectListItems(Wtm, x => x.ErpID);
             return JsonMore(rv);
         }
 
 
         public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Organization.Code.CodeCombinName(x.Code.CodeCombinName(x.Name))));
         }
         public ActionResult Select_GetBaseWareHouseByBaseWareHouseId(List<string> id)
         {
@@ -219,7 +220,7 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryOtherShipByBaseWareHouse(List<string> id)
         {
-            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.WhId).GetSelectListItems(Wtm,x=>x.ErpID);
+            var rv = DC.Set<InventoryOtherShip>().CheckIDs(id, x => x.WhId).GetSelectListItems(Wtm, x => x.ErpID);
             return JsonMore(rv);
         }
 

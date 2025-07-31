@@ -29,7 +29,7 @@ namespace WMS.Util
             { ("/api/InventoryTransferIn/ApproveAndPutaway", "调入单-审核") },
             { ("/api/InventoryAdjustDirect/Save", "手动调整单-创建") },
             { ("/api/InventoryMoveLocation/Save", "移库单-创建") },
-            { ("/api/InventoryTransferOutDirect/CreateTransferOut", "其它出库单-创建") },
+            { ("/api/InventoryOtherShip/CreateInventoryOtherShip", "其它出库单-创建") },
             { ("/api/InventorySplit/Save", "库存拆分单-创建") },
             { ("/api/InventoryUnfreeze/Save", "库存解冻单-创建") },
             { ("/api/InventoryFreeze/Save", "库存冻结单-创建") },

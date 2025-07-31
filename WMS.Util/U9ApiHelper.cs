@@ -612,6 +612,23 @@ namespace WMS.Util
             U9Return<PurchaseReceivement> ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IApproveTransferIn.svc"), paras);
             return ret;
         }
+
+        /// <summary>
+        /// 创建并审核杂发单（其它调出单）
+        /// </summary>
+        /// <returns></returns>
+        public U9Return<MiscShipmentData> CreateMiscShipment(InventoryOtherShip data)
+        {
+            CreateAndApproveMiscShipmentData para = new CreateAndApproveMiscShipmentData(data);
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
+            U9Return<MiscShipmentData> ret = GetData<MiscShipmentData>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateMiscShipment.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 刀具管理

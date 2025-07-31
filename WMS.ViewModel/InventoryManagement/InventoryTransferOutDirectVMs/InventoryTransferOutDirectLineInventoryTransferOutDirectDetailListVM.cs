@@ -34,7 +34,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectLineVMs
                 this.MakeGridHeader(x => x.ItemCode).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.料品"].Value),
                 this.MakeGridHeader(x => x.SerialNumber).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.序列号"].Value),
                 this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.数量"].Value),
-                this.MakeGridHeader(x => x.TransInQty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.调入数量"].Value),
+                //this.MakeGridHeader(x => x.TransInQty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.调入数量"].Value),
                 this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["_Admin.Remark"].Value),
 
             };

@@ -70,11 +70,11 @@ namespace WMS.Controllers
 
         [ActionDescription("[PDA] 创建WMS其它出库单")]
         [HttpPost("CreateInventoryOtherShip")]
-        public ActionResult CreateInventoryOtherShip()//(InventoryInventoryOtherShipCreatePara para)
+        public ActionResult CreateInventoryOtherShip(InventoryOtherShipCreatePara para)
         {
             ReturnResult rr = new ReturnResult();
             InventoryOtherShipApiVM vm = Wtm.CreateVM<InventoryOtherShipApiVM>();
-            //vm.CreateTransferOut(para);
+            vm.CreateDoc(para);
             if (!ModelState.IsValid)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
