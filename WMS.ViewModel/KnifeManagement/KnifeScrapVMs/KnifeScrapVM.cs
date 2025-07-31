@@ -283,10 +283,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         //遍历刀具列表 刀具信息和操作
                         foreach(var line in Entity.KnifeScrapLine_KnifeScrap)
                         {
+                            var knife = line.Knife;
+                            var usedays = knife.RemainingUsedDays;
                             line.Knife.Status = KnifeStatusEnum.Scrapped;
                             line.Knife.HandledBy = Entity.HandledBy;
                             line.Knife.HandledById = Entity.HandledById;
                             line.Knife.LastOperationDate = currentTime;
+                            knife.RemainingUsedDays = 0;
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
                             {
                                 Knife = line.Knife,
@@ -296,10 +299,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 OperationTime = currentTime,
                                 OperationBy = handledBy_operator,
                                 OperationById = handledBy_operator.ID,
-                                UsedDays = line.Knife.RemainingUsedDays,//报废 使用天数为剩余天数  方便折旧时计算
-                                RemainingDays = 0,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
+                                UsedDays = usedays,//报废 使用天数为剩余天数  方便折旧时计算
+                                TotalUsedDays = knife.TotalUsedDays,//累计使用天数不变
+                                RemainingDays = 0,//剩余归零
+                                CurrentLife = line.Knife.CurrentLife,
+                                WhLocationId = line.Knife.WhLocationId,
+                                WhLocation = line.Knife.WhLocation,
+                                GrindNum = knife.GrindCount,
+                                IsAccident = line.IsAccident,
+
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
@@ -341,10 +351,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         foreach (var line in Entity.KnifeScrapLine_KnifeScrap)
                         {
                             var knife = line.Knife;
+                            var usedays = knife.RemainingUsedDays;
                             knife.Status = KnifeStatusEnum.DefectiveReturned;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledById;
                             knife.LastOperationDate = currentTime;
+                            knife.RemainingUsedDays = 0;//剩余使用天数归零 为了操作记录里写入剩余使用天数所以后置
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
                             {
                                 Knife = knife,
@@ -354,17 +366,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 OperationTime = currentTime,
                                 OperationBy = handledBy_operator,
                                 OperationById = handledBy_operator.ID,
-                                UsedDays = knife.RemainingUsedDays,//报废 使用天数为剩余天数  方便折旧时计算
-                                RemainingDays = 0,
-                                TotalUsedDays =knife.TotalUsedDays,
-                                GrindNum =knife.GrindCount,
-                                IsAccident = line.IsAccident,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
+                                UsedDays = usedays,//报废 使用天数为剩余天数  方便折旧时计算
+                                TotalUsedDays =knife.TotalUsedDays,//累计使用天数不变
+                                RemainingDays = 0,//剩余归零
+                                CurrentLife = line.Knife.CurrentLife,
+                                WhLocationId = line.Knife.WhLocationId,
+                                WhLocation = line.Knife.WhLocation,
+                                GrindNum =knife.GrindCount,
+                                IsAccident = line.IsAccident,
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
-                            knife.RemainingUsedDays = 0;//剩余使用天数归零 为了操作记录里写入剩余使用天数所以后置
+                            //knife.RemainingUsedDays = 0;//剩余使用天数归零 为了操作记录里写入剩余使用天数所以后置
 
                             //每一把报废的刀  新增一条对应的库存信息   一条流水记录
                             //每个存储地点   一个不良退回库位

@@ -41,7 +41,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 this.MakeGridHeader(x => x.KnifeOperation_WareHouse).SetTitle("存储地点").SetWidth(150).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.KnifeOperation_WhLocation).SetTitle("库位").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.KnifeOperation_GrindNum_Int).SetTitle("修磨次数").SetWidth(60),
-                this.MakeGridHeader(x => x.KnifeOperation_IsAccident).SetTitle("意外报废").SetWidth(40),
+                this.MakeGridHeader(x => x.KnifeOperation_IsAccident).SetTitle("意外报废").SetWidth(60),
                 this.MakeGridHeader(x => x.KnifeOperation_U9SourceLineID).SetTitle("U9来源id").SetWidth(120).SetAlign(GridColumnAlignEnum.Center),
 
 

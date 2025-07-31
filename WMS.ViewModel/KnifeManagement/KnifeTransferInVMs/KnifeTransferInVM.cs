@@ -420,6 +420,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 Entity.UpdateTime = currentTime;
                 foreach(var inLine in Entity.KnifeTransferInLine_KnifeTransferIn)
                 {
+                    var knife = inLine.Knife;
                     inLine.Knife.Status = KnifeStatusEnum.InStock;
                     inLine.Knife.HandledById = handledBy.ID.ToString();
                     inLine.Knife.LastOperationDate = currentTime;
@@ -433,7 +434,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                         OperationBy = handledBy_operator,
                         OperationById = handledBy_operator.ID,
                         HandledById = handledBy.ID.ToString(),
+                        UsedDays = 0,
+                        TotalUsedDays = knife.TotalUsedDays,//累计使用天数不变
+                        RemainingDays = knife.RemainingUsedDays,
+                        CurrentLife = knife.CurrentLife,
                         WhLocationId = inLine.ToWhLocationId,
+                        GrindNum = knife.GrindCount,
 
                         CreateBy = handledBy.Name,
                         CreateTime = currentTime,

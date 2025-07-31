@@ -268,7 +268,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                         OperationBy = handledBy_operator,
                         OperationById = handledBy_operator.ID,
                         HandledById = handledBy.ID.ToString(),
+                        UsedDays = 0,
+                        TotalUsedDays = knife.TotalUsedDays,
+                        RemainingDays = knife.RemainingUsedDays,
+                        CurrentLife = knife.CurrentLife,
                         WhLocationId = knife.WhLocationId,
+                        GrindNum = knife.GrindCount,
                         CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime
                     });

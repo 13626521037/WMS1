@@ -283,11 +283,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
-                        UsedDays = knife.RemainingUsedDays,
-                        RemainingDays = 0,
-                        //U9SourceLineID = u9Return.Entity.Where()...
+                        UsedDays = 0,
+                        TotalUsedDays = line.Knife.TotalUsedDays,
+                        RemainingDays = knife.RemainingUsedDays,
+                        CurrentLife = line.Knife.CurrentLife,
+                        WhLocationId = line.Knife.WhLocationId,
+                        WhLocation = line.Knife.WhLocation,
+                        GrindNum = line.Knife.GrindCount,
                         CreateBy = LoginUserInfo.Name,
-                        CreateTime = currentTime,
+                        CreateTime = currentTime
+
                     });
                     //刀具剩余天数归零
                     knife.RemainingUsedDays = 0;

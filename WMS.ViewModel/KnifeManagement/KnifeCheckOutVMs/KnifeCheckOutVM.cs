@@ -164,6 +164,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 OperationById = Entity.CheckOutBy.ID,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
+                                UsedDays = 0,
+                                TotalUsedDays = line.Knife.TotalUsedDays,
+                                RemainingDays = line.Knife.RemainingUsedDays,
+                                CurrentLife = line.Knife.CurrentLife,
+                                WhLocationId = line.Knife.WhLocationId,
+                                WhLocation = line.Knife.WhLocation,
+                                GrindNum = line.Knife.GrindCount,
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
@@ -220,6 +227,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 OperationById = Entity.CheckOutBy.ID,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
+                                UsedDays = 0,
+                                TotalUsedDays = line.Knife.TotalUsedDays,
+                                RemainingDays = line.Knife.RemainingUsedDays,
+                                CurrentLife = line.Knife.CurrentLife,
+                                WhLocationId = line.Knife.WhLocationId,
+                                WhLocation = line.Knife.WhLocation,
+                                GrindNum = line.Knife.GrindCount,
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });

@@ -446,7 +446,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 HandledById = Entity.HandledById,
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
-                               
+                                TotalUsedDays = knife.TotalUsedDays,
+                                CurrentLife = knife.CurrentLife,
+                                GrindNum = knife.GrindCount,
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
                             });
@@ -486,12 +488,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 OperationTime = currentTime,
                                 OperationBy = Entity.CheckInBy,//操作人=归还人
                                 OperationById = Entity.CheckInById,//操作人=归还人
+                                WhLocation = checkInline.ToWhLocation,
+                                WhLocationId = checkInline.ToWhLocationId,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
                                 RemainingDays = knife.RemainingUsedDays,
                                 UsedDays = 0,
-                                WhLocation = checkInline.ToWhLocation,
-                                WhLocationId = checkInline.ToWhLocationId,
+                                TotalUsedDays = knife.TotalUsedDays,
+                                CurrentLife = knife.CurrentLife,
+                                GrindNum = knife.GrindCount,
 
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
@@ -545,7 +550,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 WhLocationId = checkInline.ToWhLocationId,
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
-                                
+                                TotalUsedDays = knife.TotalUsedDays,
+                                CurrentLife = knife.CurrentLife,
+                                GrindNum = knife.GrindCount,
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
                             });
@@ -625,6 +632,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 WhLocationId = checkInline.ToWhLocationId,
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
+                                TotalUsedDays = knife.TotalUsedDays,
+                                CurrentLife = knife.CurrentLife,
+                                GrindNum = knife.GrindCount,
                                 CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
                             });
