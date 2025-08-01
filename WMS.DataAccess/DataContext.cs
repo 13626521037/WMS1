@@ -80,6 +80,8 @@ namespace WMS.DataAccess
         public DbSet<InventoryOtherShipDocType> InventoryOtherShipDocTypes { get; set; }
         public DbSet<InventoryOtherShip> InventoryOtherShips { get; set; }
         public DbSet<InventoryOtherShipLine> InventoryOtherShipLines { get; set; }
+        public DbSet<InventoryOtherReceivement> InventoryOtherReceivements { get; set; }
+        public DbSet<InventoryOtherReceivementLine> InventoryOtherReceivementLines { get; set; }
 
         #endregion
 

@@ -146,6 +146,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PrintMO._Item")]
         [InverseProperty("Item")]
         public List<PrintMO> PrintMO_Item { get; set; }
+        [Display(Name = "_Model._InventoryOtherReceivementLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<InventoryOtherReceivementLine> InventoryOtherReceivementLine_ItemMaster { get; set; }
 
         /// <summary>
         /// 组织ID

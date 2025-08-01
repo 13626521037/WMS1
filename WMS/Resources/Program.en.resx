@@ -2229,6 +2229,9 @@
 <data name="_Model._BaseItemMaster._PrintMO_Item" xml:space="preserve">
 <value>Production printing</value>
 </data>
+<data name="_Model._BaseItemMaster._InventoryOtherReceivementLine_ItemMaster" xml:space="preserve">
+<value>Other inbound single line</value>
+</data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
 </data>
@@ -2677,7 +2680,7 @@
 <value>notes</value>
 </data>
 <data name="_Model._BaseInventoryLog._TargetDiffQty" xml:space="preserve">
-<value>Change in target quantity</value>
+<value>Target quantity change</value>
 </data>
 <data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
 <value>id</value>
@@ -5049,6 +5052,87 @@
 <data name="_Model._InventoryOtherShipLine._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
+<data name="_Model._InventoryOtherShipLine._InventoryOtherReceivementLine_InventoryOtherShipLine" xml:space="preserve">
+<value>Other inbound single line</value>
+</data>
+<data name="_Model.InventoryOtherReceivement" xml:space="preserve">
+<value>Other warehouse receipts</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._ErpID" xml:space="preserve">
+<value>ERP document ID</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._BusinessDate" xml:space="preserve">
+<value>Business Date</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._IsScrap" xml:space="preserve">
+<value>Is it scrapped</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._InventoryOtherReceivementLine_InventoryOtherReceivement" xml:space="preserve">
+<value>Other inbound single line</value>
+</data>
+<data name="_Model.InventoryOtherReceivementLine" xml:space="preserve">
+<value>Other inbound single line</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._InventoryOtherReceivement" xml:space="preserve">
+<value>Other warehouse receipts</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._ErpID" xml:space="preserve">
+<value>ERP line ID</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._DocLineNo" xml:space="preserve">
+<value>Line number</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._InventoryOtherShipLine" xml:space="preserve">
+<value>Other outbound single line</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._ItemMaster" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._SerialNumber" xml:space="preserve">
+<value>serial number</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>ordinary</value>
 </data>
@@ -6522,24 +6606,6 @@
 <data name="_Page.PrintManagement.PrintMO.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Create" xml:space="preserve">
-<value>newly added</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Edit" xml:space="preserve">
-<value>modify</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Index" xml:space="preserve">
-<value>List of transfer orders</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Details" xml:space="preserve">
-<value>details</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Import" xml:space="preserve">
-<value>import</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
-</data>
 <data name="_Page.InventoryManagement.InventoryOtherShipDocType.Create" xml:space="preserve">
 <value>newly added</value>
 </data>
@@ -6574,6 +6640,42 @@
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShip.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Index" xml:space="preserve">
+<value>List of transfer orders</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Index" xml:space="preserve">
+<value>Other inventory list</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
 <data name="Page.详情" xml:space="preserve">
@@ -6799,7 +6901,7 @@
 <value>Change in the number of sources</value>
 </data>
 <data name="Page.目标数量变化" xml:space="preserve">
-<value>Change in target quantity</value>
+<value>Target quantity change</value>
 </data>
 <data name="Page.供应商简称" xml:space="preserve">
 <value>Supplier abbreviation</value>
@@ -7119,12 +7221,6 @@
 <data name="Page.地点" xml:space="preserve">
 <value>location</value>
 </data>
-<data name="Page.入库库位" xml:space="preserve">
-<value>Storage location</value>
-</data>
-<data name="Page.出库库位" xml:space="preserve">
-<value>Outbound warehouse location</value>
-</data>
 <data name="Page.受益组织" xml:space="preserve">
 <value>Beneficial organizations</value>
 </data>
@@ -7136,6 +7232,15 @@
 </data>
 <data name="Page.货主组织" xml:space="preserve">
 <value>Shipper organization</value>
+</data>
+<data name="Page.入库库位" xml:space="preserve">
+<value>Storage location</value>
+</data>
+<data name="Page.是否报废" xml:space="preserve">
+<value>Is it scrapped</value>
+</data>
+<data name="Page.其它出库单行" xml:space="preserve">
+<value>Other outbound single line</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
@@ -7212,11 +7317,11 @@
 <data name="_Model.KnifeTaskLog" xml:space="preserve">
 <value>KnifeTaskLog</value>
 </data>
-<data name="_Model._InventoryMoveLocation._InventoryMoveLocation" xml:space="preserve">
-<value>InventoryMoveLocation</value>
-</data>
 <data name="_Model._InventoryOtherShip._InventoryOtherShip" xml:space="preserve">
 <value>InventoryOtherShip</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._InventoryOtherReceivement" xml:space="preserve">
+<value>InventoryOtherReceivement</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -7353,13 +7458,16 @@
 <data name="_Group.PrintMO" xml:space="preserve">
 <value>PrintMO</value>
 </data>
-<data name="_Group.InventoryMoveLocation" xml:space="preserve">
-<value>InventoryMoveLocation</value>
-</data>
 <data name="_Group.InventoryOtherShipDocType" xml:space="preserve">
 <value>InventoryOtherShipDocType</value>
 </data>
 <data name="_Group.InventoryOtherShip" xml:space="preserve">
 <value>InventoryOtherShip</value>
+</data>
+<data name="_Group.InventoryMoveLocation" xml:space="preserve">
+<value>InventoryMoveLocation</value>
+</data>
+<data name="_Group.InventoryOtherReceivement" xml:space="preserve">
+<value>InventoryOtherReceivement</value>
 </data>
 </root>

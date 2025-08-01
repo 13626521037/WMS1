@@ -103,6 +103,20 @@ namespace WMS.ViewModel
         }
 
         /// <summary>
+        /// 根据来源系统ID获取实体
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="sourceSystemId">来源系统ID</param>
+        /// <returns></returns>
+        public static X GetEntityBySourceSystemId<T, X>(this BaseCRUDVM<T> vm, string sourceSystemId) where X : BaseExternal, new() where T : TopBasePoco, new()
+        {
+            X entity = vm.DC.Set<X>().AsNoTracking().Where(x => x.SourceSystemId == sourceSystemId && x.IsValid).FirstOrDefault();
+
+            return entity;
+        }
+
+        /// <summary>
         /// 根据ID获取实体
         /// </summary>
         /// <typeparam name="T"></typeparam>

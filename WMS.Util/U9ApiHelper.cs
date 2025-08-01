@@ -629,6 +629,23 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 获取杂发单（用于生成杂收单）
+        /// </summary>
+        /// <param name="docNo">调出单号</param>
+        /// <returns></returns>
+        public U9Return<GetMiscShipForMiscRcvResult> GetMiscShipForMiscRcv(string docNo)
+        {
+            GetMiscShipForMiscRcvPara para = new GetMiscShipForMiscRcvPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<GetMiscShipForMiscRcvResult> ret = GetData<GetMiscShipForMiscRcvResult>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetMiscShipForMiscRcv.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 刀具管理

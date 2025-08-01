@@ -2235,6 +2235,9 @@
 <data name="_Model._BaseItemMaster._PrintMO_Item" xml:space="preserve">
 <value>生产打印</value>
 </data>
+<data name="_Model._BaseItemMaster._InventoryOtherReceivementLine_ItemMaster" xml:space="preserve">
+<value>其它入库单行</value>
+</data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
 </data>
@@ -5055,6 +5058,87 @@
 <data name="_Model._InventoryOtherShipLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
+<data name="_Model._InventoryOtherShipLine._InventoryOtherReceivementLine_InventoryOtherShipLine" xml:space="preserve">
+<value>其它入库单行</value>
+</data>
+<data name="_Model.InventoryOtherReceivement" xml:space="preserve">
+<value>其它入库单</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._ErpID" xml:space="preserve">
+<value>ERP单据ID</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._IsScrap" xml:space="preserve">
+<value>是否报废</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._InventoryOtherReceivementLine_InventoryOtherReceivement" xml:space="preserve">
+<value>其它入库单行</value>
+</data>
+<data name="_Model.InventoryOtherReceivementLine" xml:space="preserve">
+<value>其它入库单行</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._InventoryOtherReceivement" xml:space="preserve">
+<value>其它入库单</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._ErpID" xml:space="preserve">
+<value>ERP行ID</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._InventoryOtherShipLine" xml:space="preserve">
+<value>其它出库单行</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._SerialNumber" xml:space="preserve">
+<value>序列号</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryOtherReceivementLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
 </data>
@@ -6528,24 +6612,6 @@
 <data name="_Page.PrintManagement.PrintMO.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Create" xml:space="preserve">
-<value>新增</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Edit" xml:space="preserve">
-<value>修改</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Index" xml:space="preserve">
-<value>移库单列表</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Details" xml:space="preserve">
-<value>详情</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.Import" xml:space="preserve">
-<value>导入</value>
-</data>
-<data name="_Page.InventoryManagement.InventoryMoveLocation.BatchEdit" xml:space="preserve">
-<value>批量操作</value>
-</data>
 <data name="_Page.InventoryManagement.InventoryOtherShipDocType.Create" xml:space="preserve">
 <value>新增</value>
 </data>
@@ -6580,6 +6646,42 @@
 <value>导入</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShip.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Index" xml:space="preserve">
+<value>移库单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryMoveLocation.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Index" xml:space="preserve">
+<value>其它入库单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryOtherReceivement.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
 <data name="Page.详情" xml:space="preserve">
@@ -7125,12 +7227,6 @@
 <data name="Page.地点" xml:space="preserve">
 <value>地点</value>
 </data>
-<data name="Page.入库库位" xml:space="preserve">
-<value>入库库位</value>
-</data>
-<data name="Page.出库库位" xml:space="preserve">
-<value>出库库位</value>
-</data>
 <data name="Page.受益组织" xml:space="preserve">
 <value>受益组织</value>
 </data>
@@ -7142,6 +7238,15 @@
 </data>
 <data name="Page.货主组织" xml:space="preserve">
 <value>货主组织</value>
+</data>
+<data name="Page.入库库位" xml:space="preserve">
+<value>入库库位</value>
+</data>
+<data name="Page.是否报废" xml:space="preserve">
+<value>是否报废</value>
+</data>
+<data name="Page.其它出库单行" xml:space="preserve">
+<value>其它出库单行</value>
 </data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>库存调整direct_oldinov</value>
@@ -7218,11 +7323,11 @@
 <data name="_Model.KnifeTaskLog" xml:space="preserve">
 <value>刀具任务日志</value>
 </data>
-<data name="_Model._InventoryMoveLocation._InventoryMoveLocation" xml:space="preserve">
-<value>库存移动位置</value>
-</data>
 <data name="_Model._InventoryOtherShip._InventoryOtherShip" xml:space="preserve">
 <value>库存其他船舶</value>
+</data>
+<data name="_Model._InventoryOtherReceivement._InventoryOtherReceivement" xml:space="preserve">
+<value>库存其他收入</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -7359,13 +7464,16 @@
 <data name="_Group.PrintMO" xml:space="preserve">
 <value>printmo</value>
 </data>
-<data name="_Group.InventoryMoveLocation" xml:space="preserve">
-<value>库存移动位置</value>
-</data>
 <data name="_Group.InventoryOtherShipDocType" xml:space="preserve">
 <value>库存其他船舶文件类型</value>
 </data>
 <data name="_Group.InventoryOtherShip" xml:space="preserve">
 <value>库存其他船舶</value>
+</data>
+<data name="_Group.InventoryMoveLocation" xml:space="preserve">
+<value>库存移动位置</value>
+</data>
+<data name="_Group.InventoryOtherReceivement" xml:space="preserve">
+<value>库存其他收入</value>
 </data>
 </root>
