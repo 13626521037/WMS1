@@ -189,7 +189,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         }
 
         /// <summary>
-        /// 调入单扫码获取条码信息
+        /// 调入单扫码获取条码信息（兼容杂收单获取条码信息）
         /// </summary>
         /// <param name="code">完整的条码</param>
         /// <returns></returns>

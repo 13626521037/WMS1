@@ -646,6 +646,17 @@ namespace WMS.Util
             return ret;
         }
 
+        public U9Return<CreateMiscRcvResult> CreateMiscRcvTrans(CreateMiscRcvPara para)
+        {
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson();
+            U9Return<CreateMiscRcvResult> ret = GetData<CreateMiscRcvResult>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateMiscRcvTrans.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 刀具管理

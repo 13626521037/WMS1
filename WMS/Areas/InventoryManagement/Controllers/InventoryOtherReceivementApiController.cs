@@ -44,5 +44,20 @@ namespace WMS.Controllers
             var ret = Ok(rr);
             return ret;
         }
+
+        [ActionDescription("[PDA] 创建单据")]
+        [HttpPost("CreateDoc")]
+        public ActionResult CreateDoc(CreateMiscRcvPara para)
+        {
+            ModelState.Clear();
+            ReturnResult rr = new ReturnResult();
+            InventoryOtherReceivementApiVM vm = Wtm.CreateVM<InventoryOtherReceivementApiVM>();
+            vm.CreateDoc(para);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }
