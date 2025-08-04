@@ -381,14 +381,14 @@ namespace WMS.Controllers
         [HttpPost("KnifeCheckOut")]
         public  ActionResult KnifeCheckOut(KnifeCheckOutInputInfo info)
         {
-            ReturnResult<string> rr = new ReturnResult<string>();
+            ReturnResult<List<BlueToothPrintDataLineReturn>> rr = new ReturnResult<List<BlueToothPrintDataLineReturn>>();
             //先根据传上来的领用单参数  将其中的新刀做入台账操作
             //然后构建vm的entity  领用单的创建与审核
             var tran = DC.Database.BeginTransaction();
             try
             {
                 KnifeCheckOutVM vm = Wtm.CreateVM<KnifeCheckOutVM>();
-                vm.DoInitByInfo(info,tran);//检验在初始化的时候一起进行
+                vm.DoInitByInfo(info,tran,rr);//检验在初始化的时候一起进行
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -406,7 +406,7 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm.DoApproved(tran);
+                vm.DoApproved(tran,rr);
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -417,7 +417,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"成功领用,涉及刀具数:{vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count}把";
+                rr.SetFail($"成功领用,涉及刀具数:{vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count}把");
                 return Ok(rr);
                 }
             catch

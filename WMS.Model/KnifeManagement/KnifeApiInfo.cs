@@ -192,6 +192,20 @@ namespace WMS.Model.KnifeManagement
 
     #endregion
     #region 返回参数
+    //打印返回参数
+    public class BlueToothPrintDataLineReturn
+    {
+        public bool IsKnife { get; set; }
+        public bool IsNew { get; set; }
+
+        public string bar { get; set; }//组合刀号或者刀具条码
+        public string KnifeNo { get; set; }
+        public string ItemCode { get; set; }
+        public string ItemName { get; set; }
+        public string Specs { get; set; }
+        public string Qty { get; set; }
+        public string CurrentDate { get; set; }
+    }
     //修磨入库扫收货单获取刀具列表信息返回参数
     public class KnifeGrindInLineReturn
     {

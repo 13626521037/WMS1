@@ -98,7 +98,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 
         }
         //领用单审核操作  需要嵌套事务吗? 会被循环调用吗?  不需要 方法从控制器出发 事务都在控制器里 异常需要回滚呢?执行完vm操作都有校验 有异常已实现回滚 vm里不需要考虑事务相关.成立 不考虑事务
-        public void DoApproved(IDbContextTransaction tran)
+        public void DoApproved(IDbContextTransaction tran, ReturnResult<List<BlueToothPrintDataLineReturn>> rr)
         {
             try
             {
@@ -180,13 +180,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         //组合领用 创建并审核一张组合单
                         var knifeCombineVM = Wtm.CreateVM<KnifeCombineVM>();
                         var baseSequenceDefineVM = Wtm.CreateVM<BaseSequenceDefineVM>();
+                        var combineKnifeNo = baseSequenceDefineVM.SetProperty("ItemCategory", "ZHDH").GetSequence("KnifeNoRule", tran);//组合刀号就前缀不同 组合刀号的首拼音
                         knifeCombineVM.Entity = new KnifeCombine
                         {
                             DocNo = baseSequenceDefineVM.GetSequence("KnifeCombineDocNoRule",tran),//组合单号
                             HandledBy = Entity.HandledBy,
                             HandledById = Entity.HandledById,
                             Status = KnifeOrderStatusEnum.Open,//
-                            CombineKnifeNo = baseSequenceDefineVM.SetProperty("ItemCategory", "ZHDH").GetSequence("KnifeNoRule", tran),//组合刀号就前缀不同 组合刀号的首拼音
+                            CombineKnifeNo = combineKnifeNo,
                             CheckOutBy =Entity.CheckOutBy,
                             CheckOutById =Entity.CheckOutById,
                             KnifeCombineLine_KnifeCombine = new List<KnifeCombineLine>(),
@@ -238,6 +239,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 CreateTime = currentTime
                             });
                         }
+                        rr.Entity.Add(new BlueToothPrintDataLineReturn
+                        {
+                            IsKnife = false,
+                            bar = combineKnifeNo,
+                            Qty = Entity.KnifeCheckOutLine_KnifeCheckOut.Count.ToString(),
+                            CurrentDate = currentTime.ToString(),
+                        });
                         break;
                     case KnifeCheckOutTypeEnum.CombinePartCheckOut:
                         //配件替换功能  不存在使用场景 替换是整单归还然后整单领用 不会部分领用 部分是业务角度 代码实现就是全部 不开发.
@@ -265,7 +273,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
         }
 
         //根据接口信息初始化领用单vm 要对新刀做领用入台账的操作
-        public void DoInitByInfo(KnifeCheckOutInputInfo info, IDbContextTransaction tran)//
+        public void DoInitByInfo(KnifeCheckOutInputInfo info, IDbContextTransaction tran, ReturnResult<List<BlueToothPrintDataLineReturn>> rr)//
         {
             try
             {
@@ -485,6 +493,23 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             };
                             newKnifes.Add(KnifeVM.Entity);
                             newKnifeVMs.Add((KnifeVM, U9RcvLineId));
+
+
+                            //新刀加入打印的数据里
+                            rr.Entity.Add(new BlueToothPrintDataLineReturn
+                            {
+                                IsKnife = true,
+                                IsNew = true,
+                                KnifeNo = KnifeNo,
+                                bar = $"5@{line.ItemMaster.Code}@1@{KnifeNo}",
+                                ItemCode = line.ItemMaster.Code,
+                                ItemName = line.ItemMaster.Name,
+                                Specs = line.ItemMaster.SPECS,
+                                Qty = "1",
+                                CurrentDate = currentTime.ToString(),
+                            });
+
+
                             //KnifeVM.DoAdd(U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
                             //Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = KnifeVM.Entity.ID, KnifeCheckOutId = Entity.ID });
 
