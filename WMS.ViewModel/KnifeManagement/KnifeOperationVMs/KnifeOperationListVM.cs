@@ -45,7 +45,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 this.MakeGridHeader(x => x.KnifeOperation_U9SourceLineID).SetTitle("U9来源id").SetWidth(120).SetAlign(GridColumnAlignEnum.Center),
 
 
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeaderAction(width: 60)
             };
         }
 
@@ -95,7 +95,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     KnifeOperation_CreateBy = x.CreateBy,
                     KnifeOperation_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 

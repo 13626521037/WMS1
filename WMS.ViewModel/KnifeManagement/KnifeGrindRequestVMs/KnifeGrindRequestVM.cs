@@ -285,5 +285,29 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 return;
             }
         }
+
+        public void UpdatePOByPR( string prDocNo, string poDocNo)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(prDocNo))
+                {
+                    MSD.AddModelError("", "请购单号不可为空" );
+                    return;
+                }
+                var knifeGrindRequest = DC.Set<KnifeGrindRequest>().FirstOrDefault(x => x.U9PRDocNo == prDocNo);
+                if (knifeGrindRequest == null)
+                {
+                    MSD.AddModelError("", "未找到生成此请购单号的修磨申请单");
+                    return;
+                }
+                knifeGrindRequest.U9PODocNo = poDocNo;
+            }
+            catch (Exception ex)
+            {
+                MSD.AddModelError("", $"捕获异常: {ex.Message} ");
+                return;
+            }
+        }
     }
 }

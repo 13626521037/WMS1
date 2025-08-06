@@ -12,6 +12,14 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
+
+    //修改采购单号通过请购单号 传入参数
+    public class UpdatePOByPRInputInfo
+    {
+        public string? prDocNo { get; set; }
+        public string? poDocNo { get; set; }
+    }
+
     //折旧履历记录获取传入参数
     public class GetKnifeOperationsInputInfo
     {

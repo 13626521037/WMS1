@@ -30,7 +30,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineLineVMs
         {
             return new List<GridColumn<KnifeCombineLineDetail_View>>{
                 
-                this.MakeGridHeader(x => x.KnifeCombineLine_KnifeNo).SetTitle(@Localizer["Page.刀具"].Value),
+                this.MakeGridHeader(x => x.KnifeCombineLine_KnifeNo).SetTitle(@Localizer["Page.刀具"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeCombineLine_FromWhLocation).SetTitle("领用库位").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeCombineLine_ToWhLocation).SetTitle("归还库位").SetWidth(250),

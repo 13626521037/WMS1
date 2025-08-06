@@ -382,6 +382,7 @@ namespace WMS.Controllers
         public  ActionResult KnifeCheckOut(KnifeCheckOutInputInfo info)
         {
             ReturnResult<List<BlueToothPrintDataLineReturn>> rr = new ReturnResult<List<BlueToothPrintDataLineReturn>>();
+            rr.Entity = new List<BlueToothPrintDataLineReturn>();
             //先根据传上来的领用单参数  将其中的新刀做入台账操作
             //然后构建vm的entity  领用单的创建与审核
             var tran = DC.Database.BeginTransaction();
@@ -417,7 +418,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.SetFail($"成功领用,涉及刀具数:{vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count}把");
+                rr.SetSuccess($"成功领用,涉及刀具数:{vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count}把");
                 return Ok(rr);
                 }
             catch
@@ -468,7 +469,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"成功归还,涉及刀具数:{vm.Entity.KnifeCheckInLine_KnifeCheckIn.Count}把";
+                rr.SetSuccess( $"成功归还,涉及刀具数:{vm.Entity.KnifeCheckInLine_KnifeCheckIn.Count}把");
                 return Ok(rr);
             }
             catch
@@ -519,7 +520,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"修磨申请成功,涉及刀具数:{vm.Entity.KnifeGrindRequestLine_KnifeGrindRequest.Count}把";
+                rr.SetSuccess ($"修磨申请成功,涉及刀具数:{vm.Entity.KnifeGrindRequestLine_KnifeGrindRequest.Count}把");
                 return Ok(rr);
             }
             catch
@@ -530,6 +531,38 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
         }
+        [ActionDescription("修改采购单号通过请购单号")]
+        [HttpPost("UpdatePOByPR")]
+        [Public]//u9不登录就可以访问此接口
+        public ActionResult UpdatePOByPR(UpdatePOByPRInputInfo info)
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeGrindRequestVM vm = Wtm.CreateVM<KnifeGrindRequestVM>();
+                vm.UpdatePOByPR(info.prDocNo,info.poDocNo);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.SetSuccess($"修改采购单号成功");
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+
         #endregion
         #region 修磨出库
         [ActionDescription("[PDA] 刀具修磨出库")]
@@ -570,7 +603,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"修磨出库成功,涉及刀具数:{vm.Entity.KnifeGrindOutLine_KnifeGrindOut.Count}把";
+                rr.SetSuccess ($"修磨出库成功,涉及刀具数:{vm.Entity.KnifeGrindOutLine_KnifeGrindOut.Count}把");
                 return Ok(rr);
             }
             catch
@@ -648,7 +681,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"修磨入库成功,涉及刀具数:{vm.Entity.KnifeGrindInLine_KnifeGrindIn.Count}把";
+                rr.SetSuccess ($"修磨入库成功,涉及刀具数:{vm.Entity.KnifeGrindInLine_KnifeGrindIn.Count}把");
                 return Ok(rr);
             }
             catch
@@ -725,7 +758,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"成功报废,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把";
+                rr.SetSuccess ($"成功报废,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把");
                 return Ok(rr);
             }
             catch
@@ -998,8 +1031,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                //rr.Entity = vm.Entity;
-                rr.Entity = $"刀具成功调入涉及刀具数:{vm.Entity.KnifeTransferInLine_KnifeTransferIn.Count}把";
+                rr.SetSuccess ($"刀具成功调入涉及刀具数:{vm.Entity.KnifeTransferInLine_KnifeTransferIn.Count}把");
                 return Ok(rr);
             }
             catch
@@ -1050,7 +1082,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"刀具成功调出 涉及刀具数:{vm.Entity.KnifeTransferOutLine_KnifeTransferOut.Count}把";
+                rr.SetSuccess ($"刀具成功调出 涉及刀具数:{vm.Entity.KnifeTransferOutLine_KnifeTransferOut.Count}把");
                 return Ok(rr);
             }
             catch
@@ -1134,7 +1166,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"移库成功";
+                rr.SetSuccess( $"移库成功");
                 return Ok(rr);
             }
             catch
@@ -1156,14 +1188,16 @@ namespace WMS.Controllers
         public ActionResult KnifeReplace(KnifeReplaceInputInfo info)
         {
             //配件替换操作:组合归还+组合领用 结束
-            ReturnResult<string> rr = new ReturnResult<string>();
+            ReturnResult<List<BlueToothPrintDataLineReturn>> rr = new ReturnResult<List<BlueToothPrintDataLineReturn>>();
+            rr.Entity = new List<BlueToothPrintDataLineReturn>();
+
             var tran = DC.Database.BeginTransaction();
             try
             {
                 KnifeVM vm_knife = Wtm.CreateVM<KnifeVM>();
                 KnifeCheckOutVM vm_checkOut = Wtm.CreateVM<KnifeCheckOutVM>();
                 KnifeCheckInVM vm_checkIn = Wtm.CreateVM<KnifeCheckInVM>();
-                vm_knife.KnifeReplaceInitByInfo(info, vm_checkOut,vm_checkIn, tran);//组合刀具配件替换初始化 单号需要事务
+                vm_knife.KnifeReplaceInitByInfo(info, vm_checkOut,vm_checkIn, tran,rr);//组合刀具配件替换初始化 单号需要事务
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -1199,7 +1233,7 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm_checkOut.DoApproved(tran);
+                vm_checkOut.DoApproved(tran, rr);
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -1210,7 +1244,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity = $"组合配件替换成功";
+                rr.SetSuccess($"组合配件替换成功") ;
                 return Ok(rr);
             }
             catch

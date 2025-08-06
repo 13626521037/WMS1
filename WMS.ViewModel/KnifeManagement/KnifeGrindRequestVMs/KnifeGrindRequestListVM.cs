@@ -39,13 +39,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 this.MakeGridHeader(x => x.KnifeGrindRequest_ApprovedTime).SetTitle(@Localizer["Page.审核时间"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_OrderNum).SetTitle("数量").SetWidth(50),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_U9PRDocNo).SetTitle("请购单号"),
+                this.MakeGridHeader(x => x.KnifeGrindRequest_U9PODocNo).SetTitle("采购单号"),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_WareHouse).SetTitle("存储地点"),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 this.MakeGridHeader(x => x.KnifeGrindRequest_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeaderAction(width: 60)
             };
         }
 
@@ -74,13 +75,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     KnifeGrindRequest_ApprovedTime = x.ApprovedTime,
                     KnifeGrindRequest_OrderNum = x.KnifeGrindRequestLine_KnifeGrindRequest.Count.ToString(),
                     KnifeGrindRequest_U9PRDocNo = x.U9PRDocNo,
+                    KnifeGrindRequest_U9PODocNo = x.U9PODocNo,
                     KnifeGrindRequest_WareHouse = x.WareHouse.Name,
                     KnifeGrindRequest_CreateTime = x.CreateTime,
                     KnifeGrindRequest_UpdateTime = x.UpdateTime,
                     KnifeGrindRequest_CreateBy = x.CreateBy,
                     KnifeGrindRequest_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 
@@ -95,6 +97,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
         public DateTime? KnifeGrindRequest_ApprovedTime { get; set; }
         public string KnifeGrindRequest_OrderNum { get; set; }
         public string KnifeGrindRequest_U9PRDocNo { get; set; }
+        public string KnifeGrindRequest_U9PODocNo { get; set; }
         public string KnifeGrindRequest_WareHouse { get; set; }
         public DateTime? KnifeGrindRequest_CreateTime { get; set; }
         public DateTime? KnifeGrindRequest_UpdateTime { get; set; }

@@ -244,7 +244,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             IsKnife = false,
                             bar = combineKnifeNo,
                             Qty = Entity.KnifeCheckOutLine_KnifeCheckOut.Count.ToString(),
-                            CurrentDate = currentTime.ToString(),
+                            CurrentDate = currentTime.ToString("yyyy-MM-dd"),
                         });
                         break;
                     case KnifeCheckOutTypeEnum.CombinePartCheckOut:
@@ -506,7 +506,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 ItemName = line.ItemMaster.Name,
                                 Specs = line.ItemMaster.SPECS,
                                 Qty = "1",
-                                CurrentDate = currentTime.ToString(),
+                                CurrentDate = currentTime.ToString("yyyy-MM-dd"),
                             });
 
 

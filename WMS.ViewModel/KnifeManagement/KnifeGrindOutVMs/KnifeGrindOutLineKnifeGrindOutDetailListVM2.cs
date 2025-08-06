@@ -30,7 +30,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs
         {
             return new List<GridColumn<KnifeGrindOutLineDetail_View>>{
 
-                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号").SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeGrindOutLine_FromWhLocation).SetTitle("出库库位").SetWidth(250),
             };

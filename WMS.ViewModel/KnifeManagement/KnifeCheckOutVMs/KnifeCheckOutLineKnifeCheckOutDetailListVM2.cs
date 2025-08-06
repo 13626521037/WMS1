@@ -31,7 +31,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutLineVMs
             return new List<GridColumn<KnifeCheckOutLineDetail_View>>{
 
 
-                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号").SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeCheckOutLine_FromWhLocation).SetTitle("领用库位").SetWidth(250),
             };

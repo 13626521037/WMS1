@@ -85,7 +85,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     KnifeCheckOut_CreateBy = x.CreateBy,
                     KnifeCheckOut_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 

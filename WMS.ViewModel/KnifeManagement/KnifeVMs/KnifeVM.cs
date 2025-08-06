@@ -354,7 +354,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         }
 
-        public void KnifeReplaceInitByInfo(KnifeReplaceInputInfo info, KnifeCheckOutVM vm_checkOut, KnifeCheckInVM vm_checkIn, IDbContextTransaction tran)
+        public void KnifeReplaceInitByInfo(KnifeReplaceInputInfo info, KnifeCheckOutVM vm_checkOut, KnifeCheckInVM vm_checkIn, IDbContextTransaction tran, ReturnResult<List<BlueToothPrintDataLineReturn>> rr)
         {
             try
             {
@@ -646,6 +646,21 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         };
                         newKnifes.Add(KnifeVM.Entity);
                         newKnifeVMs.Add((KnifeVM, U9RcvLineId));
+
+                        //新刀领用了生成打印信息
+                        rr.Entity.Add(new BlueToothPrintDataLineReturn
+                        {
+                            IsKnife = true,
+                            IsNew = true,
+                            KnifeNo = KnifeNo,
+                            bar = $"5@{line.ItemMaster.Code}@1@{KnifeNo}",
+                            ItemCode = line.ItemMaster.Code,
+                            ItemName = line.ItemMaster.Name,
+                            Specs = line.ItemMaster.SPECS,
+                            Qty = "1",
+                            CurrentDate = currentTime.ToString("yyyy-MM-dd"),
+                        });
+
                         //KnifeVM.DoAdd(U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9价格相关的采购行关联的id一起传入 在新增刀具操作时写入
                         //vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { KnifeId = KnifeVM.Entity.ID });//这把刀完成入台账后加入领用单
                         //新增库存流水

@@ -31,7 +31,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
         {
             return new List<GridColumn<KnifeGrindRequestLineDetail_View>>{
 
-                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号").SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeGrindRequestLine_FromWhLocation).SetTitle("库位").SetWidth(250),
             };

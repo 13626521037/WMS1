@@ -43,7 +43,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 this.MakeGridHeader(x => x.KnifeCombine_OrderNum).SetTitle("数量").SetWidth(60),
 
 
-                this.MakeGridHeaderAction(width: 150)
+                this.MakeGridHeaderAction(width: 120),
+                this.MakeGridHeader(x => x.KnifeCombine_CombineKnifeNos).SetTitle("成员刀号").SetWidth(350),
             };
         }
 
@@ -65,6 +66,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
                 .CheckContain(Searcher.CreateBy, x => x.CreateBy)
                 .CheckContain(Searcher.UpdateBy, x => x.UpdateBy)
+                .WhereIf(
+                    !string.IsNullOrEmpty(Searcher.MemberKnifeNo),
+                    x => x.KnifeCombineLine_KnifeCombine.Any(
+                        line => line.Knife != null && line.Knife.KnifeNo.Contains(Searcher.MemberKnifeNo)
+                    )
+                )
                 .Select(x => new KnifeCombine_View
                 {
                     ID = x.ID,
@@ -83,8 +90,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                     KnifeCombine_UpdateTime = x.UpdateTime,
                     KnifeCombine_CreateBy = x.CreateBy,
                     KnifeCombine_UpdateBy = x.UpdateBy,
+                    KnifeCombine_CombineKnifeNos = string.Join(",",x.KnifeCombineLine_KnifeCombine.Select(x=>x.Knife.KnifeNo)),
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 
@@ -99,6 +107,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
         public DateTime? KnifeCombine_ApprovedTime { get; set; }
         public DateTime? KnifeCombine_CloseTime { get; set; }
         public string KnifeCombine_CombineKnifeNo { get; set; }
+        public string KnifeCombine_CombineKnifeNos { get; set; }
         public string KnifeCombine_OrderNum { get; set; }
         public string KnifeCombine_CheckOutBy { get; set; }
         public string KnifeCombine_CheckOutByDept { get; set; }

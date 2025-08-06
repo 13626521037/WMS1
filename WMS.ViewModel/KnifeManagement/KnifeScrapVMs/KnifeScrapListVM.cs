@@ -46,7 +46,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 this.MakeGridHeader(x => x.KnifeScrap_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeaderAction(width: 60)
             };
         }
 
@@ -83,7 +83,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     KnifeScrap_CreateBy = x.CreateBy,
                     KnifeScrap_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 

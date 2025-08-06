@@ -42,6 +42,10 @@ namespace WMS.Model.KnifeManagement
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("U9请购单单号")]
         public string U9PRDocNo { get; set; }
+        [Display(Name = "U9采购单单号")]
+        [StringLength(50)]
+        [Comment("U9采购单单号")]
+        public string U9PODocNo { get; set; }
         [Display(Name = "存储地点")]
         [Comment("存储地点")]
         public BaseWareHouse WareHouse { get; set; }

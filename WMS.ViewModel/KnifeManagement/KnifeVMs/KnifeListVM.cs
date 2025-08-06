@@ -108,7 +108,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     BarCode = Common.AddBarCodeDialog($"5@{x.ItemMaster.Code}@1@{x.KnifeNo}"),
 
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 
