@@ -83,6 +83,12 @@ namespace WMS.DataAccess
         public DbSet<InventoryOtherReceivement> InventoryOtherReceivements { get; set; }
         public DbSet<InventoryOtherReceivementLine> InventoryOtherReceivementLines { get; set; }
 
+        // 盘点
+        public DbSet<InventoryStockTaking> InventoryStockTakings { get; set; }
+        public DbSet<InventoryStockTakingAreas> InventoryStockTakingAreass { get; set; }
+        public DbSet<InventoryStockTakingLocations> InventoryStockTakingLocationss { get; set; }
+        public DbSet<InventoryStockTakingLine> InventoryStockTakingLines { get; set; }
+
         #endregion
 
         #region 采购管理

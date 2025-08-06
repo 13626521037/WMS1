@@ -120,6 +120,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryOtherShip._Wh")]
         [InverseProperty("Wh")]
         public List<InventoryOtherShip> InventoryOtherShip_Wh { get; set; }
+        [Display(Name = "_Model._InventoryStockTaking._Wh")]
+        [InverseProperty("Wh")]
+        public List<InventoryStockTaking> InventoryStockTaking_Wh { get; set; }
 
         /// <summary>
         /// U9同步时传递的组织ID

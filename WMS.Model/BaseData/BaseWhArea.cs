@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -50,7 +51,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseWhLocation._WhArea")]
         [InverseProperty("WhArea")]
         public List<BaseWhLocation> BaseWhLocation_WhArea { get; set; }
-
-	}
+        [Display(Name = "_Model._InventoryStockTakingAreas._Area")]
+        [InverseProperty("Area")]
+        public List<InventoryStockTakingAreas> InventoryStockTakingAreas_Area { get; set; }
+    }
 
 }

@@ -1878,6 +1878,9 @@
 <data name="_Model._BaseWareHouse._InventoryOtherShip_Wh" xml:space="preserve">
 <value>Other outbound orders</value>
 </data>
+<data name="_Model._BaseWareHouse._InventoryStockTaking_Wh" xml:space="preserve">
+<value>Warehouse location inventory sheet</value>
+</data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>Warehouse area</value>
 </data>
@@ -1916,6 +1919,9 @@
 </data>
 <data name="_Model._BaseWhArea._BaseWhLocation_WhArea" xml:space="preserve">
 <value>Warehouse location</value>
+</data>
+<data name="_Model._BaseWhArea._InventoryStockTakingAreas_Area" xml:space="preserve">
+<value>Inventory Count Sheet (Warehouse Area Table)</value>
 </data>
 <data name="_Model.BaseWhLocation" xml:space="preserve">
 <value>Warehouse location</value>
@@ -2002,10 +2008,10 @@
 <value>Detail of Grinding Delivery Order</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeTransferInLine_ToWhLocation" xml:space="preserve">
-<value>Tool Transfer Order Details</value>
+<value>Tool transfer in order details</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeTransferInLine_FromWhLocation" xml:space="preserve">
-<value>Tool Transfer Order Details</value>
+<value>Tool transfer in order details</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeTransferOutLine_FromWhLocation" xml:space="preserve">
 <value>Tool retrieval order details</value>
@@ -2021,6 +2027,9 @@
 </data>
 <data name="_Model._BaseWhLocation._InventoryMoveLocationLine_InWhLocation" xml:space="preserve">
 <value>Single line transfer of inventory</value>
+</data>
+<data name="_Model._BaseWhLocation._InventoryStockTakingLine_Location" xml:space="preserve">
+<value>Inventory count line</value>
 </data>
 <data name="_Model.BaseItemCategory" xml:space="preserve">
 <value>Material classification</value>
@@ -2232,6 +2241,9 @@
 <data name="_Model._BaseItemMaster._InventoryOtherReceivementLine_ItemMaster" xml:space="preserve">
 <value>Other inbound single line</value>
 </data>
+<data name="_Model._BaseItemMaster._InventoryStockTakingLine_ItemMaster" xml:space="preserve">
+<value>Inventory count line</value>
+</data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
 </data>
@@ -2309,6 +2321,9 @@
 </data>
 <data name="_Model._BaseInventory._InventoryOtherShipLine_Inventory" xml:space="preserve">
 <value>Other outbound single line</value>
+</data>
+<data name="_Model._BaseInventory._InventoryStockTakingLine_Inventory" xml:space="preserve">
+<value>Inventory count line</value>
 </data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>User storage location comparison relationship</value>
@@ -3346,7 +3361,7 @@
 <value>Detail of Grinding Delivery Order</value>
 </data>
 <data name="_Model._Knife._KnifeTransferInLine_Knife" xml:space="preserve">
-<value>Tool Transfer Order Details</value>
+<value>Tool transfer in order details</value>
 </data>
 <data name="_Model._Knife._KnifeTransferOutLine_Knife" xml:space="preserve">
 <value>Tool retrieval order details</value>
@@ -4008,6 +4023,9 @@
 <data name="_Model._KnifeGrindRequest._WareHouse" xml:space="preserve">
 <value>storage location</value>
 </data>
+<data name="_Model._KnifeGrindRequest._U9PODocNo" xml:space="preserve">
+<value>U9 purchase order number</value>
+</data>
 <data name="_Model._KnifeGrindRequest._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -4285,7 +4303,7 @@
 <value>Modified By</value>
 </data>
 <data name="_Model._KnifeTransferIn._KnifeTransferInLine_KnifeTransferIn" xml:space="preserve">
-<value>Tool Transfer Order Details</value>
+<value>Tool transfer in order details</value>
 </data>
 <data name="_Model.KnifeGrindOutLine" xml:space="preserve">
 <value>Detail of Grinding Delivery Order</value>
@@ -4315,7 +4333,7 @@
 <value>Modified By</value>
 </data>
 <data name="_Model.KnifeTransferInLine" xml:space="preserve">
-<value>Tool Transfer Order Details</value>
+<value>Tool transfer in order details</value>
 </data>
 <data name="_Model._KnifeTransferInLine._KnifeTransferIn" xml:space="preserve">
 <value>Tool transfer order</value>
@@ -5133,6 +5151,177 @@
 <data name="_Model._InventoryOtherReceivementLine._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
+<data name="_Model.InventoryStockTaking" xml:space="preserve">
+<value>Warehouse location inventory sheet</value>
+</data>
+<data name="_Model._InventoryStockTaking._ErpID" xml:space="preserve">
+<value>ERP document ID</value>
+</data>
+<data name="_Model._InventoryStockTaking._ErpDocNo" xml:space="preserve">
+<value>ERP tracking number</value>
+</data>
+<data name="_Model._InventoryStockTaking._DocNo" xml:space="preserve">
+<value>odd numbers</value>
+</data>
+<data name="_Model._InventoryStockTaking._Dimension" xml:space="preserve">
+<value>Inventory dimension</value>
+</data>
+<data name="_Model._InventoryStockTaking._Wh" xml:space="preserve">
+<value>storage location</value>
+</data>
+<data name="_Model._InventoryStockTaking._SubmitTime" xml:space="preserve">
+<value>Submission time</value>
+</data>
+<data name="_Model._InventoryStockTaking._SubmitUser" xml:space="preserve">
+<value>presenter</value>
+</data>
+<data name="_Model._InventoryStockTaking._ApproveTime" xml:space="preserve">
+<value>Audit time</value>
+</data>
+<data name="_Model._InventoryStockTaking._ApproveUser" xml:space="preserve">
+<value>reviewer</value>
+</data>
+<data name="_Model._InventoryStockTaking._CloseTime" xml:space="preserve">
+<value>closing time</value>
+</data>
+<data name="_Model._InventoryStockTaking._CloseUser" xml:space="preserve">
+<value>Close people</value>
+</data>
+<data name="_Model._InventoryStockTaking._Status" xml:space="preserve">
+<value>state</value>
+</data>
+<data name="_Model._InventoryStockTaking._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventoryStockTaking._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryStockTaking._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryStockTaking._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryStockTaking._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryStockTaking._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._InventoryStockTaking._InventoryStockTakingAreas_StockTaking" xml:space="preserve">
+<value>Inventory Count Sheet (Warehouse Area Table)</value>
+</data>
+<data name="_Model._InventoryStockTaking._InventoryStockTakingLine_StockTaking" xml:space="preserve">
+<value>Inventory count line</value>
+</data>
+<data name="_Model.InventoryStockTakingAreas" xml:space="preserve">
+<value>Inventory Count Sheet (Warehouse Area Table)</value>
+</data>
+<data name="_Model._InventoryStockTakingAreas._StockTaking" xml:space="preserve">
+<value>Inventory check sheet</value>
+</data>
+<data name="_Model._InventoryStockTakingAreas._Area" xml:space="preserve">
+<value>Warehouse area</value>
+</data>
+<data name="_Model._InventoryStockTakingAreas._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryStockTakingAreas._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryStockTakingAreas._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryStockTakingAreas._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryStockTakingAreas._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._InventoryStockTakingLocations._StockTaking" xml:space="preserve">
+<value>Inventory check sheet</value>
+</data>
+<data name="_Model._InventoryStockTakingLocations._Location" xml:space="preserve">
+<value>Warehouse location</value>
+</data>
+<data name="_Model._InventoryStockTakingLocations._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryStockTakingLocations._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryStockTakingLocations._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryStockTakingLocations._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryStockTakingLocations._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.InventoryStockTakingLine" xml:space="preserve">
+<value>Inventory count line</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._StockTaking" xml:space="preserve">
+<value>Inventory check sheet</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._DocLineNo" xml:space="preserve">
+<value>Line number</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._Inventory" xml:space="preserve">
+<value>Inventory information</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._ItemMaster" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._SerialNumber" xml:space="preserve">
+<value>serial number</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._ScanBarCode" xml:space="preserve">
+<value>Scan barcode</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._Qty" xml:space="preserve">
+<value>Inventory quantity</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._Location" xml:space="preserve">
+<value>Actual inventory location</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._StockTakingQty" xml:space="preserve">
+<value>Number of discs already available</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._DiffQty" xml:space="preserve">
+<value>Profit and loss quantity</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._GainLossStatus" xml:space="preserve">
+<value>Profit and loss status</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._IsNew" xml:space="preserve">
+<value>Is there a new barcode</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._IsKnifeLedger" xml:space="preserve">
+<value>Is it a tool ledger</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._OperatingUser" xml:space="preserve">
+<value>Inventory personnel</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._Memo" xml:space="preserve">
+<value>notes</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>ordinary</value>
 </data>
@@ -5819,6 +6008,39 @@
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._AllInWh" xml:space="preserve">
 <value>All stored in the warehouse</value>
+</data>
+<data name="_Enum._InventoryStockTakingDimensionEnum._Warehouse" xml:space="preserve">
+<value>storage location</value>
+</data>
+<data name="_Enum._InventoryStockTakingDimensionEnum._Area" xml:space="preserve">
+<value>Warehouse area</value>
+</data>
+<data name="_Enum._InventoryStockTakingDimensionEnum._Location" xml:space="preserve">
+<value>Warehouse location</value>
+</data>
+<data name="_Enum._InventoryStockTakingStatusEnum._Opened" xml:space="preserve">
+<value>open</value>
+</data>
+<data name="_Enum._InventoryStockTakingStatusEnum._Approving" xml:space="preserve">
+<value>Approved</value>
+</data>
+<data name="_Enum._InventoryStockTakingStatusEnum._Approved" xml:space="preserve">
+<value>Approved</value>
+</data>
+<data name="_Enum._InventoryStockTakingStatusEnum._Closed" xml:space="preserve">
+<value>close</value>
+</data>
+<data name="_Enum._GainLossStatusEnum._NotStart" xml:space="preserve">
+<value>Unpackaged</value>
+</data>
+<data name="_Enum._GainLossStatusEnum._Equal" xml:space="preserve">
+<value>flat</value>
+</data>
+<data name="_Enum._GainLossStatusEnum._Loss" xml:space="preserve">
+<value>lose money</value>
+</data>
+<data name="_Enum._GainLossStatusEnum._Gain" xml:space="preserve">
+<value>Profit</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>newly added</value>
@@ -6678,6 +6900,24 @@
 <data name="_Page.InventoryManagement.InventoryOtherReceivement.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.InventoryManagement.InventoryStockTaking.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryStockTaking.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryStockTaking.Index" xml:space="preserve">
+<value>Inventory list of storage locations</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryStockTaking.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryStockTaking.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryStockTaking.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -7242,6 +7482,63 @@
 <data name="Page.其它出库单行" xml:space="preserve">
 <value>Other outbound single line</value>
 </data>
+<data name="Page.ERP单号" xml:space="preserve">
+<value>ERP tracking number</value>
+</data>
+<data name="Page.盘点维度" xml:space="preserve">
+<value>Inventory dimension</value>
+</data>
+<data name="Page.提交时间" xml:space="preserve">
+<value>Submission time</value>
+</data>
+<data name="Page.提交人" xml:space="preserve">
+<value>presenter</value>
+</data>
+<data name="Page.审核人" xml:space="preserve">
+<value>reviewer</value>
+</data>
+<data name="Page.关闭人" xml:space="preserve">
+<value>Close people</value>
+</data>
+<data name="Page.扫描条码" xml:space="preserve">
+<value>Scan barcode</value>
+</data>
+<data name="Page.库存数量" xml:space="preserve">
+<value>Inventory quantity</value>
+</data>
+<data name="Page.实盘库位" xml:space="preserve">
+<value>Actual inventory location</value>
+</data>
+<data name="Page.已盘数量" xml:space="preserve">
+<value>Number of discs already available</value>
+</data>
+<data name="Page.盈亏数量" xml:space="preserve">
+<value>Profit and loss quantity</value>
+</data>
+<data name="Page.盈亏状态" xml:space="preserve">
+<value>Profit and loss status</value>
+</data>
+<data name="Page.是否新条码" xml:space="preserve">
+<value>Is there a new barcode</value>
+</data>
+<data name="Page.是否刀具台账" xml:space="preserve">
+<value>Is it a tool ledger</value>
+</data>
+<data name="Page.盘点人" xml:space="preserve">
+<value>Inventory personnel</value>
+</data>
+<data name="Page.盘点明细" xml:space="preserve">
+<value>Inventory details</value>
+</data>
+<data name="Page.盘点库位列表" xml:space="preserve">
+<value>Inventory location list</value>
+</data>
+<data name="Page.标题93" xml:space="preserve">
+<value>Title 93</value>
+</data>
+<data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
+<value>InventoryStockTakingLocations_Location</value>
+</data>
 <data name="_Model._BaseInventory._InventoryAdjustDirect_OldInv" xml:space="preserve">
 <value>InventoryAdjustDirect_OldInv</value>
 </data>
@@ -7322,6 +7619,15 @@
 </data>
 <data name="_Model._InventoryOtherReceivement._InventoryOtherReceivement" xml:space="preserve">
 <value>InventoryOtherReceivement</value>
+</data>
+<data name="_Model._InventoryStockTaking._InventoryStockTakingLocations_StockTaking" xml:space="preserve">
+<value>InventoryStockTakingLocations_StockTaking</value>
+</data>
+<data name="_Model._InventoryStockTaking._StockTaking" xml:space="preserve">
+<value>StockTaking</value>
+</data>
+<data name="_Model.InventoryStockTakingLocations" xml:space="preserve">
+<value>InventoryStockTakingLocations</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -7469,5 +7775,8 @@
 </data>
 <data name="_Group.InventoryOtherReceivement" xml:space="preserve">
 <value>InventoryOtherReceivement</value>
+</data>
+<data name="_Group.InventoryStockTaking" xml:space="preserve">
+<value>InventoryStockTaking</value>
 </data>
 </root>

@@ -149,6 +149,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryOtherReceivementLine._ItemMaster")]
         [InverseProperty("ItemMaster")]
         public List<InventoryOtherReceivementLine> InventoryOtherReceivementLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._InventoryStockTakingLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<InventoryStockTakingLine> InventoryStockTakingLine_ItemMaster { get; set; }
 
         /// <summary>
         /// 组织ID

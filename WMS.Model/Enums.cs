@@ -482,6 +482,38 @@ namespace WMS.Model
         AllInWh
     }
 
+    public enum InventoryStockTakingDimensionEnum
+    {
+        [Display(Name = "_Enum._InventoryStockTakingDimensionEnum._Warehouse")]
+        Warehouse,
+        [Display(Name = "_Enum._InventoryStockTakingDimensionEnum._Area")]
+        Area,
+        [Display(Name = "_Enum._InventoryStockTakingDimensionEnum._Location")]
+        Location
+    }
+    public enum InventoryStockTakingStatusEnum
+    {
+        [Display(Name = "_Enum._InventoryStockTakingStatusEnum._Opened")]
+        Opened,
+        [Display(Name = "_Enum._InventoryStockTakingStatusEnum._Approving")]
+        Approving,
+        [Display(Name = "_Enum._InventoryStockTakingStatusEnum._Approved")]
+        Approved,
+        [Display(Name = "_Enum._InventoryStockTakingStatusEnum._Closed")]
+        Closed
+    }
+    public enum GainLossStatusEnum
+    {
+        [Display(Name = "_Enum._GainLossStatusEnum._NotStart")]
+        NotStart,
+        [Display(Name = "_Enum._GainLossStatusEnum._Equal")]
+        Equal,
+        [Display(Name = "_Enum._GainLossStatusEnum._Loss")]
+        Loss,
+        [Display(Name = "_Enum._GainLossStatusEnum._Gain")]
+        Gain
+    }
+
     public class RefDicNameAttribute : Attribute
     {
         public string Name { get; set; }
