@@ -200,6 +200,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         MSD.AddModelError("", $"库位[{whLocation.Code}]{whLocation.Name}不属于当前登录的存储地点");
                         return;
                     }
+                    if (whLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"库位[{whLocation.Code}]已锁定 不可用");
+                        return;
+                    }
                 }
 
                 //校验 错领归还仅限领取的当天

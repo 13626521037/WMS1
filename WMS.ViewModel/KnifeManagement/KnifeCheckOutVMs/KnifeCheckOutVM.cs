@@ -346,6 +346,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         MSD.AddModelError("", $"{k.KnifeNo}不属于当前存储地点 不可领用");
                         return;
                     }
+                    if (k.WhLocation.Locked== true)
+                    {
+                        MSD.AddModelError("", $"刀具{k.KnifeNo}所在库位{k.WhLocation.Code}已锁定 不可进行领用操作");
+                        return;
+                    } 
                 }
                 //给领用单写入 老刀
                 foreach (var knife in oldKnifes)
@@ -437,6 +442,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         if (inventory.WhLocation.WhArea.WareHouseId != whid)
                         {
                             MSD.AddModelError("", "此条码与仓管员不在同一存储地点 不可用");
+                            return;
+                        }
+                        if (inventory.WhLocation.Locked == true)
+                        {
+                            MSD.AddModelError("", $"{inventory.SerialNumber}所在库位{inventory.WhLocation.Code}已锁定 不可进行领用操作");
                             return;
                         }
                     }

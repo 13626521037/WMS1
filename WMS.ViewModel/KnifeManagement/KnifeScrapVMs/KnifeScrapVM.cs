@@ -153,12 +153,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     MSD.AddModelError("", $"错误的刀具id 请检查输入");
                     return;
                 }
-                //3.判断刀具的状态
+                //3.遍历刀具判断   刀具的状态  /库位状态
                 foreach (var knife in knifes)
                 {
                     if (knife.Status != KnifeStatusEnum.InStock)
                     {
                         MSD.AddModelError("", $"{knife.KnifeNo}的状态不是在库 无法报废或者不良退回");
+                        return;
+                    }
+                    if (knife.WhLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"{knife.KnifeNo}所在的库位{knife.WhLocation.Code}已锁定 不可用");
                         return;
                     }
                 }

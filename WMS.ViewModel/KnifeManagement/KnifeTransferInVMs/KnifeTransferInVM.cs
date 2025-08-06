@@ -505,7 +505,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 var unCloseKnifes = transferOut.KnifeTransferOutLine_KnifeTransferOut
                     .Where(x => x.Status == KnifeOrderStatusEnum.Approved&&x.Knife.Status==KnifeStatusEnum.Transferring)
                     .Select(x => x.Knife).ToList();//获取未关闭的刀
-                var whLocationIds = DC.Set<BaseWhLocation>().Where(x => x.WhArea.WareHouseId == whid).Select(x => x.ID.ToString().ToUpper()).ToList();
+                var effectWhLocationIds = DC.Set<BaseWhLocation>().Where(x => x.WhArea.WareHouseId == whid).Select(x => x.ID.ToString().ToUpper()).ToList();
                 foreach (var line in info.Lines)
                 {
                     //刀
@@ -516,9 +516,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                         return;
                     }
                     //库位
-                    if (!whLocationIds.Contains(line.WhLocationId.ToUpper()))
+                    if (!effectWhLocationIds.Contains(line.WhLocationId.ToUpper()))
                     {
                         MSD.AddModelError("", "检测无效的库位 调入失败");
+                        return;
+                    }
+                }
+                //5.调入库位盘点锁定判断
+                var whLocationIds = info.Lines.Select(x => Guid.Parse(x.WhLocationId)).ToList();
+                var whLocations = DC.Set<BaseWhLocation>().Where(x => whLocationIds.Contains(x.ID)).ToList();
+                foreach(var location in whLocations)
+                {
+                    if (location.Locked == true)
+                    {
+                        MSD.AddModelError("", $"库位{location.Code}已锁定 不可用");
                         return;
                     }
                 }

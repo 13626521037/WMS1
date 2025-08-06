@@ -167,6 +167,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                         MSD.AddModelError("", $"{k.KnifeNo}不在库 无法修磨申请");
                         return;
                     }
+                    if (k.WhLocation.Locked ==true)
+                    {
+                        MSD.AddModelError("", $"{k.KnifeNo}所在的库位{k.WhLocation.Code}已锁定 不可用");
+                        return;
+                    }
                 }
                 //校验通过 进行vm的初始化
                 Entity.DocNo = KnifeGrindRequestDocNo;

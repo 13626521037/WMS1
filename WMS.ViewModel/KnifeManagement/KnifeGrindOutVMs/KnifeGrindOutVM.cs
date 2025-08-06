@@ -206,6 +206,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         MSD.AddModelError("", $"{k.KnifeNo}的状态不为修磨申请中 无法进行修磨出库");
                         return;
                     }
+                    if (k.WhLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"{k.KnifeNo}所在的库位{k.WhLocation.Code}已锁定 不可用");
+                        return;
+                    }
                 }
                 //生成修磨出库单
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm

@@ -199,6 +199,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         MSD.AddModelError("", $"{k.KnifeNo}未修磨出库 无法进行修磨入库");
                         return;
                     }
+                    if (k.WhLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"{k.KnifeNo}所在的库位{k.WhLocation.Code}已锁定 不可用");
+                        return;
+                    }
                 }
                 //校验:有效性 存储地点 
                 var whlocationIds = info.Lines.Select(x => Guid.Parse(x.WhLocationId)).ToList();

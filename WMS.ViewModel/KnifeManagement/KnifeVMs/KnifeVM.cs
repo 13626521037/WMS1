@@ -420,10 +420,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 //3.3 组合刀具替换行  行信息有效性校验:老刀 新刀+库位
                 foreach(var line in info.Lines)
                 {
-                    var oldknife = DC.Set<Knife>().Include(x=>x.ItemMaster).FirstOrDefault(x => x.ID.ToString() == line.OldKnifeId);//被替换的老刀
+                    var oldknife = DC.Set<Knife>().Include(x=>x.ItemMaster).Include(x=>x.WhLocation).FirstOrDefault(x => x.ID== Guid.Parse(line.OldKnifeId));//被替换的老刀
+                    if (oldknife.WhLocation.Locked == true)
+                    {
+                            MSD.AddModelError("", $"刀具{oldknife.KnifeNo}的库位{oldknife.WhLocation.Code}已锁定 不可用");
+                            return;
+                    }
                     if (line.NewKnifeInfo.IsNew)//新刀 料品信息在库存信息上
                     {
-                        BaseInventory inventory = DC.Set<BaseInventory>().Include(x => x.ItemMaster).FirstOrDefault(x => x.SerialNumber == line.NewKnifeInfo.SerialNumber);
+                        BaseInventory inventory = DC.Set<BaseInventory>().Include(x => x.ItemMaster).Include(x => x.WhLocation).FirstOrDefault(x => x.SerialNumber == line.NewKnifeInfo.SerialNumber);
                         if (inventory == null)
                         {
                             MSD.AddModelError("", $"库存信息中未找到此条码{inventory.SerialNumber} 请检查");
@@ -459,6 +464,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             MSD.AddModelError("", "此条码与仓管员不在同一存储地点 不可用");
                             return;
                         }
+                        if (inventory.WhLocation.Locked == true)
+                        {
+                            MSD.AddModelError("", $"条码{inventory.SerialNumber}的库位{inventory.WhLocation.Code}已锁定 不可用");
+                            return;
+                        }
                         /* if (oldknife.ItemMaster.Code != newknife.ItemMaster.Code)
                          {
                              MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的新刀料号不一致 请检查");
@@ -467,17 +477,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     }
                     else if (!line.NewKnifeInfo.IsNew)//已经在库存里了  料品信息在刀具里
                     {
-                        Knife newknife = DC.Set<Knife>().Include(x => x.ItemMaster).FirstOrDefault(x => x.ID.ToString() == line.NewKnifeInfo.KnifeId);
+                        Knife newknife = DC.Set<Knife>().Include(x => x.ItemMaster).Include(x => x.WhLocation).FirstOrDefault(x => x.ID.ToString() == line.NewKnifeInfo.KnifeId);
                         if(newknife is null)
                         {
                             MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的刀具不存在 请检查");
                             return;
                         }
-                       /* if (oldknife.ItemMaster.Code != newknife.ItemMaster.Code)
+                        if (newknife.WhLocation.Locked == true)
                         {
-                            MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的新刀料号不一致 请检查");
+                            MSD.AddModelError("", $"刀具{newknife.KnifeNo}的库位{newknife.WhLocation.Code}已锁定 不可用");
                             return;
-                        }*/
+                        }
+                        /* if (oldknife.ItemMaster.Code != newknife.ItemMaster.Code)
+                         {
+                             MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的新刀料号不一致 请检查");
+                             return;
+                         }*/
 
                     }
                     var whlocation = DC.Set<BaseWhLocation>()
@@ -487,7 +502,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的归还库位不存在 请检查");
                         return;
                     }
-
+                    if (whlocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"库位{whlocation.Code}已锁定 不可用");
+                        return;
+                    }
 
                 }
                 //3.4 组合刀具有效性校验 准备数据   
@@ -754,13 +773,27 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 var whLocations = DC.Set<BaseWhLocation>()
                     .Include(x => x.WhArea)
                         .ThenInclude(x => x.WareHouse)
-                    .Where(x => whLocationIds.Contains(x.ID.ToString())&&x.IsEffective==EffectiveEnum.Effective && x.WhArea.WareHouseId ==whid)
+                    .Where(x => whLocationIds.Contains(x.ID.ToString()))
                     .ToList();
-                if (whLocations is null|| whLocations.Count!=info.Lines.Count)
+                if (whLocations is null )
                 {
-                    MSD.AddModelError("", "检测到无效库位 不属于当前登录存储地点或者已失效");
+                    MSD.AddModelError("", "未检测到有效库位");
                     return;
                 }
+                foreach (var whLocation in whLocations)
+                {
+                    if (whLocation is null || whLocation.IsEffective != EffectiveEnum.Effective || whLocation.WhArea.WareHouseId != whid)
+                    {
+                        MSD.AddModelError("", "检测到无效库位 不属于当前登录存储地点或者已失效");
+                        return;
+                    }
+                    if (whLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"库位{whLocation.Code}已锁定 不可用");
+                        return;
+                    }
+                }
+                
                 //3.2 刀具 库位都是当前的存储地点  状态都是在库
                 var knifeIds = info.Lines.Select(k => k.KnifeId.ToUpper()).ToList();
                 var knifes = DC.Set<Knife>()
@@ -772,7 +805,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "检测到无效刀具 不属于当前登录存储地点或者不在库 请检查");
                     return;
                 }
-                //刀具移库不能移动到自己当前所在的库位
+                //遍历刀具  刀具移库不能移动到自己当前所在的库位     刀具所在库位不可被盘点锁定
                 foreach(var line in info.Lines)
                 {
                     var tempKnife = knifes.FirstOrDefault(x => x.ID == Guid.Parse(line.KnifeId));
@@ -780,6 +813,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     if (tempKnife.WhLocationId == tempWhLocation.ID)
                     {
                         MSD.AddModelError("", $"{tempKnife.KnifeNo}不可以移动到自己当前所在的库位");
+                        return;
+                    }
+                    if (tempKnife.WhLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"{tempKnife.KnifeNo}所在的库位{tempKnife.WhLocation.Code}已锁定 不可用");
                         return;
                     }
                 }

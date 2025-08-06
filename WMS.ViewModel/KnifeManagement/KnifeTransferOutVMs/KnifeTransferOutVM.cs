@@ -151,6 +151,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                         MSD.AddModelError("", $"{knife.KnifeNo}不在库 无法进行调出操作");
                         return;
                     }
+                    if (knife.WhLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"{knife.KnifeNo}所在的库位{knife.WhLocation.Code}已锁定 不可用");
+                        return;
+                    }
                 }
                 //给调出单vm赋值
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
