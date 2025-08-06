@@ -127,6 +127,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
 
+
+
                 //判断状态
                 if (type!=0&&type!=3)
                 {
@@ -144,6 +146,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         .Where(x => x.SerialNumber.Equals(serialNumber))//条码表中存在 
                         .OrderByDescending(x=>x.CreateTime)
                         .FirstOrDefault();
+                //盘点锁定判断
+                if (inventory.WhLocation.Locked == true)
+                {
+                    MSD.AddModelError("", $"条码{inventory.SerialNumber}所在库位{inventory.WhLocation.Code}已锁定 请在盘点结束后进行相关刀具操作");
+                    return null;
+                }
                 if (inventory == null)
                 {
                     MSD.AddModelError("", "库存信息中未找到此条码 请检查");
@@ -228,7 +236,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "未找到此刀号 请检查");
                     return null;
                 }
-
+                //盘点锁定判断
+                if (knife.WhLocation.Locked == true)
+                {
+                    MSD.AddModelError("", $"刀具{knife.KnifeNo}所在库位{knife.WhLocation.Code}已锁定 请在盘点结束后进行相关刀具操作");
+                    return null;
+                }
                 if (!knife.ItemMaster.ItemCategory.Code.StartsWith("17"))// if (!knife.ItemMaster.ItemCategory.Code.StartsWith("17"))
                 {
                     MSD.AddModelError("", "此刀条码的物料并非刀具 不可操作");
@@ -615,7 +628,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         //获取关联的采购收货行id 需要条码是由采购收货行或者库存拆分操作生成 其他的比如说调入 杂收 盘盈等重新打的条码 连不上的就是null 没有重新打的不影响
                         var knifeCheckOutVM = Wtm.CreateVM<KnifeCheckOutVM>();
                         string U9RcvLineId = knifeCheckOutVM.GetRcvLineIdBySerialNumber(line.SerialNumber);
-                        if (!MSD.IsValid||string.IsNullOrEmpty (U9RcvLineId))
+                        if (!MSD.IsValid)//||string.IsNullOrEmpty (U9RcvLineId)
                         {
                             MSD.AddModelError("", "新刀获取原采购行失败:" + MSD.GetFirstError());
                             return;

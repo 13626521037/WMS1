@@ -453,7 +453,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         }
                         //获取关联的采购收货行id 需要条码是由采购收货行或者库存拆分操作生成 其他的比如说调入 杂收 盘盈等重新打的条码 连不上的就是null 没有重新打的不影响
                         string U9RcvLineId = GetRcvLineIdBySerialNumber(line.SerialNumber);
-                        if (!MSD.IsValid || string.IsNullOrEmpty(U9RcvLineId))
+                        if (!MSD.IsValid)//|| string.IsNullOrEmpty(U9RcvLineId) 盘点或者其他方式的进入方式也允许
                         {
                             MSD.AddModelError("", "新刀获取原采购行失败:" + MSD.GetFirstError());
                             return;
@@ -614,7 +614,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 //出了循环 为空 说明是其他方式进来的
                 if (log_temp == null)
                 {
-                    return null;
+                    return "";
                 }
                 //出了循环 不为空 说明是采购收货收货类型的日志记录了
                 var RcvLineId = DC.Set<BaseDocInventoryRelation>().Where(x => x.InventoryId == log_temp.TargetInventoryId && x.DocType == DocTypeEnum.PurchaseReceivement).FirstOrDefault().BusinessLineId;

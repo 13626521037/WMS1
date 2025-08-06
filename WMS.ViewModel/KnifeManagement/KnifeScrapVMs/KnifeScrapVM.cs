@@ -393,10 +393,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             }
                             line.ToWhLocationId = whLocation_DefectiveScrap.ID;
                             //生成对应库存信息
-                            BaseInventoryApiVM vm = Wtm.CreateVM<BaseInventoryApiVM>();
-                            vm.Create(knife.ItemMaster.Code, whLocationCode_DefectiveScrap, 1, null, false, 1, 0);//无番号 非作废 外购  非冻结 
+                            BaseInventoryApiVM InventoryVm = Wtm.CreateVM<BaseInventoryApiVM>();
+                            InventoryVm.Create(knife.ItemMaster.Code, whLocationCode_DefectiveScrap, 1, null, false, 1, 0);//无番号 非作废 外购  非冻结 
                             //生成对应流水记录
-                            this.CreateInvLog(OperationTypeEnum.InventoryOtherReceivementCreate, Entity.DocNo, null, vm.Entity.ID, null, 1);//流水记录  类型其他出库  出完
+                            this.CreateInvLog(OperationTypeEnum.InventoryOtherReceivementCreate, Entity.U9MiscRcvDocNo, null, InventoryVm.Entity.ID, null, 1);//流水记录  类型其他出库  出完
 
                         }
 
