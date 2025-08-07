@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.KnifeManagement;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
 {
@@ -75,7 +76,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     KnifeGrindRequest_ApprovedTime = x.ApprovedTime,
                     KnifeGrindRequest_OrderNum = x.KnifeGrindRequestLine_KnifeGrindRequest.Count.ToString(),
                     KnifeGrindRequest_U9PRDocNo = x.U9PRDocNo,
-                    KnifeGrindRequest_U9PODocNo = x.U9PODocNo,
+                    KnifeGrindRequest_U9PODocNo = Common.AddBarCodeDialog(x.U9PODocNo),
                     KnifeGrindRequest_WareHouse = x.WareHouse.Name,
                     KnifeGrindRequest_CreateTime = x.CreateTime,
                     KnifeGrindRequest_UpdateTime = x.UpdateTime,
