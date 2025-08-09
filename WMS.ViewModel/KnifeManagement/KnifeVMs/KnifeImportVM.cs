@@ -20,7 +20,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         [Display(Name = "_Model._Knife._CreatedDate")]
         public ExcelPropety CreatedDate_Excel = ExcelPropety.CreateProperty<Knife>(x => x.CreatedDate, true);
         [Display(Name = "_Model._Knife._KnifeNo")]
-        public ExcelPropety KnifeNo_Excel = ExcelPropety.CreateProperty<Knife>(x => x.KnifeNo);
+        public ExcelPropety KnifeNo_Excel = ExcelPropety.CreateProperty<Knife>(x => x.SerialNumber);
         [Display(Name = "_Model._Knife._Status")]
         public ExcelPropety Status_Excel = ExcelPropety.CreateProperty<Knife>(x => x.Status);
         [Display(Name = "_Model._Knife._CurrentCheckOutBy")]

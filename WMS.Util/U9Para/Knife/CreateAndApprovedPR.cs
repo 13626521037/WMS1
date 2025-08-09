@@ -49,7 +49,7 @@ namespace WMS.Util.U9Para.Knife
                     ReqDept= handledBy_operator.Department.Code,
                     RegOrg= handledBy_operator.Department.Organization.Code,
                     RcvOrg= handledBy_operator.Department.Organization.Code,
-                    KnifeNo=k.KnifeNo,
+                    KnifeNo=k.SerialNumber,
                     KnifeItemCode = k.ItemMaster.Code,
                     KnifeName=k.ItemMaster.Code,
                     KnifeSPECS= k.ItemMaster.Code,

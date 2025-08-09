@@ -75,7 +75,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 {
                     ID = x.ID,
 
-                    KnifeOperation_Knife = x.Knife.KnifeNo,
+                    KnifeOperation_Knife = x.Knife.SerialNumber,
                     KnifeOperation_DocNo = x.DocNo,
                     KnifeOperation_OperationType = x.OperationType,
                     KnifeOperation_OperationTime = x.OperationTime,

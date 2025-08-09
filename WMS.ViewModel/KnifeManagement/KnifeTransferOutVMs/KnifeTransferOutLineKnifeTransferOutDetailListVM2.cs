@@ -30,7 +30,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutLineVMs
         {
             return new List<GridColumn<KnifeTransferOutLineDetail_View>>{
 
-                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.SerialNumber).SetTitle("序列号"),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.LineStatus).SetTitle("行状态"),
                 this.MakeGridHeader(x => x.KnifeTransferOutLine_FromWhLocation).SetTitle("调出库位"),
@@ -49,12 +49,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutLineVMs
                 .Where(x => id == x.KnifeTransferOutId)
                  .Select(x => new KnifeTransferOutLineDetail_View
                  {
-                     KnifeNo = x.Knife.KnifeNo,
+                     SerialNumber = x.Knife.SerialNumber,
                      LineStatus = (KnifeOrderStatusEnum)x.Status,
-                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                     BarCode = Common.AddBarCodeDialog($"{x.Knife.BarCode}"),
                      KnifeTransferOutLine_FromWhLocation = x.FromWhLocation.Code,
                  })
-                .OrderBy(x => x.KnifeNo);
+                .OrderBy(x => x.SerialNumber);
 
             return query;
         }
@@ -70,7 +70,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutLineVMs
     public class KnifeTransferOutLineDetail_View : KnifeTransferOutLine
     {
 
-        public string KnifeNo { get; set; }
+        public string SerialNumber { get; set; }
         public string BarCode { get; set; }
         public string KnifeTransferOutLine_FromWhLocation { get; set; }
         public KnifeOrderStatusEnum LineStatus { get; set; }

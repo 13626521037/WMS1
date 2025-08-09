@@ -177,11 +177,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                         SPECS = knife.ItemMaster.SPECS,
                         Qty = 1,
                         KnifeID = knife.ID.ToString(),
-                        KnifeNo = knife.KnifeNo,
+                        SerialNumber = knife.SerialNumber,
+                        bar =  knife.BarCode   ,
                         DeptName = knife.CurrentCheckOutBy.Department.Name,
                         CheckOutByName = knife.CurrentCheckOutBy.Name,
                         CheckOutByID = knife.CurrentCheckOutBy.ID.ToString(),
-                        bar = "5@"+knife.ItemMaster.Code+"@1@"+knife.KnifeNo,
                     });
                 }
                 return result;

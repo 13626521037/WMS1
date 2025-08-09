@@ -171,7 +171,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     }
                     if (knife.CurrentCheckOutById.ToString().ToUpper() != info.CheckInByID.ToUpper())
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}的领用人与当前归还人不一致");
+                        MSD.AddModelError("", $"{knife.SerialNumber}的领用人与当前归还人不一致");
                         return;
                     }
                 }            
@@ -180,12 +180,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 {
                     if (knife.Status != KnifeStatusEnum.CheckOut)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}刀具没有被领用 无法归还");
+                        MSD.AddModelError("", $"{knife.SerialNumber}刀具没有被领用 无法归还");
                         return;
                     }
                     if (knife.WhLocation.WhArea.WareHouseId != whid)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}领用时的存储地点不属于当前存储地点 不可归还");
+                        MSD.AddModelError("", $"{knife.SerialNumber}领用时的存储地点不属于当前存储地点 不可归还");
                         return;
                     }
                 }
@@ -215,7 +215,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
 
                         if (knife.LastOperationDate.Date != currentTime.Date)
                         {
-                            MSD.AddModelError("", $"{knife.KnifeNo}无法归还 错领归还仅限领取的当天");
+                            MSD.AddModelError("", $"{knife.SerialNumber}无法归还 错领归还仅限领取的当天");
                             return;
                         }
                     }
@@ -324,7 +324,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 {
                     if (line.Knife.Status != KnifeStatusEnum.CheckOut)
                     {
-                        MSD.AddModelError("", $"刀具{line.Knife.KnifeNo}的状态不是领用 无法被归还");
+                        MSD.AddModelError("", $"刀具{line.Knife.SerialNumber}的状态不是领用 无法被归还");
                         return;
                     }
                 }
@@ -386,15 +386,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         .GroupBy(x => x.KnifeId)
                         .Select(g => g.OrderByDescending(x => x.OperationTime).FirstOrDefault())
                         .ToList();
-                //校验:刀具的最后一次操作是领用/或者系统月初领用
-                foreach (var o in latestOperations)
+                //校验:刀具的最后一次操作是领用/或者系统月初领用 //未必 盘点也可能了  这步不做最后操作的判断了
+               /* foreach (var o in latestOperations)
                 {
                     if (o.OperationType != KnifeOperationTypeEnum.CheckOut&& o.OperationType != KnifeOperationTypeEnum.MonthlyCheckOut)
                     {
-                        MSD.AddModelError("", $"刀具{o.Knife.KnifeNo}的最后一次操作不是领用 无法被归还");
+                        MSD.AddModelError("", $"刀具{o.Knife.SerialNumber}的最后一次操作不是领用 无法被归还");
                         return;
                     }
-                }
+                }*/
 
                 //修改阶段   归还单自己  刀具的详细信息  操作记录-归还
                 var currentTime = DateTime.Now;
@@ -469,7 +469,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             //校验 错领归还仅限领取的当天
                             if (knife.LastOperationDate.Date != currentTime.Date)
                             {
-                                MSD.AddModelError("", $"{knife.KnifeNo}无法归还 错领归还仅限领取的当天");
+                                MSD.AddModelError("", $"{knife.SerialNumber}无法归还 错领归还仅限领取的当天");
                                 return;
                             }
                             //修改 刀具

@@ -38,7 +38,7 @@ namespace WMS.Util.U9Para.Knife
                     BenefitOrg = handledBy_operator.Department.Organization.SourceSystemId,
                     BenefitDept = handledBy_operator.Department.SourceSystemId,
                     BenefitPsn = handledBy_operator.SourceSystemId,
-                    KnifeNo = knife.KnifeNo,
+                    KnifeNo = knife.SerialNumber,
                     CheckOutBy = handledBy_operator.Name,
                 });
             }

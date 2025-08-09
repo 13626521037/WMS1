@@ -143,17 +143,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 {
                     if (knife.WhLocation.WhArea.WareHouse.ID != whid)
                     {
-                        MSD.AddModelError("",$"{knife.KnifeNo}的存储地点与当前用户登录的不一致 无法进行调出操作");
+                        MSD.AddModelError("",$"{knife.SerialNumber}的存储地点与当前用户登录的不一致 无法进行调出操作");
                         return;
                     }
                     if (knife.Status != KnifeStatusEnum.InStock)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}不在库 无法进行调出操作");
+                        MSD.AddModelError("", $"{knife.SerialNumber}不在库 无法进行调出操作");
                         return;
                     }
                     if (knife.WhLocation.Locked == true)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}所在的库位{knife.WhLocation.Code}已锁定 不可用");
+                        MSD.AddModelError("", $"{knife.SerialNumber}所在的库位{knife.WhLocation.Code}已锁定 不可用");
                         return;
                     }
                 }
@@ -229,12 +229,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 {
                     if (knife.WhLocation.WhArea.WareHouse.ID != whid)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}的存储地点与当前用户登录的不一致 无法进行调出操作");
+                        MSD.AddModelError("", $"{knife.SerialNumber}的存储地点与当前用户登录的不一致 无法进行调出操作");
                         return;
                     }
                     if (knife.Status != KnifeStatusEnum.InStock)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}不在库 无法进行调出操作");
+                        MSD.AddModelError("", $"{knife.SerialNumber}不在库 无法进行调出操作");
                         return;
                     }
                 }
@@ -365,7 +365,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     result.Add(new KnifeTransferOutLineReturn
                     {
                         KnifeId = line.KnifeId.ToString(),
-                        KnifeNo = line.Knife.KnifeNo,
+                        KnifeNo = line.Knife.SerialNumber,
                         IsClose = line.Status == KnifeOrderStatusEnum.Close
                     });
                 }

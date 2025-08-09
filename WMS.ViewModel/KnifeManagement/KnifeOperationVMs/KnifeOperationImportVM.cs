@@ -50,7 +50,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
         {
 
             Knife_Excel.DataType = ColumnDataType.ComboBox;
-            Knife_Excel.ListItems = DC.Set<Knife>().GetSelectListItems(Wtm, y => y.KnifeNo.ToString());
+            Knife_Excel.ListItems = DC.Set<Knife>().GetSelectListItems(Wtm, y => y.SerialNumber.ToString());
             OperationBy_Excel.DataType = ColumnDataType.ComboBox;
             OperationBy_Excel.ListItems = DC.Set<BaseOperator>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
             WhLocation_Excel.DataType = ColumnDataType.ComboBox;

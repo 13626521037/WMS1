@@ -21,6 +21,10 @@ using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 using WMS.Util.U9Para.Knife;
 using WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs;
 using WMS.ViewModel.KnifeManagement.KnifeTransferInVMs;
+using System.Linq.Expressions;
+using System.Net.Quic;
+using Elsa.Models;
+using NPOI.POIFS.FileSystem;
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
     public partial class KnifeVM : BaseCRUDVM<Knife>
@@ -50,7 +54,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         public override DuplicatedInfo<Knife> SetDuplicatedCheck()
         {
-            var rv = CreateFieldsInfo(SimpleField(x => x.KnifeNo));
+            var rv = CreateFieldsInfo(SimpleField(x => x.SerialNumber));
             return rv;
 
         }
@@ -113,260 +117,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         }
 
-        public KnifeItemMasterReturn GetNewKnifeInfo(string serialNumber ,int type)
-        {
-            try
-            {
-
-                KnifeItemMasterReturn entity = new KnifeItemMasterReturn();
-                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
-                {
-                    MSD.AddModelError("", "登录信息已过期，请重新登录");
-                    return null;
-                }
-                Guid whid;//当前pda持有者(仓管员)的存储地点
-                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
-
-
-
-                //判断状态
-                if (type!=0&&type!=3)
-                {
-                    MSD.AddModelError("", "刀具除领用与替换之外  不可以使用库存条码 请扫描刀具条码 ");
-                    return null;
-                }
-
-                //找到库存信息
-                var inventory = DC.Set<BaseInventory>().AsNoTracking()
-                        .Include(x => x.ItemMaster)
-                            .ThenInclude(x => x.ItemCategory)
-                        .Include(x => x.WhLocation)
-                            .ThenInclude(x => x.WhArea)
-                               .ThenInclude(x => x.WareHouse)
-                        .Where(x => x.SerialNumber.Equals(serialNumber))//条码表中存在 
-                        .OrderByDescending(x=>x.CreateTime)
-                        .FirstOrDefault();
-                //盘点锁定判断
-                if (inventory.WhLocation.Locked == true)
-                {
-                    MSD.AddModelError("", $"条码{inventory.SerialNumber}所在库位{inventory.WhLocation.Code}已锁定 请在盘点结束后进行相关刀具操作");
-                    return null;
-                }
-                if (inventory == null)
-                {
-                    MSD.AddModelError("", "库存信息中未找到此条码 请检查");
-                    return null;
-                }
-                if (inventory.ItemSourceType != ItemSourceTypeEnum.Buy)
-                {
-                    MSD.AddModelError("", "此条码的物料并非外购件 请检查");
-                    return null;
-                }
-                if (inventory.FrozenStatus != FrozenStatusEnum.Normal)
-                {
-                    MSD.AddModelError("", "此条码已被冻结 不可用");
-                    return null;
-                }
-                if (inventory.IsAbandoned != false)
-                {
-                    MSD.AddModelError("", "此条码已作废 不可用");
-                    return null;
-                }
-                if (!inventory.ItemMaster.ItemCategory.Code.StartsWith("17"))
-                {
-                    MSD.AddModelError("", "此条码的物料并非刀具 不可用");
-                    return null;
-                }
-                if (inventory.Qty <= 0)
-                {
-                    MSD.AddModelError("", "此条码数量不足 不可用");
-                    return null;
-                }
-                if (inventory.WhLocation.WhArea.WareHouseId != whid)
-                {
-                    MSD.AddModelError("", "此条码与仓管员不在同一存储地点 不可用");
-                    return null;
-                }
-                entity = new KnifeItemMasterReturn
-                {
-                    IsNew = true,
-                    ItemID = inventory.ItemMaster.ID.ToString(),
-                    ItemName = inventory.ItemMaster.Name,
-                    ItemCode = inventory.ItemMaster.Code,
-                    SPECS = inventory.ItemMaster.SPECS,
-                    Qty = inventory.Qty,
-                    SerialNumber=inventory.SerialNumber,
-                    bar = "1@" + inventory.ItemMaster.Code + "@"+ inventory.Qty + "@" + inventory.SerialNumber,
-                };
-                return entity;
-
-            }
-            catch (Exception ex)
-            {
-                MSD.AddModelError("", "错误信息:" + ex.Message);
-                return null;
-            }
-        }
-        //老刀 根据刀号 获取刀具信息 类型做额外筛选操作
-        public KnifeItemMasterReturn GetOldKnifeInfo(string KnifeNo, int type)//0领用   1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
-        {
-            try
-            {
-                KnifeItemMasterReturn entity = new KnifeItemMasterReturn();
-                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
-                {
-                    MSD.AddModelError("", "登录信息已过期，请重新登录");
-                    return null;
-                }
-                Guid whid;//当前pda持有者(仓管员)的存储地点
-                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
-                //找到这把刀
-                var knife = DC.Set<Knife>().AsNoTracking()
-                        .Include(x => x.ItemMaster)
-                            .ThenInclude(x=>x.ItemCategory)
-                        .Include(x => x.CurrentCheckOutBy)
-                            .ThenInclude(x => x.Department)
-                        .Include(x => x.WhLocation)
-                            .ThenInclude(x => x.WhArea)
-                               .ThenInclude(x => x.WareHouse)
-                        .Where(x => x.KnifeNo.Equals(KnifeNo))
-                        .FirstOrDefault();
-                if (knife == null)
-                {
-                    MSD.AddModelError("", "未找到此刀号 请检查");
-                    return null;
-                }
-                //盘点锁定判断
-                if (knife.WhLocation.Locked == true)
-                {
-                    MSD.AddModelError("", $"刀具{knife.KnifeNo}所在库位{knife.WhLocation.Code}已锁定 请在盘点结束后进行相关刀具操作");
-                    return null;
-                }
-                if (!knife.ItemMaster.ItemCategory.Code.StartsWith("17"))// if (!knife.ItemMaster.ItemCategory.Code.StartsWith("17"))
-                {
-                    MSD.AddModelError("", "此刀条码的物料并非刀具 不可操作");
-                    return null;
-                }
-                if (type!=5&&knife.WhLocation.WhArea.WareHouseId != whid)//调入单除外 其他操作时不允许仓管员扫描其他仓库的刀
-                {
-                    MSD.AddModelError("", "此刀号与仓管员不在同一存储地点 不可操作");
-                    return null;
-                }
-                entity = new KnifeItemMasterReturn
-                {
-                    IsNew = false,
-                    ItemID = knife.ItemMaster.ID.ToString(),
-                    ItemName = knife.ItemMaster.Name,
-                    ItemCode = knife.ItemMaster.Code,
-                    SPECS = knife.ItemMaster.SPECS,
-                    Qty = 1,
-                    KnifeID = knife.ID.ToString(),
-                    KnifeNo = knife.KnifeNo,
-                    CurrentWhLocationId = knife.WhLocationId.ToString(),
-                    CurrentWhLocationCode = knife.WhLocation.Code,
-                    CurrentWhLocationName = knife.WhLocation.Name,
-                    bar = "1@" + knife.ItemMaster.Code + "@" + "1" + "@" + knife.KnifeNo,
-
-
-                };
-                if (type == 0)//领用时
-                {
-                    if (knife.Status != KnifeStatusEnum.InStock)
-                    {
-                        MSD.AddModelError("", "此刀号不在库 不可领用");
-                        return null;
-                    }
-                }
-
-                if (type == 1)//归还时
-                {
-                    if (knife.Status != KnifeStatusEnum.CheckOut)
-                    {
-                        MSD.AddModelError("", "此刀号未被领用 不可归还");
-                        return null;
-                    }
-                    if (knife.Status == KnifeStatusEnum.CheckOut)//归还时 把刀的领用人部门信息给上  三个字段 
-                    {
-                        entity.DeptName = knife.CurrentCheckOutBy.Department.Name;
-                        entity.CheckOutByID = knife.CurrentCheckOutBy.ID.ToString();
-                        entity.CheckOutByName = knife.CurrentCheckOutBy.Name;
-                    }
-                }
-                if (type == 2)//报废时
-                {
-                    if (knife.Status != KnifeStatusEnum.InStock)
-                    {
-                        MSD.AddModelError("", "此刀号不在库 不可报废");
-                        return null;
-                    }
-                }
-                if (type == 3)//替换时 扫描老刀 可能是被换的也可能是换的 状态可能在库或者领用 不能对状态做限制=> 只扫换的刀 被换的刀前端滤掉不会被扫 所以在库
-                {
-                    if (knife.Status != KnifeStatusEnum.InStock)
-                    {
-                        MSD.AddModelError("", "此刀号不在库 不可用于替换");
-                        return null;
-                    }
-                }
-                if (type == 4)//调出时
-                {
-                    if (knife.Status != KnifeStatusEnum.InStock)
-                    {
-                        MSD.AddModelError("", "此刀号不在库 不可调出");
-                        return null;
-                    }
-                }
-                if (type == 5)//调入时
-                {
-                    if (knife.Status != KnifeStatusEnum.Transferring)
-                    {
-                        MSD.AddModelError("", "此刀号未调出 不可调入");
-                        return null;
-                    }
-                }
-                if (type == 6)//移库时
-                {
-                    if (knife.Status != KnifeStatusEnum.InStock)
-                    {
-                        MSD.AddModelError("", "此刀号不在库 不可移库");
-                        return null;
-                    }
-                }
-                if (type == 7)//修磨申请
-                {
-                    if (knife.Status != KnifeStatusEnum.InStock)
-                    {
-                        MSD.AddModelError("", "此刀号不在库 不可修磨申请");
-                        return null;
-                    }
-                }
-                if (type == 8)//修磨出库
-                {
-                    if (knife.Status != KnifeStatusEnum.GrindRequested)
-                    {
-                        MSD.AddModelError("", "此刀号未修磨申请 不可修磨出库");
-                        return null;
-                    }
-                }
-                if (type == 9)//修磨入库
-                {
-                    if (knife.Status != KnifeStatusEnum.GrindingOut)
-                    {
-                        MSD.AddModelError("", "此刀号未修磨出库 不可修磨入库");
-                        return null;
-                    }
-                }
-                return entity;
-
-            }
-            catch (Exception ex)
-            {
-                MSD.AddModelError("", "异常 错误信息:" + ex.Message);
-                return null;
-            }
-
-        }
-
+        /// <summary>
+        /// 组合替换初始化/校验
+        /// </summary>
         public void KnifeReplaceInitByInfo(KnifeReplaceInputInfo info, KnifeCheckOutVM vm_checkOut, KnifeCheckInVM vm_checkIn, IDbContextTransaction tran, ReturnResult<List<BlueToothPrintDataLineReturn>> rr)
         {
             try
@@ -423,11 +176,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     var oldknife = DC.Set<Knife>().Include(x=>x.ItemMaster).Include(x=>x.WhLocation).FirstOrDefault(x => x.ID== Guid.Parse(line.OldKnifeId));//被替换的老刀
                     if (oldknife.WhLocation.Locked == true)
                     {
-                            MSD.AddModelError("", $"刀具{oldknife.KnifeNo}的库位{oldknife.WhLocation.Code}已锁定 不可用");
+                            MSD.AddModelError("", $"刀具{oldknife.SerialNumber}的库位{oldknife.WhLocation.Code}已锁定 不可用");
                             return;
                     }
                     if (line.NewKnifeInfo.IsNew)//新刀 料品信息在库存信息上
                     {
+                        if (string.IsNullOrEmpty(line.NewKnifeInfo.bar))
+                        {
+                            MSD.AddModelError("", $"用于替换的新刀输入参数不足 不可用");
+                            return;
+                        }
                         BaseInventory inventory = DC.Set<BaseInventory>().Include(x => x.ItemMaster).Include(x => x.WhLocation).FirstOrDefault(x => x.SerialNumber == line.NewKnifeInfo.SerialNumber);
                         if (inventory == null)
                         {
@@ -480,12 +238,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         Knife newknife = DC.Set<Knife>().Include(x => x.ItemMaster).Include(x => x.WhLocation).FirstOrDefault(x => x.ID.ToString() == line.NewKnifeInfo.KnifeId);
                         if(newknife is null)
                         {
-                            MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的刀具不存在 请检查");
+                            MSD.AddModelError("", $"替换{oldknife.SerialNumber}刀具的刀具不存在 请检查");
                             return;
                         }
                         if (newknife.WhLocation.Locked == true)
                         {
-                            MSD.AddModelError("", $"刀具{newknife.KnifeNo}的库位{newknife.WhLocation.Code}已锁定 不可用");
+                            MSD.AddModelError("", $"刀具{newknife.SerialNumber}的库位{newknife.WhLocation.Code}已锁定 不可用");
                             return;
                         }
                         /* if (oldknife.ItemMaster.Code != newknife.ItemMaster.Code)
@@ -499,7 +257,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         .FirstOrDefault(x => x.ID.ToString() == line.WhLocationId&&x.WhArea.WareHouseId==whid);//存储地点的库位
                     if (whlocation is null)
                     {
-                        MSD.AddModelError("", $"替换{oldknife.KnifeNo}刀具的归还库位不存在 请检查");
+                        MSD.AddModelError("", $"替换{oldknife.SerialNumber}刀具的归还库位不存在 请检查");
                         return;
                     }
                     if (whlocation.Locked == true)
@@ -653,13 +411,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             return;
                         }
                         //新建刀具
-                        var cateNumber = line.ItemMaster.ItemCategory.Code.Substring(0, 5);//料品主分类取五位
-                        var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号
+                       /* var cateNumber = line.ItemMaster.ItemCategory.Code.Substring(0, 5);//料品主分类取五位
+                        var KnifeNo = DocNoVm.SetProperty("ItemCategory", cateNumber).GetSequence("KnifeNoRule", tran); //新刀号*/
                         var KnifeVM = Wtm.CreateVM<KnifeVM>();
                         KnifeVM.Entity = new Knife()
                         {
                             CreatedDate = currentTime,
-                            KnifeNo = KnifeNo,//
+                            SerialNumber = line.SerialNumber,//
+                            BarCode = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{(int)line.Qty}@{line.SerialNumber}",
                             Status = KnifeStatusEnum.InStock,
                             HandledById = vm_checkOut.Entity.HandledById,
                             LastOperationDate = currentTime,
@@ -684,8 +443,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         {
                             IsKnife = true,
                             IsNew = true,
-                            KnifeNo = KnifeNo,
-                            bar = $"5@{line.ItemMaster.Code}@1@{KnifeNo}",
+                            SerialNumber = line.SerialNumber,
+                            bar = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{(int)line.Qty}@{line.SerialNumber}",
                             ItemCode = line.ItemMaster.Code,
                             ItemName = line.ItemMaster.Name,
                             Specs = line.ItemMaster.SPECS,
@@ -718,7 +477,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     //将刀具实际新增 对应的刀具操作记录
                     foreach (var line in newKnifeVMs)
                     {
-                        line.knifeVM.Entity.MiscShipLineID = u9Return.Entity.Lines.Where(x => x.KnifeNo == line.knifeVM.Entity.KnifeNo).First().ID;
+                        line.knifeVM.Entity.MiscShipLineID = u9Return.Entity.Lines.Where(x => x.KnifeNo == line.knifeVM.Entity.SerialNumber).First().ID;
                         line.knifeVM.DoAdd(line.U9RcvLineId, u9Return.Entity.DocNo);//新增刀具  同步建档 -操作记录  把刀具的与U9关联的id 采购收货行一起传入 在新增刀具操作时(建档)写入
                         vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Add(new KnifeCheckOutLine { 
                             KnifeId = line.knifeVM.Entity.ID,
@@ -746,7 +505,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 return;
             }
         }
-
+        /// <summary>
+        /// 刀具移库初始化/校验
+        /// </summary>
         public void KnifeMoveInitByInfo(KnifeMoveInputInfo info, KnifeTransferOutVM vm_transferOut, KnifeTransferInVM vm_transferIn, IDbContextTransaction tran)
         {
             try
@@ -812,12 +573,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     var tempWhLocation = whLocations.FirstOrDefault(x => x.ID == Guid.Parse(line.WhLocationId));
                     if (tempKnife.WhLocationId == tempWhLocation.ID)
                     {
-                        MSD.AddModelError("", $"{tempKnife.KnifeNo}不可以移动到自己当前所在的库位");
+                        MSD.AddModelError("", $"{tempKnife.SerialNumber}不可以移动到自己当前所在的库位");
                         return;
                     }
                     if (tempKnife.WhLocation.Locked == true)
                     {
-                        MSD.AddModelError("", $"{tempKnife.KnifeNo}所在的库位{tempKnife.WhLocation.Code}已锁定 不可用");
+                        MSD.AddModelError("", $"{tempKnife.SerialNumber}所在的库位{tempKnife.WhLocation.Code}已锁定 不可用");
                         return;
                     }
                 }
@@ -938,17 +699,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
             if (Entity.Status == KnifeStatusEnum.Scrapped)
             {
-                MSD.AddModelError("",$"{Entity.KnifeNo}刀已报废 不可打印");
+                MSD.AddModelError("",$"{Entity.SerialNumber}刀已报废 不可打印");
                 return "";    
             }
             if (Entity.Status == KnifeStatusEnum.DefectiveReturned)
             {
-                MSD.AddModelError("", $"{Entity.KnifeNo}刀已不良退回 不可打印");
+                MSD.AddModelError("", $"{Entity.SerialNumber}刀已不良退回 不可打印");
                 return "";
             }
             BaseItemMaster item = DC.Set<BaseItemMaster>().Include(x => x.Organization).Include(x => x.StockUnit).Where(x => x.ID == Entity.ItemMasterId).AsNoTracking().FirstOrDefault();
             // 获取条码记录
-            string BarCode = $"5@{Entity.ItemMaster.Code}@1@{Entity.KnifeNo}";
+            string BarCode = $"5@{Entity.ItemMaster.Code}@1@{Entity.SerialNumber}";
 
             CreatePrintDataLinePara line = new CreatePrintDataLinePara();
             line.Fields = [
@@ -977,6 +738,235 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
         }
 
+        public KnifeItemMasterReturn GeBarInfo(string bar, int type)//0领用  1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
+        {
+            KnifeItemMasterReturn result = new KnifeItemMasterReturn();
+            try
+            {
+                #region 校验登录存储地点
+                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
+                {
+                    MSD.AddModelError("", "登录信息已过期，请重新登录");
+                    return null;
+                }
+                Guid whid;//当前pda持有者(仓管员)的存储地点
+                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+                #endregion
+                #region 校验输入参数格式
+                if (string.IsNullOrEmpty(bar))
+                {
+                    MSD.AddModelError("", "条码不可为空");
+                    return null;
+                }
+                string[] bar_parts = bar.Trim().Split("@");
+                if (bar_parts.Length!=4)
+                {
+                    MSD.AddModelError("", "条码格式错误");
+                    return null;
+                }
+                if (bar_parts[0] == "3")
+                {
+                    MSD.AddModelError("", "来源类型为自制的条码不可用于此处");
+                    return null;
+                }
+                if (bar_parts[2] != "1")
+                {
+                    MSD.AddModelError("", "刀具条码数量只可为1");
+                    return null;
+                }
+                #endregion 校验条码 台账刀或者库存刀
+                //判断详细内容
+                var serialNumber = bar_parts[3];
+                var knife = DC.Set<Knife>()
+                    .Include(x=>x.CurrentCheckOutBy)
+                    .Include(x=>x.WhLocation).ThenInclude(x=>x.WhArea).ThenInclude(x=>x.WareHouse)
+                    .Include(x=>x.ItemMaster).ThenInclude(x=>x.ItemCategory)
+                    .Where(x => x.BarCode == bar)
+                    .FirstOrDefault();
+                if (knife != null)//台账刀
+                {
+                    if (!knife.ItemMaster.ItemCategory.Code.StartsWith("17"))
+                    {
+                        MSD.AddModelError("", "未找到有效的刀具/库存");
+                        return null;
+                    }
+                    if (knife.WhLocation.WhArea.WareHouse.ID != whid)
+                    {
+                        MSD.AddModelError("", $"刀具所在存储地点与当前登录存储地点不同 请重新登录");
+                        return null;
+                    }
+                    if (knife.WhLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"刀具所在库位已锁定");
+                        return null;
+                    }
+                    result = new KnifeItemMasterReturn
+                    {
+                        IsNew = false,
+                        ItemID = knife.ItemMaster.ID.ToString(),
+                        ItemName = knife.ItemMaster.Name,
+                        ItemCode = knife.ItemMaster.Code,
+                        SPECS = knife.ItemMaster.SPECS,
+                        Qty = 1,
+                        KnifeID = knife.ID.ToString(),
+                        SerialNumber = knife.SerialNumber,
+                        bar = knife.BarCode,
+                        CurrentWhLocationId = knife.WhLocationId.ToString(),
+                        CurrentWhLocationCode = knife.WhLocation.Code,
+                        CurrentWhLocationName = knife.WhLocation.Name,
+                    };
+                    if (type == 0)//领用时
+                    {
+                        if (knife.Status != KnifeStatusEnum.InStock)
+                        {
+                            MSD.AddModelError("", "此刀不在库 不可领用");
+                            return null;
+                        }
+                    }
+                    if (type == 1)//归还时
+                    {
+                        if (knife.Status != KnifeStatusEnum.CheckOut)
+                        {
+                            MSD.AddModelError("", "此刀未被领用 不可归还");
+                            return null;
+                        }
+                        if (knife.Status == KnifeStatusEnum.CheckOut)//归还时 把刀的领用人部门信息给上  三个字段 
+                        {
+                            result.DeptName = knife.CurrentCheckOutBy.Department.Name;
+                            result.CheckOutByID = knife.CurrentCheckOutBy.ID.ToString();
+                            result.CheckOutByName = knife.CurrentCheckOutBy.Name;
+                        }
+                    }
+                    if (type == 2)//报废时
+                    {
+                        if (knife.Status != KnifeStatusEnum.InStock)
+                        {
+                            MSD.AddModelError("", "此刀不在库 不可报废");
+                            return null;
+                        }
+                    }
+                    if (type == 3)//替换时 扫描老刀 可能是被换的也可能是换的 状态可能在库或者领用 不能对状态做限制
+                    {
+                        if (knife.Status != KnifeStatusEnum.InStock&& knife.Status != KnifeStatusEnum.CheckOut)
+                        {
+                            MSD.AddModelError("", "此刀未被领用也不在库 不可用于替换");
+                            return null;
+                        }
+                    }
+                    if (type == 4)//调出时
+                    {
+                        if (knife.Status != KnifeStatusEnum.InStock)
+                        {
+                            MSD.AddModelError("", "此刀不在库 不可调出");
+                            return null;
+                        }
+                    }
+                    if (type == 5)//调入时
+                    {
+                        if (knife.Status != KnifeStatusEnum.Transferring)
+                        {
+                            MSD.AddModelError("", "此刀未调出 不可调入");
+                            return null;
+                        }
+                    }
+                    if (type == 6)//移库时
+                    {
+                        if (knife.Status != KnifeStatusEnum.InStock)
+                        {
+                            MSD.AddModelError("", "此刀不在库 不可移库");
+                            return null;
+                        }
+                    }
+                    if (type == 7)//修磨申请
+                    {
+                        if (knife.Status != KnifeStatusEnum.InStock)
+                        {
+                            MSD.AddModelError("", "此刀不在库 不可修磨申请");
+                            return null;
+                        }
+                    }
+                    if (type == 8)//修磨出库
+                    {
+                        if (knife.Status != KnifeStatusEnum.GrindRequested)
+                        {
+                            MSD.AddModelError("", "此刀未修磨申请 不可修磨出库");
+                            return null;
+                        }
+                    }
+                    if (type == 9)//修磨入库
+                    {
+                        if (knife.Status != KnifeStatusEnum.GrindingOut)
+                        {
+                            MSD.AddModelError("", "此刀未修磨出库 不可修磨入库");
+                            return null;
+                        }
+                    }
+                    
+                    return result;
+                }
+                var inventory = DC.Set<BaseInventory>()
+                    .Where(x => x.SerialNumber == serialNumber&&x.IsAbandoned==false&&x.Qty==1)
+                    .OrderByDescending(x=>x.CreateTime)
+                    .FirstOrDefault();
+                if (inventory != null)//库存刀
+                {
+                    if (!inventory.ItemMaster.ItemCategory.Code.StartsWith("17"))
+                    {
+                        MSD.AddModelError("", "未找到有效的刀具/库存");
+                        return null;
+                    }
+                    if (inventory.WhLocation.WhArea.WareHouse.ID!=whid)
+                    {
+                        MSD.AddModelError("", $"库存所在存储地点与当前登录存储地点不同 请重新登录");
+                        return null;
+                    }
+                    if (inventory.WhLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"库存所在库位已锁定");
+                        return null;
+                    }
+                    if (inventory.Qty != 1)
+                    {
+                        MSD.AddModelError("", $"库存数量不为1 不可用");
+                        return null;
+                    }
+                    if (inventory.FrozenStatus == FrozenStatusEnum.Freezed)
+                    {
+                        MSD.AddModelError("", $"库存已被冻结");
+                        return null;
+                    }
+                    result = new KnifeItemMasterReturn
+                    {
+                        IsNew = true,
+                        ItemID = inventory.ItemMaster.ID.ToString(),
+                        ItemName = inventory.ItemMaster.Name,
+                        ItemCode = inventory.ItemMaster.Code,
+                        SPECS = inventory.ItemMaster.SPECS,
+                        Qty = 1,
+                        SerialNumber = knife.SerialNumber,
+                        bar = knife.BarCode,
+                        CurrentWhLocationId = knife.WhLocationId.ToString(),
+                        CurrentWhLocationCode = knife.WhLocation.Code,
+                        CurrentWhLocationName = knife.WhLocation.Name,
+                    };
+                    return result;
+
+                }
+                //不是台账刀也不是库存刀 无效条码
+                MSD.AddModelError("", "未找到有效的刀具/库存" );
+                return null;
+                #region 
+                #endregion
+                
+
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", "异常:"+e.Message);
+                return null;
+            }
+
+        }
     }
 }
 

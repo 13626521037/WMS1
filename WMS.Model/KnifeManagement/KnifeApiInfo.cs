@@ -146,6 +146,7 @@ namespace WMS.Model.KnifeManagement
         public bool IsNew { get; set; }
         public string KnifeId { get; set; }
         public string SerialNumber { get; set; }
+        public string bar { get; set; }
 
     }
 
@@ -193,6 +194,7 @@ namespace WMS.Model.KnifeManagement
         public bool IsNew { get; set; }
         public string KnifeId { get; set; }
         public string SerialNumber { get; set; }
+        public string bar { get; set; }
 
     }
 
@@ -207,7 +209,7 @@ namespace WMS.Model.KnifeManagement
         public bool IsNew { get; set; }
 
         public string bar { get; set; }//组合刀号或者刀具条码
-        public string KnifeNo { get; set; }
+        public string SerialNumber { get; set; }
         public string ItemCode { get; set; }
         public string ItemName { get; set; }
         public string Specs { get; set; }
@@ -265,13 +267,12 @@ namespace WMS.Model.KnifeManagement
         public string SPECS { get; set; }
         public decimal? Qty { get; set; }
         public string KnifeID { get; set; }
-        public string KnifeNo{ get; set; }
         public string SerialNumber { get; set; }
+        public string bar { get; set; }
 
         public string CheckOutByName { get; set; }
         public string CheckOutByID { get; set; }
         public string DeptName { get; set; }
-        public string bar { get; set; }
         public string CurrentWhLocationId { get; set; }
         public string CurrentWhLocationCode { get; set; }
         public string CurrentWhLocationName { get; set; }

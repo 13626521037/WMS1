@@ -144,7 +144,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 }
                 // 配成list之后传出去 申请的放申请  出库的isClose true  已关闭
                 var knifeNos = u9Return.Entity.Select(x => x.KnifeNO).ToList();
-                var knifes = DC.Set<Knife>().Where(x => knifeNos.Contains(x.KnifeNo)).ToList();
+                var knifes = DC.Set<Knife>().Where(x => knifeNos.Contains(x.SerialNumber)).ToList();
                 var grindRequestLines = DC.Set<KnifeGrindRequestLine>()
                     .Include(x=>x.Knife)
                     .Where(x => knifes.Contains(x.Knife)&&x.Status == KnifeOrderStatusEnum.Approved)//已审核未关闭的
@@ -155,7 +155,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     result.Add(new KnifeGrindOutLineReturn()
                     {
                         KnifeId=k.ID.ToString(),
-                        KnifeNo=k.KnifeNo,
+                        KnifeNo=k.SerialNumber,
                         IsClose=( grindRequestLine==null)//null 没有找到 说明修磨申请关闭了 说明这一单里这一条已经出过库了  不能再用了 
                     });
                 }
@@ -198,17 +198,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 {
                     if (k.WhLocation.WhArea.WareHouseId != whid)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}不属于当前登录存储地点 无法进行操作");
+                        MSD.AddModelError("", $"{k.SerialNumber}不属于当前登录存储地点 无法进行操作");
 
                     }
                     if (k.Status != KnifeStatusEnum.GrindRequested)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}的状态不为修磨申请中 无法进行修磨出库");
+                        MSD.AddModelError("", $"{k.SerialNumber}的状态不为修磨申请中 无法进行修磨出库");
                         return;
                     }
                     if (k.WhLocation.Locked == true)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}所在的库位{k.WhLocation.Code}已锁定 不可用");
+                        MSD.AddModelError("", $"{k.SerialNumber}所在的库位{k.WhLocation.Code}已锁定 不可用");
                         return;
                     }
                 }

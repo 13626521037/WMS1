@@ -142,11 +142,11 @@ namespace WMS.KnifeManagement.Controllers
         
         public ActionResult GetKnifes()
         {
-            return JsonMore(DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo));
+            return JsonMore(DC.Set<Knife>().GetSelectListItems(Wtm, x => x.SerialNumber));
         }
         public ActionResult Select_GetKnifeByKnifeId(List<string> id)
         {
-            var rv = DC.Set<Knife>().CheckIDs(id).GetSelectListItems(Wtm, x => x.KnifeNo);
+            var rv = DC.Set<Knife>().CheckIDs(id).GetSelectListItems(Wtm, x => x.SerialNumber);
             return JsonMore(rv);
         }
 

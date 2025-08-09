@@ -31,7 +31,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
         {
             return new List<GridColumn<KnifeGrindRequestLineDetail_View>>{
 
-                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号").SetWidth(120),
+                this.MakeGridHeader(x => x.SerialNumber).SetTitle("序列号").SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeGrindRequestLine_FromWhLocation).SetTitle("库位").SetWidth(250),
             };
@@ -48,11 +48,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
                 .Where(x => id == x.KnifeGrindRequestId)
                  .Select(x => new KnifeGrindRequestLineDetail_View
                  {
-                     KnifeNo = x.Knife.KnifeNo,
-                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                     SerialNumber = x.Knife.SerialNumber,
+                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.SerialNumber}"),
                      KnifeGrindRequestLine_FromWhLocation = x.FromWhLocation.Code,
                  })
-               .OrderBy(x => x.KnifeNo);
+               .OrderBy(x => x.SerialNumber);
             return query;
         }
 
@@ -67,7 +67,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
     public class KnifeGrindRequestLineDetail_View : KnifeGrindRequestLine
     {
 
-        public string KnifeNo { get; set; }
+        public string SerialNumber { get; set; }
         public string BarCode { get; set; }
         public string KnifeGrindRequestLine_FromWhLocation { get; set; }
 

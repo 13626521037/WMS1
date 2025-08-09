@@ -217,12 +217,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 {
                     if(knife.Status != KnifeStatusEnum.Transferring )
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}的状态不为调拨中 无法被调入");
+                        MSD.AddModelError("", $"{knife.SerialNumber}的状态不为调拨中 无法被调入");
                         return;
                     }
                     if (knife.WhLocation.WhArea.WareHouseId == whid)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}已在当前登录存储地点 无法调入");
+                        MSD.AddModelError("", $"{knife.SerialNumber}已在当前登录存储地点 无法调入");
                         return;
                     }
                 }

@@ -158,12 +158,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 {
                     if (knife.Status != KnifeStatusEnum.InStock)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}的状态不是在库 无法报废或者不良退回");
+                        MSD.AddModelError("", $"{knife.SerialNumber}的状态不是在库 无法报废或者不良退回");
                         return;
                     }
                     if (knife.WhLocation.Locked == true)
                     {
-                        MSD.AddModelError("", $"{knife.KnifeNo}所在的库位{knife.WhLocation.Code}已锁定 不可用");
+                        MSD.AddModelError("", $"{knife.SerialNumber}所在的库位{knife.WhLocation.Code}已锁定 不可用");
                         return;
                     }
                 }
@@ -253,12 +253,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 {
                     if (scrapLine.Knife.Status != KnifeStatusEnum.InStock)
                     {
-                        MSD.AddModelError("", $"检测到刀具{scrapLine.Knife.KnifeNo}不在库 无法进行报废单审核");
+                        MSD.AddModelError("", $"检测到刀具{scrapLine.Knife.SerialNumber}不在库 无法进行报废单审核");
                         return;
                     }
                     if (string.IsNullOrEmpty(scrapLine.Knife.MiscShipLineID))
                     {
-                        MSD.AddModelError("", $"检测到刀具{scrapLine.Knife.KnifeNo}的杂发行id为空 从PDA领用的刀才可以报废");
+                        MSD.AddModelError("", $"检测到刀具{scrapLine.Knife.SerialNumber}的杂发行id为空 从PDA领用的刀才可以报废");
                         return;
                     }
                 }

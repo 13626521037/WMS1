@@ -30,7 +30,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
         {
             return new List<GridColumn<KnifeScrapLineDetail_View>>{
 
-                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号"),
+                this.MakeGridHeader(x => x.SerialNumber).SetTitle("序列号"),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeScrapLineDetail_IsAccident).SetTitle("意外"),
                 this.MakeGridHeader(x => x.KnifeScrapLine_FromWhLocation).SetTitle("报废前库位"),
@@ -49,13 +49,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
                 .Where(x => id == x.KnifeScrapId)
                  .Select(x => new KnifeScrapLineDetail_View
                  {
-                     KnifeNo = x.Knife.KnifeNo,
-                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
-                     KnifeScrapLineDetail_IsAccident= (bool)x.IsAccident,
+                     SerialNumber = x.Knife.SerialNumber,
+                     BarCode = Common.AddBarCodeDialog($"{x.Knife.BarCode}"),
+                     KnifeScrapLineDetail_IsAccident = (bool)x.IsAccident,
                      KnifeScrapLine_FromWhLocation = x.FromWhLocation.Code,
                      KnifeScrapLine_ToWhLocation = x.ToWhLocation.Code,
                  })
-                .OrderBy(x => x.KnifeNo);
+                .OrderBy(x => x.SerialNumber);
             return query;
         }
 
@@ -70,7 +70,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapLineVMs
     public class KnifeScrapLineDetail_View : KnifeScrapLine
     {
 
-        public string KnifeNo { get; set; }
+        public string SerialNumber { get; set; }
         public string BarCode { get; set; }
         public string KnifeScrapLine_FromWhLocation { get; set; }
         public string KnifeScrapLine_ToWhLocation { get; set; }

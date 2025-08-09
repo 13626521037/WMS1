@@ -17,8 +17,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public List<string> KnifeManagementKnifeSTempSelected { get; set; }
         [Display(Name = "_Model._Knife._CreatedDate")]
         public DateRange CreatedDate { get; set; }
-        [Display(Name = "_Model._Knife._KnifeNo")]
-        public string KnifeNo { get; set; }
+        [Display(Name = "序列号")]
+        public string SerialNumber { get; set; }
         [Display(Name = "_Model._Knife._Status")]
         public KnifeStatusEnum? Status { get; set; }
         [Display(Name = "_Model._Knife._CurrentCheckOutBy")]

@@ -159,17 +159,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 {
                     if (k.WhLocation.WhArea.WareHouseId != whid)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}不属于当前存储地点 不可修磨申请");
+                        MSD.AddModelError("", $"{k.SerialNumber}不属于当前存储地点 不可修磨申请");
                         return;
                     }
                     if (k.Status != KnifeStatusEnum.InStock)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}不在库 无法修磨申请");
+                        MSD.AddModelError("", $"{k.SerialNumber}不在库 无法修磨申请");
                         return;
                     }
                     if (k.WhLocation.Locked ==true)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}所在的库位{k.WhLocation.Code}已锁定 不可用");
+                        MSD.AddModelError("", $"{k.SerialNumber}所在的库位{k.WhLocation.Code}已锁定 不可用");
                         return;
                     }
                 }
@@ -269,7 +269,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                         WhLocation = line.Knife.WhLocation,
                         GrindNum = line.Knife.GrindCount,
 
-                        U9SourceLineID = u9Return.Entity.Lines.Where(x=>x.KnifeNO==knife.KnifeNo).Select(x=>x.PrlineId).First().ToString(),
+                        U9SourceLineID = u9Return.Entity.Lines.Where(x=>x.KnifeNO==knife.SerialNumber).Select(x=>x.PrlineId).First().ToString(),
                         CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime,
                     });

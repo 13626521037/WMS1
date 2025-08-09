@@ -31,8 +31,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         protected override IEnumerable<IGridColumn<Knife_View>> InitGridHeader()
         {
             return new List<GridColumn<Knife_View>>{
-
-                this.MakeGridHeader(x => x.Knife_KnifeNo).SetTitle("刀号").SetWidth(120),
+                this.MakeGridHeader(x => x.ID).SetTitle("ID").SetWidth(180).SetHide(true),
+                this.MakeGridHeader(x => x.Knife_SerialNumber).SetTitle("序列号").SetWidth(120),
                 this.MakeGridHeader(x => x.Knife_Status).SetTitle("状态").SetWidth(80),
                 this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy).SetTitle("领用人").SetWidth(60).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy_Dept).SetTitle("领用部门").SetWidth(150).SetAlign(GridColumnAlignEnum.Center),
@@ -63,7 +63,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 .Include(x=>x.CurrentCheckOutBy).ThenInclude(x=>x.Department)
                 .Include(x=>x.ItemMaster)
                 .CheckBetween(Searcher.CreatedDate?.GetStartTime(), Searcher.CreatedDate?.GetEndTime(), x => x.CreatedDate, includeMax: false)
-                .CheckContain(Searcher.KnifeNo, x => x.KnifeNo)
+                .CheckContain(Searcher.SerialNumber, x => x.SerialNumber)
                 .CheckEqual(Searcher.Status, x => x.Status)
                 .CheckEqual(Searcher.CurrentCheckOutById, x => x.CurrentCheckOutById)
                 .CheckEqual(Searcher.HandledById, x => x.HandledById)
@@ -86,7 +86,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     ID = x.ID,
 
                     Knife_CreatedDate = x.CreatedDate,
-                    Knife_KnifeNo = x.KnifeNo,
+                    Knife_SerialNumber = x.SerialNumber,
                     Knife_Status = x.Status,
                     Knife_CurrentCheckOutBy = x.CurrentCheckOutBy.Name,
                     Knife_CurrentCheckOutBy_Dept = x.CurrentCheckOutBy.Department.Name ,
@@ -105,7 +105,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     Knife_UpdateTime = x.UpdateTime,
                     Knife_CreateBy = x.CreateBy,
                     Knife_UpdateBy = x.UpdateBy,
-                    BarCode = Common.AddBarCodeDialog($"5@{x.ItemMaster.Code}@1@{x.KnifeNo}"),
+                    BarCode = Common.AddBarCodeDialog($"{x.BarCode}"),
 
                 })
                 .OrderByDescending(x => x.ID);
@@ -118,7 +118,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
     {
 
         public DateTime? Knife_CreatedDate { get; set; }
-        public string Knife_KnifeNo { get; set; }
+        public string Knife_SerialNumber { get; set; }
         public KnifeStatusEnum? Knife_Status { get; set; }
         public string Knife_CurrentCheckOutBy { get; set; }
         public string Knife_CurrentCheckOutBy_Dept { get; set; }
@@ -138,8 +138,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public DateTime? Knife_UpdateTime { get; set; }
         public string Knife_CreateBy { get; set; }
         public string Knife_UpdateBy { get; set; }
-        [Display(Name = "条码")]
-        public string BarCode { get; set; }
+
 
     }
 

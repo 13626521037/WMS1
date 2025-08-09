@@ -23,11 +23,16 @@ namespace WMS.Model.KnifeManagement
         [Comment("建档时间")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public DateTime? CreatedDate { get; set; }
-        [Display(Name = "_Model._Knife._KnifeNo")]
+        [Display(Name = "序列号")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
-        [Comment("刀号")]
+        [Comment("序列号")]
         [Required(ErrorMessage = "Validate.{0}required")]
-        public string KnifeNo { get; set; }
+        public string SerialNumber { get; set; }
+        [Display(Name = "条码")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Comment("条码")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public string BarCode { get; set; }
         [Display(Name = "_Model._Knife._Status")]
         [Comment("刀具状态")]
         [Required(ErrorMessage = "Validate.{0}required")]

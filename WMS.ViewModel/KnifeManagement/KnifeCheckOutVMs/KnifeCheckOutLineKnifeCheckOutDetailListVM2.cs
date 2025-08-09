@@ -31,7 +31,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutLineVMs
             return new List<GridColumn<KnifeCheckOutLineDetail_View>>{
 
 
-                this.MakeGridHeader(x => x.KnifeNo).SetTitle("刀号").SetWidth(120),
+                this.MakeGridHeader(x => x.SerialNumber).SetTitle("序列号").SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeCheckOutLine_FromWhLocation).SetTitle("领用库位").SetWidth(250),
             };
@@ -48,11 +48,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutLineVMs
                 .Where(x => id == x.KnifeCheckOutId)
                  .Select(x => new KnifeCheckOutLineDetail_View
                  {
-                     KnifeNo = x.Knife.KnifeNo,
-                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.KnifeNo}"),
+                     SerialNumber = x.Knife.SerialNumber,
+                     BarCode = Common.AddBarCodeDialog($"{x.Knife.BarCode}"),
                      KnifeCheckOutLine_FromWhLocation = x.FromWhLocation.Name,
                  })
-                .OrderBy(x => x.KnifeNo);
+                .OrderBy(x => x.SerialNumber);
             return query;
         }
 
@@ -67,7 +67,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutLineVMs
     public class KnifeCheckOutLineDetail_View : KnifeCheckOutLine
     {
 
-        public string KnifeNo { get; set; }
+        public string SerialNumber { get; set; }
         public string BarCode { get; set; }
         public string KnifeCheckOutLine_FromWhLocation { get; set; }
 

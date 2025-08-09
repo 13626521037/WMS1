@@ -69,7 +69,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 .WhereIf(
                     !string.IsNullOrEmpty(Searcher.MemberKnifeNo),
                     x => x.KnifeCombineLine_KnifeCombine.Any(
-                        line => line.Knife != null && line.Knife.KnifeNo.Contains(Searcher.MemberKnifeNo)
+                        line => line.Knife != null && line.Knife.SerialNumber.Contains(Searcher.MemberKnifeNo)
                     )
                 )
                 .Select(x => new KnifeCombine_View
@@ -90,7 +90,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                     KnifeCombine_UpdateTime = x.UpdateTime,
                     KnifeCombine_CreateBy = x.CreateBy,
                     KnifeCombine_UpdateBy = x.UpdateBy,
-                    KnifeCombine_CombineKnifeNos = string.Join(",",x.KnifeCombineLine_KnifeCombine.Select(x=>x.Knife.KnifeNo)),
+                    KnifeCombine_CombineKnifeNos = string.Join(",",x.KnifeCombineLine_KnifeCombine.Select(x=>x.Knife.SerialNumber)),
                 })
                 .OrderByDescending(x => x.ID);
             return query;

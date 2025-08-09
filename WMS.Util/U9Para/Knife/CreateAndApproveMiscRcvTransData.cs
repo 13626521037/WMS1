@@ -58,7 +58,7 @@ namespace WMS.Util.U9Para.Knife
                     Wh = knife.WhLocation.WhArea.WareHouse.Code,
                     Qty =  "1",
                     SrcID = knife.MiscShipLineID,
-                    KnifeNo = knife.KnifeNo,
+                    KnifeNo = knife.SerialNumber,
                 });
             }
         }

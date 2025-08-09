@@ -86,7 +86,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     MSD.AddModelError("", "结束时间格式无效");
                     return null;
                 }
-                if (!string.IsNullOrEmpty(info.KnifeNo) &&!DC.Set<Knife>().Any(x => x.KnifeNo == info.KnifeNo))
+                if (!string.IsNullOrEmpty(info.KnifeNo) &&!DC.Set<Knife>().Any(x => x.SerialNumber == info.KnifeNo))
                 {
                     MSD.AddModelError("", "无效刀号");
                     return null;
@@ -104,11 +104,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     .Include(x => x.Knife).ThenInclude(x=>x.ItemMaster)
                     .Include(x => x.WhLocation).ThenInclude(x=>x.WhArea).ThenInclude(x=>x.WareHouse)
                     .Include(x => x.OperationBy).ThenInclude(x => x.Department)
-                    .Where(x => x.Knife.KnifeNo == knifeNo)
+                    .Where(x => x.Knife.SerialNumber == knifeNo)
                     .Select(x => new KnifeOperationsReturn()
                     {
                         Id = x.ID.ToString(),
-                        KnifeNo = x.Knife.KnifeNo,
+                        KnifeNo = x.Knife.SerialNumber,
                         OperationType = (KnifeOperationTypeEnum)x.OperationType,
                         OperationType_Trl = x.OperationType.GetEnumDisplayName(),
                         OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
@@ -146,7 +146,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                    .Select(x => new KnifeOperationsReturn()
                    {
                        Id = x.ID.ToString(),
-                       KnifeNo = x.Knife.KnifeNo,
+                       KnifeNo = x.Knife.SerialNumber,
                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
                        OperationType_Trl = x.OperationType.GetEnumDisplayName(),
                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
@@ -181,12 +181,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     .Include(x => x.WhLocation).ThenInclude(x => x.WhArea).ThenInclude(x => x.WareHouse)
                    .Include(x => x.OperationBy).ThenInclude(x => x.Department)
 
-                   .Where(x => x.Knife.KnifeNo == knifeNo)
+                   .Where(x => x.Knife.SerialNumber == knifeNo)
                    .Where(x => x.OperationTime >= begin && x.OperationTime <= end)
                    .Select(x => new KnifeOperationsReturn()
                    {
                        Id = x.ID.ToString(),
-                       KnifeNo = x.Knife.KnifeNo,
+                       KnifeNo = x.Knife.SerialNumber,
                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
                        OperationType_Trl = x.OperationType.GetEnumDisplayName(),
                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
@@ -257,7 +257,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 
         private KnifeItemLivesReturn CalculateMaterialLife(string itemCode, IGrouping<string, KnifeOperation> itemGroup)
         {
-            var knifeGroups = itemGroup.GroupBy(o => o.Knife.KnifeNo);
+            var knifeGroups = itemGroup.GroupBy(o => o.Knife.SerialNumber);
             var result = new KnifeItemLivesReturn { ItemCode = itemCode };
             var initialLives = new List<decimal>();
             var grindingLifeDict = new Dictionary<int, List<decimal>>();

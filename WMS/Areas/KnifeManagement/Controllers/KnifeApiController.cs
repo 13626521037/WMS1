@@ -217,7 +217,7 @@ namespace WMS.Controllers
             return Ok(rr);//
 
         }
-        [ActionDescription("获取刀具料品寿命")]
+        [ActionDescription("计算履历表中刀具料品寿命")]
         [HttpPost("GetKnifeItemLives")]
         [Public]
         public ActionResult GetKnifeItemLives()
@@ -273,8 +273,8 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
-        
-        [ActionDescription("领用时通过条码获取新老刀刀具信息")]
+        //2025-08-08 老的两个获取刀信息删除
+        /*[ActionDescription("领用时通过条码获取新老刀刀具信息")]
         [HttpPost("GetNewAndOldKnifeInfoByBar")]
         public ActionResult GetNewAndOldKnifeInfoByBar(bool isNew, string bar)
         {
@@ -316,7 +316,8 @@ namespace WMS.Controllers
             }
 
             return Ok(rr);
-        }
+        }*/
+        
         [ActionDescription("通过条码获取刀具信息")]
         [HttpPost("GetKnifeInfoByBar")]
         public ActionResult GetKnifeInfoByBar(string bar ,int type)//0领用  1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
@@ -325,20 +326,8 @@ namespace WMS.Controllers
             try
             {
                 var knifeVM = Wtm.CreateVM<KnifeVM>();
-                string[] bar_parts = bar.Trim().Split("@");
-                if (bar_parts[0] == "1") //外购条码 走新刀信息获取
-                {
-                    rr.Entity = knifeVM.GetNewKnifeInfo(bar_parts[3], type);
-                }
-                if (bar_parts[0] == "5") //老刀刀号 走老刀信息获取
-                {
-                    rr.Entity = knifeVM.GetOldKnifeInfo(bar_parts[3], type);//0领用   1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
-                }
-                if (bar_parts[0] == "3") //
-                {
-                    rr.Entity = null;
-                    rr.SetFail("此条码来源类型为自制 不可用");
-                }
+                rr.Entity = knifeVM.GeBarInfo(bar, type);
+
                 if (!ModelState.IsValid)
                 {
                     rr.Entity = null;
@@ -354,6 +343,7 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
         }
+        
         [ActionDescription("通过组合刀号获取刀具信息列表")]//还有归还人信息
         [HttpPost("GetInfoByCombineknifeNo")]
         public ActionResult GetInfoByCombineknifeNo(string CombineKnifeNo)
@@ -361,7 +351,7 @@ namespace WMS.Controllers
             ReturnResult<List<KnifeItemMasterReturn>> rr = new ReturnResult<List<KnifeItemMasterReturn>>();//扫描组合刀号返回信息 是多条刀的信息
             var knifeCombineVM = Wtm.CreateVM<KnifeCombineVM>();
 
-            rr.Entity = knifeCombineVM.GetInfoByCombineknifeNo(CombineKnifeNo);//0领用  1归还
+            rr.Entity = knifeCombineVM.GetInfoByCombineknifeNo(CombineKnifeNo);
             if (!ModelState.IsValid)
             {
                 rr.Entity = null;

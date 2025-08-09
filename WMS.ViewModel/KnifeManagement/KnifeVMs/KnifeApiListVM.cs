@@ -20,7 +20,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         {
             return new List<GridColumn<KnifeApi_View>>{
                 this.MakeGridHeader(x => x.CreatedDate),
-                this.MakeGridHeader(x => x.KnifeNo),
+                this.MakeGridHeader(x => x.SerialNumber),
                 this.MakeGridHeader(x => x.Status),
                 this.MakeGridHeader(x => x.CurrentCheckOutBy),
                 this.MakeGridHeader(x => x.LastOperationDate),
@@ -43,7 +43,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 {
 				    ID = x.ID,
                     CreatedDate = x.CreatedDate,
-                    KnifeNo = x.KnifeNo,
+                    SerialNumber = x.SerialNumber,
                     Status = x.Status,
                     CurrentCheckOutBy = x.CurrentCheckOutBy,
                     LastOperationDate = x.LastOperationDate,

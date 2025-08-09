@@ -30,7 +30,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInLineVMs
         {
             return new List<GridColumn<KnifeGrindInLine>>{
                 
-                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
+                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.SerialNumber,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
             };

@@ -40,7 +40,7 @@ namespace WMS.Test
             Knife v = new Knife();
             
             v.CreatedDate = DateTime.Parse("2025-07-09 16:06:51");
-            v.KnifeNo = "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh";
+            v.SerialNumber = "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh";
             v.Status = WMS.Model.KnifeStatusEnum.CheckOut;
             v.CurrentCheckOutBy = "AO7LCqiikpk07";
             v.HandledById = AddFrameworkUser();
@@ -66,7 +66,7 @@ namespace WMS.Test
                 var data = context.Set<Knife>().Find(v.ID);
                 
                 Assert.AreEqual(data.CreatedDate, DateTime.Parse("2025-07-09 16:06:51"));
-                Assert.AreEqual(data.KnifeNo, "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh");
+                Assert.AreEqual(data.SerialNumber, "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh");
                 Assert.AreEqual(data.Status, WMS.Model.KnifeStatusEnum.CheckOut);
                 Assert.AreEqual(data.CurrentCheckOutBy, "AO7LCqiikpk07");
                 Assert.AreEqual(data.LastOperationDate, DateTime.Parse("2025-07-11 16:06:51"));
@@ -93,7 +93,7 @@ namespace WMS.Test
             {
        			
                 v.CreatedDate = DateTime.Parse("2025-07-09 16:06:51");
-                v.KnifeNo = "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh";
+                v.SerialNumber = "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh";
                 v.Status = WMS.Model.KnifeStatusEnum.CheckOut;
                 v.CurrentCheckOutBy = "AO7LCqiikpk07";
                 v.HandledById = AddFrameworkUser();
@@ -120,7 +120,7 @@ namespace WMS.Test
             v.ID = oldID;
        		
             v.CreatedDate = DateTime.Parse("2025-02-27 16:06:51");
-            v.KnifeNo = "H4827MlQBEyNqZ41LCTfLOJrRsqQaeC0I3pM";
+            v.SerialNumber = "H4827MlQBEyNqZ41LCTfLOJrRsqQaeC0I3pM";
             v.Status = WMS.Model.KnifeStatusEnum.Scrapped;
             v.CurrentCheckOutBy = "mPMrBZkisxjZRTT94A";
             v.LastOperationDate = DateTime.Parse("2026-01-29 16:06:51");
@@ -162,7 +162,7 @@ namespace WMS.Test
                 var data = context.Set<Knife>().Find(v.ID);
  				
                 Assert.AreEqual(data.CreatedDate, DateTime.Parse("2025-02-27 16:06:51"));
-                Assert.AreEqual(data.KnifeNo, "H4827MlQBEyNqZ41LCTfLOJrRsqQaeC0I3pM");
+                Assert.AreEqual(data.SerialNumber, "H4827MlQBEyNqZ41LCTfLOJrRsqQaeC0I3pM");
                 Assert.AreEqual(data.Status, WMS.Model.KnifeStatusEnum.Scrapped);
                 Assert.AreEqual(data.CurrentCheckOutBy, "mPMrBZkisxjZRTT94A");
                 Assert.AreEqual(data.LastOperationDate, DateTime.Parse("2026-01-29 16:06:51"));
@@ -190,7 +190,7 @@ namespace WMS.Test
             {
         		
                 v.CreatedDate = DateTime.Parse("2025-07-09 16:06:51");
-                v.KnifeNo = "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh";
+                v.SerialNumber = "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh";
                 v.Status = WMS.Model.KnifeStatusEnum.CheckOut;
                 v.CurrentCheckOutBy = "AO7LCqiikpk07";
                 v.HandledById = AddFrameworkUser();
@@ -223,7 +223,7 @@ namespace WMS.Test
             {
 				
                 v1.CreatedDate = DateTime.Parse("2025-07-09 16:06:51");
-                v1.KnifeNo = "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh";
+                v1.SerialNumber = "Yh2viFN0LMVMHpcVcIdsAuC0KXT8C52iVVevf0wPFc5v31Lh";
                 v1.Status = WMS.Model.KnifeStatusEnum.CheckOut;
                 v1.CurrentCheckOutBy = "AO7LCqiikpk07";
                 v1.HandledById = AddFrameworkUser();
@@ -241,7 +241,7 @@ namespace WMS.Test
                 v1.ResidualTranferAmount = 20;
                 v1.ItemMasterId = AddBaseItemMaster();
                 v2.CreatedDate = DateTime.Parse("2025-02-27 16:06:51");
-                v2.KnifeNo = "H4827MlQBEyNqZ41LCTfLOJrRsqQaeC0I3pM";
+                v2.SerialNumber = "H4827MlQBEyNqZ41LCTfLOJrRsqQaeC0I3pM";
                 v2.Status = WMS.Model.KnifeStatusEnum.Scrapped;
                 v2.CurrentCheckOutBy = "mPMrBZkisxjZRTT94A";
                 v2.HandledById = v1.HandledById; 

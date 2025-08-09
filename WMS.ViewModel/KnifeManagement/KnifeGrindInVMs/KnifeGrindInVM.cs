@@ -140,11 +140,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 }
                 foreach (var line in u9Return.Entity)
                 {
-                    var knife = DC.Set<Knife>().FirstOrDefault(x => x.KnifeNo == line.KnifeNO);
+                    var knife = DC.Set<Knife>().FirstOrDefault(x => x.SerialNumber == line.KnifeNO);
                     result.Add(new KnifeGrindInLineReturn
                     {
                         KnifeId = knife.ID.ToString(),
-                        KnifeNo = knife.KnifeNo,
+                        KnifeNo = knife.SerialNumber,
                         U9RcvLineId = line.RcvlineId
                     });
                 }
@@ -191,17 +191,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 {
                     if (k.WhLocation.WhArea.WareHouseId != whid)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}不属于当前登录存储地点 无法进行操作");
+                        MSD.AddModelError("", $"{k.SerialNumber}不属于当前登录存储地点 无法进行操作");
                         return;
                     }
                     if (k.Status != KnifeStatusEnum.GrindingOut)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}未修磨出库 无法进行修磨入库");
+                        MSD.AddModelError("", $"{k.SerialNumber}未修磨出库 无法进行修磨入库");
                         return;
                     }
                     if (k.WhLocation.Locked == true)
                     {
-                        MSD.AddModelError("", $"{k.KnifeNo}所在的库位{k.WhLocation.Code}已锁定 不可用");
+                        MSD.AddModelError("", $"{k.SerialNumber}所在的库位{k.WhLocation.Code}已锁定 不可用");
                         return;
                     }
                 }

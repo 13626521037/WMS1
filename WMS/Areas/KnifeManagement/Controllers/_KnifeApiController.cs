@@ -158,7 +158,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeByFrameworkUser(List<string> id)
         {
-            var rv = DC.Set<Knife>().CheckIDs(id, x => x.HandledById).GetSelectListItems(Wtm,x=>x.KnifeNo);
+            var rv = DC.Set<Knife>().CheckIDs(id, x => x.HandledById).GetSelectListItems(Wtm,x=>x.SerialNumber);
             return JsonMore(rv);
         }
 
@@ -179,7 +179,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeByBaseWhLocation(List<string> id)
         {
-            var rv = DC.Set<Knife>().CheckIDs(id, x => x.WhLocationId).GetSelectListItems(Wtm,x=>x.KnifeNo);
+            var rv = DC.Set<Knife>().CheckIDs(id, x => x.WhLocationId).GetSelectListItems(Wtm,x=>x.SerialNumber);
             return JsonMore(rv);
         }
 
@@ -196,7 +196,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeByBaseItemMaster(List<string> id)
         {
-            var rv = DC.Set<Knife>().CheckIDs(id, x => x.ItemMasterId).GetSelectListItems(Wtm,x=>x.KnifeNo);
+            var rv = DC.Set<Knife>().CheckIDs(id, x => x.ItemMasterId).GetSelectListItems(Wtm,x=>x.SerialNumber);
             return JsonMore(rv);
         }
 
@@ -208,7 +208,7 @@ namespace WMS.KnifeManagement.Controllers
 
         public ActionResult Select_GetKnifeByBaseOperator(List<string> id)
         {
-            var rv = DC.Set<Knife>().CheckIDs(id, x => x.CurrentCheckOutById).GetSelectListItems(Wtm, x => x.KnifeNo);
+            var rv = DC.Set<Knife>().CheckIDs(id, x => x.CurrentCheckOutById).GetSelectListItems(Wtm, x => x.SerialNumber);
             return JsonMore(rv);
         }
     }

@@ -30,7 +30,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutLineVMs
         {
             return new List<GridColumn<KnifeTransferOutLine>>{
                 
-                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.KnifeNo,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
+                this.MakeGridHeader(x => x.KnifeId).SetEditType(EditTypeEnum.ComboBox,DC.Set<Knife>().GetSelectListItems(Wtm, x => x.SerialNumber,SortByName:true)).SetTitle(@Localizer["Page.刀具"].Value),
                 this.MakeGridHeader(x => x.Status).SetEditType(EditTypeEnum.ComboBox,typeof(KnifeOrderStatusEnum).ToListItems(null,true)).SetTitle(@Localizer["Page.行状态"].Value),
 
                 this.MakeGridHeaderAction(width: 200)
