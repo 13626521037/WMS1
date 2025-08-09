@@ -11,6 +11,8 @@ using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs;
 using WMS.Model;
+using WMS.ViewModel;
+using WMS.Util;
 
 namespace WMS.InventoryManagement.Controllers
 {
@@ -23,31 +25,33 @@ namespace WMS.InventoryManagement.Controllers
         [ActionDescription("Sys.Create")]
         public async Task<ActionResult> Create(InventoryStockTakingVM vm)
         {
-            if (!ModelState.IsValid)
+            ReturnResult<InventoryStockTaking> rr = new ReturnResult<InventoryStockTaking>();
+            ModelState.Clear();
+            if (vm.Entity.ID == Guid.Empty)
             {
-                
-                return PartialView(vm.FromView, vm);
+                await vm.DoAddAsync();
             }
             else
             {
-                await vm.DoAddAsync();
-                
-                if (!ModelState.IsValid)
-                {
-                    
-                    vm.DoReInit();
-                    return PartialView("../InventoryStockTaking/Create", vm);
-                }
-                else
-                {
-                    return FFResult().CloseDialog().RefreshGrid();
-                }
+                await vm.DoEditAsync();
+            }
+
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            else
+            {
+                vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = vm.Entity.ID.ToString();
+                rr.Entity = vm.Entity;
+                return Ok(rr);
             }
         }
         #endregion
 
         #region Edit
-       
+
         [ActionDescription("Sys.Edit")]
         [HttpPost]
         [ValidateFormItemOnly]
@@ -55,7 +59,7 @@ namespace WMS.InventoryManagement.Controllers
         {
             if (!ModelState.IsValid)
             {
-                
+
                 return PartialView(vm.FromView, vm);
             }
             else
@@ -63,7 +67,7 @@ namespace WMS.InventoryManagement.Controllers
                 await vm.DoEditAsync();
                 if (!ModelState.IsValid)
                 {
-                    
+
                     vm.DoReInit();
                     return PartialView("../InventoryStockTaking/Edit", vm);
                 }
@@ -74,8 +78,27 @@ namespace WMS.InventoryManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+        #region Delete
+
+        [ActionDescription("Sys.Delete")]
+        [HttpPost]
+        public ActionResult Delete(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
+            vm.DoDelete();
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid();
+            }
+        }
+
+        #endregion
 
 
         #region BatchEdit
@@ -115,11 +138,11 @@ namespace WMS.InventoryManagement.Controllers
             }
             else
             {
-                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess",vm.Ids.Length]);
+                return FFResult().RefreshGrid(CurrentWindowId).Alert(Localizer["Sys.BatchDeleteSuccess", vm.Ids.Length]);
             }
         }
         #endregion
-      
+
         #region Import
         [HttpPost]
         [ActionDescription("Sys.Import")]
@@ -138,10 +161,10 @@ namespace WMS.InventoryManagement.Controllers
 
 
 
-        
+
         public ActionResult GetBaseWareHouses()
         {
-            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseWareHouse>().GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseWareHouseByBaseWareHouseId(List<string> id)
         {
@@ -151,7 +174,7 @@ namespace WMS.InventoryManagement.Controllers
 
         public ActionResult Select_GetInventoryStockTakingByBaseWareHouse(List<string> id)
         {
-            var rv = DC.Set<InventoryStockTaking>().CheckIDs(id, x => x.WhId).GetSelectListItems(Wtm,x=>x.ErpID);
+            var rv = DC.Set<InventoryStockTaking>().CheckIDs(id, x => x.WhId).GetSelectListItems(Wtm, x => x.ErpID);
             return JsonMore(rv);
         }
 

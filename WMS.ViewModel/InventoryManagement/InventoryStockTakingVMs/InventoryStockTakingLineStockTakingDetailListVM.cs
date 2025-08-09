@@ -28,21 +28,21 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
         {
             return new List<GridColumn<InventoryStockTakingLine>>{
                 
-                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.ID"].Value),
-                this.MakeGridHeader(x => x.DocLineNo).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Sys.RowIndex"].Value),
-                this.MakeGridHeader(x => x.InventoryId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber,SortByName:true)).SetTitle(@Localizer["Page.库存信息"].Value),
-                this.MakeGridHeader(x => x.ItemMasterId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, x => x.SourceSystemId,SortByName:true)).SetTitle(@Localizer["Page.料品"].Value),
-                this.MakeGridHeader(x => x.SerialNumber).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.序列号"].Value),
-                this.MakeGridHeader(x => x.ScanBarCode).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.扫描条码"].Value),
-                this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.库存数量"].Value),
-                this.MakeGridHeader(x => x.LocationId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code,SortByName:true)).SetTitle(@Localizer["Page.实盘库位"].Value),
-                this.MakeGridHeader(x => x.StockTakingQty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.已盘数量"].Value),
-                this.MakeGridHeader(x => x.DiffQty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.盈亏数量"].Value),
-                this.MakeGridHeader(x => x.GainLossStatus).SetEditType(EditTypeEnum.ComboBox,typeof(GainLossStatusEnum).ToListItems(null,true)).SetTitle(@Localizer["Page.盈亏状态"].Value),
-                this.MakeGridHeader(x => x.IsNew).SetEditType(EditTypeEnum.ComboBox,Utils.GetBoolCombo(BoolComboTypes.YesNo, selectText:Wtm.Localizer?["Sys.PleaseSelect"])).SetTitle(@Localizer["Page.是否新条码"].Value),
-                this.MakeGridHeader(x => x.IsKnifeLedger).SetEditType(EditTypeEnum.ComboBox,Utils.GetBoolCombo(BoolComboTypes.YesNo, selectText:Wtm.Localizer?["Sys.PleaseSelect"])).SetTitle(@Localizer["Page.是否刀具台账"].Value),
-                this.MakeGridHeader(x => x.OperatingUser).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.盘点人"].Value),
-                this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["_Admin.Remark"].Value),
+                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.ID"].Value),
+                this.MakeGridHeader(x => x.DocLineNo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Sys.RowIndex"].Value),
+                this.MakeGridHeader(x => x.InventoryId).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库存信息"].Value),
+                this.MakeGridHeader(x => x.ItemMasterId).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.料品"].Value),
+                this.MakeGridHeader(x => x.SerialNumber).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.序列号"].Value),
+                this.MakeGridHeader(x => x.ScanBarCode).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.扫描条码"].Value),
+                this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库存数量"].Value),
+                this.MakeGridHeader(x => x.LocationId).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.实盘库位"].Value),
+                this.MakeGridHeader(x => x.StockTakingQty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.已盘数量"].Value),
+                this.MakeGridHeader(x => x.DiffQty).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盈亏数量"].Value),
+                this.MakeGridHeader(x => x.GainLossStatus).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盈亏状态"].Value),
+                this.MakeGridHeader(x => x.IsNew).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.是否新条码"].Value),
+                this.MakeGridHeader(x => x.IsKnifeLedger).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.是否刀具台账"].Value),
+                this.MakeGridHeader(x => x.OperatingUser).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盘点人"].Value),
+                this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["_Admin.Remark"].Value),
 
             };
         }

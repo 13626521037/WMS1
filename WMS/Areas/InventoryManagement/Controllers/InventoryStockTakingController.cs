@@ -9,30 +9,49 @@ using WalkingTec.Mvvm.Core.Extensions;
 using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs;
+using WMS.ViewModel.InventoryManagement.InventoryStockTakingLocationsVMs;
+using Elsa.Models;
 
 namespace WMS.InventoryManagement.Controllers
 {
     public partial class InventoryStockTakingController : BaseController
     {
-        
+        /// <summary>
+        /// 创建功能兼容修改功能（为了前端只做一次，方便修改维护）
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [ActionDescription("_Page.InventoryManagement.InventoryStockTaking.Create")]
-        public ActionResult Create()
+        public ActionResult Create(string id)
         {
-
             var vm = Wtm.CreateVM<WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs.InventoryStockTakingVM>();
+            if (!string.IsNullOrEmpty(id))
+            {
+                vm.SetEntityById(id);
+                vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            }
+
+            vm.Entity.Dimension = InventoryStockTakingDimensionEnum.Location;   // 此字段已取消。一律设置为按库位进行盘点。
+            vm.Entity.Status = InventoryStockTakingStatusEnum.Opened;
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryStockTaking.Edit")]
         public ActionResult Edit(string id)
         {
+            return RedirectToAction("Create", new { id = id });
+        }
 
-            var vm = Wtm.CreateVM<WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs.InventoryStockTakingVM>(id);
+        [ActionDescription("Sys.Delete")]
+        public ActionResult Delete(string id)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
+            vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
             return PartialView(vm);
         }
 
-        
         [ActionDescription("_Page.InventoryManagement.InventoryStockTaking.Index", IsPage = true)]
         public ActionResult Index(string id)
         {
@@ -44,18 +63,19 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryStockTaking.Details")]
         public ActionResult Details(string id)
         {
 
             var vm = Wtm.CreateVM<WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs.InventoryStockTakingVM>(id);
             vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingLocationsStockTakingList.HideDeleteButton = true;
             vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryStockTaking.Import")]
         public ActionResult Import()
         {
@@ -64,7 +84,7 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.InventoryManagement.InventoryStockTaking.BatchEdit")]
         [HttpPost]
         public ActionResult BatchEdit(string[] IDs)
@@ -99,7 +119,87 @@ namespace WMS.InventoryManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+        [ActionDescription("选择盘点库位")]
+        public IActionResult SelectLocation(string id)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingLocationsSelectListVM>();
+            if (Guid.TryParse(id, out Guid result))
+                vm.Searcher.StockTakingId = result;
+            return PartialView(vm);
+        }
+
+        [ActionDescription("选择盘点库位")]
+        [HttpPost]
+        public IActionResult SearchSelectLocation(InventoryStockTakingLocationsSelectSearcher searcher)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingLocationsSelectListVM>(passInit: true);
+            if (ModelState.IsValid)
+            {
+                vm.Searcher = searcher;
+                return Content(vm.GetJson(false));
+            }
+            else
+            {
+                return Content(vm.GetError());
+            }
+        }
+
+        //public IActionResult GetAllLocations(string id)
+        //{
+        //    var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
+        //    return Ok(vm);
+        //}
+
+        [ActionDescription("添加选中库位")]
+        public IActionResult AddSelectedLocations(string[] IDs, string docId)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>();
+            vm.AddSelectedLocations(IDs, docId);
+            if (ModelState.IsValid)
+            {
+                return FFResult().RefreshGrid().AddCustomScript("ff.RefreshGrid('InventoryStockTaking_Create_Locations',0);");  // 刷新本页面的Grid和父页面的Grid
+            }
+            else
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
+
+        [ActionDescription("删除选中库位")]
+        public IActionResult DeleteSelectedLocations(string[] IDs)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>();
+            vm.DeleteSelectedLocations(IDs);
+            if (ModelState.IsValid)
+            {
+                return FFResult().RefreshGrid();
+            }
+            else
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
+
+        /// <summary>
+        /// 前端框架内表格调用专用
+        /// </summary>
+        /// <returns></returns>
+        [ActionDescription("获取判定单的库位列表")]
+        [HttpPost]
+        public IActionResult GetStockTakingLocations(InventoryStockTakingLocationsDetailSearcher searcher)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingLocationsStockTakingDetailListVM>(passInit: true);
+            if (ModelState.IsValid)
+            {
+                vm.Searcher = searcher;
+                return Content(vm.GetJson(false));
+            }
+            else
+            {
+                return Content(vm.GetError());
+            }
+        }
     }
 }
 

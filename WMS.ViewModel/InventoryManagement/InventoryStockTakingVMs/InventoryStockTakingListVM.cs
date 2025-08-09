@@ -17,10 +17,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("InventoryStockTaking","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("InventoryStockTaking","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("InventoryStockTaking","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("InventoryStockTaking", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                this.MakeAction("InventoryStockTaking","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                // 注意：此处修改共用新增页面
+                this.MakeAction("InventoryStockTaking","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeAction("InventoryStockTaking","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm").SetBindVisiableColName("IsDeleteable"),
+                this.MakeStandardAction("InventoryStockTaking", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger").SetBindVisiableColName("IsDeleteable"),
                 this.MakeStandardAction("InventoryStockTaking", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 this.MakeAction("InventoryStockTaking","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 this.MakeAction("InventoryStockTaking","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
@@ -33,25 +34,32 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         {
             return new List<GridColumn<InventoryStockTaking_View>>{
                 
-                this.MakeGridHeader(x => x.InventoryStockTaking_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_ErpDocNo).SetTitle(@Localizer["Page.ERP单号"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_Dimension).SetTitle(@Localizer["Page.盘点维度"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_Wh).SetTitle(@Localizer["Page.存储地点"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_SubmitTime).SetTitle(@Localizer["Page.提交时间"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_SubmitUser).SetTitle(@Localizer["Page.提交人"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_ApproveTime).SetTitle(@Localizer["Page.审核时间"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_ApproveUser).SetTitle(@Localizer["Page.审核人"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_CloseTime).SetTitle(@Localizer["Page.关闭时间"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_CloseUser).SetTitle(@Localizer["Page.关闭人"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_Status).SetTitle(@Localizer["Page.状态"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value).SetHide(),
+                this.MakeGridHeader(x => x.InventoryStockTaking_DocNo, width: 105).SetTitle(@Localizer["Page.单号"].Value).SetFixed(GridColumnFixedEnum.Left),
+                //this.MakeGridHeader(x => x.InventoryStockTaking_Dimension).SetTitle(@Localizer["Page.盘点维度"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_Wh, width: 210).SetTitle(@Localizer["Page.存储地点"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_Status, width: 80).SetTitle(@Localizer["Page.状态"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_ErpDocNo, width: 120).SetTitle(@Localizer["Page.ERP单号"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_SubmitTime, width: 135).SetTitle(@Localizer["Page.提交时间"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_SubmitUser, width: 90).SetTitle(@Localizer["Page.提交人"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_ApproveTime, width: 135).SetTitle(@Localizer["Page.审核时间"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_ApproveUser, width: 90).SetTitle(@Localizer["Page.审核人"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_CloseTime, width: 135).SetTitle(@Localizer["Page.关闭时间"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_CloseUser, width: 90).SetTitle(@Localizer["Page.关闭人"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_CreateTime, width: 135).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryStockTaking_CreateBy, width: 90).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 this.MakeGridHeader(x => x.InventoryStockTaking_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryStockTaking_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
-
-                this.MakeGridHeaderAction(width: 200)
+                //this.MakeGridHeader(x => x.InventoryStockTaking_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                //this.MakeGridHeader(x => x.InventoryStockTaking_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.InventoryStockTaking_Status != InventoryStockTakingStatusEnum.Opened)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
+                this.MakeGridHeaderAction(width: 200).SetAlign(GridColumnAlignEnum.Left)
             };
         }
 
@@ -65,7 +73,9 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 .CheckEqual(Searcher.ErpDocNo, x=>x.ErpDocNo)
                 .CheckContain(Searcher.DocNo, x=>x.DocNo)
                 .CheckEqual(Searcher.Dimension, x=>x.Dimension)
-                .CheckEqual(Searcher.WhId, x=>x.WhId)
+                //.CheckEqual(Searcher.WhId, x=>x.WhId)
+                .Where(x => string.IsNullOrEmpty(Searcher.Wh) || x.Wh.Code.Contains(Searcher.Wh) || x.Wh.Name.Contains(Searcher.Wh))
+                .Where(x => string.IsNullOrEmpty(Searcher.Location) || x.InventoryStockTakingLocations_StockTaking.Any(y => y.Location.Code.Contains(Searcher.Location) || y.Location.Name.Contains(Searcher.Location)))
                 .CheckBetween(Searcher.SubmitTime?.GetStartTime(), Searcher.SubmitTime?.GetEndTime(), x => x.SubmitTime, includeMax: false)
                 .CheckContain(Searcher.SubmitUser, x=>x.SubmitUser)
                 .CheckBetween(Searcher.ApproveTime?.GetStartTime(), Searcher.ApproveTime?.GetEndTime(), x => x.ApproveTime, includeMax: false)
@@ -85,7 +95,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     InventoryStockTaking_ErpDocNo = x.ErpDocNo,
                     InventoryStockTaking_DocNo = x.DocNo,
                     InventoryStockTaking_Dimension = x.Dimension,
-                    InventoryStockTaking_Wh = x.Wh.SourceSystemId,
+                    InventoryStockTaking_Wh = x.Wh.Code.CodeCombinName(x.Wh.Name),
                     InventoryStockTaking_SubmitTime = x.SubmitTime,
                     InventoryStockTaking_SubmitUser = x.SubmitUser,
                     InventoryStockTaking_ApproveTime = x.ApproveTime,
@@ -99,7 +109,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     InventoryStockTaking_CreateBy = x.CreateBy,
                     InventoryStockTaking_UpdateBy = x.UpdateBy,
                 })
-                .OrderBy(x => x.ID);
+                .OrderByDescending(x => x.InventoryStockTaking_CreateTime);
             return query;
         }
 

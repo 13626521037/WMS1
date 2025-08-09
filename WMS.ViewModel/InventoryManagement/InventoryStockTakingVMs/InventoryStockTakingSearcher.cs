@@ -25,6 +25,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         public InventoryStockTakingDimensionEnum? Dimension { get; set; }
         [Display(Name = "_Model._InventoryStockTaking._Wh")]
         public Guid? WhId { get; set; }
+        [Display(Name = "存储地点")]
+        public string Wh { get; set; }
+        [Display(Name = "库位")]
+        public string Location { get; set; }
         public List<ComboSelectListItem> AllWhs { get; set; }
         [Display(Name = "_Model._InventoryStockTaking._SubmitTime")]
         public DateRange SubmitTime { get; set; }

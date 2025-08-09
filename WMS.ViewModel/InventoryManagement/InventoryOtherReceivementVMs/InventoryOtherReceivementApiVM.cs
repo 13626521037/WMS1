@@ -332,10 +332,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementVMs
                     {
                         MSD.AddModelError("", $"行“{line.DocLineNo}”，总收货数量“{receiveQty}”大于行上的数量“{line.Qty}”");
                     }
-                    //else if (receiveQty < line.Qty)   // 本次总收货数量小于行数量（是否需要判断？）
-                    //{
-                    //    MSD.AddModelError("", $"行“{line.DocLineNo}”，总收货数量“{receiveQty}”小于行上的数量“{line.Qty}”。单行必须全部收货，请检查");
-                    //}
+                    else if (receiveQty < line.Qty)   // 本次总收货数量小于行数量（正常不会出现。前端数据构造错误才会出现）
+                    {
+                        MSD.AddModelError("", $"行“{line.DocLineNo}”，总收货数量“{receiveQty}”小于行上的数量“{line.Qty}”。（前端数据构造错误）");
+                    }
                 }
                 // 验证所有条码均被完全使用
                 foreach (var item in barcodeOccupyQtyDict)

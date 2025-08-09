@@ -25,6 +25,9 @@ namespace WMS.Model.InventoryManagement
         [Display(Name = "_Model._InventoryStockTakingLocations._StockTaking")]
         [Comment("库存盘点单")]
         public Guid? StockTakingId { get; set; }
+        [Display(Name = "序号")]
+        [Comment("序号")]
+        public int? LineNum { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLocations._Location")]
         [Comment("库位")]
         public BaseWhLocation Location { get; set; }
