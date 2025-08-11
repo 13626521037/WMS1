@@ -101,17 +101,18 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许删除");
                 return;
             }
-            List<InventoryStockTakingLocations> lines = DC.Set<InventoryStockTakingLocations>()
-                .Include(x => x.Location)
-                .Where(x => x.StockTakingId == Entity.ID).ToList();
+            List<BaseWhLocation> locations = DC.Set<InventoryStockTakingLocations>()
+                .Include(x => x.Location).AsNoTracking()
+                .Where(x => x.StockTakingId == Entity.ID).Select(x => x.Location).ToList();
             using (var trans = DC.BeginTransaction())
             {
-                foreach (var line in lines)
+                foreach (var location in locations)
                 {
-                    if (line.Location.Locked == true)    // 库位解锁
-                        line.Location.Locked = false;
+                    if (location.Locked == true)    // 库位解锁
+                        location.Locked = false;
                 }
-                DC.SaveChanges();
+                // 批量更新数据（数量大时，必须批量更新）
+                ((DataContext)DC).BulkUpdate(locations);
                 base.DoDelete();
                 if (MSD.IsValid)
                     trans.Commit();
@@ -254,6 +255,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 .Include(x => x.Location)
                 .Include(x => x.StockTaking)
                 .Where(x => ids.Contains(x.ID)).ToList();
+            List<BaseWhLocation> locations = lines.Select(x => x.Location).ToList();
             if (lines.Count == 0)
             {
                 return;
@@ -269,8 +271,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 {
                     if(line.Location.Locked == true)    // 库位解锁
                         line.Location.Locked = false;
-                    DC.DeleteEntity(line);
+                    //DC.DeleteEntity(line);
                 }
+                // 批量更新数据（数量大时，必须批量更新）
+                ((DataContext)DC).BulkUpdate(locations);    // 更新库位
+                ((DataContext)DC).BulkDelete(lines);    // 删除库位行
                 DC.SaveChanges();
                 if (MSD.IsValid)
                     trans.Commit();

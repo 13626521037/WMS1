@@ -56,7 +56,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLocationsVMs
                 .CheckContain(Searcher.LocationCode, x => x.Code)
                 .Where(x => x.WhArea.WareHouse.ID == stockTaking.WhId 
                     && x.AreaType == WhLocationEnum.Normal
-                    && x.Locked == false && x.IsEffective == EffectiveEnum.Effective && !locationIds.Contains(x.ID))   // 过滤已经选择的库位
+                    && x.Locked == false && x.IsEffective == EffectiveEnum.Effective)   // 过滤已经选择的库位 不能加：!locationIds.Contains(x.ID)，量大会卡死。只通过Locked判断
                 .Select(x => new BaseWhLocation_DetailView
                 {
                     ID = x.ID,

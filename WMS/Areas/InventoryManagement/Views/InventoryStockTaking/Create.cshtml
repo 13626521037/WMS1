@@ -26,7 +26,7 @@
         <wt:container id="InventoryStockTaking_Create_Locations">
             <!-- 此ID不能随便改，后台刷新列表会用到 -->
             @* <wt:grid vm="@Model" url="/InventoryManagement/InventoryStockTaking/SearchSelectLocation" limit="10000" id="Ge3af4494df6a4123b2aeef1b8fba5d42" search-panel-id="gridGe3af4494df6a4123b2aeef1b8fba5d42" /> *@
-            <wt:grid height="-400" vm="InventoryStockTakingLocationsStockTakingList" url="/InventoryManagement/InventoryStockTaking/GetStockTakingLocations" id="Ge3af4494df6a4123b2a12f1b8fba5d42" />
+            <wt:grid height="-400" vm="InventoryStockTakingLocationsStockTakingList" limit="5000" url="/InventoryManagement/InventoryStockTaking/GetStockTakingLocations" id="Ge3af4494df6a4123b2a12f1b8fba5d42" />
         </wt:container>
         @*     <wt:container align="AlignEnum.Right">
             <wt:submitbutton text="@Localizer["Sys.Submit"].Value" />

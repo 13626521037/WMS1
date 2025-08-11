@@ -10,6 +10,7 @@
     </wt:row>
 </wt:searchpanel>
 
-<wt:grid vm="@Model" url="/InventoryManagement/InventoryStockTaking/SearchSelectLocation" limit="10000" id="Ge3af4494df6a4123b2aeef1b8fba5d42" search-panel-id="gridGe3af4494df6a4123b2aeef1b8fba5d42" />
+<!-- 最大只能5000，可能是框架限制 错误信息：Failed to read the request form. Form value count limit 5000 exceeded. -->
+<wt:grid vm="@Model" url="/InventoryManagement/InventoryStockTaking/SearchSelectLocation" limit="5000" id="Ge3af4494df6a4123b2aeef1b8fba5d42" search-panel-id="gridGe3af4494df6a4123b2aeef1b8fba5d42" />
 
 
