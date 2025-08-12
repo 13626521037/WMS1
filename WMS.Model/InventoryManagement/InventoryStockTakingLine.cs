@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
+using WMS.Model.KnifeManagement;
 
 namespace WMS.Model.InventoryManagement
 {
@@ -34,6 +35,12 @@ namespace WMS.Model.InventoryManagement
         [Display(Name = "_Model._InventoryStockTakingLine._Inventory")]
         [Comment("库存信息")]
         public Guid? InventoryId { get; set; }
+        [Display(Name = "刀具")]
+        [Comment("刀具")]
+        public Knife Knife { get; set; }
+        [Display(Name = "刀具")]
+        [Comment("刀具")]
+        public Guid? KnifeId { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._ItemMaster")]
         [Comment("料品")]
         public BaseItemMaster ItemMaster { get; set; }

@@ -18,6 +18,7 @@ using WMS.Model.BaseData;
 using WMS.DataAccess;
 using EFCore.BulkExtensions;
 using Org.BouncyCastle.Crypto;
+using WMS.Model.KnifeManagement;
 namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
 {
     public partial class InventoryStockTakingVM : BaseCRUDVM<InventoryStockTaking>
@@ -279,6 +280,186 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 DC.SaveChanges();
                 if (MSD.IsValid)
                     trans.Commit();
+            }
+        }
+
+        /// <summary>
+        /// 提交盘点单
+        /// </summary>
+        public void Submit()
+        {
+            if (Entity == null || Entity.ID == Guid.Empty)
+            {
+                MSD.AddModelError("", "盘点单不存在");
+                return;
+            }
+            // 盘点单状态必须为“开立”，才可以提交
+            if (Entity.Status != InventoryStockTakingStatusEnum.Opened)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许提交");
+                return;
+            }
+            // 至少需要包含一个库位，才可以进行提交盘点单
+            List<InventoryStockTakingLocations> locations = DC.Set<InventoryStockTakingLocations>()
+                .Where(x => x.StockTakingId == Entity.ID).AsNoTracking().ToList();
+            if (locations == null || locations.Count == 0)
+            {
+                MSD.AddModelError("", "盘点单至少需要包含一个库位");
+                return;
+            }
+            List<Guid?> locationIds = locations.Select(x => (Guid?)x.LocationId).ToList();
+            // 构造盘点单明细行——库存信息
+            List<InventoryStockTakingLine> lines = new List<InventoryStockTakingLine>();
+            int i = 1;
+            List<BaseInventory> invs = DC.Set<BaseInventory>()
+                .AsNoTracking()
+                .Where(x => locationIds.Contains(x.WhLocationId) && x.IsAbandoned == false && x.Qty > 0)
+                .ToList();
+            if (invs != null && invs.Count > 0)
+            {
+                var invTemp = invs.Find(x => x.FrozenStatus == FrozenStatusEnum.Freezed);
+                if (invTemp != null)
+                {
+                    MSD.AddModelError("", $"库存序列号：{invTemp.SerialNumber}已被冻结，不能进行盘点");
+                    return;
+                }
+                foreach (var inv in invs)
+                {
+                    InventoryStockTakingLine line = new InventoryStockTakingLine();
+                    line.ID = Guid.NewGuid();
+                    line.StockTakingId = Entity.ID;
+                    line.DocLineNo = i++;
+                    line.InventoryId = inv.ID;
+                    line.KnifeId = null;
+                    line.ItemMasterId = inv.ItemMasterId;
+                    line.SerialNumber = inv.SerialNumber;
+                    line.ScanBarCode = "";  // 扫码以后再更新
+                    line.Qty = inv.Qty;
+                    line.LocationId = inv.WhLocationId;
+                    line.StockTakingQty = 0;
+                    line.DiffQty = null;
+                    line.GainLossStatus = GainLossStatusEnum.NotStart;
+                    line.IsNew = false;     // 此字段无法修改。创建时可赋值
+                    line.IsKnifeLedger = false;
+                    line.OperatingUser = "";
+                    line.Memo = "";
+                    line.CreateBy = LoginUserInfo.ITCode;
+                    line.CreateTime = DateTime.Now;
+                    lines.Add(line);
+                }
+            }
+            // 构造盘点单明细行——刀具信息
+            List<Knife> knives = DC.Set<Knife>()
+                .AsNoTracking()
+                .Where(x => locationIds.Contains(x.WhLocationId) && (x.Status == KnifeStatusEnum.InStock || x.Status == KnifeStatusEnum.GrindRequested))
+                .ToList();
+            if (knives != null && knives.Count > 0)
+            {
+                foreach (var knife in knives)
+                {
+                    InventoryStockTakingLine line = new InventoryStockTakingLine();
+                    line.ID = Guid.NewGuid();
+                    line.StockTakingId = Entity.ID;
+                    line.DocLineNo = i++;
+                    line.InventoryId = null;
+                    line.KnifeId = knife.ID;
+                    line.ItemMasterId = knife.ItemMasterId;
+                    line.SerialNumber = knife.SerialNumber;
+                    line.ScanBarCode = "";  // 扫码以后再更新
+                    line.Qty = 1;   // 刀具台账无数量概念。盘到就算1
+                    line.LocationId = knife.WhLocationId;
+                    line.StockTakingQty = 0;
+                    line.DiffQty = null;
+                    line.GainLossStatus = GainLossStatusEnum.NotStart;
+                    line.IsNew = false;     // 此字段无法修改。创建时可赋值
+                    line.IsKnifeLedger = true;
+                    line.OperatingUser = "";
+                    line.Memo = "";
+                    line.CreateBy = LoginUserInfo.ITCode;
+                    line.CreateTime = DateTime.Now;
+                    lines.Add(line);
+                }
+            }
+
+            // 允许行为空。如：将空的库位中盘盈一些库存进去
+            //if (lines.Count == 0)
+            //{
+            //    MSD.AddModelError("", "盘点单选中的库位中无库存或刀具");
+            //    return;
+            //}
+
+            using (var trans = DC.BeginTransaction())
+            {
+                // 批量添加盘点单明细行
+                ((DataContext)DC).BulkInsert(lines);
+                Entity.Status = InventoryStockTakingStatusEnum.Approving;
+                Entity.SubmitUser = LoginUserInfo.ITCode;
+                Entity.SubmitTime = DateTime.Now;
+                DC.UpdateEntity(Entity);
+                DC.SaveChanges();
+                if (!MSD.IsValid)
+                {
+                    return;
+                }
+                // 过账U9，进行现有库存匹配（只过账库存信息相关的行。刀具台账在U9中无账）
+                
+                if (MSD.IsValid)
+                {
+                    trans.Commit();
+                }
+            }
+        }
+
+        /// <summary>
+        /// 终止盘点单
+        /// </summary>
+        public void ForceClose()
+        {
+            if (Entity == null || Entity.ID == Guid.Empty)
+            {
+                MSD.AddModelError("", "盘点单不存在");
+                return;
+            }
+            // 盘点单状态必须为“开立”，才可以提交
+            if (Entity.Status == InventoryStockTakingStatusEnum.Opened
+                || Entity.Status == InventoryStockTakingStatusEnum.Closed
+                || Entity.Status == InventoryStockTakingStatusEnum.ForceClosed)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许终止");
+                return;
+            }
+
+            if (Entity.CreateBy != LoginUserInfo.ITCode)
+            {
+                MSD.AddModelError("", "只有创建人才能终止盘点单");
+                return;
+            }
+
+            // 修改盘点单状态为“终止”，并将关联的库位解锁
+            using (var trans = DC.BeginTransaction())
+            {
+                List<InventoryStockTakingLocations> locations = DC.Set<InventoryStockTakingLocations>()
+                    .Include(x => x.Location)
+                    .Where(x => x.StockTakingId == Entity.ID).AsNoTracking().ToList();
+                if (locations != null && locations.Count > 0)
+                {
+                    foreach (var location in locations)
+                    {
+                        if (location.Location.Locked == true)    // 库位解锁
+                            location.Location.Locked = false;
+                    }
+                    // 批量更新数据（数量大时，必须批量更新）
+                    ((DataContext)DC).BulkUpdate(locations.Select(x => x.Location));
+                }
+                Entity.Status = InventoryStockTakingStatusEnum.ForceClosed;
+                Entity.CloseUser = LoginUserInfo.ITCode;
+                Entity.CloseTime = DateTime.Now;
+                Entity.UpdateBy = LoginUserInfo.ITCode;
+                Entity.UpdateTime = Entity.CloseTime;
+                DC.UpdateEntity(Entity);
+                DC.SaveChanges();
+
+                trans.Commit();
             }
         }
     }

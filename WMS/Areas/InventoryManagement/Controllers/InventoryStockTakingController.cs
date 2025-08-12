@@ -200,6 +200,24 @@ namespace WMS.InventoryManagement.Controllers
                 return Content(vm.GetError());
             }
         }
+
+        [ActionDescription("提交")]
+        public IActionResult Submit(string id)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
+            vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            return PartialView(vm);
+        }
+
+        [ActionDescription("终止关闭")]
+        public IActionResult ForceClose(string id)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
+            vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            return PartialView(vm);
+        }
     }
 }
 

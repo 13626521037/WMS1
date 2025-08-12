@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using WMS.Model;
 using WMS.Model.BaseData;
 using WMS.Model.KnifeManagement;
+using WMS.Model.InventoryManagement;
 
 namespace WMS.Model.KnifeManagement
 {
@@ -124,6 +125,9 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeTransferOutLine._Knife")]
         [InverseProperty("Knife")]
         public List<KnifeTransferOutLine> KnifeTransferOutLine_Knife { get; set; }
+        [Display(Name = "_Model._InventoryStockTakingLine._Knife")]
+        [InverseProperty("Knife")]
+        public List<InventoryStockTakingLine> InventoryStockTakingLine_Knife { get; set; }
 
         [Display(Name = "料品")]
         [Comment("料品")]

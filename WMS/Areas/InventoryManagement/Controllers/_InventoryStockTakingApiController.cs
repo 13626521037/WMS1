@@ -178,5 +178,42 @@ namespace WMS.InventoryManagement.Controllers
             return JsonMore(rv);
         }
 
+        #region Submit
+
+        [ActionDescription("提交")]
+        [HttpPost]
+        public ActionResult Submit(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
+            vm.Submit();
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid().Message("提交成功");
+            }
+        }
+
+        #endregion
+
+        [ActionDescription("终止关闭")]
+        [HttpPost]
+        public IActionResult ForceClose(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
+            vm.ForceClose();
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid().Message("盘点单已终止");
+            }
+        }
     }
 }

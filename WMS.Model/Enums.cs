@@ -494,13 +494,17 @@ namespace WMS.Model
     public enum InventoryStockTakingStatusEnum
     {
         [Display(Name = "_Enum._InventoryStockTakingStatusEnum._Opened")]
-        Opened,
+        Opened = 0,
         [Display(Name = "_Enum._InventoryStockTakingStatusEnum._Approving")]
-        Approving,
+        Approving = 1,
+        [Display(Name = "盘点锁定")]
+        Locked = 2,
         [Display(Name = "_Enum._InventoryStockTakingStatusEnum._Approved")]
-        Approved,
+        Approved = 3,
         [Display(Name = "_Enum._InventoryStockTakingStatusEnum._Closed")]
-        Closed
+        Closed = 4,
+        [Display(Name = "终止关闭")]
+        ForceClosed = 5,
     }
     public enum GainLossStatusEnum
     {
