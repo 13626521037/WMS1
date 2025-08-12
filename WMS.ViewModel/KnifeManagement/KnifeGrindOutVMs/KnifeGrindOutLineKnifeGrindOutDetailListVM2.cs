@@ -33,6 +33,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs
                 this.MakeGridHeader(x => x.SerialNumber).SetTitle("序列号").SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
                 this.MakeGridHeader(x => x.KnifeGrindOutLine_FromWhLocation).SetTitle("出库库位").SetWidth(250),
+                this.MakeGridHeader(x => x.Status).SetTitle("行状态").SetWidth(250),
             };
         }
 
@@ -50,6 +51,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutLineVMs
                     SerialNumber = x.Knife.SerialNumber,
                     BarCode = Common.AddBarCodeDialog($"{x.Knife.BarCode}"),
                     KnifeGrindOutLine_FromWhLocation = x.FromWhLocation.Code,
+                    Status = x.Status
                 })
                .OrderBy(x => x.SerialNumber);
 

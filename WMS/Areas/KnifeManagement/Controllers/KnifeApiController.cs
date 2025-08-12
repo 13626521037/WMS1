@@ -200,7 +200,34 @@ namespace WMS.Controllers
         #endregion
 
         #region 刀具业务接口
+
         #region 通用接口
+        [ActionDescription("查询库存/刀具")]
+        [HttpPost("GetKnifeAndInventory")]
+        [Public]
+        public ActionResult GetKnifeAndInventory(GetKnifeAndInventoryInputInfo info)
+        {
+            ReturnResult<List<GetKnifeAndInventoryReturn>> rr = new ReturnResult<List<GetKnifeAndInventoryReturn>>();
+            try
+            {
+                var knifeVM = Wtm.CreateVM<KnifeVM>();
+                rr.Entity = knifeVM.GetKnifeAndInventory(info);
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail("查询失败:" + ModelState.GetErrorJson().GetFirstError());
+                }
+                return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+            }
+            catch (Exception e)
+            {
+                rr.Entity = null;
+                rr.SetFail("捕获到异常:" + e.Message);
+                return Ok(rr);
+            }
+        }
+
+
         [ActionDescription("获取刀具履历记录")]
         [HttpPost("GetKnifeOperations")]
         [Public]
@@ -274,7 +301,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
         //2025-08-08 老的两个获取刀信息删除
-        /*[ActionDescription("领用时通过条码获取新老刀刀具信息")]
+        /*删除[ActionDescription("领用时通过条码获取新老刀刀具信息")]
         [HttpPost("GetNewAndOldKnifeInfoByBar")]
         public ActionResult GetNewAndOldKnifeInfoByBar(bool isNew, string bar)
         {

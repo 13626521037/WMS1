@@ -967,6 +967,81 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
 
         }
+
+        //查询库存/刀具
+        public List<GetKnifeAndInventoryReturn> GetKnifeAndInventory(GetKnifeAndInventoryInputInfo info)
+        {
+            List<GetKnifeAndInventoryReturn> rr = new List<GetKnifeAndInventoryReturn>();
+            try
+            {
+                var knifes =  DC.Set<Knife>()
+                    .Include(x=>x.ItemMaster).ThenInclude(x=>x.Organization)
+                    .Include(x=>x.WhLocation)
+                    .Where(x => x.Status == KnifeStatusEnum.InStock)
+                    .WhereIf(!string.IsNullOrEmpty(info.ItemCode), x => x.ItemMaster.Code == info.ItemCode)
+                    .WhereIf(!string.IsNullOrEmpty(info.WhLocationCode), x => x.WhLocation.Code == info.WhLocationCode)
+                    .WhereIf(!string.IsNullOrEmpty(info.Seiban), x => false)
+                    .WhereIf(!string.IsNullOrEmpty(info.Bar), x => x.BarCode == info.Bar)
+                    .ToList();
+                foreach(var k in knifes)
+                {
+                    rr.Add( new GetKnifeAndInventoryReturn()
+                    {
+                        IsKnife =true,
+                        ItemID = k.ItemMaster.ID.ToString(),
+                        ItemCode = k.ItemMaster.Code,
+                        ItemName = k.ItemMaster.Name,
+                        ItemSpecs = k.ItemMaster.SPECS,
+                        ItemOrgID = k.ItemMaster.Organization.ID.ToString(),
+                        ItemOrgCode = k.ItemMaster.Organization.Code,
+                        ItemOrgName = k.ItemMaster.Organization.Name,
+                        Qty = "1",
+                        WhLocationID = k.WhLocation.ID.ToString(),
+                        WhLocationCode = k.WhLocation.Code ,
+                        WhLocationName = k.WhLocation.Name,
+                        Seiban = "",
+                        Bar =k.BarCode,
+                        BatchNumber="",
+                    });
+                }
+                var inventorys = DC.Set<BaseInventory>()
+                    .Include(x => x.ItemMaster).ThenInclude(x => x.Organization)
+                    .Include(x => x.WhLocation)
+                    .Where(x => x.Qty!=0&&x.IsAbandoned == false)//不作废且数量不为0
+                    .WhereIf(!string.IsNullOrEmpty(info.ItemCode), x => x.ItemMaster.Code == info.ItemCode)
+                    .WhereIf(!string.IsNullOrEmpty(info.WhLocationCode), x => x.WhLocation.Code == info.WhLocationCode)
+                    .WhereIf(!string.IsNullOrEmpty(info.Seiban), x => x.Seiban == info.Seiban)
+                    .WhereIf(!string.IsNullOrEmpty(info.Bar), x => $"{(int)x.ItemSourceType}@{x.ItemMaster.Code}@{x.Qty}@{x.SerialNumber}" == info.Bar)
+                    .ToList();
+                foreach (var i in inventorys)
+                {
+                    rr.Add(new GetKnifeAndInventoryReturn()
+                    {
+                        IsKnife = false,
+                        ItemID = i.ItemMaster.ID.ToString(),
+                        ItemCode = i.ItemMaster.Code,
+                        ItemName = i.ItemMaster.Name,
+                        ItemSpecs = i.ItemMaster.SPECS,
+                        ItemOrgID = i.ItemMaster.Organization.ID.ToString(),
+                        ItemOrgCode = i.ItemMaster.Organization.Code,
+                        ItemOrgName = i.ItemMaster.Organization.Name,
+                        Qty = i.Qty.ToString(),
+                        WhLocationID = i.WhLocation.ID.ToString(),
+                        WhLocationCode = i.WhLocation.Code,
+                        WhLocationName = i.WhLocation.Name,
+                        Seiban = i.Seiban,
+                        Bar = $"{(int)i.ItemSourceType}@{i.ItemMaster.Code}@{i.Qty}@{i.SerialNumber}",
+                        BatchNumber = i.BatchNumber,
+                    });
+                }
+                return rr;
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", "异常:" + e.Message);
+                return null;
+            }
+        }
     }
 }
 

@@ -38,7 +38,9 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeGrindOutLine._FromWhLocation")]
         [Comment("出库库位")]
         public Guid? FromWhLocationId { get; set; }
-
+        [Display(Name = "行状态")]
+        [Comment("行状态")]
+        public KnifeOrderStatusEnum? Status { get; set; }
 
     }
 

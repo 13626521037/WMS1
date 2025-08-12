@@ -138,9 +138,21 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     MSD.AddModelError("", "" + u9Return.Msg);
                     return null;
                 }
+                var knifeSerialNumbers = u9Return.Entity.Select(x => x.KnifeNO).ToList();
+                var knifes = DC.Set<Knife>().Where(x => knifeSerialNumbers.Contains(x.SerialNumber)).ToList();
+                if(knifes.Count!= u9Return.Entity.Count)
+                {
+                    MSD.AddModelError("", "收货单中存在无效刀具行 ");
+                    return null;
+                }
+                if (knifes.Any(x => x.Status != KnifeStatusEnum.GrindingOut))
+                {
+                    MSD.AddModelError("", "存在刀具状态不为修磨出库 ");
+                    return null;
+                }
                 foreach (var line in u9Return.Entity)
                 {
-                    var knife = DC.Set<Knife>().FirstOrDefault(x => x.SerialNumber == line.KnifeNO);
+                    var knife = knifes.FirstOrDefault(x => x.SerialNumber == line.KnifeNO);
                     result.Add(new KnifeGrindInLineReturn
                     {
                         KnifeId = knife.ID.ToString(),
@@ -169,19 +181,39 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 }
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
-                //校验:非空
+                //校验:传入参数非空
                 if (info is null || info.Lines is null || info.Lines.Count == 0||string.IsNullOrEmpty(info.RcvDocNo))
                 {
                     MSD.AddModelError("", "修磨入库参数不足");
                     return;
                 }
+                //校验:传入参数行非空
+                foreach (var line in info.Lines)
+                {
+                    if (string.IsNullOrEmpty(line.WhLocationId))
+                    {
+                        MSD.AddModelError("", "修磨入库参数不足");
+                        return;
+                    }
+                    if (string.IsNullOrEmpty(line.U9RcvLineId))
+                    {
+                        MSD.AddModelError("", "修磨入库参数不足");
+                        return;
+                    }
+                    if (string.IsNullOrEmpty(line.KnifeId))
+                    {
+                        MSD.AddModelError("", "修磨入库参数不足");
+                        return;
+                    }
+                }
                 //校验:有效性 刀具状态校验 
-                var knifeIds = info.Lines.Select(x => x.KnifeId).ToList();
+                var knifeIds_string = info.Lines.Select(x => x.KnifeId).ToList();
                 var knifes = DC.Set<Knife>()
                     .Include(x => x.WhLocation)
                         .ThenInclude(x => x.WhArea)
                             .ThenInclude(x => x.WareHouse)
-                    .CheckIDs(knifeIds).ToList();
+                    .CheckIDs(knifeIds_string)
+                    .ToList();
                 if (knifes.Count != info.Lines.Count)
                 {
                     MSD.AddModelError("", $"刀具信息有误 存在失效或重复 无法进行操作");
@@ -220,6 +252,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     }
                    
                 }
+
                 //生成修磨入库单
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeGrindInDocNo = DocNoVm.GetSequence("KnifeGrindInRule", tran);//生成归还单单号
@@ -255,7 +288,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
 
         public void DoApproved(KnifeGrindInInputInfo info,IDbContextTransaction tran)
         {
-            //审核 该自己  改刀具  加操作(收货行)  审核收货单  更新刀具平均寿命表
+            //审核 该自己  改刀具  加操作(收货行)  审核收货单  更新刀具平均寿命表(并不)
             try
             {
                 Entity = DC.Set<KnifeGrindIn>()
@@ -348,17 +381,49 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime,
                     });
-                    //u9接口  审核收货行
-                    // 调用U9接口
-                    string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
-                    string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);
-                    U9Return u9Return = apiHelper.ApproveRcv(info.RcvDocNo);
-                    if (!u9Return.Success)
+
+                }
+                //回写修磨出库行  行和头的关闭逻辑
+                //修磨入库单的刀
+                var knifes = Entity.KnifeGrindInLine_KnifeGrindIn.Select(x => x.Knife).ToList();
+                var grindOutLines = DC.Set<KnifeGrindOutLine>()
+                   .Include(x => x.Knife)
+                   .Include(x => x.KnifeGrindOut).ThenInclude(x => x.KnifeGrindOutLine_KnifeGrindOut).ThenInclude(x => x.Knife)
+                   .Where(x => knifes.Contains(x.Knife) && x.Status == KnifeOrderStatusEnum.Approved)//已审核未关闭的
+                   .ToList();
+                if (knifes.Count != grindOutLines.Count)
+                {
+                    MSD.AddModelError("", "修磨入库的刀无法与未关闭的修磨出库行的刀一一对应 修磨入库失败");
+                    return;
+                }
+                //修磨出库行关闭
+                foreach (var line in grindOutLines)
+                {
+                    line.Status = KnifeOrderStatusEnum.Close;
+                }
+                //如果所有行都已被回写 关闭单
+                var grindOuts = grindOutLines
+                   .Select(x => x.KnifeGrindOut)
+                   .Distinct()
+                   .ToList();
+                foreach (var grindOut in grindOuts)
+                {
+                    var unCloseLines = grindOut.KnifeGrindOutLine_KnifeGrindOut.Where(x => x.Status != KnifeOrderStatusEnum.Close).ToList();
+                    if (unCloseLines.Count == 0)
                     {
-                        MSD.AddModelError("", u9Return.Msg);
-                        return;
+                        grindOut.Status = KnifeOrderStatusEnum.Close;
                     }
+                }
+
+                //调用U9接口  审核收货单
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);
+                U9Return u9Return = apiHelper.ApproveRcv(info.RcvDocNo);
+                if (!u9Return.Success)
+                {
+                    MSD.AddModelError("", u9Return.Msg);
+                    return;
                 }
 
                 DC.SaveChanges();

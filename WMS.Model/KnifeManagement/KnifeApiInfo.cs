@@ -12,7 +12,14 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
-
+    //查询刀具/库存信息 传入参数
+    public class GetKnifeAndInventoryInputInfo
+    {
+        public string? ItemCode { get; set; }
+        public string? WhLocationCode { get; set; }
+        public string? Seiban { get; set; }
+        public string? Bar { get; set; }
+    }
     //修改采购单号通过请购单号 传入参数
     public class UpdatePOByPRInputInfo
     {
@@ -202,6 +209,28 @@ namespace WMS.Model.KnifeManagement
 
     #endregion
     #region 返回参数
+
+    //查询刀具/库存信息 返回参数
+    public class GetKnifeAndInventoryReturn
+    {
+        public bool IsKnife { get; set; }
+        public string ItemID { get; set; }
+        public string ItemCode { get; set; }
+        public string ItemName { get; set; }
+        public string ItemSpecs { get; set; }
+        public string ItemOrgID { get; set; }
+        public string ItemOrgCode { get; set; }
+        public string ItemOrgName { get; set; }
+        public string Qty { get; set; }
+        public string? WhLocationID { get; set; }
+        public string? WhLocationCode { get; set; }
+        public string? WhLocationName { get; set; }
+        public string? Seiban { get; set; }
+        public string? Bar { get; set; }
+        public string? BatchNumber { get; set; }
+    }
+
+
     //打印返回参数
     public class BlueToothPrintDataLineReturn
     {
