@@ -24,6 +24,7 @@ namespace WMS.Model.InventoryManagement
         [Comment("库存盘点单")]
         public InventoryStockTaking StockTaking { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._StockTaking")]
+        [Required(ErrorMessage = "Validate.{0}required")]
         [Comment("库存盘点单")]
         public Guid? StockTakingId { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._DocLineNo")]

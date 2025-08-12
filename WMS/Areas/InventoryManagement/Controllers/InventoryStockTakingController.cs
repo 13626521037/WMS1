@@ -49,6 +49,7 @@ namespace WMS.InventoryManagement.Controllers
             var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
             vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingLocationsStockTakingList.HideDeleteButton = true;
             return PartialView(vm);
         }
 
@@ -124,6 +125,10 @@ namespace WMS.InventoryManagement.Controllers
         public IActionResult SelectLocation(string id)
         {
             var vm = Wtm.CreateVM<InventoryStockTakingLocationsSelectListVM>();
+            if (string.IsNullOrEmpty(id))
+            {
+                return FFResult().Message("请先保存盘点单再添加库位！");
+            }
             if (Guid.TryParse(id, out Guid result))
                 vm.Searcher.StockTakingId = result;
             return PartialView(vm);
@@ -207,6 +212,7 @@ namespace WMS.InventoryManagement.Controllers
             var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
             vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingLocationsStockTakingList.HideDeleteButton = true;
             return PartialView(vm);
         }
 

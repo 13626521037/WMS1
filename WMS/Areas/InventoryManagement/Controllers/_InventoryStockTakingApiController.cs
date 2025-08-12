@@ -25,7 +25,7 @@ namespace WMS.InventoryManagement.Controllers
         [ActionDescription("Sys.Create")]
         public async Task<ActionResult> Create(InventoryStockTakingVM vm)
         {
-            ReturnResult<InventoryStockTaking> rr = new ReturnResult<InventoryStockTaking>();
+            //ReturnResult<InventoryStockTaking> rr = new ReturnResult<InventoryStockTaking>();
             ModelState.Clear();
             if (vm.Entity.ID == Guid.Empty)
             {
@@ -38,14 +38,17 @@ namespace WMS.InventoryManagement.Controllers
 
             if (!ModelState.IsValid)
             {
-                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
-                return Ok(rr);
+                vm.DoReInit();
+                return PartialView("../InventoryStockTaking/Create", vm);
+                //rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                //return Ok(rr);
             }
             else
             {
                 vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = vm.Entity.ID.ToString();
-                rr.Entity = vm.Entity;
-                return Ok(rr);
+                return PartialView("../InventoryStockTaking/Create", vm);
+                //rr.Entity = vm.Entity;
+                //return Ok(rr);
             }
         }
         #endregion

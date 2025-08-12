@@ -21,7 +21,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLocationsVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("InventoryStockTaking", "DeleteSelectedLocations", "删除盘点库位", "删除盘点库位", GridActionParameterTypesEnum.MultiIds, "InventoryManagement").SetHideOnToolBar(HideDeleteButton)
+                this.MakeAction("InventoryStockTaking", "SelectLocation", "添加盘点库位", "添加盘点库位", GridActionParameterTypesEnum.NoId, "InventoryManagement", dialogWidth:1200, dialogHeight: 600).SetHideOnToolBar(HideDeleteButton).SetQueryString($"id={Searcher.StockTakingId}"),
+                this.MakeAction("InventoryStockTaking", "DeleteSelectedLocations", "删除盘点库位", "删除盘点库位", GridActionParameterTypesEnum.MultiIds, "InventoryManagement").SetHideOnToolBar(HideDeleteButton),
             };
         }
 
