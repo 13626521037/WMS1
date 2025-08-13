@@ -105,6 +105,16 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryStockTakingLine._Inventory")]
         [InverseProperty("Inventory")]
         public List<InventoryStockTakingLine> InventoryStockTakingLine_Inventory { get; set; }
+
+        [Display(Name = "料品")]
+        [Comment("料品")]
+        [NotMapped]
+        public string? ItemMasterCode_Import { get; set; }
+
+        [Display(Name = "库位")]
+        [Comment("库位")]
+        [NotMapped]
+        public string? LocationCode_Import { get; set; }
     }
 
 }
