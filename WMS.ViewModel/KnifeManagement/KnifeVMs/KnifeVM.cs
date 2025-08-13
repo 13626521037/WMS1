@@ -940,11 +940,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         ItemCode = inventory.ItemMaster.Code,
                         SPECS = inventory.ItemMaster.SPECS,
                         Qty = 1,
-                        SerialNumber = knife.SerialNumber,
-                        bar = knife.BarCode,
-                        CurrentWhLocationId = knife.WhLocationId.ToString(),
-                        CurrentWhLocationCode = knife.WhLocation.Code,
-                        CurrentWhLocationName = knife.WhLocation.Name,
+                        SerialNumber = inventory.SerialNumber,
+                        bar = $"{(int)inventory.ItemSourceType}@{inventory.ItemMaster.Code}@{(int)inventory.Qty}@{inventory.SerialNumber}",
+                        CurrentWhLocationId = inventory.WhLocationId.ToString(),
+                        CurrentWhLocationCode = inventory.WhLocation.Code,
+                        CurrentWhLocationName = inventory.WhLocation.Name,
                     };
                     return result;
 
