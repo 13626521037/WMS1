@@ -764,11 +764,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "条码格式错误");
                     return null;
                 }
-                if (bar_parts[0] == "3")
-                {
-                    MSD.AddModelError("", "来源类型为自制的条码不可用于此处");
-                    return null;
-                }
                 if (bar_parts[2] != "1")
                 {
                     MSD.AddModelError("", "刀具条码数量只可为1");

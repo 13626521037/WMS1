@@ -99,7 +99,15 @@ namespace WMS.KnifeManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+        /*[ActionDescription("批量生单")]
+        [HttpPost("BatchCreate")]
+        public ActionResult BatchCreate()
+        {
+            //访问U9接口获取list 然后传给前端展示
+            var vm = Wtm.CreateVM<WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs.KnifeGrindOutVM>();
+            return PartialView(vm);
+        }*/
     }
 }
 

@@ -25,6 +25,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 //this.MakeAction("KnifeGrindOut","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("KnifeGrindOut","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("KnifeGrindOut","KnifeGrindOutExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"KnifeManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                //this.MakeAction("KnifeGrindOut","BatchCreate","批量生单","修磨出库批量生单",GridActionParameterTypesEnum.NoId,"KnifeManagement",800).SetShowInRow(false).SetShowDialog(true).SetHideOnToolBar(false),
             };
         }
  

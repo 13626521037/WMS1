@@ -230,6 +230,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         KnifeId = knife.ID,
                         Knife=knife ,
                         FromWhLocationId = knife.WhLocationId,
+                        Status = KnifeOrderStatusEnum.Open,
                     });
                 }
                 DC.SaveChanges();
@@ -267,6 +268,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
 
                 foreach (var line in Entity.KnifeGrindOutLine_KnifeGrindOut)
                 {
+                    line.Status = KnifeOrderStatusEnum.Approved;//行状态开立变为已审核
                     var knife = line.Knife;
 
                     //修改 刀具
@@ -302,7 +304,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     //刀具剩余天数归零
                     knife.RemainingUsedDays = 0;
                 }
-                //回写修改修磨申请的行  
+                #region 回写修磨申请
                 //修磨出库单涉及的刀
                 var knifes = Entity.KnifeGrindOutLine_KnifeGrindOut.Select(x => x.Knife).ToList();
                 // 修磨出库单涉及的刀对应的未关闭的修磨申请行
@@ -334,7 +336,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         grindRequest.Status = KnifeOrderStatusEnum.Close;
                     }
                 }
-                
+                #endregion
+                #region 回写U9采购行子行 已修磨出库字段
+                //U9接口  子行id
+                #endregion
 
                 DC.SaveChanges();
                 if (!MSD.IsValid)

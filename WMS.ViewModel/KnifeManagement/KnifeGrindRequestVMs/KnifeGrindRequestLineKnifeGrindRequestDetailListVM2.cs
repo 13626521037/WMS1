@@ -33,8 +33,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
 
                 this.MakeGridHeader(x => x.SerialNumber).SetTitle("序列号").SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
-                this.MakeGridHeader(x => x.KnifeGrindRequestLine_FromWhLocation).SetTitle("库位").SetWidth(250),
-                this.MakeGridHeader(x => x.Status).SetTitle("行状态").SetWidth(250),
+                this.MakeGridHeader(x => x.KnifeGrindRequestLine_FromWhLocation).SetTitle("库位").SetWidth(120),
+                this.MakeGridHeader(x => x.Status).SetTitle("行状态").SetWidth(80),
             };
         }
 
