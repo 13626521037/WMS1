@@ -28,14 +28,16 @@
             <wt:tabcontents>
                 <wt:tabcontent>
                     <wt:container id="g9915150194">
-                        <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLocationsStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" />
+                        @* <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLocationsStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" /> *@
+                        <wt:grid vm="InventoryStockTakingLocationsStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingLocations" id="InventoryStockTakingLocationsGrid" search-panel-id="InventoryStockTakingLocationsSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
                     </wt:container>
 
 
                 </wt:tabcontent>
                 <wt:tabcontent>
                     <wt:container id="g5883503673">
-                        <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLineStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" />
+                        @* <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLineStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" /> *@
+                        <wt:grid vm="InventoryStockTakingLineStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingLine" id="InventoryStockTakingLineGrid" search-panel-id="InventoryStockTakingLineSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
                     </wt:container>
 
 

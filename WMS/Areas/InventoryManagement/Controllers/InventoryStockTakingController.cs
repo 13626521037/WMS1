@@ -112,11 +112,50 @@ namespace WMS.InventoryManagement.Controllers
                 return Content(vm.GetError());
             }
         }
+
+        [ActionDescription("盘点明细行查询")]
+        [HttpPost]
+        public IActionResult SearchInventoryStockTakingLine(ViewModel.InventoryManagement.InventoryStockTakingLineVMs.InventoryStockTakingLineDetailSearcher searcher)
+        {
+            var vm = Wtm.CreateVM< ViewModel.InventoryManagement.InventoryStockTakingLineVMs.InventoryStockTakingLineStockTakingDetailListVM>(passInit: true);
+            if (ModelState.IsValid)
+            {
+                vm.Searcher = searcher;
+                return Content(vm.GetJson(false));
+            }
+            else
+            {
+                return Content(vm.GetError());
+            }
+        }
+
+        [ActionDescription("盘点库位明细查询")]
+        [HttpPost]
+        public IActionResult SearchInventoryStockTakingLocations(InventoryStockTakingLocationsDetailSearcher searcher)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingLocationsStockTakingDetailListVM>(passInit: true);
+            if (ModelState.IsValid)
+            {
+                vm.Searcher = searcher;
+                return Content(vm.GetJson(false));
+            }
+            else
+            {
+                return Content(vm.GetError());
+            }
+        }
         #endregion
 
         [ActionDescription("Sys.Export")]
         [HttpPost]
         public IActionResult InventoryStockTakingExportExcel(WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs.InventoryStockTakingListVM vm)
+        {
+            return vm.GetExportData();
+        }
+
+        [ActionDescription("导出盘点明细")]
+        [HttpPost]
+        public IActionResult ExportDetail(ViewModel.InventoryManagement.InventoryStockTakingLineVMs.InventoryStockTakingLineStockTakingDetailListVM vm)
         {
             return vm.GetExportData();
         }

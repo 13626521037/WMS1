@@ -21,6 +21,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
         {
             return new List<GridAction>
             {
+                this.MakeAction("InventoryStockTaking", "ExportDetail", "导出盘点明细", "导出盘点明细", GridActionParameterTypesEnum.MultiIdWithNull, "InventoryManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
  
@@ -56,6 +57,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
                 return new List<InventoryStockTakingLine_DetailView>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<InventoryStockTakingLine>()
                 .Where(x => id == x.StockTakingId)
+                .CheckEqual(Searcher.GainLossStatus, x => x.GainLossStatus)
                 .Select(x => new InventoryStockTakingLine_DetailView
                 {
                      ID = x.ID,
@@ -83,6 +85,9 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
         
         [Display(Name = "_Model._InventoryStockTakingLine._StockTaking")]
         public string StockTakingId { get; set; }
+
+        [Display(Name = "_Model._InventoryStockTakingLine._GainLossStatus")]
+        public GainLossStatusEnum? GainLossStatus { get; set; }
     }
 
     public class InventoryStockTakingLine_DetailView: InventoryStockTakingLine

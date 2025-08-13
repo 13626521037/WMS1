@@ -30,14 +30,24 @@
                 <wt:tabcontents>
                     <wt:tabcontent>
                         <wt:container id="g9915150194">
-                            <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLocationsStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" />
+                            @* <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLocationsStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" /> *@
+                            <wt:grid vm="InventoryStockTakingLocationsStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingLocations" id="InventoryStockTakingLocationsGrid" search-panel-id="InventoryStockTakingLocationsSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
                         </wt:container>
 
 
                     </wt:tabcontent>
                     <wt:tabcontent>
                         <wt:container id="g5883503673">
-                            <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLineStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" />
+                            @* <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLineStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" /> *@
+                            @*搜索条件无法实现。有空再试*@
+                            @* <wt:searchpanel vm="InventoryStockTakingLineStockTakingList" chart-prefix="Searcher1" grid-id="InventoryStockTakingLineGrid" id="InventoryStockTakingLineSearchPanel">
+                                <wt:row items-per-row="ItemsPerRowEnum.Three">
+                                    <wt:combobox field="InventoryStockTakingLineStockTakingList.Searcher.GainLossStatus" empty-text="@Localizer["Sys.All"]" id="a4a2dd46582c9363f82110ca0e63c9fb3" />
+                                    <wt:textbox field="InventoryStockTakingLineStockTakingList.Searcher.StockTakingId" />
+                                </wt:row>
+
+                            </wt:searchpanel> *@
+                            <wt:grid vm="InventoryStockTakingLineStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingLine" id="InventoryStockTakingLineGrid" search-panel-id="InventoryStockTakingLineSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
                         </wt:container>
 
 
