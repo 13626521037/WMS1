@@ -900,6 +900,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     return result;
                 }
                 var inventory = DC.Set<BaseInventory>()
+                    .Include(x => x.WhLocation).ThenInclude(x => x.WhArea).ThenInclude(x => x.WareHouse)
+                    .Include(x=>x.ItemMaster).ThenInclude(x=>x.ItemCategory)
                     .Where(x => x.SerialNumber == serialNumber&&x.IsAbandoned==false&&x.Qty==1)
                     .OrderByDescending(x=>x.CreateTime)
                     .FirstOrDefault();
@@ -907,7 +909,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 {
                     if (!inventory.ItemMaster.ItemCategory.Code.StartsWith("17"))
                     {
-                        MSD.AddModelError("", "未找到有效的刀具/库存");
+                        MSD.AddModelError("", "此条码对应的料号并非刀具");
                         return null;
                     }
                     if (inventory.WhLocation.WhArea.WareHouse.ID!=whid)
