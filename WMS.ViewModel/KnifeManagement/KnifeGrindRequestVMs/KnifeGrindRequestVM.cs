@@ -306,7 +306,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     MSD.AddModelError("", "未找到生成此请购单号的修磨申请单");
                     return;
                 }
-                knifeGrindRequest.U9PODocNo = poDocNo;
+                knifeGrindRequest.LastU9PODocNo = poDocNo;
             }
             catch (Exception ex)
             {

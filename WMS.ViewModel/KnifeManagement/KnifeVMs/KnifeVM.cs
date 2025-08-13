@@ -787,7 +787,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     }
                     if (knife.WhLocation.WhArea.WareHouse.ID != whid)
                     {
-                        MSD.AddModelError("", $"刀具所在存储地点与当前登录存储地点不同 请重新登录");
+                        MSD.AddModelError("", $"刀具所在存储地点与当前登录存储地点不同");
                         return null;
                     }
                     if (knife.WhLocation.Locked == true)
@@ -914,7 +914,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     }
                     if (inventory.WhLocation.WhArea.WareHouse.ID!=whid)
                     {
-                        MSD.AddModelError("", $"库存所在存储地点与当前登录存储地点不同 请重新登录");
+                        MSD.AddModelError("", $"库存所在存储地点与当前登录存储地点不同");
                         return null;
                     }
                     if (inventory.WhLocation.Locked == true)
