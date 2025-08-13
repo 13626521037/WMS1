@@ -1008,7 +1008,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     .WhereIf(!string.IsNullOrEmpty(info.ItemCode), x => x.ItemMaster.Code == info.ItemCode)
                     .WhereIf(!string.IsNullOrEmpty(info.WhLocationCode), x => x.WhLocation.Code == info.WhLocationCode)
                     .WhereIf(!string.IsNullOrEmpty(info.Seiban), x => x.Seiban == info.Seiban)
-                    .WhereIf(!string.IsNullOrEmpty(info.Bar), x => $"{(int)x.ItemSourceType}@{x.ItemMaster.Code}@{x.Qty}@{x.SerialNumber}" == info.Bar)
+                    .WhereIf(!string.IsNullOrEmpty(info.Bar), x => ((int)x.ItemSourceType).ToString()+"@"+x.ItemMaster.Code+ "@" + x.Qty.ToString()+ "@" +x.SerialNumber == info.Bar)
                     .ToList();
                 foreach (var i in inventorys)
                 {
