@@ -1879,7 +1879,7 @@
 <value>Other outbound orders</value>
 </data>
 <data name="_Model._BaseWareHouse._InventoryStockTaking_Wh" xml:space="preserve">
-<value>Warehouse location inventory sheet</value>
+<value>Inventory check sheet</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>Warehouse area</value>
@@ -2008,10 +2008,10 @@
 <value>Detail of Grinding Delivery Order</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeTransferInLine_ToWhLocation" xml:space="preserve">
-<value>Tool transfer in order details</value>
+<value>Tool Transfer Order Details</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeTransferInLine_FromWhLocation" xml:space="preserve">
-<value>Tool transfer in order details</value>
+<value>Tool Transfer Order Details</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeTransferOutLine_FromWhLocation" xml:space="preserve">
 <value>Tool retrieval order details</value>
@@ -2243,6 +2243,9 @@
 </data>
 <data name="_Model._BaseItemMaster._InventoryStockTakingLine_ItemMaster" xml:space="preserve">
 <value>Inventory count line</value>
+</data>
+<data name="_Model._BaseItemMaster._InventoryStockTakingErpDiffLine_Item" xml:space="preserve">
+<value>Inventory sheet ERP discrepancy data</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
@@ -3361,10 +3364,13 @@
 <value>Detail of Grinding Delivery Order</value>
 </data>
 <data name="_Model._Knife._KnifeTransferInLine_Knife" xml:space="preserve">
-<value>Tool transfer in order details</value>
+<value>Tool Transfer Order Details</value>
 </data>
 <data name="_Model._Knife._KnifeTransferOutLine_Knife" xml:space="preserve">
 <value>Tool retrieval order details</value>
+</data>
+<data name="_Model._Knife._InventoryStockTakingLine_Knife" xml:space="preserve">
+<value>Inventory count line</value>
 </data>
 <data name="_Model.InventoryTransferOutDirectDocType" xml:space="preserve">
 <value>Directly retrieve the document type</value>
@@ -4303,7 +4309,7 @@
 <value>Modified By</value>
 </data>
 <data name="_Model._KnifeTransferIn._KnifeTransferInLine_KnifeTransferIn" xml:space="preserve">
-<value>Tool transfer in order details</value>
+<value>Tool Transfer Order Details</value>
 </data>
 <data name="_Model.KnifeGrindOutLine" xml:space="preserve">
 <value>Detail of Grinding Delivery Order</value>
@@ -4333,7 +4339,7 @@
 <value>Modified By</value>
 </data>
 <data name="_Model.KnifeTransferInLine" xml:space="preserve">
-<value>Tool transfer in order details</value>
+<value>Tool Transfer Order Details</value>
 </data>
 <data name="_Model._KnifeTransferInLine._KnifeTransferIn" xml:space="preserve">
 <value>Tool transfer order</value>
@@ -5152,7 +5158,7 @@
 <value>Modified By</value>
 </data>
 <data name="_Model.InventoryStockTaking" xml:space="preserve">
-<value>Warehouse location inventory sheet</value>
+<value>Inventory check sheet</value>
 </data>
 <data name="_Model._InventoryStockTaking._ErpID" xml:space="preserve">
 <value>ERP document ID</value>
@@ -5214,6 +5220,9 @@
 <data name="_Model._InventoryStockTaking._InventoryStockTakingLine_StockTaking" xml:space="preserve">
 <value>Inventory count line</value>
 </data>
+<data name="_Model._InventoryStockTaking._InventoryStockTakingErpDiffLine_StockTaking" xml:space="preserve">
+<value>Inventory sheet ERP discrepancy data</value>
+</data>
 <data name="_Model.InventoryStockTakingAreas" xml:space="preserve">
 <value>Inventory Count Sheet (Warehouse Area Table)</value>
 </data>
@@ -5243,6 +5252,9 @@
 </data>
 <data name="_Model._InventoryStockTakingLocations._Location" xml:space="preserve">
 <value>Warehouse location</value>
+</data>
+<data name="_Model._InventoryStockTakingLocations._LineNum" xml:space="preserve">
+<value>Serial Number</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._ID" xml:space="preserve">
 <value>id</value>
@@ -5307,6 +5319,9 @@
 <data name="_Model._InventoryStockTakingLine._Memo" xml:space="preserve">
 <value>notes</value>
 </data>
+<data name="_Model._InventoryStockTakingLine._Knife" xml:space="preserve">
+<value>cutting tool</value>
+</data>
 <data name="_Model._InventoryStockTakingLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -5320,6 +5335,39 @@
 <value>founder</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.InventoryStockTakingErpDiffLine" xml:space="preserve">
+<value>Inventory sheet ERP discrepancy data</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._StockTaking" xml:space="preserve">
+<value>Inventory sheet</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._Item" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._Seiban" xml:space="preserve">
+<value>designation</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._WmsQty" xml:space="preserve">
+<value>Quantity of this system</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._ErpQty" xml:space="preserve">
+<value>ERP quantity</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -6029,6 +6077,12 @@
 </data>
 <data name="_Enum._InventoryStockTakingStatusEnum._Closed" xml:space="preserve">
 <value>close</value>
+</data>
+<data name="_Enum._InventoryStockTakingStatusEnum._Locked" xml:space="preserve">
+<value>Inventory locking</value>
+</data>
+<data name="_Enum._InventoryStockTakingStatusEnum._ForceClosed" xml:space="preserve">
+<value>Terminate closure</value>
 </data>
 <data name="_Enum._GainLossStatusEnum._NotStart" xml:space="preserve">
 <value>Unpackaged</value>
@@ -7527,11 +7581,20 @@
 <data name="Page.盘点人" xml:space="preserve">
 <value>Inventory personnel</value>
 </data>
+<data name="Page.本系统数量" xml:space="preserve">
+<value>Quantity of this system</value>
+</data>
+<data name="Page.ERP数量" xml:space="preserve">
+<value>ERP quantity</value>
+</data>
 <data name="Page.盘点明细" xml:space="preserve">
 <value>Inventory details</value>
 </data>
 <data name="Page.盘点库位列表" xml:space="preserve">
 <value>Inventory location list</value>
+</data>
+<data name="Page.盘点前ERP差异数据" xml:space="preserve">
+<value>ERP discrepancy data before inventory check</value>
 </data>
 <data name="Page.标题93" xml:space="preserve">
 <value>Title 93</value>

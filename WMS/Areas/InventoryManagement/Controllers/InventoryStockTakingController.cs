@@ -11,6 +11,7 @@ using WMS.Model;
 using WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs;
 using WMS.ViewModel.InventoryManagement.InventoryStockTakingLocationsVMs;
 using Elsa.Models;
+using WMS.ViewModel.InventoryManagement.InventoryStockTakingErpDiffLineVMs;
 
 namespace WMS.InventoryManagement.Controllers
 {
@@ -49,6 +50,7 @@ namespace WMS.InventoryManagement.Controllers
             var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
             vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingErpDiffLineStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingLocationsStockTakingList.HideDeleteButton = true;
             return PartialView(vm);
         }
@@ -73,6 +75,7 @@ namespace WMS.InventoryManagement.Controllers
             vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingLocationsStockTakingList.HideDeleteButton = true;
             vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingErpDiffLineStockTakingList.Searcher.StockTakingId = id;
             return PartialView(vm);
         }
 
@@ -144,6 +147,23 @@ namespace WMS.InventoryManagement.Controllers
                 return Content(vm.GetError());
             }
         }
+
+        [ActionDescription("盘点前ERP差异明细查询")]
+        [HttpPost]
+        public IActionResult SearchInventoryStockTakingErpDiffLine(InventoryStockTakingErpDiffLineDetailSearcher searcher)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingErpDiffLineStockTakingDetailListVM>(passInit: true);
+            if (ModelState.IsValid)
+            {
+                vm.Searcher = searcher;
+                return Content(vm.GetJson(false));
+            }
+            else
+            {
+                return Content(vm.GetError());
+            }
+        }
+
         #endregion
 
         [ActionDescription("Sys.Export")]
@@ -251,6 +271,7 @@ namespace WMS.InventoryManagement.Controllers
             var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
             vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingErpDiffLineStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingLocationsStockTakingList.HideDeleteButton = true;
             return PartialView(vm);
         }
@@ -261,6 +282,7 @@ namespace WMS.InventoryManagement.Controllers
             var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
             vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingErpDiffLineStockTakingList.Searcher.StockTakingId = id;
             return PartialView(vm);
         }
     }

@@ -1885,7 +1885,7 @@
 <value>其它出库单</value>
 </data>
 <data name="_Model._BaseWareHouse._InventoryStockTaking_Wh" xml:space="preserve">
-<value>库位盘点单</value>
+<value>库存盘点单</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
@@ -2035,7 +2035,7 @@
 <value>移库单行</value>
 </data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLine_Location" xml:space="preserve">
-<value>库存盘点单行			</value>
+<value>库存盘点单行</value>
 </data>
 <data name="_Model.BaseItemCategory" xml:space="preserve">
 <value>料品分类</value>
@@ -2248,7 +2248,10 @@
 <value>其它入库单行</value>
 </data>
 <data name="_Model._BaseItemMaster._InventoryStockTakingLine_ItemMaster" xml:space="preserve">
-<value>库存盘点单行			</value>
+<value>库存盘点单行</value>
+</data>
+<data name="_Model._BaseItemMaster._InventoryStockTakingErpDiffLine_Item" xml:space="preserve">
+<value>盘点单ERP差异数据</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -2329,7 +2332,7 @@
 <value>其它出库单行</value>
 </data>
 <data name="_Model._BaseInventory._InventoryStockTakingLine_Inventory" xml:space="preserve">
-<value>库存盘点单行			</value>
+<value>库存盘点单行</value>
 </data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>用户存储地点对照关系</value>
@@ -3371,6 +3374,9 @@
 </data>
 <data name="_Model._Knife._KnifeTransferOutLine_Knife" xml:space="preserve">
 <value>刀具调出单明细</value>
+</data>
+<data name="_Model._Knife._InventoryStockTakingLine_Knife" xml:space="preserve">
+<value>库存盘点单行</value>
 </data>
 <data name="_Model.InventoryTransferOutDirectDocType" xml:space="preserve">
 <value>直接调出单单据类型</value>
@@ -5158,7 +5164,7 @@
 <value>修改人</value>
 </data>
 <data name="_Model.InventoryStockTaking" xml:space="preserve">
-<value>库位盘点单</value>
+<value>库存盘点单</value>
 </data>
 <data name="_Model._InventoryStockTaking._ErpID" xml:space="preserve">
 <value>ERP单据ID</value>
@@ -5218,7 +5224,10 @@
 <value>库存盘点单（库区表）</value>
 </data>
 <data name="_Model._InventoryStockTaking._InventoryStockTakingLine_StockTaking" xml:space="preserve">
-<value>库存盘点单行			</value>
+<value>库存盘点单行</value>
+</data>
+<data name="_Model._InventoryStockTaking._InventoryStockTakingErpDiffLine_StockTaking" xml:space="preserve">
+<value>盘点单ERP差异数据</value>
 </data>
 <data name="_Model.InventoryStockTakingAreas" xml:space="preserve">
 <value>库存盘点单（库区表）</value>
@@ -5250,6 +5259,9 @@
 <data name="_Model._InventoryStockTakingLocations._Location" xml:space="preserve">
 <value>库位</value>
 </data>
+<data name="_Model._InventoryStockTakingLocations._LineNum" xml:space="preserve">
+<value>序号</value>
+</data>
 <data name="_Model._InventoryStockTakingLocations._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -5266,7 +5278,7 @@
 <value>修改人</value>
 </data>
 <data name="_Model.InventoryStockTakingLine" xml:space="preserve">
-<value>库存盘点单行			</value>
+<value>库存盘点单行</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._StockTaking" xml:space="preserve">
 <value>库存盘点单</value>
@@ -5313,6 +5325,9 @@
 <data name="_Model._InventoryStockTakingLine._Memo" xml:space="preserve">
 <value>备注</value>
 </data>
+<data name="_Model._InventoryStockTakingLine._Knife" xml:space="preserve">
+<value>刀具</value>
+</data>
 <data name="_Model._InventoryStockTakingLine._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -5326,6 +5341,39 @@
 <value>创建人</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventoryStockTakingErpDiffLine" xml:space="preserve">
+<value>盘点单ERP差异数据</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._StockTaking" xml:space="preserve">
+<value>盘点单</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._Item" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._WmsQty" xml:space="preserve">
+<value>本系统数量</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._ErpQty" xml:space="preserve">
+<value>ERP数量</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryStockTakingErpDiffLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -6035,6 +6083,12 @@
 </data>
 <data name="_Enum._InventoryStockTakingStatusEnum._Closed" xml:space="preserve">
 <value>关闭</value>
+</data>
+<data name="_Enum._InventoryStockTakingStatusEnum._Locked" xml:space="preserve">
+<value>盘点锁定</value>
+</data>
+<data name="_Enum._InventoryStockTakingStatusEnum._ForceClosed" xml:space="preserve">
+<value>终止关闭</value>
 </data>
 <data name="_Enum._GainLossStatusEnum._NotStart" xml:space="preserve">
 <value>未盘</value>
@@ -7533,11 +7587,20 @@
 <data name="Page.盘点人" xml:space="preserve">
 <value>盘点人</value>
 </data>
+<data name="Page.本系统数量" xml:space="preserve">
+<value>本系统数量</value>
+</data>
+<data name="Page.ERP数量" xml:space="preserve">
+<value>ERP数量</value>
+</data>
 <data name="Page.盘点明细" xml:space="preserve">
 <value>盘点明细</value>
 </data>
 <data name="Page.盘点库位列表" xml:space="preserve">
 <value>盘点库位列表</value>
+</data>
+<data name="Page.盘点前ERP差异数据" xml:space="preserve">
+<value>盘点前ERP差异数据</value>
 </data>
 <data name="Page.标题93" xml:space="preserve">
 <value>标题93</value>

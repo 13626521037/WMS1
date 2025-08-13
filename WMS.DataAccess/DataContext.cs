@@ -89,6 +89,8 @@ namespace WMS.DataAccess
         public DbSet<InventoryStockTakingLocations> InventoryStockTakingLocationss { get; set; }
         public DbSet<InventoryStockTakingLine> InventoryStockTakingLines { get; set; }
 
+        public DbSet<InventoryStockTakingErpDiffLine> InventoryStockTakingErpDiffLines { get; set; }
+
         #endregion
 
         #region 采购管理

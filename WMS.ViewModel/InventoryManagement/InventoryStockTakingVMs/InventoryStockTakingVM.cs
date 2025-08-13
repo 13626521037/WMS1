@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using WMS.ViewModel.BaseData.BaseWareHouseVMs;
 using WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs;
 using WMS.ViewModel.InventoryManagement.InventoryStockTakingLocationsVMs;
+using WMS.ViewModel.InventoryManagement.InventoryStockTakingErpDiffLineVMs;
 using WMS.Model.InventoryManagement;
 using WMS.Model;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
@@ -27,6 +28,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         public List<string> InventoryManagementInventoryStockTakingFTempSelected { get; set; }
         public InventoryStockTakingLineStockTakingDetailListVM InventoryStockTakingLineStockTakingList { get; set; }
         public InventoryStockTakingLocationsStockTakingDetailListVM InventoryStockTakingLocationsStockTakingList { get; set; }
+        public InventoryStockTakingErpDiffLineStockTakingDetailListVM InventoryStockTakingErpDiffLineStockTakingList { get; set; }
 
         public InventoryStockTakingVM()
         {
@@ -36,7 +38,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             InventoryStockTakingLineStockTakingList.DetailGridPrix = "Entity.InventoryStockTakingLine_StockTaking";
             InventoryStockTakingLocationsStockTakingList = new InventoryStockTakingLocationsStockTakingDetailListVM();
             InventoryStockTakingLocationsStockTakingList.DetailGridPrix = "Entity.InventoryStockTakingLocations_StockTaking";
-
+            InventoryStockTakingErpDiffLineStockTakingList = new InventoryStockTakingErpDiffLineStockTakingDetailListVM();
+            InventoryStockTakingErpDiffLineStockTakingList.DetailGridPrix = "Entity.InventoryStockTakingErpDiffLine_StockTaking";
         }
 
         protected override void InitVM()
@@ -44,7 +47,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
 
             InventoryStockTakingLineStockTakingList.CopyContext(this);
             InventoryStockTakingLocationsStockTakingList.CopyContext(this);
-
+            InventoryStockTakingErpDiffLineStockTakingList.CopyContext(this);
         }
 
         public override DuplicatedInfo<InventoryStockTaking> SetDuplicatedCheck()

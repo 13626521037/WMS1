@@ -152,6 +152,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryStockTakingLine._ItemMaster")]
         [InverseProperty("ItemMaster")]
         public List<InventoryStockTakingLine> InventoryStockTakingLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._InventoryStockTakingErpDiffLine._Item")]
+        [InverseProperty("Item")]
+        public List<InventoryStockTakingErpDiffLine> InventoryStockTakingErpDiffLine_Item { get; set; }
 
         /// <summary>
         /// 组织ID

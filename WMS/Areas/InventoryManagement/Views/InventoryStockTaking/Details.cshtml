@@ -24,8 +24,8 @@
             <wt:tab id="g5505468031">
                 <wt:tabheaders>
                     <wt:tabheader title="@Localizer["Page.盘点库位列表"].Value" id="g5148956248" />
-
                     <wt:tabheader title="@Localizer["Page.盘点明细"].Value" id="g7937225197" />
+                    <wt:tabheader title="@Localizer["Page.盘点前ERP差异数据"].Value" id="g8501492578" />
                 </wt:tabheaders>
                 <wt:tabcontents>
                     <wt:tabcontent>
@@ -33,8 +33,6 @@
                             @* <wt:grid use-local-data="true" hidden-panel="true" hidden-checkbox="true" height="-400" vm="InventoryStockTakingLocationsStockTakingList" disabled="true" label-text="@Localizer["Page.库存盘点单"].Value" hide-label="true" /> *@
                             <wt:grid vm="InventoryStockTakingLocationsStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingLocations" id="InventoryStockTakingLocationsGrid" search-panel-id="InventoryStockTakingLocationsSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
                         </wt:container>
-
-
                     </wt:tabcontent>
                     <wt:tabcontent>
                         <wt:container id="g5883503673">
@@ -49,8 +47,12 @@
                             </wt:searchpanel> *@
                             <wt:grid vm="InventoryStockTakingLineStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingLine" id="InventoryStockTakingLineGrid" search-panel-id="InventoryStockTakingLineSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
                         </wt:container>
-
-
+                    </wt:tabcontent>
+                    <wt:tabcontent>
+                        @* 本页数据在“盘点单”提交时计算生成 *@
+                        <wt:container id="g1154602554">
+                            <wt:grid vm="InventoryStockTakingErpDiffLineStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingErpDiffLine" id="InventoryStockTakingErpDiffLineGrid" search-panel-id="InventoryStockTakingErpDiffLineSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
+                        </wt:container>
                     </wt:tabcontent>
                 </wt:tabcontents>
             </wt:tab>

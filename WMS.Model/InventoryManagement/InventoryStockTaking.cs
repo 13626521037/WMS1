@@ -79,7 +79,9 @@ namespace WMS.Model.InventoryManagement
         [Display(Name = "_Model._InventoryStockTakingLine._StockTaking")]
         [InverseProperty("StockTaking")]
         public List<InventoryStockTakingLine> InventoryStockTakingLine_StockTaking { get; set; }
-
-	}
+        [Display(Name = "_Model._InventoryStockTakingErpDiffLine._StockTaking")]
+        [InverseProperty("StockTaking")]
+        public List<InventoryStockTakingErpDiffLine> InventoryStockTakingErpDiffLine_StockTaking { get; set; }
+    }
 
 }
