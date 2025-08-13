@@ -548,7 +548,7 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
         }
-        [ActionDescription("修改采购单号通过请购单号")]
+        [ActionDescription("U9采购单审核/弃审回写修磨申请单")]
         [HttpPost("UpdatePOByPR")]
         [Public]//u9不登录就可以访问此接口
         public ActionResult UpdatePOByPR(UpdatePOByPRInputInfo info)

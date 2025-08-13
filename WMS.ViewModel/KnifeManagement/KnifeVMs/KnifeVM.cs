@@ -787,7 +787,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     }
                     if (knife.WhLocation.WhArea.WareHouse.ID != whid)
                     {
-                        MSD.AddModelError("", $"刀具所在存储地点与当前登录存储地点不同 请重新登录");
+                        MSD.AddModelError("", $"刀具所在存储地点与当前登录存储地点不同");
                         return null;
                     }
                     if (knife.WhLocation.Locked == true)
@@ -914,7 +914,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     }
                     if (inventory.WhLocation.WhArea.WareHouse.ID!=whid)
                     {
-                        MSD.AddModelError("", $"库存所在存储地点与当前登录存储地点不同 请重新登录");
+                        MSD.AddModelError("", $"库存所在存储地点与当前登录存储地点不同");
                         return null;
                     }
                     if (inventory.WhLocation.Locked == true)
@@ -940,11 +940,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         ItemCode = inventory.ItemMaster.Code,
                         SPECS = inventory.ItemMaster.SPECS,
                         Qty = 1,
-                        SerialNumber = knife.SerialNumber,
-                        bar = knife.BarCode,
-                        CurrentWhLocationId = knife.WhLocationId.ToString(),
-                        CurrentWhLocationCode = knife.WhLocation.Code,
-                        CurrentWhLocationName = knife.WhLocation.Name,
+                        SerialNumber = inventory.SerialNumber,
+                        bar = $"{(int)inventory.ItemSourceType}@{inventory.ItemMaster.Code}@{(int)inventory.Qty}@{inventory.SerialNumber}",
+                        CurrentWhLocationId = inventory.WhLocationId.ToString(),
+                        CurrentWhLocationCode = inventory.WhLocation.Code,
+                        CurrentWhLocationName = inventory.WhLocation.Name,
                     };
                     return result;
 
@@ -1008,7 +1008,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     .WhereIf(!string.IsNullOrEmpty(info.ItemCode), x => x.ItemMaster.Code == info.ItemCode)
                     .WhereIf(!string.IsNullOrEmpty(info.WhLocationCode), x => x.WhLocation.Code == info.WhLocationCode)
                     .WhereIf(!string.IsNullOrEmpty(info.Seiban), x => x.Seiban == info.Seiban)
-                    .WhereIf(!string.IsNullOrEmpty(info.Bar), x => $"{(int)x.ItemSourceType}@{x.ItemMaster.Code}@{x.Qty}@{x.SerialNumber}" == info.Bar)
+                    .WhereIf(!string.IsNullOrEmpty(info.Bar), x => ((int)x.ItemSourceType).ToString()+"@"+x.ItemMaster.Code+ "@" + x.Qty.ToString()+ "@" +x.SerialNumber == info.Bar)
                     .ToList();
                 foreach (var i in inventorys)
                 {
