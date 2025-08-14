@@ -729,7 +729,7 @@ namespace WMS.Util
             para.wms_user = WmsUser;
 
             string paras = para.ToJson();
-            U9Return<List<string>> ret = GetData<List<string>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.POShipLineGrindOutDone.svc"), paras);
+            U9Return<List<string>> ret = GetData<List<string>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.IPOShipLineGrindOutDone.svc"), paras);
             return ret;
         }
 

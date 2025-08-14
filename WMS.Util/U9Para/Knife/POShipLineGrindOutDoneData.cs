@@ -11,7 +11,7 @@ namespace WMS.Util.U9Para.Knife
 {
     internal class POShipLineGrindOutDoneData : U9ApiBasePara
     {
-        private List<System.Int64> pOShipLineIds;
+        public List<System.Int64> pOShipLineIds;
 
         public POShipLineGrindOutDoneData(List<System.Int64> Ids)
         {
