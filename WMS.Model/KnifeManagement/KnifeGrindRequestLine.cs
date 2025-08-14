@@ -41,7 +41,14 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeGrindRequestLine._FromWhLocation")]
         [Comment("申请库位")]
         public Guid? FromWhLocationId { get; set; }
-
+        [Display(Name = "U9采购单单号")]
+        [StringLength(50)]
+        [Comment("U9采购单单号")]
+        public string U9PODocNo { get; set; }
+        [Display(Name = "U9采购单行号")]
+        [StringLength(50)]
+        [Comment("U9采购单行号")]
+        public string U9PODocLineNo { get; set; }
 
     }
 

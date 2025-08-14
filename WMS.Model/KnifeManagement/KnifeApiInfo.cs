@@ -20,11 +20,14 @@ namespace WMS.Model.KnifeManagement
         public string? Seiban { get; set; }
         public string? Bar { get; set; }
     }
-    //修改采购单号通过请购单号 传入参数
-    public class UpdatePOByPRInputInfo
+    //U9审核/弃审回写修磨申请单 传入参数
+    public class UpdateKnifeGrindOutByU9Input
     {
-        public string? prDocNo { get; set; }
-        public string? poDocNo { get; set; }
+        public string KnifeSerialNumber { set; get; }
+        public string PRDocNo { set; get; }
+        public string PRDocLineNo { set; get; }
+        public string PODocNo { set; get; }
+        public string PODocLineNo { set; get; }
     }
 
     //折旧履历记录获取传入参数
@@ -61,7 +64,11 @@ namespace WMS.Model.KnifeManagement
     public class KnifeGrindOutInputInfo_Line
     {
         public string KnifeId { get; set; }
-
+        public string POShipLineId { get; set; }
+        public string PRDocNo { get; set; }
+        public string PRDocLineNo { get; set; }
+        public string PODocNo { get; set; }
+        public string PODocLineNo { get; set; }
     }
 
     //刀具修磨申请传入参数
@@ -253,11 +260,16 @@ namespace WMS.Model.KnifeManagement
         public string U9RcvLineId { get; set; }
     }
     //修磨出库扫采购单获取刀具列表信息返回参数
-    public class KnifeGrindOutLineReturn
+    public class KnifeGrindOutLineGetFromU9POReturn
     {
         public string KnifeId { get; set; }
-        public string KnifeNo { get; set; }
+        public string KnifeSerialNumber { get; set; }
         public bool IsClose { get; set; }
+        public string POShipLineId { get; set; }
+        public string PRDocNo { get; set; }
+        public string PRDocLineNo { get; set; }
+        public string PODocNo { get; set; }
+        public string PODocLineNo { get; set; }
 
     }
 

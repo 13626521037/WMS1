@@ -549,16 +549,16 @@ namespace WMS.Controllers
             }
         }
         [ActionDescription("U9采购单审核/弃审回写修磨申请单")]
-        [HttpPost("UpdatePOByPR")]
+        [HttpPost("UpdateKnifeGrindOutByU9")]
         [Public]//u9不登录就可以访问此接口
-        public ActionResult UpdatePOByPR(UpdatePOByPRInputInfo info)
+        public ActionResult UpdateKnifeGrindOutByU9(List<UpdateKnifeGrindOutByU9Input> info)
         {
             ReturnResult<string> rr = new ReturnResult<string>();
             var tran = DC.Database.BeginTransaction();
             try
             {
                 KnifeGrindRequestVM vm = Wtm.CreateVM<KnifeGrindRequestVM>();
-                vm.UpdatePOByPR(info.prDocNo,info.poDocNo);
+                vm.UpdateKnifeGrindOutByU9(info);
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -568,7 +568,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.SetSuccess($"修改采购单号成功");
+                rr.SetSuccess($"采购申请/弃审修改修磨申请单信息成功");
                 return Ok(rr);
             }
             catch
@@ -609,7 +609,7 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm.DoApproved(tran);
+                vm.DoApproved(info,tran);
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -636,7 +636,7 @@ namespace WMS.Controllers
         [HttpPost("GetKnifesByPODocNo")]
         public ActionResult GetKnifesByPODocNo(string PODocNo)
         {
-            ReturnResult<List<KnifeGrindOutLineReturn>> rr = new ReturnResult<List<KnifeGrindOutLineReturn>>();
+            ReturnResult<List<KnifeGrindOutLineGetFromU9POReturn>> rr = new ReturnResult<List<KnifeGrindOutLineGetFromU9POReturn>>();
             try
             {
                 KnifeGrindOutVM vm = Wtm.CreateVM<KnifeGrindOutVM>();

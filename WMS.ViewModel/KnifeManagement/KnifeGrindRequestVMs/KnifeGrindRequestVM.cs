@@ -290,23 +290,46 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 return;
             }
         }
-
-        public void UpdatePOByPR( string prDocNo, string poDocNo)
+        //U9采购单审核/弃审回写修磨申请单
+        public void UpdateKnifeGrindOutByU9(List<UpdateKnifeGrindOutByU9Input> info)
         {
             try
             {
-                if (string.IsNullOrEmpty(prDocNo))
+                //校验
+                if (info==null||info.Any(x => string.IsNullOrEmpty(x.KnifeSerialNumber)))
                 {
-                    MSD.AddModelError("", "请购单号不可为空" );
+                    MSD.AddModelError("", "刀具序列号不可存在空值");
                     return;
                 }
-                var knifeGrindRequest = DC.Set<KnifeGrindRequest>().FirstOrDefault(x => x.U9PRDocNo == prDocNo);
-                if (knifeGrindRequest == null)
+                var KnifeSerialNumbers = info.Select(x => x.KnifeSerialNumber).ToList();
+                var Knifes = DC.Set<Knife>()
+                    .Where(x => KnifeSerialNumbers.Contains(x.SerialNumber))
+                    .ToList();
+                if(Knifes.Count!= info.Count)
                 {
-                    MSD.AddModelError("", "未找到生成此请购单号的修磨申请单");
+                    MSD.AddModelError("", "存在无效的刀具系列号");
                     return;
                 }
-                knifeGrindRequest.LastU9PODocNo = poDocNo;
+                var KnifeGrindRequestLines = DC.Set<KnifeGrindRequestLine>()
+                    .Include(x => x.Knife)
+                    .Include(x=>x.KnifeGrindRequest)
+                    .Where(x => x.Status == KnifeOrderStatusEnum.Approved)
+                    .Where(x => KnifeSerialNumbers.Contains(x.Knife.SerialNumber))
+                    .ToList();
+                if (KnifeGrindRequestLines.Count != Knifes.Count)
+                {
+                    MSD.AddModelError("", "存在异常的修磨申请行");
+                    return;
+                }
+                //修改
+                foreach(var line in KnifeGrindRequestLines)
+                {
+                    var inputLine = info.FirstOrDefault(x => x.KnifeSerialNumber == line.Knife.SerialNumber);
+                    line.U9PODocNo = inputLine.PODocNo;
+                    line.U9PODocLineNo = inputLine.PODocLineNo;
+                    line.KnifeGrindRequest.LastU9PODocNo = inputLine.PODocNo;
+                }
+                
             }
             catch (Exception ex)
             {

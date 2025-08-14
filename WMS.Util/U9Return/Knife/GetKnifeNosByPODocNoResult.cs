@@ -8,8 +8,11 @@ namespace WMS.Util
 {
     public class GetKnifeNosByPODocNoResult
     {
-        public string POlineId { get; set; }
-
-        public string KnifeNO { get; set; }
+        public string KnifeSerialNumber { get; set; }
+        public string POShipLineId { get; set; }
+        public string PRDocNo { get; set; }
+        public string PRDocLineNo { get; set; }
+        public string PODocNo { get; set; }
+        public string PODocLineNo { get; set; }
     }
 }

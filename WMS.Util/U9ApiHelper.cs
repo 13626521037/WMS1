@@ -720,6 +720,22 @@ namespace WMS.Util
             U9Return<List<GetKnifeInfosByRcvDocNoResult>> ret = GetData<List<GetKnifeInfosByRcvDocNoResult>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.IGetKnifeInfosByRcvDocNo.svc"), paras);
             return ret;
         }
+        //修磨出库审核时回写U9采购单行子行的已修磨出库字段
+        public U9Return<List<string>> POShipLineGrindOutDone(List<System.Int64> Ids)
+        {
+            POShipLineGrindOutDoneData para = new POShipLineGrindOutDoneData(Ids);
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson();
+            U9Return<List<string>> ret = GetData<List<string>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.GPG.CSY.SV.WtmGrindSV.POShipLineGrindOutDone.svc"), paras);
+            return ret;
+        }
+
+
+
+
         #endregion
 
         #region 打印管理

@@ -122,9 +122,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
             base.DoDelete();
 
         }
-        public List<KnifeGrindOutLineReturn> GetKnifesByPODocNo(string PODocNo)//修磨出库时根据po单号获取刀具列表
+        public List<KnifeGrindOutLineGetFromU9POReturn> GetKnifesByPODocNo(string PODocNo)//修磨出库时根据po单号获取刀具列表
         {
-            var result = new List<KnifeGrindOutLineReturn>();
+            var result = new List<KnifeGrindOutLineGetFromU9POReturn>();
             try
             {
                 //调u9接口  根据单号 获取采购单-采购行list -请购行list
@@ -142,9 +142,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     MSD.AddModelError("", $"{PODocNo}采购单所有行均已关闭");
                     return null;
                 }
-                // 配成list之后传出去 申请的放申请  出库的isClose true  已关闭
-                var knifeNos = u9Return.Entity.Select(x => x.KnifeNO).ToList();
-                var knifes = DC.Set<Knife>().Where(x => knifeNos.Contains(x.SerialNumber)).ToList();
+                // 获取到的数据加以处理后传给前端 
+                var knifeSerialNumbers = u9Return.Entity.Select(x => x.KnifeSerialNumber).ToList();
+                var knifes = DC.Set<Knife>().Where(x => knifeSerialNumbers.Contains(x.SerialNumber)).ToList();
                 var grindRequestLines = DC.Set<KnifeGrindRequestLine>()
                     .Include(x=>x.Knife)
                     .Where(x => knifes.Contains(x.Knife)&&x.Status == KnifeOrderStatusEnum.Approved)//已审核未关闭的
@@ -152,11 +152,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 foreach (var k in knifes)
                 {
                     var grindRequestLine = grindRequestLines.FirstOrDefault(x => x.Knife.ID == k.ID);
-                    result.Add(new KnifeGrindOutLineReturn()
+                    GetKnifeNosByPODocNoResult u9Line = u9Return.Entity.FirstOrDefault(x => x.KnifeSerialNumber == k.SerialNumber);
+                    result.Add(new KnifeGrindOutLineGetFromU9POReturn()
                     {
                         KnifeId=k.ID.ToString(),
-                        KnifeNo=k.SerialNumber,
-                        IsClose=( grindRequestLine==null)//null 没有找到 说明修磨申请关闭了 说明这一单里这一条已经出过库了  不能再用了 
+                        KnifeSerialNumber=k.SerialNumber,
+                        IsClose=false,//是否已修磨出库的判断在U9的采购子行上了  不在这边  只要获取到就不是关闭
+                        POShipLineId = u9Line.POShipLineId,
+                        PRDocNo = u9Line.PRDocNo,
+                        PRDocLineNo = u9Line.PRDocLineNo,
+                        PODocNo = u9Line.PODocNo,
+                        PODocLineNo = u9Line.PODocLineNo,
                     });
                 }
 
@@ -244,7 +250,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
             }
         }
 
-        public void DoApproved(IDbContextTransaction tran)
+        public void DoApproved(KnifeGrindOutInputInfo info,IDbContextTransaction tran)
         {
             try
             {
@@ -338,7 +344,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 }
                 #endregion
                 #region 回写U9采购行子行 已修磨出库字段
-                //U9接口  子行id
+                //U9接口  采购行子行id
+                List<Int64> POShipLineIds = info.Lines.Select(x => Int64.Parse(x.POShipLineId)).ToList();
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//新刀领用固定组织
+                U9Return<List<string>> u9Return = apiHelper.POShipLineGrindOutDone(POShipLineIds);
+                if (!u9Return.Success)
+                {
+                    MSD.AddModelError("", "修磨出库回写U9采购子行失败:" + u9Return.Msg);
+                    return;
+                }
                 #endregion
 
                 DC.SaveChanges();
