@@ -345,7 +345,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }*/
         
-        [ActionDescription("通过条码获取刀具信息")]
+        [ActionDescription("获取刀具信息")]
         [HttpPost("GetKnifeInfoByBar")]
         public ActionResult GetKnifeInfoByBar(string bar ,int type)//0领用  1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
         {

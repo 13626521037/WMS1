@@ -773,7 +773,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 //判断详细内容
                 var serialNumber = bar_parts[3];
                 var knife = DC.Set<Knife>()
-                    .Include(x=>x.CurrentCheckOutBy)
+                    .Include(x=>x.CurrentCheckOutBy).ThenInclude(x=>x.Department).ThenInclude(x=>x.Organization)
                     .Include(x=>x.WhLocation).ThenInclude(x=>x.WhArea).ThenInclude(x=>x.WareHouse)
                     .Include(x=>x.ItemMaster).ThenInclude(x=>x.ItemCategory)
                     .Where(x => x.BarCode == bar)
