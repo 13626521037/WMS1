@@ -657,6 +657,24 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 获取WMS、U9库存差异数据
+        /// </summary>
+        /// <param name="whId"></param>
+        /// <param name="entities"></param>
+        /// <returns></returns>
+        public U9Return<List<InventoryErpDiff>> StockDataMatch(long whId, List<InventoryErpDiff> entities)
+        {
+            StockDataMatchPara para = new StockDataMatchPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.lines = entities;
+            para.whId = whId;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<List<InventoryErpDiff>> ret = GetData<List<InventoryErpDiff>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IStockDataMatch.svc"), paras);
+            return ret;
+        }
         #endregion
 
         #region 刀具管理

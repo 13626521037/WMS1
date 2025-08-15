@@ -20,6 +20,7 @@ using WMS.DataAccess;
 using EFCore.BulkExtensions;
 using Org.BouncyCastle.Crypto;
 using WMS.Model.KnifeManagement;
+using WMS.ViewModel.BaseData.BaseSysParaVMs;
 namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
 {
     public partial class InventoryStockTakingVM : BaseCRUDVM<InventoryStockTaking>
@@ -404,8 +405,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 {
                     return;
                 }
-                // 过账U9，进行现有库存匹配（只过账库存信息相关的行。刀具台账在U9中无账）
-                
+                //// 过账U9，进行现有库存匹配（只过账库存信息相关的行。刀具台账在U9中无账）  浩敏：如果库存不匹配，属于系统问题，不应归属盘点单的必要操作。单独做一个功能（或报表）用来监控库存一致性。
+                //BaseSysParaVM baseSysParaVM = Wtm.CreateVM<BaseSysParaVM>();
+                //var forceMatch = baseSysParaVM.GetParaIntValue("InventoryStockTakingERPForceMatch");
+                //if (forceMatch == 1)
+                //{
+
+                //}
                 if (MSD.IsValid)
                 {
                     trans.Commit();

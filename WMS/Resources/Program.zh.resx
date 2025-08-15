@@ -1887,6 +1887,9 @@
 <data name="_Model._BaseWareHouse._InventoryStockTaking_Wh" xml:space="preserve">
 <value>库存盘点单</value>
 </data>
+<data name="_Model._BaseWareHouse._InventoryErpDiff_Wh" xml:space="preserve">
+<value>ERP对账</value>
+</data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
 </data>
@@ -2253,6 +2256,9 @@
 <data name="_Model._BaseItemMaster._InventoryStockTakingErpDiffLine_Item" xml:space="preserve">
 <value>盘点单ERP差异数据</value>
 </data>
+<data name="_Model._BaseItemMaster._InventoryErpDiff_Item" xml:space="preserve">
+<value>ERP对账</value>
+</data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
 </data>
@@ -2333,6 +2339,9 @@
 </data>
 <data name="_Model._BaseInventory._InventoryStockTakingLine_Inventory" xml:space="preserve">
 <value>库存盘点单行</value>
+</data>
+<data name="_Model._BaseInventory._InventoryErpDiffLine_Inventory" xml:space="preserve">
+<value>ERP对账行</value>
 </data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>用户存储地点对照关系</value>
@@ -5376,6 +5385,69 @@
 <data name="_Model._InventoryStockTakingErpDiffLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
+<data name="_Model.InventoryErpDiff" xml:space="preserve">
+<value>ERP对账</value>
+</data>
+<data name="_Model._InventoryErpDiff._Wh" xml:space="preserve">
+<value>存储地点</value>
+</data>
+<data name="_Model._InventoryErpDiff._Item" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._InventoryErpDiff._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._InventoryErpDiff._WmsQty" xml:space="preserve">
+<value>WMS数量</value>
+</data>
+<data name="_Model._InventoryErpDiff._ErpQty" xml:space="preserve">
+<value>ERP数量</value>
+</data>
+<data name="_Model._InventoryErpDiff._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryErpDiff._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryErpDiff._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryErpDiff._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryErpDiff._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventoryErpDiff._InventoryErpDiffLine_ErpDiff" xml:space="preserve">
+<value>ERP对账行</value>
+</data>
+<data name="_Model.InventoryErpDiffLine" xml:space="preserve">
+<value>ERP对账行</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._ErpDiff" xml:space="preserve">
+<value>ERP对账头</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._Inventory" xml:space="preserve">
+<value>库存信息</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
 </data>
@@ -6978,6 +7050,24 @@
 <data name="_Page.InventoryManagement.InventoryStockTaking.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Index" xml:space="preserve">
+<value>ERP对账列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -7605,6 +7695,9 @@
 <data name="Page.标题93" xml:space="preserve">
 <value>标题93</value>
 </data>
+<data name="Page.WMS数量" xml:space="preserve">
+<value>WMS数量</value>
+</data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>库存盘点地点_位置</value>
 </data>
@@ -7697,6 +7790,9 @@
 </data>
 <data name="_Model.InventoryStockTakingLocations" xml:space="preserve">
 <value>库存盘点地点</value>
+</data>
+<data name="_Model._InventoryErpDiff._ErpDiff" xml:space="preserve">
+<value>erpdiff</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -7847,5 +7943,8 @@
 </data>
 <data name="_Group.InventoryStockTaking" xml:space="preserve">
 <value>库存盘点</value>
+</data>
+<data name="_Group.InventoryErpDiff" xml:space="preserve">
+<value>库存差异</value>
 </data>
 </root>

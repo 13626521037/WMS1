@@ -1881,6 +1881,9 @@
 <data name="_Model._BaseWareHouse._InventoryStockTaking_Wh" xml:space="preserve">
 <value>Inventory check sheet</value>
 </data>
+<data name="_Model._BaseWareHouse._InventoryErpDiff_Wh" xml:space="preserve">
+<value>ERP reconciliation</value>
+</data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>Warehouse area</value>
 </data>
@@ -2247,6 +2250,9 @@
 <data name="_Model._BaseItemMaster._InventoryStockTakingErpDiffLine_Item" xml:space="preserve">
 <value>Inventory sheet ERP discrepancy data</value>
 </data>
+<data name="_Model._BaseItemMaster._InventoryErpDiff_Item" xml:space="preserve">
+<value>ERP reconciliation</value>
+</data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>Inventory information</value>
 </data>
@@ -2328,6 +2334,9 @@
 <data name="_Model._BaseInventory._InventoryStockTakingLine_Inventory" xml:space="preserve">
 <value>Inventory count line</value>
 </data>
+<data name="_Model._BaseInventory._InventoryErpDiffLine_Inventory" xml:space="preserve">
+<value>ERP reconciliation bank</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>User storage location comparison relationship</value>
 </data>
@@ -2365,7 +2374,7 @@
 <value>Tray status</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._Location" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._SysVersion" xml:space="preserve">
 <value>Transaction version</value>
@@ -2557,7 +2566,7 @@
 <value>Is it effective</value>
 </data>
 <data name="_Model._BaseSequenceDefine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseSequenceDefine._ID" xml:space="preserve">
 <value>id</value>
@@ -3151,7 +3160,7 @@
 <value>quantity</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._BusinessLineId" xml:space="preserve">
 <value>Business entity line ID</value>
@@ -3478,7 +3487,7 @@
 <value>ERP line ID</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectLine._ItemMaster" xml:space="preserve">
 <value>Raw materials</value>
@@ -3691,7 +3700,7 @@
 <value>Document type</value>
 </data>
 <data name="_Model._KnifeCheckOut._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeCheckOut._CheckOutBy" xml:space="preserve">
 <value>Recipient</value>
@@ -4144,7 +4153,7 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeGrindIn._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeGrindIn._UpdateTime" xml:space="preserve">
 <value>Change time</value>
@@ -4603,7 +4612,7 @@
 <value>Change time</value>
 </data>
 <data name="_Model._KnifeTaskLog._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeTaskLog._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
@@ -4846,7 +4855,7 @@
 <value>founder</value>
 </data>
 <data name="_Model._PrintMO._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseItemMasterTemp" xml:space="preserve">
 <value>Temporary Material List</value>
@@ -5056,7 +5065,7 @@
 <value>quantity</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._RcvQty" xml:space="preserve">
-<value>Quantity already in stock</value>
+<value>Quantity in Stock</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._Memo" xml:space="preserve">
 <value>notes</value>
@@ -5368,6 +5377,69 @@
 <value>founder</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model.InventoryErpDiff" xml:space="preserve">
+<value>ERP reconciliation</value>
+</data>
+<data name="_Model._InventoryErpDiff._Wh" xml:space="preserve">
+<value>storage location</value>
+</data>
+<data name="_Model._InventoryErpDiff._Item" xml:space="preserve">
+<value>Raw materials</value>
+</data>
+<data name="_Model._InventoryErpDiff._Seiban" xml:space="preserve">
+<value>designation</value>
+</data>
+<data name="_Model._InventoryErpDiff._WmsQty" xml:space="preserve">
+<value>WMS quantity</value>
+</data>
+<data name="_Model._InventoryErpDiff._ErpQty" xml:space="preserve">
+<value>ERP quantity</value>
+</data>
+<data name="_Model._InventoryErpDiff._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryErpDiff._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryErpDiff._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryErpDiff._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryErpDiff._UpdateBy" xml:space="preserve">
+<value>Modified By</value>
+</data>
+<data name="_Model._InventoryErpDiff._InventoryErpDiffLine_ErpDiff" xml:space="preserve">
+<value>ERP reconciliation bank</value>
+</data>
+<data name="_Model.InventoryErpDiffLine" xml:space="preserve">
+<value>ERP reconciliation bank</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._ErpDiff" xml:space="preserve">
+<value>ERP reconciliation head</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._Inventory" xml:space="preserve">
+<value>Inventory information</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._CreateTime" xml:space="preserve">
+<value>Creation time</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._UpdateTime" xml:space="preserve">
+<value>Change time</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._CreateBy" xml:space="preserve">
+<value>founder</value>
+</data>
+<data name="_Model._InventoryErpDiffLine._UpdateBy" xml:space="preserve">
 <value>Modified By</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5950,7 +6022,7 @@
 <value>scrap</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._TransferOut" xml:space="preserve">
-<value>Out</value>
+<value>transfer out</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._TransferIn" xml:space="preserve">
 <value>call in</value>
@@ -6403,7 +6475,7 @@
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceRecords.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseSysPara.Create" xml:space="preserve">
 <value>newly added</value>
@@ -6972,6 +7044,24 @@
 <data name="_Page.InventoryManagement.InventoryStockTaking.BatchEdit" xml:space="preserve">
 <value>bulk operation</value>
 </data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Create" xml:space="preserve">
+<value>newly added</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Index" xml:space="preserve">
+<value>ERP Reconciliation List</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Details" xml:space="preserve">
+<value>details</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryErpDiff.BatchEdit" xml:space="preserve">
+<value>bulk operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>details</value>
 </data>
@@ -7069,7 +7159,7 @@
 <value>business document</value>
 </data>
 <data name="Page.出入库记录" xml:space="preserve">
-<value>Inbound and outbound records</value>
+<value>inventory record</value>
 </data>
 <data name="Page.其它" xml:space="preserve">
 <value>other</value>
@@ -7599,6 +7689,9 @@
 <data name="Page.标题93" xml:space="preserve">
 <value>Title 93</value>
 </data>
+<data name="Page.WMS数量" xml:space="preserve">
+<value>WMS quantity</value>
+</data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>InventoryStockTakingLocations_Location</value>
 </data>
@@ -7691,6 +7784,9 @@
 </data>
 <data name="_Model.InventoryStockTakingLocations" xml:space="preserve">
 <value>InventoryStockTakingLocations</value>
+</data>
+<data name="_Model._InventoryErpDiff._ErpDiff" xml:space="preserve">
+<value>ErpDiff</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -7841,5 +7937,8 @@
 </data>
 <data name="_Group.InventoryStockTaking" xml:space="preserve">
 <value>InventoryStockTaking</value>
+</data>
+<data name="_Group.InventoryErpDiff" xml:space="preserve">
+<value>InventoryErpDiff</value>
 </data>
 </root>

@@ -25,7 +25,7 @@
                 <wt:tabheaders>
                     <wt:tabheader title="@Localizer["Page.盘点库位列表"].Value" id="g5148956248" />
                     <wt:tabheader title="@Localizer["Page.盘点明细"].Value" id="g7937225197" />
-                    <wt:tabheader title="@Localizer["Page.盘点前ERP差异数据"].Value" id="g8501492578" />
+                    @* <wt:tabheader title="@Localizer["Page.盘点前ERP差异数据"].Value" id="g8501492578" /> *@
                 </wt:tabheaders>
                 <wt:tabcontents>
                     <wt:tabcontent>
@@ -48,12 +48,11 @@
                             <wt:grid vm="InventoryStockTakingLineStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingLine" id="InventoryStockTakingLineGrid" search-panel-id="InventoryStockTakingLineSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
                         </wt:container>
                     </wt:tabcontent>
-                    <wt:tabcontent>
-                        @* 本页数据在“盘点单”提交时计算生成 *@
+                  @*   <wt:tabcontent>
                         <wt:container id="g1154602554">
                             <wt:grid vm="InventoryStockTakingErpDiffLineStockTakingList" url="/InventoryManagement/InventoryStockTaking/SearchInventoryStockTakingErpDiffLine" id="InventoryStockTakingErpDiffLineGrid" search-panel-id="InventoryStockTakingErpDiffLineSearchPanel" limits="new int[] { 20, 100, 200, 500, 1000 }" hidden-checkbox="true" height="-400" />
                         </wt:container>
-                    </wt:tabcontent>
+                    </wt:tabcontent> *@
                 </wt:tabcontents>
             </wt:tab>
 
