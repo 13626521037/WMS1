@@ -33,9 +33,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
 
                 this.MakeGridHeader(x => x.SerialNumber).SetTitle("序列号").SetWidth(120),
                 this.MakeGridHeader(x => x.BarCode).SetTitle("条码").SetWidth(250),
-                this.MakeGridHeader(x => x.KnifeGrindRequestLine_FromWhLocation).SetTitle("库位").SetWidth(120),
-                this.MakeGridHeader(x => x.Status).SetTitle("行状态").SetWidth(80),
-                this.MakeGridHeader(x => x.U9PODocNo).SetTitle("采购单号").SetWidth(80),
+                this.MakeGridHeader(x => x.KnifeGrindRequestLine_FromWhLocation).SetTitle("库位").SetWidth(100),
+                this.MakeGridHeader(x => x.Status).SetTitle("行状态").SetWidth(60),
+                this.MakeGridHeader(x => x.U9PODocNo).SetTitle("采购单号").SetWidth(120),
                 this.MakeGridHeader(x => x.U9PODocLineNo).SetTitle("采购行号").SetWidth(80),
             };
         }
@@ -55,7 +55,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
                      BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.SerialNumber}"),
                      KnifeGrindRequestLine_FromWhLocation = x.FromWhLocation.Code,
                      Status =x.Status,
-                     U9PODocNo = x.U9PODocNo,
+                     U9PODocNo = Common.AddBarCodeDialog(x.U9PODocNo),
                      U9PODocLineNo = x.U9PODocLineNo,
                  })
                .OrderBy(x => x.SerialNumber);

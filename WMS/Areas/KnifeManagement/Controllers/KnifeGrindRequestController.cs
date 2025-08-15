@@ -9,6 +9,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs;
+using WMS.Model.KnifeManagement;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -51,6 +52,11 @@ namespace WMS.KnifeManagement.Controllers
         {
 
             var vm = Wtm.CreateVM<WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs.KnifeGrindRequestVM>(id);
+            vm.Entity = DC.Set<KnifeGrindRequest>()
+                .Include(x=>x.KnifeGrindRequestLine_KnifeGrindRequest)
+                .FirstOrDefault(x=>x.ID.ToString()==id);
+            string firstLineU9PODocNo = vm.Entity.KnifeGrindRequestLine_KnifeGrindRequest[0].U9PODocNo;
+            ViewBag.code = firstLineU9PODocNo;
             vm.KnifeGrindRequestLineKnifeGrindRequestList2.Searcher.KnifeGrindRequestId = id;
             return PartialView(vm);
         }
