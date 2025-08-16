@@ -466,6 +466,11 @@ namespace WMS.DataAccess
                 .HasIndex(x => new { x.Code })
                 .IsUnique(true);
 
+            // 物料来源系统ID索引
+            modelBuilder.Entity<BaseItemMaster>()
+                .HasIndex(x => x.SourceSystemId)
+                .HasDatabaseName("IX_BaseItemMaster_SourceSystemId");
+
 
             base.OnModelCreating(modelBuilder);
         }

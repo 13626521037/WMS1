@@ -130,6 +130,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryErpDiffVMs
                             item.CreateBy = entity.CreateBy;
                             item.CreateTime = entity.CreateTime;
                         }
+                        // string error = "";
+                        //BaseItemMasterVM itemVM = Wtm.CreateVM<BaseItemMasterVM>();
                         // 新ERP数据料品ID转换
                         foreach (var item in newErpEntities)
                         {
@@ -137,11 +139,29 @@ namespace WMS.ViewModel.InventoryManagement.InventoryErpDiffVMs
                             item.WhId = wh.ID;
                             item.CreateBy = LoginUserInfo.ITCode;
                             item.CreateTime = Now;
-                            string r = this.SSIdAttrToId(item, item.Item, "Item");   // 转换物料
-                            if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
+                            item.ItemId = null;
+                            //if(item.ItemId == null)
+                            //{
+                            //    error += item.SyncItem + ",";
+                            //}
+                            //string r = this.SSIdAttrToId(item, item.Item, "Item");   // 转换物料
+                            //if (!string.IsNullOrEmpty(r)) { error += r + ","; }
                         }
+                        //if (!string.IsNullOrEmpty(error))
+                        //{
+                        //    error = error.TrimEnd(',');
+                        //    MSD.AddModelError("", error); 
+                        //    return;
+                        //}
                         ((DataContext)DC).BulkInsert(u9Return.Entity);
                         ((DataContext)DC).BulkInsert(lines);
+
+                        // 单条转换物料ID过慢，增加物料表的ERPID索引，然后使用sql批量更新
+                        string sql = "update doc set doc.ItemId=item.ID " +
+                            " from InventoryErpDiff doc " +
+                            " inner join BaseItemMaster item on item.SourceSystemId=doc.SyncItem " +
+                            " where doc.WhId='" + wh.ID + "'";
+                        DC.RunSQL(sql);
                         DC.SaveChanges();
                     }
                 }

@@ -43,12 +43,14 @@ namespace WMS.Model.InventoryManagement
         [Comment("ERP数量")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ErpQty { get; set; }
+        [Display(Name = "ERP料品ID")]
+        [Comment("ERP料品ID")]
+        public string SyncItem { get; set; }
         [Display(Name = "_Model._InventoryErpDiffLine._ErpDiff")]
         [InverseProperty("ErpDiff")]
         public List<InventoryErpDiffLine> InventoryErpDiffLine_ErpDiff { get; set; }
 
-        [NotMapped]
-        public string SyncItem { get; set; }
+        
 	}
 
 }

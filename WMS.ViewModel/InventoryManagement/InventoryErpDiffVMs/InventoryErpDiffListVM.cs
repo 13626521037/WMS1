@@ -43,6 +43,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryErpDiffVMs
                 this.MakeGridHeader(x => x.InventoryErpDiff_CreateBy).SetTitle("操作人"),
                 //this.MakeGridHeader(x => x.InventoryErpDiff_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 //this.MakeGridHeader(x => x.InventoryErpDiff_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.SyncItem),
                 this.MakeGridHeader(x => "IsShowDetail").SetHide().SetFormat((a, b) =>
                 {
                     if (a.InventoryErpDiff_WmsQty > 0)
@@ -73,9 +74,9 @@ namespace WMS.ViewModel.InventoryManagement.InventoryErpDiffVMs
                 .Select(x => new InventoryErpDiff_View
                 {
 				    ID = x.ID,
-                    
+                    SyncItem = x.SyncItem,
                     InventoryErpDiff_Wh = x.Wh.Code,
-                    InventoryErpDiff_Item = x.Item.Code,
+                    InventoryErpDiff_Item = x.Item == null ? "" :x.Item.Code,
                     InventoryErpDiff_Seiban = x.Seiban,
                     InventoryErpDiff_WmsQty = x.WmsQty,
                     InventoryErpDiff_ErpQty = x.ErpQty,
