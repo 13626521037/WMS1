@@ -52,13 +52,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
                  .Select(x => new KnifeGrindRequestLineDetail_View
                  {
                      SerialNumber = x.Knife.SerialNumber,
-                     BarCode = Common.AddBarCodeDialog($"5@{x.Knife.ItemMaster.Code}@1@{x.Knife.SerialNumber}"),
+                     BarCode = Common.AddBarCodeDialog($"{x.Knife.BarCode}"),
                      KnifeGrindRequestLine_FromWhLocation = x.FromWhLocation.Code,
                      Status =x.Status,
                      U9PODocNo = Common.AddBarCodeDialog(x.U9PODocNo),
                      U9PODocLineNo = x.U9PODocLineNo,
                  })
-               .OrderBy(x => x.SerialNumber);
+               .OrderBy(x => x.ID);
             return query;
         }
 

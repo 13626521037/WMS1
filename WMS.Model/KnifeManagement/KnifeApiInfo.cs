@@ -256,7 +256,7 @@ namespace WMS.Model.KnifeManagement
     public class KnifeGrindInLineReturn
     {
         public string KnifeId { get; set; }
-        public string KnifeNo { get; set; }
+        public string KnifeSerialNumber { get; set; }
         public string U9RcvLineId { get; set; }
     }
     //修磨出库扫采购单获取刀具列表信息返回参数
@@ -277,7 +277,7 @@ namespace WMS.Model.KnifeManagement
     public class KnifeTransferOutLineReturn
     {
         public string KnifeId { get; set; }
-        public string KnifeNo { get; set; }
+        public string KnifeSerialNumber { get; set; }
         public bool IsClose { get; set; }
 
     }
