@@ -159,7 +159,7 @@ namespace WMS.Areas.BaseData.Controllers
         [ActionDescription("通过编码获取库位信息")]
         public ActionResult GetLocationByCode(string code)
         {
-            ReturnResult<BaseWhLocation> rr = new ReturnResult<BaseWhLocation>();
+            ReturnResult<BaseReturn> rr = new ReturnResult<BaseReturn>();
             if (string.IsNullOrEmpty(code))
             {
                 rr.SetFail("库位编码不能为空");
@@ -180,7 +180,7 @@ namespace WMS.Areas.BaseData.Controllers
             }
             else
             {
-                rr.Entity = location;
+                rr.Entity = new BaseReturn { ID = location.ID, Name = location.Name, Code = location.Code };
             }
             return Ok(rr);
         }

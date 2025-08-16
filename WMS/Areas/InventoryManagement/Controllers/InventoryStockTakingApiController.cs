@@ -9,6 +9,7 @@ using WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs;
 using WMS.Model.InventoryManagement;
 using WMS.Model;
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.Controllers
@@ -20,7 +21,54 @@ namespace WMS.Controllers
     [Route("api/InventoryStockTaking")]
     public partial class InventoryStockTakingApiController : BaseApiController
     {
-        
+        [ActionDescription("扫码获取盘点单")]
+        [HttpPost("GetDoc")]
+        public IActionResult GetDoc(string docNo)
+        {
+            ReturnResult<InventoryStockTakingReturn> rr = new ReturnResult<InventoryStockTakingReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            InventoryStockTakingApiVM vm = Wtm.CreateVM<InventoryStockTakingApiVM>();
+            rr.Entity = vm.GetDoc(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
 
+        [ActionDescription("扫码获取库位")]
+        [HttpPost("GetLocation")]
+        public IActionResult GetLocation(Guid? docId, string code)
+        {
+            ReturnResult<BaseReturn> rr = new ReturnResult<BaseReturn>();
+            if (string.IsNullOrEmpty(code))
+            {
+                rr.SetFail("库位编码不能为空");
+                return Ok(rr);
+            }
+            if (docId == null || docId == Guid.Empty)
+            {
+                rr.SetFail("盘点单据ID不能为空");
+                return Ok(rr);
+            }
+            InventoryStockTakingApiVM vm = Wtm.CreateVM<InventoryStockTakingApiVM>();
+            rr.Entity = vm.GetLocation(docId, code);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }
