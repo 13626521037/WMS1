@@ -51,6 +51,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestLineVMs
                 .Where(x => id == x.KnifeGrindRequestId)
                  .Select(x => new KnifeGrindRequestLineDetail_View
                  {
+                     ID=x.ID,
                      SerialNumber = x.Knife.SerialNumber,
                      BarCode = Common.AddBarCodeDialog($"{x.Knife.BarCode}"),
                      KnifeGrindRequestLine_FromWhLocation = x.FromWhLocation.Code,
