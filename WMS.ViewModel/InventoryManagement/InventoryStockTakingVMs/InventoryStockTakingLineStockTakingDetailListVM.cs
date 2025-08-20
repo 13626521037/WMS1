@@ -39,7 +39,30 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
                 this.MakeGridHeader(x => x.Qty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库存数量"].Value),
                 this.MakeGridHeader(x => x.StockTakingQty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.已盘数量"].Value),
                 this.MakeGridHeader(x => x.DiffQty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盈亏数量"].Value),
-                this.MakeGridHeader(x => x.GainLossStatus, width: 75).SetEditType(EditTypeEnum.Text).SetTitle("盈亏"),
+                this.MakeGridHeader(x => x.GainLossStatus, width: 75).SetEditType(EditTypeEnum.Text).SetTitle("盈亏").SetBackGroundFunc
+                (
+                    (a) =>
+                    {
+                        //前端未生效，待排查
+                        string color = "";
+                        switch (a.GainLossStatus)
+                        {
+                            case GainLossStatusEnum.NotStart:
+                                color = "#ffffff";
+                                break;
+                            case GainLossStatusEnum.Equal:
+                                color = "#2ee12c";
+                                break;
+                            case GainLossStatusEnum.Loss:
+                                color = "#e13d2c";
+                                break;
+                            case GainLossStatusEnum.Gain:
+                                color = "#dee12c";
+                                break;
+                        }
+                        return color;
+                    }
+                ),
                 this.MakeGridHeader(x => x.IsNew, width: 80).SetEditType(EditTypeEnum.Text).SetTitle("新条码"),
                 this.MakeGridHeader(x => x.IsKnifeLedger, width: 80).SetEditType(EditTypeEnum.Text).SetTitle("刀具台账"),
                 this.MakeGridHeader(x => x.OperatingUser, width: 100).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盘点人"].Value),
@@ -63,7 +86,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
                      ID = x.ID,
                      DocLineNo = x.DocLineNo,
                      ItemCode = x.ItemMaster.Code,
-                     SerialNumber = x.Inventory.SerialNumber,
+                     SerialNumber = x.SerialNumber,
                      ScanBarCode = x.ScanBarCode,
                      Qty = x.Qty,
                      LocationCode = x.Location.Code,
@@ -95,7 +118,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
         [Display(Name = "料号")]
         public string ItemCode { get; set; }
 
-        [Display(Name = "库位")]
+        [Display(Name = "实盘库位")]
         public string LocationCode { get; set; }
     }
 }

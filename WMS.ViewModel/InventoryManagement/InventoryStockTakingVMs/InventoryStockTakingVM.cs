@@ -339,13 +339,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     line.SerialNumber = inv.SerialNumber;
                     line.ScanBarCode = "";  // 扫码以后再更新
                     line.Qty = inv.Qty;
-                    line.LocationId = inv.WhLocationId;
+                    line.LocationId = null; //inv.WhLocationId;
                     line.StockTakingQty = 0;
                     line.DiffQty = null;
                     line.GainLossStatus = GainLossStatusEnum.NotStart;
                     line.IsNew = false;     // 此字段无法修改。创建时可赋值
                     line.IsKnifeLedger = false;
-                    line.OperatingUser = "";
+                    line.OperatingUser = null;
                     line.Memo = "";
                     line.CreateBy = LoginUserInfo.ITCode;
                     line.CreateTime = DateTime.Now;
@@ -355,7 +355,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             // 构造盘点单明细行——刀具信息
             List<Knife> knives = DC.Set<Knife>()
                 .AsNoTracking()
-                .Where(x => locationIds.Contains(x.WhLocationId) && (x.Status == KnifeStatusEnum.InStock || x.Status == KnifeStatusEnum.GrindRequested))
+                .Where(x => locationIds.Contains(x.WhLocationId) && (x.Status == KnifeStatusEnum.InStock))  //  || x.Status == KnifeStatusEnum.GrindRequested
                 .ToList();
             if (knives != null && knives.Count > 0)
             {
@@ -371,13 +371,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     line.SerialNumber = knife.SerialNumber;
                     line.ScanBarCode = "";  // 扫码以后再更新
                     line.Qty = 1;   // 刀具台账无数量概念。盘到就算1
-                    line.LocationId = knife.WhLocationId;
+                    line.LocationId = null; // knife.WhLocationId;
                     line.StockTakingQty = 0;
                     line.DiffQty = null;
                     line.GainLossStatus = GainLossStatusEnum.NotStart;
                     line.IsNew = false;     // 此字段无法修改。创建时可赋值
                     line.IsKnifeLedger = true;
-                    line.OperatingUser = "";
+                    line.OperatingUser = null;
                     line.Memo = "";
                     line.CreateBy = LoginUserInfo.ITCode;
                     line.CreateTime = DateTime.Now;

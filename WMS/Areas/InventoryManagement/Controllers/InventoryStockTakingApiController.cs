@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model;
 using WMS.Model.BaseData;
 using WMS.Util;
+using NPOI.SS.Formula.Functions;
 
 
 namespace WMS.Controllers
@@ -66,6 +67,50 @@ namespace WMS.Controllers
             if (!ModelState.IsValid)
             {
                 rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("盘点扫码")]
+        [HttpPost("StockTakeScan")]
+        public IActionResult StockTakeScan(string sn, Guid? locationId, string barCode)
+        {
+            ReturnResult<StockTakeScanReturn> rr = new ReturnResult<StockTakeScanReturn>();
+            if (string.IsNullOrEmpty(sn))
+            {
+                rr.SetFail("序列号不能为空");
+                return Ok(rr);
+            }
+            if (locationId == null || locationId == Guid.Empty)
+            {
+                rr.SetFail("库位ID不能为空");
+                return Ok(rr);
+            }
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            InventoryStockTakingApiVM vm = Wtm.CreateVM<InventoryStockTakingApiVM>();
+            rr.Entity = vm.StockTakeScan(sn, barCode, locationId);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("清除盘点数据")]
+        [HttpPost("StockTakeClear")]
+        public IActionResult StockTakeClear(Guid? lineId)
+        {
+            ReturnResult rr = new ReturnResult();
+            InventoryStockTakingApiVM vm = Wtm.CreateVM<InventoryStockTakingApiVM>();
+            vm.StockTakeClear(lineId);
+            if (!ModelState.IsValid)
+            {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);

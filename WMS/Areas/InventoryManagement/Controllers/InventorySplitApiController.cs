@@ -177,7 +177,7 @@ namespace WMS.Controllers
         public ActionResult Save(InventorySplit para)
         {
             ModelState.Clear(); // 未传单号会报错，所以先清除ModelState
-            ReturnResult rr = new ReturnResult();
+            ReturnResult<InventorySplitSaveReturn> rr = new ReturnResult<InventorySplitSaveReturn>();
             var vm = Wtm.CreateVM<InventorySplitApiVM>();
             vm.Save(para);
             if (!ModelState.IsValid)
@@ -186,7 +186,8 @@ namespace WMS.Controllers
             }
             else
             {
-                rr.Msg = vm.SplitBarcode;
+                rr.Msg = "";
+                rr.Entity = vm.SplitBarcode;
             }
             return Ok(rr);
         }

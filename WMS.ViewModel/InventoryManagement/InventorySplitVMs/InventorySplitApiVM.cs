@@ -19,7 +19,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
 {
     public partial class InventorySplitApiVM : BaseCRUDVM<InventorySplit>
     {
-        public string SplitBarcode { get; set; }
+        public InventorySplitSaveReturn SplitBarcode { get; set; }
 
         public InventorySplitApiVM()
         {
@@ -158,7 +158,11 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                     // 更新条码表
                     var oldBarCode = this.SetBarCodeQty(oldInv.ItemMaster, oldInv.SerialNumber, (decimal)oldInv.Qty, (int)oldInv.ItemSourceType);
                     var newBarCode = this.SetBarCodeQty(oldInv.ItemMaster, invVm.Entity.SerialNumber, (decimal)data.SplitQty, (int)invVm.Entity.ItemSourceType, docNo: oldBarCode.DocNo);
-                    SplitBarcode = newBarCode.Code;
+                    SplitBarcode = new InventorySplitSaveReturn
+                    {
+                        OldBarCode = oldBarCode.Code,
+                        NewBarCode = newBarCode.Code
+                    };
                     if (!MSD.IsValid)
                     {
                         return;
