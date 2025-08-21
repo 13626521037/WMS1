@@ -158,7 +158,9 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
                         }
                         invVm.Entity = new BaseInventory
                         {
+                            ItemMaster = originalInv.ItemMaster,
                             ItemMasterId = originalInv.ItemMasterId,
+                            WhLocation = originalInv.WhLocation,
                             WhLocationId = originalInv.WhLocationId,
                             BatchNumber = originalInv.BatchNumber,
                             SerialNumber = invVm.GetSerialNumber(),
