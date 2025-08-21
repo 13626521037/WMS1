@@ -108,7 +108,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryErpDiffLine._Inventory")]
         [InverseProperty("Inventory")]
         public List<InventoryErpDiffLine> InventoryErpDiffLine_Inventory { get; set; }
-
+        [Display(Name = "_Model._InventorySplitSingle._OriginalInv")]
+        [InverseProperty("OriginalInv")]
+        public List<InventorySplitSingle> InventorySplitSingle_OriginalInv { get; set; }
+        [Display(Name = "_Model._InventorySplitSingleLine._NewInv")]
+        [InverseProperty("NewInv")]
+        public List<InventorySplitSingleLine> InventorySplitSingleLine_NewInv { get; set; }
         [Display(Name = "料品")]
         [Comment("料品")]
         [NotMapped]

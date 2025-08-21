@@ -118,6 +118,11 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                 MSD.AddModelError("SplitQty", "拆分数量不能大于库存数量");
                 return;
             }
+            if (oldInv.WhLocation.Locked == true)
+            {
+                MSD.AddModelError("OldInvId", "库存信息所在库位已被盘点锁定，无法进行拆分");
+                return;
+            }
             using (var trans = DC.BeginTransaction())
             {
                 try

@@ -2343,6 +2343,12 @@
 <data name="_Model._BaseInventory._InventoryErpDiffLine_Inventory" xml:space="preserve">
 <value>ERP对账行</value>
 </data>
+<data name="_Model._BaseInventory._InventorySplitSingle_OriginalInv" xml:space="preserve">
+<value>库存拆零单</value>
+</data>
+<data name="_Model._BaseInventory._InventorySplitSingleLine_NewInv" xml:space="preserve">
+<value>库存拆零单行</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>用户存储地点对照关系</value>
 </data>
@@ -5337,6 +5343,12 @@
 <data name="_Model._InventoryStockTakingLine._Knife" xml:space="preserve">
 <value>刀具</value>
 </data>
+<data name="_Model._InventoryStockTakingLine._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._BatchNumber" xml:space="preserve">
+<value>批号</value>
+</data>
 <data name="_Model._InventoryStockTakingLine._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -5403,6 +5415,9 @@
 <data name="_Model._InventoryErpDiff._ErpQty" xml:space="preserve">
 <value>ERP数量</value>
 </data>
+<data name="_Model._InventoryErpDiff._SyncItem" xml:space="preserve">
+<value>ERP料品ID</value>
+</data>
 <data name="_Model._InventoryErpDiff._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -5446,6 +5461,69 @@
 <value>创建人</value>
 </data>
 <data name="_Model._InventoryErpDiffLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.InventorySplitSingle" xml:space="preserve">
+<value>库存拆零单</value>
+</data>
+<data name="_Model._InventorySplitSingle._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._InventorySplitSingle._OriginalInv" xml:space="preserve">
+<value>原库存信息</value>
+</data>
+<data name="_Model._InventorySplitSingle._OriginalQty" xml:space="preserve">
+<value>原数量</value>
+</data>
+<data name="_Model._InventorySplitSingle._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventorySplitSingle._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventorySplitSingle._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventorySplitSingle._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventorySplitSingle._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventorySplitSingle._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._InventorySplitSingle._InventorySplitSingleLine_SplitSingle" xml:space="preserve">
+<value>库存拆零单行</value>
+</data>
+<data name="_Model.InventorySplitSingleLine" xml:space="preserve">
+<value>库存拆零单行</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._SplitSingle" xml:space="preserve">
+<value>库存拆零单</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._NewInv" xml:space="preserve">
+<value>新库存信息</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5999,6 +6077,9 @@
 </data>
 <data name="_Enum._KnifeStatusEnum._DefectiveReturned" xml:space="preserve">
 <value>不良退回</value>
+</data>
+<data name="_Enum._KnifeStatusEnum._inventoryLoss" xml:space="preserve">
+<value>盘亏</value>
 </data>
 <data name="_Enum._KnifeScrapTypeEnum._NormalScrap" xml:space="preserve">
 <value>普通报废</value>
@@ -7068,6 +7149,24 @@
 <data name="_Page.InventoryManagement.InventoryErpDiff.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Index" xml:space="preserve">
+<value>库存拆零单列表</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -7698,6 +7797,9 @@
 <data name="Page.WMS数量" xml:space="preserve">
 <value>WMS数量</value>
 </data>
+<data name="Page.原数量" xml:space="preserve">
+<value>原数量</value>
+</data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>库存盘点地点_位置</value>
 </data>
@@ -7793,6 +7895,9 @@
 </data>
 <data name="_Model._InventoryErpDiff._ErpDiff" xml:space="preserve">
 <value>erpdiff</value>
+</data>
+<data name="_Model._InventorySplitSingle._SplitSingle" xml:space="preserve">
+<value>拆分</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -7946,5 +8051,8 @@
 </data>
 <data name="_Group.InventoryErpDiff" xml:space="preserve">
 <value>库存差异</value>
+</data>
+<data name="_Group.InventorySplitSingle" xml:space="preserve">
+<value>库存拆分单</value>
 </data>
 </root>

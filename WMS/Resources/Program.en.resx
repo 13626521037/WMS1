@@ -1438,31 +1438,31 @@
 <value>mobile phone</value>
 </data>
 <data name="_Model._FrameworkUser._HomePhone" xml:space="preserve">
-<value>Landline</value>
+<value>landline</value>
 </data>
 <data name="_Model._FrameworkUser._Address" xml:space="preserve">
 <value>address</value>
 </data>
 <data name="_Model._FrameworkUser._ZipCode" xml:space="preserve">
-<value>zip code</value>
+<value>postal code</value>
 </data>
 <data name="_Model._FrameworkUser._Role" xml:space="preserve">
 <value>role</value>
 </data>
 <data name="_Model._FrameworkUser._Group" xml:space="preserve">
-<value>User group</value>
+<value>user group</value>
 </data>
 <data name="_Model._FrameworkUser._ITCode" xml:space="preserve">
-<value>account number</value>
+<value>account</value>
 </data>
 <data name="_Model._FrameworkUser._Password" xml:space="preserve">
 <value>password</value>
 </data>
 <data name="_Model._FrameworkUser._Name" xml:space="preserve">
-<value>full name</value>
+<value>Name</value>
 </data>
 <data name="_Model._FrameworkUser._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._FrameworkUser._Photo" xml:space="preserve">
 <value>photo</value>
@@ -1471,16 +1471,16 @@
 <value>id</value>
 </data>
 <data name="_Model._FrameworkUser._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._FrameworkUser._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._FrameworkUser._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._FrameworkUser._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._FrameworkUser._BaseUserWhRelation_User" xml:space="preserve">
 <value>User storage location comparison relationship</value>
@@ -1489,7 +1489,7 @@
 <value>Purchase Receipt Line</value>
 </data>
 <data name="_Model._FrameworkUser._Knife_HandledBy" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._FrameworkUser._KnifeCheckOut_HandledBy" xml:space="preserve">
 <value>Tool Requisition Form</value>
@@ -1531,7 +1531,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseExternal._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseExternal._Name" xml:space="preserve">
 <value>name</value>
@@ -1540,19 +1540,19 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseExternal._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseExternal._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseExternal._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseExternal._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseExternal._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model.BaseDepartment" xml:space="preserve">
 <value>department</value>
@@ -1561,10 +1561,10 @@
 <value>organization</value>
 </data>
 <data name="_Model._BaseDepartment._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseDepartment._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseDepartment._IsMFG" xml:space="preserve">
 <value>Production related</value>
@@ -1576,7 +1576,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseDepartment._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseDepartment._Name" xml:space="preserve">
 <value>name</value>
@@ -1585,19 +1585,19 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseDepartment._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseDepartment._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseDepartment._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseDepartment._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseDepartment._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseDepartment._BaseItemCategory_Department" xml:space="preserve">
 <value>Material classification</value>
@@ -1606,7 +1606,7 @@
 <value>Raw materials</value>
 </data>
 <data name="_Model._BaseDepartment._BaseOperator_Department" xml:space="preserve">
-<value>salesman</value>
+<value>salesperson</value>
 </data>
 <data name="_Model._BaseDepartment._InventoryOtherShip_BenefitDepartment" xml:space="preserve">
 <value>Other outbound orders</value>
@@ -1621,10 +1621,10 @@
 <value>Is it a sales organization</value>
 </data>
 <data name="_Model._BaseOrganization._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseOrganization._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseOrganization._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -1633,7 +1633,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseOrganization._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseOrganization._Name" xml:space="preserve">
 <value>name</value>
@@ -1642,19 +1642,19 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseOrganization._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseOrganization._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseOrganization._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseOrganization._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseOrganization._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseOrganization._BaseDepartment_Organization" xml:space="preserve">
 <value>department</value>
@@ -1672,7 +1672,7 @@
 <value>Raw materials</value>
 </data>
 <data name="_Model._BaseOrganization._PurchaseReceivement_Organization" xml:space="preserve">
-<value>Purchase Receipt</value>
+<value>Purchase Receiving Note</value>
 </data>
 <data name="_Model._BaseOrganization._BaseSupplier_Organization" xml:space="preserve">
 <value>supplier</value>
@@ -1717,10 +1717,10 @@
 <value>unit</value>
 </data>
 <data name="_Model._BaseUnit._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseUnit._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseUnit._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -1729,7 +1729,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseUnit._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseUnit._Name" xml:space="preserve">
 <value>name</value>
@@ -1738,19 +1738,19 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseUnit._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseUnit._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseUnit._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseUnit._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseUnit._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseUnit._BaseItemMaster_StockUnit" xml:space="preserve">
 <value>Raw materials</value>
@@ -1768,13 +1768,13 @@
 <value>Shipping attributes</value>
 </data>
 <data name="_Model._BaseWareHouse._IsStacking" xml:space="preserve">
-<value>Is it listed</value>
+<value>Whether to launch</value>
 </data>
 <data name="_Model._BaseWareHouse._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseWareHouse._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseWareHouse._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -1783,7 +1783,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseWareHouse._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseWareHouse._Name" xml:space="preserve">
 <value>name</value>
@@ -1792,22 +1792,22 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseWareHouse._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseWareHouse._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseWareHouse._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseWareHouse._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseWareHouse._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseWareHouse._BaseWhArea_WareHouse" xml:space="preserve">
-<value>Warehouse area</value>
+<value>reservoir area</value>
 </data>
 <data name="_Model._BaseWareHouse._BaseItemMaster_Wh" xml:space="preserve">
 <value>Raw materials</value>
@@ -1885,10 +1885,10 @@
 <value>ERP reconciliation</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
-<value>Warehouse area</value>
+<value>reservoir area</value>
 </data>
 <data name="_Model._BaseWhArea._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseWhArea._Name" xml:space="preserve">
 <value>name</value>
@@ -1900,43 +1900,43 @@
 <value>Type of storage area</value>
 </data>
 <data name="_Model._BaseWhArea._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseWhArea._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseWhArea._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._BaseWhArea._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseWhArea._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseWhArea._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseWhArea._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseWhArea._BaseWhLocation_WhArea" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="_Model._BaseWhArea._InventoryStockTakingAreas_Area" xml:space="preserve">
 <value>Inventory Count Sheet (Warehouse Area Table)</value>
 </data>
 <data name="_Model.BaseWhLocation" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="_Model._BaseWhLocation._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseWhLocation._Name" xml:space="preserve">
 <value>name</value>
 </data>
 <data name="_Model._BaseWhLocation._WhArea" xml:space="preserve">
-<value>Warehouse area</value>
+<value>reservoir area</value>
 </data>
 <data name="_Model._BaseWhLocation._AreaType" xml:space="preserve">
 <value>location type</value>
@@ -1945,34 +1945,34 @@
 <value>Inventory locking</value>
 </data>
 <data name="_Model._BaseWhLocation._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseWhLocation._Memo" xml:space="preserve">
-<value>describe</value>
+<value>Description</value>
 </data>
 <data name="_Model._BaseWhLocation._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._BaseWhLocation._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseWhLocation._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseWhLocation._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseWhLocation._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseWhLocation._BaseInventory_WhLocation" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._BaseWhLocation._InventoryPalletVirtual_Location" xml:space="preserve">
 <value>Group consignment note</value>
 </data>
 <data name="_Model._BaseWhLocation._Knife_WhLocation" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._BaseWhLocation._KnifeOperation_WhLocation" xml:space="preserve">
 <value>Tool operation</value>
@@ -2023,7 +2023,7 @@
 <value>Tool retrieval order details</value>
 </data>
 <data name="_Model._BaseWhLocation._InventoryMoveLocation_InWhLocation" xml:space="preserve">
-<value>Transfer order</value>
+<value>Stock Transfer Form</value>
 </data>
 <data name="_Model._BaseWhLocation._InventoryMoveLocationLine_OutWhLocation" xml:space="preserve">
 <value>Single line transfer of inventory</value>
@@ -2044,7 +2044,7 @@
 <value>Analysis category</value>
 </data>
 <data name="_Model._BaseItemCategory._Department" xml:space="preserve">
-<value>production department</value>
+<value>Production Department</value>
 </data>
 <data name="_Model._BaseItemCategory._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -2053,7 +2053,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseItemCategory._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseItemCategory._Name" xml:space="preserve">
 <value>name</value>
@@ -2062,19 +2062,19 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseItemCategory._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseItemCategory._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseItemCategory._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseItemCategory._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseItemCategory._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseItemCategory._BaseItemMaster_ItemCategory" xml:space="preserve">
 <value>Raw materials</value>
@@ -2089,7 +2089,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseAnalysisType._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseAnalysisType._Name" xml:space="preserve">
 <value>name</value>
@@ -2098,19 +2098,19 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseAnalysisType._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseAnalysisType._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseAnalysisType._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseAnalysisType._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseAnalysisType._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseAnalysisType._BaseItemCategory_AnalysisType" xml:space="preserve">
 <value>Material classification</value>
@@ -2128,13 +2128,13 @@
 <value>classification</value>
 </data>
 <data name="_Model._BaseItemMaster._SPECS" xml:space="preserve">
-<value>specifications</value>
+<value>Specifications</value>
 </data>
 <data name="_Model._BaseItemMaster._MateriaModel" xml:space="preserve">
 <value>model</value>
 </data>
 <data name="_Model._BaseItemMaster._Description" xml:space="preserve">
-<value>describe</value>
+<value>Description</value>
 </data>
 <data name="_Model._BaseItemMaster._StockUnit" xml:space="preserve">
 <value>Inventory unit</value>
@@ -2149,7 +2149,7 @@
 <value>Default storage location</value>
 </data>
 <data name="_Model._BaseItemMaster._FormAttribute" xml:space="preserve">
-<value>Form attribute</value>
+<value>morphological attribute</value>
 </data>
 <data name="_Model._BaseItemMaster._MateriaAttribute" xml:space="preserve">
 <value>attribute</value>
@@ -2161,7 +2161,7 @@
 <value>power</value>
 </data>
 <data name="_Model._BaseItemMaster._SafetyStockQty" xml:space="preserve">
-<value>Safety stock</value>
+<value>safety stock</value>
 </data>
 <data name="_Model._BaseItemMaster._FixedLT" xml:space="preserve">
 <value>Production cycle (days)</value>
@@ -2176,7 +2176,7 @@
 <value>Analysis category</value>
 </data>
 <data name="_Model._BaseItemMaster._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseItemMaster._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -2185,7 +2185,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseItemMaster._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseItemMaster._Name" xml:space="preserve">
 <value>name</value>
@@ -2194,22 +2194,22 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseItemMaster._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseItemMaster._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseItemMaster._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseItemMaster._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseItemMaster._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseItemMaster._BaseInventory_ItemMaster" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._BaseItemMaster._PurchaseReceivementLine_ItemMaster" xml:space="preserve">
 <value>Purchase Receipt Line</value>
@@ -2221,7 +2221,7 @@
 <value>Purchase Return Material Line</value>
 </data>
 <data name="_Model._BaseItemMaster._Knife_ItemMaster" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._BaseItemMaster._InventoryTransferOutDirectLine_ItemMaster" xml:space="preserve">
 <value>Directly call up a single line</value>
@@ -2233,7 +2233,7 @@
 <value>Transfer to a single line</value>
 </data>
 <data name="_Model._BaseItemMaster._KnifeLifes_ItemMaster" xml:space="preserve">
-<value>Tool life</value>
+<value>tool life</value>
 </data>
 <data name="_Model._BaseItemMaster._PrintSupplier_Item" xml:space="preserve">
 <value>Supplier label printing</value>
@@ -2254,13 +2254,13 @@
 <value>ERP reconciliation</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._BaseInventory._ItemMaster" xml:space="preserve">
 <value>Raw materials</value>
 </data>
 <data name="_Model._BaseInventory._WhLocation" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="_Model._BaseInventory._BatchNumber" xml:space="preserve">
 <value>batch number</value>
@@ -2269,7 +2269,7 @@
 <value>serial number</value>
 </data>
 <data name="_Model._BaseInventory._Seiban" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="_Model._BaseInventory._Qty" xml:space="preserve">
 <value>quantity</value>
@@ -2281,7 +2281,7 @@
 <value>Type of material source</value>
 </data>
 <data name="_Model._BaseInventory._FrozenStatus" xml:space="preserve">
-<value>Frozen state</value>
+<value>frozen state</value>
 </data>
 <data name="_Model._BaseInventory._SeibanRandom" xml:space="preserve">
 <value>Number random code</value>
@@ -2290,16 +2290,16 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseInventory._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseInventory._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseInventory._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseInventory._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseInventory._InventoryPalletVirtualLine_BaseInventory" xml:space="preserve">
 <value>Group consignment line</value>
@@ -2337,6 +2337,12 @@
 <data name="_Model._BaseInventory._InventoryErpDiffLine_Inventory" xml:space="preserve">
 <value>ERP reconciliation bank</value>
 </data>
+<data name="_Model._BaseInventory._InventorySplitSingle_OriginalInv" xml:space="preserve">
+<value>Inventory split order</value>
+</data>
+<data name="_Model._BaseInventory._InventorySplitSingleLine_NewInv" xml:space="preserve">
+<value>Inventory split single line</value>
+</data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>User storage location comparison relationship</value>
 </data>
@@ -2347,28 +2353,28 @@
 <value>storage location</value>
 </data>
 <data name="_Model._BaseUserWhRelation._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseUserWhRelation._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._BaseUserWhRelation._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseUserWhRelation._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseUserWhRelation._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseUserWhRelation._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryPalletVirtual" xml:space="preserve">
 <value>Group consignment note</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._Code" xml:space="preserve">
-<value>Tray code</value>
+<value>pallet code</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._Status" xml:space="preserve">
 <value>Tray status</value>
@@ -2380,22 +2386,22 @@
 <value>Transaction version</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryPalletVirtual._InventoryPalletVirtualLine_InventoryPallet" xml:space="preserve">
 <value>Group consignment line</value>
@@ -2407,55 +2413,55 @@
 <value>Group consignment note</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._BaseInventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryPalletVirtualLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryFreeze" xml:space="preserve">
 <value>Inventory freeze order</value>
 </data>
 <data name="_Model._InventoryFreeze._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryFreeze._Reason" xml:space="preserve">
 <value>Reason for freezing</value>
 </data>
 <data name="_Model._InventoryFreeze._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryFreeze._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryFreeze._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryFreeze._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryFreeze._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryFreeze._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryFreeze._InventoryFreezeLine_InventoryFreeze" xml:space="preserve">
 <value>Inventory freeze single line</value>
@@ -2467,55 +2473,55 @@
 <value>Inventory freeze order</value>
 </data>
 <data name="_Model._InventoryFreezeLine._BaseInventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._InventoryFreezeLine._Qty" xml:space="preserve">
 <value>quantity</value>
 </data>
 <data name="_Model._InventoryFreezeLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryFreezeLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryFreezeLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryFreezeLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryFreezeLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryFreezeLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryUnfreeze" xml:space="preserve">
 <value>Inventory unfreezing order</value>
 </data>
 <data name="_Model._InventoryUnfreeze._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryUnfreeze._Reason" xml:space="preserve">
 <value>Reason for thawing</value>
 </data>
 <data name="_Model._InventoryUnfreeze._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryUnfreeze._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryUnfreeze._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryUnfreeze._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryUnfreeze._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryUnfreeze._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryUnfreeze._InventoryUnfreezeLine_InventoryUnfreeze" xml:space="preserve">
 <value>Inventory unfreezing single line</value>
@@ -2527,43 +2533,43 @@
 <value>Inventory unfreezing order</value>
 </data>
 <data name="_Model._InventoryUnfreezeLine._BaseInventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._InventoryUnfreezeLine._Qty" xml:space="preserve">
 <value>quantity</value>
 </data>
 <data name="_Model._InventoryUnfreezeLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryUnfreezeLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryUnfreezeLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryUnfreezeLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryUnfreezeLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryUnfreezeLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseSequenceDefine" xml:space="preserve">
 <value>Batch rule definition</value>
 </data>
 <data name="_Model._BaseSequenceDefine._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseSequenceDefine._Name" xml:space="preserve">
 <value>name</value>
 </data>
 <data name="_Model._BaseSequenceDefine._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._BaseSequenceDefine._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseSequenceDefine._Memo" xml:space="preserve">
 <value>Remarks</value>
@@ -2572,16 +2578,16 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseSequenceDefine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseSequenceDefine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseSequenceDefine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseSequenceDefine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseSequenceDefine._BaseSequenceDefineLine_SequenceDefine" xml:space="preserve">
 <value>Batch rule definition detail line</value>
@@ -2605,7 +2611,7 @@
 <value>Segment</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._SerialLength" xml:space="preserve">
-<value>Number of digits in the serial number</value>
+<value>number of digits in serial number</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._PadChar" xml:space="preserve">
 <value>Supplementary characters</value>
@@ -2614,22 +2620,22 @@
 <value>date format</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseSequenceRecords" xml:space="preserve">
 <value>Batch Flow Record Form</value>
@@ -2647,16 +2653,16 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseSequenceRecords._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseSequenceRecords._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseSequenceRecords._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseSequenceRecords._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseSequenceRecords._BaseSequenceRecordsDetail_BaseSequenceRecords" xml:space="preserve">
 <value>Batch rule flow details</value>
@@ -2665,7 +2671,7 @@
 <value>Batch rule flow details</value>
 </data>
 <data name="_Model._BaseSequenceRecordsDetail._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._BaseSequenceRecordsDetail._BaseSequenceRecords" xml:space="preserve">
 <value>main table</value>
@@ -2674,22 +2680,22 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseSequenceRecordsDetail._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseSequenceRecordsDetail._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseSequenceRecordsDetail._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseSequenceRecordsDetail._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseInventoryLog" xml:space="preserve">
 <value>Inventory flow (log)</value>
 </data>
 <data name="_Model._BaseInventoryLog._OperationType" xml:space="preserve">
-<value>Business Operations</value>
+<value>business operations</value>
 </data>
 <data name="_Model._BaseInventoryLog._DocNo" xml:space="preserve">
 <value>business document</value>
@@ -2704,61 +2710,61 @@
 <value>Change in the number of sources</value>
 </data>
 <data name="_Model._BaseInventoryLog._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseInventoryLog._TargetDiffQty" xml:space="preserve">
-<value>Target quantity change</value>
+<value>Change in target quantity</value>
 </data>
 <data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._BaseInventoryLog._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseInventoryLog._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseInventoryLog._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseInventoryLog._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseSysPara" xml:space="preserve">
 <value>system parameter setting</value>
 </data>
 <data name="_Model._BaseSysPara._Code" xml:space="preserve">
-<value>parameter coding</value>
+<value>parameter encoding</value>
 </data>
 <data name="_Model._BaseSysPara._Name" xml:space="preserve">
-<value>Parameter</value>
+<value>parameter name</value>
 </data>
 <data name="_Model._BaseSysPara._Value" xml:space="preserve">
 <value>Parameter values</value>
 </data>
 <data name="_Model._BaseSysPara._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseSysPara._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._BaseSysPara._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseSysPara._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseSysPara._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseSysPara._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventorySplit" xml:space="preserve">
 <value>Inventory splitting order</value>
 </data>
 <data name="_Model._InventorySplit._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventorySplit._OldInv" xml:space="preserve">
 <value>Original inventory information</value>
@@ -2770,28 +2776,28 @@
 <value>Original inventory quantity</value>
 </data>
 <data name="_Model._InventorySplit._SplitQty" xml:space="preserve">
-<value>Split quantity</value>
+<value>Split Quantity</value>
 </data>
 <data name="_Model._InventorySplit._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventorySplit._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventorySplit._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventorySplit._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventorySplit._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventorySplit._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._OldInv" xml:space="preserve">
 <value>Original inventory information</value>
@@ -2800,28 +2806,28 @@
 <value>New inventory information</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._DiffQty" xml:space="preserve">
-<value>Difference quantity</value>
+<value>quantity of differences</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryAdjustDirect._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.PurchaseReceivement" xml:space="preserve">
-<value>Purchase Receipt</value>
+<value>Purchase Receiving Note</value>
 </data>
 <data name="_Model._PurchaseReceivement._CreatePerson" xml:space="preserve">
 <value>ERP submitter</value>
@@ -2833,28 +2839,28 @@
 <value>Business Date</value>
 </data>
 <data name="_Model._PurchaseReceivement._SubmitDate" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PurchaseReceivement._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._PurchaseReceivement._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._PurchaseReceivement._Supplier" xml:space="preserve">
 <value>supplier</value>
 </data>
 <data name="_Model._PurchaseReceivement._BizType" xml:space="preserve">
-<value>Business type</value>
+<value>Business Type</value>
 </data>
 <data name="_Model._PurchaseReceivement._InspectStatus" xml:space="preserve">
-<value>inspection status</value>
+<value>Inspection Status</value>
 </data>
 <data name="_Model._PurchaseReceivement._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._PurchaseReceivement._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._PurchaseReceivement._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -2866,16 +2872,16 @@
 <value>id</value>
 </data>
 <data name="_Model._PurchaseReceivement._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PurchaseReceivement._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._PurchaseReceivement._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._PurchaseReceivement._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._PurchaseReceivement._PurchaseReceivementLine_PurchaseReceivement" xml:space="preserve">
 <value>Purchase Receipt Line</value>
@@ -2884,16 +2890,16 @@
 <value>supplier</value>
 </data>
 <data name="_Model._BaseSupplier._ShortName" xml:space="preserve">
-<value>Supplier abbreviation</value>
+<value>Supplier Abbreviation</value>
 </data>
 <data name="_Model._BaseSupplier._Organization" xml:space="preserve">
 <value>organization</value>
 </data>
 <data name="_Model._BaseSupplier._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseSupplier._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseSupplier._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -2902,7 +2908,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseSupplier._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseSupplier._Name" xml:space="preserve">
 <value>name</value>
@@ -2911,22 +2917,22 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseSupplier._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseSupplier._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseSupplier._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseSupplier._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseSupplier._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseSupplier._PurchaseReceivement_Supplier" xml:space="preserve">
-<value>Purchase Receipt</value>
+<value>Purchase Receiving Note</value>
 </data>
 <data name="_Model._BaseSupplier._PurchaseReturn_Supplier" xml:space="preserve">
 <value>Purchase Return Order</value>
@@ -2938,10 +2944,10 @@
 <value>Purchase Receipt Line</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._PurchaseReceivement" xml:space="preserve">
-<value>Purchase Receipt</value>
+<value>Purchase Receiving Note</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._ItemMaster" xml:space="preserve">
 <value>Raw materials</value>
@@ -2950,10 +2956,10 @@
 <value>quantity</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._QualifiedQty" xml:space="preserve">
-<value>Qualified quantity</value>
+<value>Qualified Quantity</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._UnqualifiedRejectQty" xml:space="preserve">
-<value>Unqualified quantity</value>
+<value>unqualified quantity</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._UnqualifiedAcceptQty" xml:space="preserve">
 <value>Unqualified acceptance quantity</value>
@@ -2968,7 +2974,7 @@
 <value>Quantity to be inspected</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._ToBeInWhQty" xml:space="preserve">
-<value>Quantity to be stocked</value>
+<value>Quantity to be warehoused</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._InspectQty" xml:space="preserve">
 <value>Verified quantity</value>
@@ -2977,7 +2983,7 @@
 <value>Received quantity</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._InWhQty" xml:space="preserve">
-<value>Quantity already in stock</value>
+<value>Quantity in Stock</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._UnqualifiedRejectDeal" xml:space="preserve">
 <value>Unqualified material return handling method</value>
@@ -2989,16 +2995,16 @@
 <value>storage location</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._InspectStatus" xml:space="preserve">
-<value>inspection status</value>
+<value>Inspection Status</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._Inspector" xml:space="preserve">
 <value>inspector</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._SrcDocNo" xml:space="preserve">
-<value>Source document number</value>
+<value>Source Document Number</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._NoInspect" xml:space="preserve">
 <value>Skip inspection</value>
@@ -3013,16 +3019,16 @@
 <value>id</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseDocExternal" xml:space="preserve">
 <value>External data document base class</value>
@@ -3037,25 +3043,25 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseDocExternal._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseDocExternal._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseDocExternal._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseDocExternal._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseBarCode" xml:space="preserve">
 <value>Barcode table</value>
 </data>
 <data name="_Model._BaseBarCode._DocNo" xml:space="preserve">
-<value>Source document number</value>
+<value>Source Document Number</value>
 </data>
 <data name="_Model._BaseBarCode._Code" xml:space="preserve">
-<value>bar code</value>
+<value>barcode</value>
 </data>
 <data name="_Model._BaseBarCode._Sn" xml:space="preserve">
 <value>Serial number</value>
@@ -3067,7 +3073,7 @@
 <value>quantity</value>
 </data>
 <data name="_Model._BaseBarCode._CustomerCode" xml:space="preserve">
-<value>customer code</value>
+<value>Customer Code</value>
 </data>
 <data name="_Model._BaseBarCode._CustomerName" xml:space="preserve">
 <value>Customer Name</value>
@@ -3076,7 +3082,7 @@
 <value>Customer Initial Pinyin</value>
 </data>
 <data name="_Model._BaseBarCode._Seiban" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="_Model._BaseBarCode._ExtendedFields1" xml:space="preserve">
 <value>Extended Field 1</value>
@@ -3133,25 +3139,25 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseBarCode._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseBarCode._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseBarCode._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseBarCode._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseDocInventoryRelation" xml:space="preserve">
 <value>Document inventory association relationship</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._Inventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._BusinessId" xml:space="preserve">
 <value>Business entity ID</value>
@@ -3169,16 +3175,16 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseDocInventoryRelation._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.PurchaseReturn" xml:space="preserve">
 <value>Purchase Return Order</value>
@@ -3193,22 +3199,22 @@
 <value>Business Date</value>
 </data>
 <data name="_Model._PurchaseReturn._CreateDate" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PurchaseReturn._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._PurchaseReturn._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._PurchaseReturn._Supplier" xml:space="preserve">
 <value>supplier</value>
 </data>
 <data name="_Model._PurchaseReturn._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._PurchaseReturn._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._PurchaseReturn._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -3220,16 +3226,16 @@
 <value>id</value>
 </data>
 <data name="_Model._PurchaseReturn._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PurchaseReturn._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._PurchaseReturn._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._PurchaseReturn._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._PurchaseReturn._PurchaseReturnLine_PurchaseReturn" xml:space="preserve">
 <value>Purchase Return Material Line</value>
@@ -3241,7 +3247,7 @@
 <value>Purchase Return Order</value>
 </data>
 <data name="_Model._PurchaseReturnLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._PurchaseReturnLine._ItemMaster" xml:space="preserve">
 <value>Raw materials</value>
@@ -3265,7 +3271,7 @@
 <value>storage location</value>
 </data>
 <data name="_Model._PurchaseReturnLine._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._PurchaseReturnLine._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -3277,19 +3283,19 @@
 <value>id</value>
 </data>
 <data name="_Model._PurchaseReturnLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PurchaseReturnLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._PurchaseReturnLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._PurchaseReturnLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._Knife._CreatedDate" xml:space="preserve">
 <value>Filing time</value>
@@ -3298,19 +3304,19 @@
 <value>tool number</value>
 </data>
 <data name="_Model._Knife._Status" xml:space="preserve">
-<value>tool condition</value>
+<value>Tool Condition</value>
 </data>
 <data name="_Model._Knife._CurrentCheckOutBy" xml:space="preserve">
 <value>Current recipient</value>
 </data>
 <data name="_Model._Knife._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._Knife._LastOperationDate" xml:space="preserve">
 <value>Latest operation date</value>
 </data>
 <data name="_Model._Knife._WhLocation" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="_Model._Knife._GrindCount" xml:space="preserve">
 <value>Grinding frequency</value>
@@ -3337,16 +3343,16 @@
 <value>id</value>
 </data>
 <data name="_Model._Knife._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._Knife._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._Knife._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._Knife._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._Knife._KnifeOperation_Knife" xml:space="preserve">
 <value>Tool operation</value>
@@ -3391,10 +3397,10 @@
 <value>organization</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -3403,7 +3409,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._Name" xml:space="preserve">
 <value>name</value>
@@ -3412,19 +3418,19 @@
 <value>id</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectDocType._InventoryTransferOutDirect_DocType" xml:space="preserve">
 <value>Directly transfer out the order</value>
@@ -3439,10 +3445,10 @@
 <value>Business Date</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._TransInOrganization" xml:space="preserve">
 <value>Transfer to organization</value>
@@ -3457,22 +3463,22 @@
 <value>Transfer out organization</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryTransferOutDirect._InventoryTransferOutDirectLine_InventoryTransferOutDirect" xml:space="preserve">
 <value>Directly call up a single line</value>
@@ -3502,22 +3508,22 @@
 <value>Transfer quantity</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryTransferOutDirectLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryTransferOutManual" xml:space="preserve">
 <value>Manually retrieve the order</value>
@@ -3532,13 +3538,13 @@
 <value>Business Date</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._SubmitDate" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._TransInOrganization" xml:space="preserve">
 <value>Transfer to organization</value>
@@ -3553,10 +3559,10 @@
 <value>Retrieve storage location</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -3568,16 +3574,16 @@
 <value>id</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryTransferOutManual._InventoryTransferOutManualLine_InventoryTransferOutManual" xml:space="preserve">
 <value>Manually call up a single line</value>
@@ -3589,7 +3595,7 @@
 <value>Manually retrieve the order</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._NewDocLineNo" xml:space="preserve">
 <value>New line number</value>
@@ -3598,7 +3604,7 @@
 <value>Raw materials</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._Seiban" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._Qty" xml:space="preserve">
 <value>quantity</value>
@@ -3619,7 +3625,7 @@
 <value>Transfer quantity</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -3631,16 +3637,16 @@
 <value>id</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryTransferIn" xml:space="preserve">
 <value>Transfer in order</value>
@@ -3652,10 +3658,10 @@
 <value>Business Date</value>
 </data>
 <data name="_Model._InventoryTransferIn._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._InventoryTransferIn._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryTransferIn._TransInOrganization" xml:space="preserve">
 <value>Transfer to organization</value>
@@ -3670,25 +3676,25 @@
 <value>Retrieve order type</value>
 </data>
 <data name="_Model._InventoryTransferIn._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._InventoryTransferIn._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryTransferIn._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryTransferIn._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryTransferIn._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryTransferIn._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryTransferIn._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryTransferIn._InventoryTransferInLine_InventoryTransferIn" xml:space="preserve">
 <value>Transfer to a single line</value>
@@ -3697,22 +3703,22 @@
 <value>Tool Requisition Form</value>
 </data>
 <data name="_Model._KnifeCheckOut._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._KnifeCheckOut._DocNo" xml:space="preserve">
 <value>tracking number</value>
 </data>
 <data name="_Model._KnifeCheckOut._CheckOutBy" xml:space="preserve">
-<value>Recipient</value>
+<value>recipient</value>
 </data>
 <data name="_Model._KnifeCheckOut._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeCheckOut._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeCheckOut._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeCheckOut._WareHouse" xml:space="preserve">
 <value>storage location</value>
@@ -3721,16 +3727,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeCheckOut._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeCheckOut._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeCheckOut._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeCheckOut._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeCheckOut._KnifeCheckOutLine_KnifeCheckOut" xml:space="preserve">
 <value>Details of Tool Requisition Form</value>
@@ -3745,7 +3751,7 @@
 <value>ERP line ID</value>
 </data>
 <data name="_Model._InventoryTransferInLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._InventoryTransferInLine._ItemMaster" xml:space="preserve">
 <value>Raw materials</value>
@@ -3760,58 +3766,58 @@
 <value>Retrieve a single line</value>
 </data>
 <data name="_Model._InventoryTransferInLine._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._InventoryTransferInLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryTransferInLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryTransferInLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryTransferInLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryTransferInLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryTransferInLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeOperation" xml:space="preserve">
 <value>Tool operation</value>
 </data>
 <data name="_Model._KnifeOperation._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeOperation._OperationType" xml:space="preserve">
 <value>Tool operation type</value>
 </data>
 <data name="_Model._KnifeOperation._OperationTime" xml:space="preserve">
-<value>Operating time</value>
+<value>Operating Time</value>
 </data>
 <data name="_Model._KnifeOperation._OperationBy" xml:space="preserve">
 <value>operator</value>
 </data>
 <data name="_Model._KnifeOperation._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeOperation._UsedDays" xml:space="preserve">
-<value>Usage days</value>
+<value>Days in Use</value>
 </data>
 <data name="_Model._KnifeOperation._RemainingDays" xml:space="preserve">
-<value>Days Remaining</value>
+<value>Days remaining</value>
 </data>
 <data name="_Model._KnifeOperation._WhLocation" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="_Model._KnifeOperation._GrindNum" xml:space="preserve">
 <value>Grinding frequency</value>
 </data>
 <data name="_Model._KnifeOperation._DocNo" xml:space="preserve">
-<value>Operation number</value>
+<value>Operation Order Number</value>
 </data>
 <data name="_Model._KnifeOperation._U9SourceLineID" xml:space="preserve">
 <value>U9 source ID</value>
@@ -3829,16 +3835,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeOperation._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeOperation._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeOperation._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeOperation._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeCheckOutLine" xml:space="preserve">
 <value>Details of Tool Requisition Form</value>
@@ -3847,7 +3853,7 @@
 <value>Tool Requisition Form</value>
 </data>
 <data name="_Model._KnifeCheckOutLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeCheckOutLine._FromWhLocation" xml:space="preserve">
 <value>Requisition warehouse location</value>
@@ -3856,34 +3862,34 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeCheckOutLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeCheckOutLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeCheckOutLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeCheckOutLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeScrap" xml:space="preserve">
 <value>Tool Scrap Form</value>
 </data>
 <data name="_Model._KnifeScrap._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeScrap._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._KnifeScrap._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeScrap._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeScrap._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeScrap._U9MiscRcvDocNo" xml:space="preserve">
 <value>U9 miscellaneous receipt number</value>
@@ -3895,16 +3901,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeScrap._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeScrap._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeScrap._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeScrap._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeScrap._KnifeScrapLine_KnifeScrap" xml:space="preserve">
 <value>Details of tool scrap list</value>
@@ -3916,7 +3922,7 @@
 <value>Tool Scrap Form</value>
 </data>
 <data name="_Model._KnifeScrapLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeScrapLine._IsAccident" xml:space="preserve">
 <value>Accidental scrapping</value>
@@ -3931,37 +3937,37 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeScrapLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeScrapLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeScrapLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeScrapLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeCheckIn" xml:space="preserve">
 <value>Tool Return Form</value>
 </data>
 <data name="_Model._KnifeCheckIn._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._KnifeCheckIn._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeCheckIn._CheckInBy" xml:space="preserve">
-<value>Returned by</value>
+<value>returner</value>
 </data>
 <data name="_Model._KnifeCheckIn._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeCheckIn._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeCheckIn._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeCheckIn._CombineKnifeNo" xml:space="preserve">
 <value>Combination knife number</value>
@@ -3973,16 +3979,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeCheckIn._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeCheckIn._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeCheckIn._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeCheckIn._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeCheckIn._KnifeCheckInLine_KnifeCheckIn" xml:space="preserve">
 <value>Details of Tool Return Form</value>
@@ -3994,7 +4000,7 @@
 <value>Tool Return Form</value>
 </data>
 <data name="_Model._KnifeCheckInLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeCheckInLine._ToWhLocation" xml:space="preserve">
 <value>Return the storage location</value>
@@ -4006,31 +4012,31 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeCheckInLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeCheckInLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeCheckInLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeCheckInLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeGrindRequest" xml:space="preserve">
 <value>Tool Grinding Application Form</value>
 </data>
 <data name="_Model._KnifeGrindRequest._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeGrindRequest._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeGrindRequest._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeGrindRequest._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeGrindRequest._U9PRDocNo" xml:space="preserve">
 <value>U9 purchase requisition number</value>
@@ -4045,16 +4051,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeGrindRequest._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeGrindRequest._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeGrindRequest._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeGrindRequest._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeGrindRequest._KnifeGrindRequestLine_KnifeGrindRequest" xml:space="preserve">
 <value>Details of Tool Grinding Application Form</value>
@@ -4066,7 +4072,7 @@
 <value>Tool Grinding Application Form</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._Status" xml:space="preserve">
 <value>Line Status</value>
@@ -4078,31 +4084,31 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeGrindOut" xml:space="preserve">
 <value>Tool grinding delivery order</value>
 </data>
 <data name="_Model._KnifeGrindOut._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeGrindOut._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeGrindOut._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeGrindOut._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeGrindOut._U9PODocNo" xml:space="preserve">
 <value>Purchase Order Number</value>
@@ -4114,16 +4120,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeGrindOut._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeGrindOut._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeGrindOut._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeGrindOut._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeGrindOut._KnifeGrindOutLine_KnifeGrindOut" xml:space="preserve">
 <value>Detail of Grinding Delivery Order</value>
@@ -4132,19 +4138,19 @@
 <value>Return of tool grinding</value>
 </data>
 <data name="_Model._KnifeGrindIn._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeGrindIn._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeGrindIn._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeGrindIn._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeGrindIn._U9RcvDocNo" xml:space="preserve">
-<value>Receipt number</value>
+<value>Receipt Number</value>
 </data>
 <data name="_Model._KnifeGrindIn._WareHouse" xml:space="preserve">
 <value>storage location</value>
@@ -4156,13 +4162,13 @@
 <value>Creation Time</value>
 </data>
 <data name="_Model._KnifeGrindIn._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeGrindIn._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeGrindIn._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeGrindIn._KnifeGrindInLine_KnifeGrindIn" xml:space="preserve">
 <value>Detail of Tool Grinding and Storage Form</value>
@@ -4174,7 +4180,7 @@
 <value>Tool grinding and storage</value>
 </data>
 <data name="_Model._KnifeGrindInLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeGrindInLine._ToWhLocation" xml:space="preserve">
 <value>Storage location</value>
@@ -4186,40 +4192,40 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeGrindInLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeGrindInLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeGrindInLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeGrindInLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeCombine" xml:space="preserve">
 <value>Tool combination sheet</value>
 </data>
 <data name="_Model._KnifeCombine._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeCombine._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeCombine._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeCombine._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeCombine._CloseTime" xml:space="preserve">
-<value>closing time</value>
+<value>Closing Time</value>
 </data>
 <data name="_Model._KnifeCombine._CombineKnifeNo" xml:space="preserve">
 <value>Combination knife number</value>
 </data>
 <data name="_Model._KnifeCombine._CheckOutBy" xml:space="preserve">
-<value>Recipient</value>
+<value>recipient</value>
 </data>
 <data name="_Model._KnifeCombine._WareHouse" xml:space="preserve">
 <value>storage location</value>
@@ -4228,16 +4234,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeCombine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeCombine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeCombine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeCombine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeCombine._KnifeCombineLine_KnifeCombine" xml:space="preserve">
 <value>Tool combination list details</value>
@@ -4249,7 +4255,7 @@
 <value>Tool combination sheet</value>
 </data>
 <data name="_Model._KnifeCombineLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeCombineLine._FromWhLocation" xml:space="preserve">
 <value>Requisition warehouse location</value>
@@ -4261,34 +4267,34 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeCombineLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeCombineLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeCombineLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeCombineLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeTransferIn" xml:space="preserve">
 <value>Tool transfer order</value>
 </data>
 <data name="_Model._KnifeTransferIn._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeTransferIn._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeTransferIn._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeTransferIn._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeTransferIn._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._KnifeTransferIn._TransferOutDocNo" xml:space="preserve">
 <value>Retrieve the order number</value>
@@ -4306,16 +4312,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeTransferIn._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeTransferIn._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeTransferIn._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeTransferIn._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeTransferIn._KnifeTransferInLine_KnifeTransferIn" xml:space="preserve">
 <value>Tool Transfer Order Details</value>
@@ -4327,7 +4333,7 @@
 <value>Tool grinding delivery order</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._FromWhLocation" xml:space="preserve">
 <value>Outbound warehouse location</value>
@@ -4336,16 +4342,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeTransferInLine" xml:space="preserve">
 <value>Tool Transfer Order Details</value>
@@ -4354,7 +4360,7 @@
 <value>Tool transfer order</value>
 </data>
 <data name="_Model._KnifeTransferInLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeTransferInLine._ToWhLocation" xml:space="preserve">
 <value>Transfer to storage location</value>
@@ -4366,31 +4372,31 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeTransferInLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeTransferInLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeTransferInLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeTransferInLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeTransferOut" xml:space="preserve">
 <value>Tool retrieval form</value>
 </data>
 <data name="_Model._KnifeTransferOut._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._KnifeTransferOut._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._KnifeTransferOut._HandledBy" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="_Model._KnifeTransferOut._ApprovedTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._KnifeTransferOut._ToWh" xml:space="preserve">
 <value>Transfer to storage location</value>
@@ -4399,7 +4405,7 @@
 <value>Retrieve storage location</value>
 </data>
 <data name="_Model._KnifeTransferOut._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._KnifeTransferOut._WareHouse" xml:space="preserve">
 <value>storage location</value>
@@ -4408,16 +4414,16 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeTransferOut._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeTransferOut._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeTransferOut._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeTransferOut._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeTransferOut._KnifeTransferOutLine_KnifeTransferOut" xml:space="preserve">
 <value>Tool retrieval order details</value>
@@ -4429,7 +4435,7 @@
 <value>Tool retrieval form</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._Status" xml:space="preserve">
 <value>Line Status</value>
@@ -4444,22 +4450,22 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.BaseOperator" xml:space="preserve">
-<value>salesman</value>
+<value>salesperson</value>
 </data>
 <data name="_Model._BaseOperator._JobID" xml:space="preserve">
-<value>work number</value>
+<value>Employee ID</value>
 </data>
 <data name="_Model._BaseOperator._OAAccount" xml:space="preserve">
 <value>OA account</value>
@@ -4477,13 +4483,13 @@
 <value>department</value>
 </data>
 <data name="_Model._BaseOperator._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._BaseOperator._Phone" xml:space="preserve">
-<value>contact information</value>
+<value>Contact Information</value>
 </data>
 <data name="_Model._BaseOperator._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._BaseOperator._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -4492,7 +4498,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._BaseOperator._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._BaseOperator._Name" xml:space="preserve">
 <value>name</value>
@@ -4501,22 +4507,22 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseOperator._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseOperator._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseOperator._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseOperator._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._BaseOperator._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._BaseOperator._Knife_CurrentCheckOutBy" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="_Model._BaseOperator._KnifeCheckOut_CheckOutBy" xml:space="preserve">
 <value>Tool Requisition Form</value>
@@ -4537,25 +4543,25 @@
 <value>Printing of document labels</value>
 </data>
 <data name="_Model._PrintDocument._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._PrintDocument._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._PrintDocument._ItemID" xml:space="preserve">
 <value>Material ID</value>
 </data>
 <data name="_Model._PrintDocument._ItemCode" xml:space="preserve">
-<value>Item number</value>
+<value>Part Number</value>
 </data>
 <data name="_Model._PrintDocument._ItemName" xml:space="preserve">
 <value>Product Name</value>
 </data>
 <data name="_Model._PrintDocument._SPECS" xml:space="preserve">
-<value>specifications</value>
+<value>Specifications</value>
 </data>
 <data name="_Model._PrintDocument._Description" xml:space="preserve">
-<value>describe</value>
+<value>Description</value>
 </data>
 <data name="_Model._PrintDocument._UnitName" xml:space="preserve">
 <value>unit</value>
@@ -4564,40 +4570,40 @@
 <value>quantity</value>
 </data>
 <data name="_Model._PrintDocument._ReceivedQty" xml:space="preserve">
-<value>Received quantity</value>
+<value>Received Quantity</value>
 </data>
 <data name="_Model._PrintDocument._ValidQty" xml:space="preserve">
 <value>Operable number</value>
 </data>
 <data name="_Model._PrintDocument._Seiban" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="_Model._PrintDocument._SeibanRandom" xml:space="preserve">
 <value>Number random code</value>
 </data>
 <data name="_Model._PrintDocument._OrgCode" xml:space="preserve">
-<value>Organizational code</value>
+<value>organization code</value>
 </data>
 <data name="_Model._PrintDocument._SupplierCode" xml:space="preserve">
-<value>supplier code</value>
+<value>Supplier Code</value>
 </data>
 <data name="_Model._PrintDocument._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._PrintDocument._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PrintDocument._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._PrintDocument._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._PrintDocument._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._KnifeTaskLog._TaskName" xml:space="preserve">
-<value>TASK</value>
+<value>Task Name</value>
 </data>
 <data name="_Model._KnifeTaskLog._OperationTime" xml:space="preserve">
 <value>execution time</value>
@@ -4606,19 +4612,19 @@
 <value>id</value>
 </data>
 <data name="_Model._KnifeTaskLog._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeTaskLog._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeTaskLog._CreateBy" xml:space="preserve">
 <value>Creator</value>
 </data>
 <data name="_Model._KnifeTaskLog._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.KnifeLifes" xml:space="preserve">
-<value>Tool life</value>
+<value>tool life</value>
 </data>
 <data name="_Model._KnifeLifes._ItemMaster" xml:space="preserve">
 <value>Raw materials</value>
@@ -4723,31 +4729,31 @@
 <value>Grinding life 10 average value</value>
 </data>
 <data name="_Model._KnifeLifes._IsUpdating" xml:space="preserve">
-<value>Automatic update</value>
+<value>Auto-update</value>
 </data>
 <data name="_Model._KnifeLifes._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._KnifeLifes._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._KnifeLifes._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._KnifeLifes._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._KnifeLifes._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.PrintSupplier" xml:space="preserve">
 <value>Supplier label printing</value>
 </data>
 <data name="_Model._PrintSupplier._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._PrintSupplier._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._PrintSupplier._Item" xml:space="preserve">
 <value>Raw materials</value>
@@ -4756,7 +4762,7 @@
 <value>quantity</value>
 </data>
 <data name="_Model._PrintSupplier._ReceivedQty" xml:space="preserve">
-<value>Received quantity</value>
+<value>Received Quantity</value>
 </data>
 <data name="_Model._PrintSupplier._ValidQty" xml:space="preserve">
 <value>Operable number</value>
@@ -4765,7 +4771,7 @@
 <value>batch number</value>
 </data>
 <data name="_Model._PrintSupplier._Seiban" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="_Model._PrintSupplier._SeibanRandom" xml:space="preserve">
 <value>Number random code</value>
@@ -4786,22 +4792,22 @@
 <value>id</value>
 </data>
 <data name="_Model._PrintSupplier._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PrintSupplier._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._PrintSupplier._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._PrintSupplier._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.PrintMO" xml:space="preserve">
 <value>Production printing</value>
 </data>
 <data name="_Model._PrintMO._CustomerCode" xml:space="preserve">
-<value>customer code</value>
+<value>Customer Code</value>
 </data>
 <data name="_Model._PrintMO._OrderWhName" xml:space="preserve">
 <value>Order storage location</value>
@@ -4813,7 +4819,7 @@
 <value>Raw materials</value>
 </data>
 <data name="_Model._PrintMO._Seiban" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="_Model._PrintMO._SeibanRandom" xml:space="preserve">
 <value>Number random code</value>
@@ -4825,7 +4831,7 @@
 <value>quantity</value>
 </data>
 <data name="_Model._PrintMO._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._PrintMO._DocNoChange" xml:space="preserve">
 <value>Number conversion</value>
@@ -4846,13 +4852,13 @@
 <value>id</value>
 </data>
 <data name="_Model._PrintMO._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._PrintMO._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._PrintMO._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._PrintMO._UpdateBy" xml:space="preserve">
 <value>modifier</value>
@@ -4870,43 +4876,43 @@
 <value>id</value>
 </data>
 <data name="_Model._BaseItemMasterTemp._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._BaseItemMasterTemp._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._BaseItemMasterTemp._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._BaseItemMasterTemp._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryMoveLocation" xml:space="preserve">
-<value>Transfer order</value>
+<value>Stock Transfer Form</value>
 </data>
 <data name="_Model._InventoryMoveLocation._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryMoveLocation._InWhLocation" xml:space="preserve">
 <value>Storage location</value>
 </data>
 <data name="_Model._InventoryMoveLocation._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryMoveLocation._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryMoveLocation._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryMoveLocation._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryMoveLocation._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryMoveLocation._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryMoveLocation._InventoryMoveLocationLine_InventoryMoveLocation" xml:space="preserve">
 <value>Single line transfer of inventory</value>
@@ -4915,10 +4921,10 @@
 <value>Single line transfer of inventory</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._InventoryMoveLocation" xml:space="preserve">
-<value>Transfer order</value>
+<value>Stock Transfer Form</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._BaseInventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._OutWhLocation" xml:space="preserve">
 <value>Outbound warehouse location</value>
@@ -4930,22 +4936,22 @@
 <value>quantity</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryOtherShipDocType" xml:space="preserve">
 <value>Other types of outbound documents</value>
@@ -4957,10 +4963,10 @@
 <value>organization</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._IsEffective" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._SourceSystemId" xml:space="preserve">
 <value>Source system primary key</value>
@@ -4969,7 +4975,7 @@
 <value>last-modified</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._Code" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._Name" xml:space="preserve">
 <value>name</value>
@@ -4978,19 +4984,19 @@
 <value>id</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._IsValid" xml:space="preserve">
-<value>Valid or not</value>
+<value>Is it effective</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._InventoryOtherShip_DocType" xml:space="preserve">
 <value>Other outbound orders</value>
@@ -5005,10 +5011,10 @@
 <value>Business Date</value>
 </data>
 <data name="_Model._InventoryOtherShip._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryOtherShip._DocType" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="_Model._InventoryOtherShip._BenefitOrganization" xml:space="preserve">
 <value>Beneficial organizations</value>
@@ -5026,22 +5032,22 @@
 <value>Shipper organization</value>
 </data>
 <data name="_Model._InventoryOtherShip._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryOtherShip._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryOtherShip._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryOtherShip._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryOtherShip._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryOtherShip._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryOtherShip._InventoryOtherShipLine_InventoryOtherShip" xml:space="preserve">
 <value>Other outbound single line</value>
@@ -5056,10 +5062,10 @@
 <value>ERP line ID</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._Inventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._Qty" xml:space="preserve">
 <value>quantity</value>
@@ -5068,22 +5074,22 @@
 <value>Quantity in Stock</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._InventoryOtherReceivementLine_InventoryOtherShipLine" xml:space="preserve">
 <value>Other inbound single line</value>
@@ -5098,28 +5104,28 @@
 <value>Business Date</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._IsScrap" xml:space="preserve">
 <value>Is it scrapped</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryOtherReceivement._InventoryOtherReceivementLine_InventoryOtherReceivement" xml:space="preserve">
 <value>Other inbound single line</value>
@@ -5134,7 +5140,7 @@
 <value>ERP line ID</value>
 </data>
 <data name="_Model._InventoryOtherReceivementLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._InventoryOtherReceivementLine._InventoryOtherShipLine" xml:space="preserve">
 <value>Other outbound single line</value>
@@ -5149,22 +5155,22 @@
 <value>quantity</value>
 </data>
 <data name="_Model._InventoryOtherReceivementLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryOtherReceivementLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryOtherReceivementLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryOtherReceivementLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryOtherReceivementLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryOtherReceivementLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryStockTaking" xml:space="preserve">
 <value>Inventory check sheet</value>
@@ -5176,7 +5182,7 @@
 <value>ERP tracking number</value>
 </data>
 <data name="_Model._InventoryStockTaking._DocNo" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="_Model._InventoryStockTaking._Dimension" xml:space="preserve">
 <value>Inventory dimension</value>
@@ -5188,40 +5194,40 @@
 <value>Submission time</value>
 </data>
 <data name="_Model._InventoryStockTaking._SubmitUser" xml:space="preserve">
-<value>presenter</value>
+<value>submitter</value>
 </data>
 <data name="_Model._InventoryStockTaking._ApproveTime" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="_Model._InventoryStockTaking._ApproveUser" xml:space="preserve">
 <value>reviewer</value>
 </data>
 <data name="_Model._InventoryStockTaking._CloseTime" xml:space="preserve">
-<value>closing time</value>
+<value>Closing Time</value>
 </data>
 <data name="_Model._InventoryStockTaking._CloseUser" xml:space="preserve">
 <value>Close people</value>
 </data>
 <data name="_Model._InventoryStockTaking._Status" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="_Model._InventoryStockTaking._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryStockTaking._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryStockTaking._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryStockTaking._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryStockTaking._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryStockTaking._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryStockTaking._InventoryStockTakingAreas_StockTaking" xml:space="preserve">
 <value>Inventory Count Sheet (Warehouse Area Table)</value>
@@ -5239,46 +5245,46 @@
 <value>Inventory check sheet</value>
 </data>
 <data name="_Model._InventoryStockTakingAreas._Area" xml:space="preserve">
-<value>Warehouse area</value>
+<value>reservoir area</value>
 </data>
 <data name="_Model._InventoryStockTakingAreas._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryStockTakingAreas._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryStockTakingAreas._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryStockTakingAreas._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryStockTakingAreas._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._StockTaking" xml:space="preserve">
 <value>Inventory check sheet</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._Location" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._LineNum" xml:space="preserve">
-<value>Serial Number</value>
+<value>serial number</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryStockTakingLocations._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryStockTakingLine" xml:space="preserve">
 <value>Inventory count line</value>
@@ -5287,10 +5293,10 @@
 <value>Inventory check sheet</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._DocLineNo" xml:space="preserve">
-<value>Line number</value>
+<value>line number</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._Inventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._ItemMaster" xml:space="preserve">
 <value>Raw materials</value>
@@ -5302,7 +5308,7 @@
 <value>Scan barcode</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._Qty" xml:space="preserve">
-<value>Inventory quantity</value>
+<value>Quantity in stock</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._Location" xml:space="preserve">
 <value>Actual inventory location</value>
@@ -5323,40 +5329,46 @@
 <value>Is it a tool ledger</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._OperatingUser" xml:space="preserve">
-<value>Inventory personnel</value>
+<value>inventory personnel</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._Memo" xml:space="preserve">
-<value>notes</value>
+<value>Remarks</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._Knife" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._Seiban" xml:space="preserve">
+<value>number</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._BatchNumber" xml:space="preserve">
+<value>batch number</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryStockTakingErpDiffLine" xml:space="preserve">
 <value>Inventory sheet ERP discrepancy data</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._StockTaking" xml:space="preserve">
-<value>Inventory sheet</value>
+<value>Inventory List</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._Item" xml:space="preserve">
 <value>Raw materials</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._Seiban" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._WmsQty" xml:space="preserve">
 <value>Quantity of this system</value>
@@ -5368,16 +5380,16 @@
 <value>id</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryStockTakingErpDiffLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model.InventoryErpDiff" xml:space="preserve">
 <value>ERP reconciliation</value>
@@ -5389,7 +5401,7 @@
 <value>Raw materials</value>
 </data>
 <data name="_Model._InventoryErpDiff._Seiban" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="_Model._InventoryErpDiff._WmsQty" xml:space="preserve">
 <value>WMS quantity</value>
@@ -5397,20 +5409,23 @@
 <data name="_Model._InventoryErpDiff._ErpQty" xml:space="preserve">
 <value>ERP quantity</value>
 </data>
+<data name="_Model._InventoryErpDiff._SyncItem" xml:space="preserve">
+<value>ERP material ID</value>
+</data>
 <data name="_Model._InventoryErpDiff._ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="_Model._InventoryErpDiff._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryErpDiff._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryErpDiff._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryErpDiff._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
 </data>
 <data name="_Model._InventoryErpDiff._InventoryErpDiffLine_ErpDiff" xml:space="preserve">
 <value>ERP reconciliation bank</value>
@@ -5422,7 +5437,7 @@
 <value>ERP reconciliation head</value>
 </data>
 <data name="_Model._InventoryErpDiffLine._Inventory" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="_Model._InventoryErpDiffLine._Qty" xml:space="preserve">
 <value>quantity</value>
@@ -5431,16 +5446,79 @@
 <value>id</value>
 </data>
 <data name="_Model._InventoryErpDiffLine._CreateTime" xml:space="preserve">
-<value>Creation time</value>
+<value>Creation Time</value>
 </data>
 <data name="_Model._InventoryErpDiffLine._UpdateTime" xml:space="preserve">
-<value>Change time</value>
+<value>modification time</value>
 </data>
 <data name="_Model._InventoryErpDiffLine._CreateBy" xml:space="preserve">
-<value>founder</value>
+<value>Creator</value>
 </data>
 <data name="_Model._InventoryErpDiffLine._UpdateBy" xml:space="preserve">
-<value>Modified By</value>
+<value>modifier</value>
+</data>
+<data name="_Model.InventorySplitSingle" xml:space="preserve">
+<value>Inventory split order</value>
+</data>
+<data name="_Model._InventorySplitSingle._DocNo" xml:space="preserve">
+<value>tracking number</value>
+</data>
+<data name="_Model._InventorySplitSingle._OriginalInv" xml:space="preserve">
+<value>Original inventory information</value>
+</data>
+<data name="_Model._InventorySplitSingle._OriginalQty" xml:space="preserve">
+<value>original quantity</value>
+</data>
+<data name="_Model._InventorySplitSingle._Memo" xml:space="preserve">
+<value>Remarks</value>
+</data>
+<data name="_Model._InventorySplitSingle._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventorySplitSingle._CreateTime" xml:space="preserve">
+<value>Creation Time</value>
+</data>
+<data name="_Model._InventorySplitSingle._UpdateTime" xml:space="preserve">
+<value>modification time</value>
+</data>
+<data name="_Model._InventorySplitSingle._CreateBy" xml:space="preserve">
+<value>Creator</value>
+</data>
+<data name="_Model._InventorySplitSingle._UpdateBy" xml:space="preserve">
+<value>modifier</value>
+</data>
+<data name="_Model._InventorySplitSingle._InventorySplitSingleLine_SplitSingle" xml:space="preserve">
+<value>Inventory split single line</value>
+</data>
+<data name="_Model.InventorySplitSingleLine" xml:space="preserve">
+<value>Inventory split single line</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._SplitSingle" xml:space="preserve">
+<value>Inventory split order</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._NewInv" xml:space="preserve">
+<value>New inventory information</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._Qty" xml:space="preserve">
+<value>quantity</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._Memo" xml:space="preserve">
+<value>Remarks</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._CreateTime" xml:space="preserve">
+<value>Creation Time</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._UpdateTime" xml:space="preserve">
+<value>modification time</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._CreateBy" xml:space="preserve">
+<value>Creator</value>
+</data>
+<data name="_Model._InventorySplitSingleLine._UpdateBy" xml:space="preserve">
+<value>modifier</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>ordinary</value>
@@ -5449,7 +5527,7 @@
 <value>abnormal</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Debug" xml:space="preserve">
-<value>debugging</value>
+<value>debug</value>
 </data>
 <data name="_Enum._GenderEnum._Male" xml:space="preserve">
 <value>male</value>
@@ -5461,7 +5539,7 @@
 <value>effective</value>
 </data>
 <data name="_Enum._EffectiveEnum._Ineffective" xml:space="preserve">
-<value>lose efficacy</value>
+<value>failure</value>
 </data>
 <data name="_Enum._WhShipTypeEnum._ToCustomer" xml:space="preserve">
 <value>Direct delivery to customers</value>
@@ -5473,67 +5551,67 @@
 <value>Inventory stocking/waiting for notification for shipment</value>
 </data>
 <data name="_Enum._WhShipTypeEnum._SpotGoods" xml:space="preserve">
-<value>in stock</value>
+<value>spot</value>
 </data>
 <data name="_Enum._WhAreaEnum._Normal" xml:space="preserve">
 <value>normal</value>
 </data>
 <data name="_Enum._WhAreaEnum._WaitForInspect" xml:space="preserve">
-<value>Pending inspection</value>
+<value>to be inspected</value>
 </data>
 <data name="_Enum._WhAreaEnum._WaitForReceive" xml:space="preserve">
-<value>due in</value>
+<value>to be collected</value>
 </data>
 <data name="_Enum._WhAreaEnum._WaitForDeliver" xml:space="preserve">
-<value>Pending</value>
+<value>to be sent</value>
 </data>
 <data name="_Enum._WhAreaEnum._UnQualified" xml:space="preserve">
 <value>unqualified</value>
 </data>
 <data name="_Enum._WhAreaEnum._Rejected" xml:space="preserve">
-<value>return of goods</value>
+<value>return</value>
 </data>
 <data name="_Enum._WhAreaEnum._Reinspect" xml:space="preserve">
-<value>Recheck</value>
+<value>re-examination</value>
 </data>
 <data name="_Enum._WhAreaEnum._LineEdge" xml:space="preserve">
-<value>Line edge</value>
+<value>line-side</value>
 </data>
 <data name="_Enum._WhAreaEnum._Inspected" xml:space="preserve">
-<value>Checked</value>
+<value>Inspected</value>
 </data>
 <data name="_Enum._WhLocationEnum._Normal" xml:space="preserve">
 <value>normal</value>
 </data>
 <data name="_Enum._WhLocationEnum._WaitForInspect" xml:space="preserve">
-<value>Pending inspection</value>
+<value>to be inspected</value>
 </data>
 <data name="_Enum._WhLocationEnum._WaitForReceive" xml:space="preserve">
-<value>due in</value>
+<value>to be collected</value>
 </data>
 <data name="_Enum._WhLocationEnum._WaitForDeliver" xml:space="preserve">
-<value>Pending</value>
+<value>to be sent</value>
 </data>
 <data name="_Enum._WhLocationEnum._UnQualified" xml:space="preserve">
 <value>unreasonable</value>
 </data>
 <data name="_Enum._WhLocationEnum._Rejected" xml:space="preserve">
-<value>return of goods</value>
+<value>return</value>
 </data>
 <data name="_Enum._WhLocationEnum._Reinspect" xml:space="preserve">
-<value>Recheck</value>
+<value>re-examination</value>
 </data>
 <data name="_Enum._WhLocationEnum._LineEdge" xml:space="preserve">
-<value>Line edge</value>
+<value>line-side</value>
 </data>
 <data name="_Enum._WhLocationEnum._Inspected" xml:space="preserve">
-<value>Checked</value>
+<value>Inspected</value>
 </data>
 <data name="_Enum._ItemFormAttributeEnum._MakePart" xml:space="preserve">
 <value>Manufacturing parts</value>
 </data>
 <data name="_Enum._ItemFormAttributeEnum._PurchasePart" xml:space="preserve">
-<value>Purchase Part</value>
+<value>purchased parts</value>
 </data>
 <data name="_Enum._ItemFormAttributeEnum._SubcontractPart" xml:space="preserve">
 <value>Subcontracted Item</value>
@@ -5548,7 +5626,7 @@
 <value>shipping notice</value>
 </data>
 <data name="_Enum._DocTypeEnum._Ship" xml:space="preserve">
-<value>delivery order</value>
+<value>Delivery Note</value>
 </data>
 <data name="_Enum._DocTypeEnum._RMA" xml:space="preserve">
 <value>Return processing</value>
@@ -5563,7 +5641,7 @@
 <value>Purchase and delivery</value>
 </data>
 <data name="_Enum._DocTypeEnum._PurchaseReceivement" xml:space="preserve">
-<value>Purchase receipt</value>
+<value>Purchase Receiving</value>
 </data>
 <data name="_Enum._DocTypeEnum._PurchaseReturn" xml:space="preserve">
 <value>Purchase and return materials</value>
@@ -5578,13 +5656,13 @@
 <value>Production of pending materials</value>
 </data>
 <data name="_Enum._DocTypeEnum._ProductionIssue" xml:space="preserve">
-<value>Production material requisition</value>
+<value>Material requisition for production</value>
 </data>
 <data name="_Enum._DocTypeEnum._ProductionReturnIssue" xml:space="preserve">
-<value>Production return materials</value>
+<value>Production Return</value>
 </data>
 <data name="_Enum._DocTypeEnum._ProductionRcvRpt" xml:space="preserve">
-<value>Production warehousing</value>
+<value>Production Put-in Storage</value>
 </data>
 <data name="_Enum._DocTypeEnum._InventoryOtherShip" xml:space="preserve">
 <value>Other outbound orders</value>
@@ -5665,10 +5743,10 @@
 <value>constant</value>
 </data>
 <data name="_Enum._SegmentTypeEnum._OrganizationCode" xml:space="preserve">
-<value>Organizational code</value>
+<value>organization code</value>
 </data>
 <data name="_Enum._SegmentTypeEnum._CurrentDate" xml:space="preserve">
-<value>current date</value>
+<value>Current date</value>
 </data>
 <data name="_Enum._SegmentTypeEnum._Serial" xml:space="preserve">
 <value>serial number</value>
@@ -5872,7 +5950,7 @@
 <value>Transfer in order deletion</value>
 </data>
 <data name="_Enum._OperationTypeEnum._InventoryMoveLocation" xml:space="preserve">
-<value>Moving inventory</value>
+<value>relocation of inventory</value>
 </data>
 <data name="_Enum._PurchaseReceivementInspectStatusEnum._NotInspect" xml:space="preserve">
 <value>Unchecked</value>
@@ -5884,7 +5962,7 @@
 <value>Verified</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineStatusEnum._NotReceive" xml:space="preserve">
-<value>Not received goods</value>
+<value>Not received</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineStatusEnum._PartReceive" xml:space="preserve">
 <value>Partial receipt of goods</value>
@@ -5893,7 +5971,7 @@
 <value>All received goods</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineStatusEnum._PartInWh" xml:space="preserve">
-<value>Partial storage</value>
+<value>partial warehousing</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineStatusEnum._AllInWh" xml:space="preserve">
 <value>All stored in the warehouse</value>
@@ -5914,7 +5992,7 @@
 <value>Outsourced receipt of goods</value>
 </data>
 <data name="_Enum._PurchaseReceivementStatusEnum._NotReceive" xml:space="preserve">
-<value>Not received goods</value>
+<value>Not received</value>
 </data>
 <data name="_Enum._PurchaseReceivementStatusEnum._PartReceive" xml:space="preserve">
 <value>Partial receipt of goods</value>
@@ -5923,7 +6001,7 @@
 <value>All received goods</value>
 </data>
 <data name="_Enum._PurchaseReceivementStatusEnum._PartInWh" xml:space="preserve">
-<value>Partial storage</value>
+<value>partial warehousing</value>
 </data>
 <data name="_Enum._PurchaseReceivementStatusEnum._AllInWh" xml:space="preserve">
 <value>All stored in the warehouse</value>
@@ -5944,7 +6022,7 @@
 <value>Pre process (outsourced) waste</value>
 </data>
 <data name="_Enum._PurchaseReturnStatusEnum._InWh" xml:space="preserve">
-<value>In the library</value>
+<value>in stock</value>
 </data>
 <data name="_Enum._PurchaseReturnStatusEnum._PartOff" xml:space="preserve">
 <value>Partially delisted</value>
@@ -5959,7 +6037,7 @@
 <value>All shipments</value>
 </data>
 <data name="_Enum._PurchaseReturnLineStatusEnum._InWh" xml:space="preserve">
-<value>In the library</value>
+<value>in stock</value>
 </data>
 <data name="_Enum._PurchaseReturnLineStatusEnum._PartOff" xml:space="preserve">
 <value>Partially delisted</value>
@@ -5974,13 +6052,13 @@
 <value>All shipments</value>
 </data>
 <data name="_Enum._KnifeStatusEnum._InStock" xml:space="preserve">
-<value>In the library</value>
+<value>in stock</value>
 </data>
 <data name="_Enum._KnifeStatusEnum._CheckOut" xml:space="preserve">
-<value>use</value>
+<value>draw</value>
 </data>
 <data name="_Enum._KnifeStatusEnum._Transferring" xml:space="preserve">
-<value>allocate and transfer</value>
+<value>transfer</value>
 </data>
 <data name="_Enum._KnifeStatusEnum._Scrapped" xml:space="preserve">
 <value>scrap</value>
@@ -5994,6 +6072,9 @@
 <data name="_Enum._KnifeStatusEnum._DefectiveReturned" xml:space="preserve">
 <value>Defective returns</value>
 </data>
+<data name="_Enum._KnifeStatusEnum._inventoryLoss" xml:space="preserve">
+<value>inventory loss</value>
+</data>
 <data name="_Enum._KnifeScrapTypeEnum._NormalScrap" xml:space="preserve">
 <value>Ordinary scrap</value>
 </data>
@@ -6004,16 +6085,16 @@
 <value>open</value>
 </data>
 <data name="_Enum._KnifeOrderStatusEnum._Approved" xml:space="preserve">
-<value>Audited</value>
+<value>Reviewed</value>
 </data>
 <data name="_Enum._KnifeOrderStatusEnum._Close" xml:space="preserve">
-<value>close</value>
+<value>Close</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._Created" xml:space="preserve">
-<value>put on record</value>
+<value>create a record</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._CheckOut" xml:space="preserve">
-<value>use</value>
+<value>draw</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._CheckIn" xml:space="preserve">
 <value>return</value>
@@ -6025,7 +6106,7 @@
 <value>transfer out</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._TransferIn" xml:space="preserve">
-<value>call in</value>
+<value>transfer in</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._GrindRequest" xml:space="preserve">
 <value>Grinding Application</value>
@@ -6064,7 +6145,7 @@
 <value>Return of combination accessories</value>
 </data>
 <data name="_Enum._InventoryTransferOutManualStatusEnum._InWh" xml:space="preserve">
-<value>In the library</value>
+<value>in stock</value>
 </data>
 <data name="_Enum._InventoryTransferOutManualStatusEnum._PartOff" xml:space="preserve">
 <value>Partially delisted</value>
@@ -6079,7 +6160,7 @@
 <value>All shipments</value>
 </data>
 <data name="_Enum._InventoryTransferOutManualLineStatusEnum._InWh" xml:space="preserve">
-<value>In the library</value>
+<value>in stock</value>
 </data>
 <data name="_Enum._InventoryTransferOutManualLineStatusEnum._PartOff" xml:space="preserve">
 <value>Partially delisted</value>
@@ -6100,7 +6181,7 @@
 <value>Manually call up</value>
 </data>
 <data name="_Enum._InventoryTransferInStatusEnum._NotReceive" xml:space="preserve">
-<value>Not received goods</value>
+<value>Not received</value>
 </data>
 <data name="_Enum._InventoryTransferInStatusEnum._PartReceive" xml:space="preserve">
 <value>Partial receipt of goods</value>
@@ -6109,13 +6190,13 @@
 <value>All received goods</value>
 </data>
 <data name="_Enum._InventoryTransferInStatusEnum._PartInWh" xml:space="preserve">
-<value>Partial storage</value>
+<value>partial warehousing</value>
 </data>
 <data name="_Enum._InventoryTransferInStatusEnum._AllInWh" xml:space="preserve">
 <value>All stored in the warehouse</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._NotReceive" xml:space="preserve">
-<value>Not received goods</value>
+<value>Not received</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._PartReceive" xml:space="preserve">
 <value>Partial receipt of goods</value>
@@ -6124,7 +6205,7 @@
 <value>All received goods</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._PartInWh" xml:space="preserve">
-<value>Partial storage</value>
+<value>partial warehousing</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._AllInWh" xml:space="preserve">
 <value>All stored in the warehouse</value>
@@ -6133,10 +6214,10 @@
 <value>storage location</value>
 </data>
 <data name="_Enum._InventoryStockTakingDimensionEnum._Area" xml:space="preserve">
-<value>Warehouse area</value>
+<value>reservoir area</value>
 </data>
 <data name="_Enum._InventoryStockTakingDimensionEnum._Location" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="_Enum._InventoryStockTakingStatusEnum._Opened" xml:space="preserve">
 <value>open</value>
@@ -6148,7 +6229,7 @@
 <value>Approved</value>
 </data>
 <data name="_Enum._InventoryStockTakingStatusEnum._Closed" xml:space="preserve">
-<value>close</value>
+<value>Close</value>
 </data>
 <data name="_Enum._InventoryStockTakingStatusEnum._Locked" xml:space="preserve">
 <value>Inventory locking</value>
@@ -6163,313 +6244,313 @@
 <value>flat</value>
 </data>
 <data name="_Enum._GainLossStatusEnum._Loss" xml:space="preserve">
-<value>lose money</value>
+<value>lose</value>
 </data>
 <data name="_Enum._GainLossStatusEnum._Gain" xml:space="preserve">
-<value>Profit</value>
+<value>profit</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Index" xml:space="preserve">
 <value>User Management</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Password" xml:space="preserve">
-<value>Change Password</value>
+<value>Change password</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseOrganization.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseOrganization.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseOrganization.Index" xml:space="preserve">
 <value>Organization List</value>
 </data>
 <data name="_Page.BaseData.BaseOrganization.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseOrganization.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseOrganization.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseDepartment.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseDepartment.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseDepartment.Index" xml:space="preserve">
 <value>Department List</value>
 </data>
 <data name="_Page.BaseData.BaseDepartment.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseDepartment.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseDepartment.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseUnit.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseUnit.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseUnit.Index" xml:space="preserve">
 <value>Unit List</value>
 </data>
 <data name="_Page.BaseData.BaseUnit.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseUnit.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseUnit.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseWareHouse.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseWareHouse.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseWareHouse.Index" xml:space="preserve">
 <value>Storage Location List</value>
 </data>
 <data name="_Page.BaseData.BaseWareHouse.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseWareHouse.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseWareHouse.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseWhArea.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseWhArea.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseWhArea.Index" xml:space="preserve">
 <value>Warehouse List</value>
 </data>
 <data name="_Page.BaseData.BaseWhArea.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseWhArea.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseWhArea.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseWhLocation.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseWhLocation.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseWhLocation.Index" xml:space="preserve">
 <value>Location List</value>
 </data>
 <data name="_Page.BaseData.BaseWhLocation.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseWhLocation.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseWhLocation.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseAnalysisType.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseAnalysisType.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseAnalysisType.Index" xml:space="preserve">
 <value>List of Material Analysis Categories</value>
 </data>
 <data name="_Page.BaseData.BaseAnalysisType.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseAnalysisType.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseAnalysisType.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseItemCategory.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseItemCategory.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseItemCategory.Index" xml:space="preserve">
 <value>Material classification list</value>
 </data>
 <data name="_Page.BaseData.BaseItemCategory.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseItemCategory.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseItemCategory.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseUserWhRelation.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseUserWhRelation.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseUserWhRelation.Index" xml:space="preserve">
 <value>List of user storage location comparison relationships</value>
 </data>
 <data name="_Page.BaseData.BaseUserWhRelation.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseUserWhRelation.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseUserWhRelation.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseInventory.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseInventory.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseInventory.Index" xml:space="preserve">
 <value>Inventory Information List</value>
 </data>
 <data name="_Page.BaseData.BaseInventory.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseInventory.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseInventory.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseItemMaster.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseItemMaster.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseItemMaster.Index" xml:space="preserve">
 <value>Material List</value>
 </data>
 <data name="_Page.BaseData.BaseItemMaster.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseItemMaster.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseItemMaster.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryPalletVirtual.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryPalletVirtual.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryPalletVirtual.Index" xml:space="preserve">
 <value>List of group consignment notes</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryPalletVirtual.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryPalletVirtual.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryPalletVirtual.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryFreeze.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryFreeze.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryFreeze.Index" xml:space="preserve">
 <value>Inventory freeze list</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryFreeze.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryFreeze.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryFreeze.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryUnfreeze.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryUnfreeze.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryUnfreeze.Index" xml:space="preserve">
 <value>List of inventory thawing orders</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryUnfreeze.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryUnfreeze.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryUnfreeze.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceDefine.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceDefine.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceDefine.Index" xml:space="preserve">
 <value>Batch rule definition list</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceDefine.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceDefine.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceDefine.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceRecords.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceRecords.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceRecords.Index" xml:space="preserve">
 <value>Batch Flow Record Table List</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceRecords.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseSequenceRecords.Import" xml:space="preserve">
 <value>import</value>
@@ -6478,262 +6559,262 @@
 <value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseSysPara.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseSysPara.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseSysPara.Index" xml:space="preserve">
 <value>List of System Parameter Settings</value>
 </data>
 <data name="_Page.BaseData.BaseSysPara.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseSysPara.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseSysPara.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventorySplit.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventorySplit.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventorySplit.Index" xml:space="preserve">
 <value>Inventory splitting list</value>
 </data>
 <data name="_Page.InventoryManagement.InventorySplit.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventorySplit.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventorySplit.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryAdjustDirect.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryAdjustDirect.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryAdjustDirect.Index" xml:space="preserve">
 <value>Inventorya Adjusted Direct List</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryAdjustDirect.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryAdjustDirect.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryAdjustDirect.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseInventoryLog.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseInventoryLog.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseInventoryLog.Index" xml:space="preserve">
 <value>Inventory flow (log) list</value>
 </data>
 <data name="_Page.BaseData.BaseInventoryLog.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseInventoryLog.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseInventoryLog.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseSupplier.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseSupplier.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseSupplier.Index" xml:space="preserve">
 <value>Supplier List</value>
 </data>
 <data name="_Page.BaseData.BaseSupplier.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseSupplier.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseSupplier.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReceivement.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReceivement.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReceivement.Index" xml:space="preserve">
 <value>Purchase Receipt List</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReceivement.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReceivement.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReceivement.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseBarCode.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseBarCode.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseBarCode.Index" xml:space="preserve">
 <value>Barcode List</value>
 </data>
 <data name="_Page.BaseData.BaseBarCode.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseBarCode.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseBarCode.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseDocInventoryRelation.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseDocInventoryRelation.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseDocInventoryRelation.Index" xml:space="preserve">
 <value>List of Document Inventory Association Relationships</value>
 </data>
 <data name="_Page.BaseData.BaseDocInventoryRelation.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseDocInventoryRelation.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseDocInventoryRelation.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReturn.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReturn.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReturn.Index" xml:space="preserve">
 <value>List of Purchase Return Orders</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReturn.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReturn.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.PurchaseManagement.PurchaseReturn.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirect.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirect.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirect.Index" xml:space="preserve">
 <value>Directly access the list of orders</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirect.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirect.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirect.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferIn.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferIn.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferIn.Index" xml:space="preserve">
 <value>Transfer in order list</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferIn.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferIn.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferIn.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutManual.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutManual.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutManual.Index" xml:space="preserve">
 <value>Manually retrieve the list of orders</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutManual.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutManual.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutManual.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Index" xml:space="preserve">
 <value>Directly retrieve the list of document types</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryTransferOutDirectDocType.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.BaseData.BaseOperator.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.BaseData.BaseOperator.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.BaseData.BaseOperator.Index" xml:space="preserve">
 <value>Salesperson List</value>
 </data>
 <data name="_Page.BaseData.BaseOperator.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.BaseData.BaseOperator.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.BaseData.BaseOperator.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.KnifeManagement.Knife.Index" xml:space="preserve">
 <value>Tool List</value>
 </data>
 <data name="_Page.KnifeManagement.Knife.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.Knife.Import" xml:space="preserve">
 <value>import</value>
@@ -6742,7 +6823,7 @@
 <value>List of tool combinations</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCombine.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCombine.Import" xml:space="preserve">
 <value>import</value>
@@ -6751,319 +6832,337 @@
 <value>Tool operation list</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeOperation.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeOperation.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckIn.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckIn.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckIn.Index" xml:space="preserve">
 <value>List of Tool Return Orders</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckIn.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckIn.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckIn.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckOut.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckOut.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckOut.Index" xml:space="preserve">
 <value>List of Tool Requisition Forms</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckOut.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckOut.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeCheckOut.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindIn.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindIn.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindIn.Index" xml:space="preserve">
 <value>Tool Grinding Return List</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindIn.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindIn.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindIn.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindOut.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindOut.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindOut.Index" xml:space="preserve">
 <value>List of Tool Grinding Delivery Orders</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindOut.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindOut.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindOut.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindRequest.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindRequest.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindRequest.Index" xml:space="preserve">
 <value>List of Tool Grinding Application Forms</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindRequest.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindRequest.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeGrindRequest.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeScrap.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeScrap.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeScrap.Index" xml:space="preserve">
 <value>List of Tool Scrap Orders</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeScrap.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeScrap.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeScrap.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferIn.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferIn.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferIn.Index" xml:space="preserve">
 <value>Tool transfer order list</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferIn.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferIn.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferIn.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferOut.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferOut.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferOut.Index" xml:space="preserve">
 <value>Tool retrieval list</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferOut.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferOut.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.KnifeManagement.KnifeTransferOut.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.PrintManagement.PrintDocument.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.PrintManagement.PrintDocument.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.PrintManagement.PrintDocument.Index" xml:space="preserve">
 <value>List of document label printing</value>
 </data>
 <data name="_Page.PrintManagement.PrintDocument.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.PrintManagement.PrintDocument.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.PrintManagement.PrintDocument.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.PrintManagement.PrintSupplier.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.PrintManagement.PrintSupplier.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.PrintManagement.PrintSupplier.Index" xml:space="preserve">
 <value>Supplier label printing list</value>
 </data>
 <data name="_Page.PrintManagement.PrintSupplier.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.PrintManagement.PrintSupplier.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.PrintManagement.PrintSupplier.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.PrintManagement.PrintMO.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.PrintManagement.PrintMO.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.PrintManagement.PrintMO.Index" xml:space="preserve">
 <value>Production Printing List</value>
 </data>
 <data name="_Page.PrintManagement.PrintMO.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.PrintManagement.PrintMO.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.PrintManagement.PrintMO.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShipDocType.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShipDocType.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShipDocType.Index" xml:space="preserve">
 <value>List of other types of outbound documents</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShipDocType.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShipDocType.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShipDocType.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShip.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShip.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShip.Index" xml:space="preserve">
 <value>List of other outbound orders</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShip.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShip.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherShip.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryMoveLocation.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryMoveLocation.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryMoveLocation.Index" xml:space="preserve">
 <value>List of transfer orders</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryMoveLocation.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryMoveLocation.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryMoveLocation.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherReceivement.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherReceivement.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherReceivement.Index" xml:space="preserve">
 <value>Other inventory list</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherReceivement.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherReceivement.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryOtherReceivement.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryStockTaking.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryStockTaking.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryStockTaking.Index" xml:space="preserve">
 <value>Inventory list of storage locations</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryStockTaking.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryStockTaking.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryStockTaking.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryErpDiff.Create" xml:space="preserve">
-<value>newly added</value>
+<value>add</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryErpDiff.Edit" xml:space="preserve">
-<value>modify</value>
+<value>revise  amend  modify  edit  alter</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryErpDiff.Index" xml:space="preserve">
 <value>ERP Reconciliation List</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryErpDiff.Details" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryErpDiff.Import" xml:space="preserve">
 <value>import</value>
 </data>
 <data name="_Page.InventoryManagement.InventoryErpDiff.BatchEdit" xml:space="preserve">
-<value>bulk operation</value>
+<value>Batch operation</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Create" xml:space="preserve">
+<value>add</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Edit" xml:space="preserve">
+<value>revise  amend  modify  edit  alter</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Index" xml:space="preserve">
+<value>Inventory split order list</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Details" xml:space="preserve">
+<value>Details</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventorySplitSingle.BatchEdit" xml:space="preserve">
+<value>Batch operation</value>
 </data>
 <data name="Page.详情" xml:space="preserve">
-<value>details</value>
+<value>Details</value>
 </data>
 <data name="Page.是否生产组织" xml:space="preserve">
 <value>Is it a production organization</value>
@@ -7072,7 +7171,7 @@
 <value>Is it a sales organization</value>
 </data>
 <data name="Page.是否生效" xml:space="preserve">
-<value>Is it effective</value>
+<value>Whether it is effective</value>
 </data>
 <data name="Page.来源系统主键" xml:space="preserve">
 <value>Source system primary key</value>
@@ -7090,10 +7189,10 @@
 <value>Shipping attributes</value>
 </data>
 <data name="Page.是否上架" xml:space="preserve">
-<value>Is it listed</value>
+<value>Whether to launch</value>
 </data>
 <data name="Page.编码" xml:space="preserve">
-<value>code</value>
+<value>encoding</value>
 </data>
 <data name="Page.名称" xml:space="preserve">
 <value>name</value>
@@ -7105,7 +7204,7 @@
 <value>Type of storage area</value>
 </data>
 <data name="Page.库区" xml:space="preserve">
-<value>Warehouse area</value>
+<value>reservoir area</value>
 </data>
 <data name="Page.库位类型" xml:space="preserve">
 <value>location type</value>
@@ -7114,19 +7213,19 @@
 <value>Inventory locking</value>
 </data>
 <data name="Page.描述" xml:space="preserve">
-<value>describe</value>
+<value>Description</value>
 </data>
 <data name="Page.分析类别" xml:space="preserve">
 <value>Analysis category</value>
 </data>
 <data name="Page.生产部门" xml:space="preserve">
-<value>production department</value>
+<value>Production Department</value>
 </data>
 <data name="Page.料品" xml:space="preserve">
 <value>Raw materials</value>
 </data>
 <data name="Page.库位" xml:space="preserve">
-<value>Warehouse location</value>
+<value>location</value>
 </data>
 <data name="Page.批号" xml:space="preserve">
 <value>batch number</value>
@@ -7135,7 +7234,7 @@
 <value>serial number</value>
 </data>
 <data name="Page.番号" xml:space="preserve">
-<value>designation</value>
+<value>number</value>
 </data>
 <data name="Page.数量" xml:space="preserve">
 <value>quantity</value>
@@ -7147,13 +7246,13 @@
 <value>Type of material source</value>
 </data>
 <data name="Page.冻结状态" xml:space="preserve">
-<value>Frozen state</value>
+<value>frozen state</value>
 </data>
 <data name="Page.ID" xml:space="preserve">
 <value>id</value>
 </data>
 <data name="Page.业务操作" xml:space="preserve">
-<value>Business Operations</value>
+<value>business operations</value>
 </data>
 <data name="Page.业务单据" xml:space="preserve">
 <value>business document</value>
@@ -7168,7 +7267,7 @@
 <value>classification</value>
 </data>
 <data name="Page.规格" xml:space="preserve">
-<value>specifications</value>
+<value>Specifications</value>
 </data>
 <data name="Page.型号" xml:space="preserve">
 <value>model</value>
@@ -7186,7 +7285,7 @@
 <value>Default storage location</value>
 </data>
 <data name="Page.形态属性" xml:space="preserve">
-<value>Form attribute</value>
+<value>morphological attribute</value>
 </data>
 <data name="Page.属性" xml:space="preserve">
 <value>attribute</value>
@@ -7198,7 +7297,7 @@
 <value>power</value>
 </data>
 <data name="Page.安全库存" xml:space="preserve">
-<value>Safety stock</value>
+<value>safety stock</value>
 </data>
 <data name="Page.生产周期" xml:space="preserve">
 <value>Production cycle (days)</value>
@@ -7210,10 +7309,10 @@
 <value>Automatically determine the quantity of individual orders</value>
 </data>
 <data name="Page.库存信息" xml:space="preserve">
-<value>Inventory information</value>
+<value>inventory information</value>
 </data>
 <data name="Page.托盘码" xml:space="preserve">
-<value>Tray code</value>
+<value>pallet code</value>
 </data>
 <data name="Page.托盘状态" xml:space="preserve">
 <value>Tray status</value>
@@ -7222,7 +7321,7 @@
 <value>Transaction version</value>
 </data>
 <data name="Page.单号" xml:space="preserve">
-<value>odd numbers</value>
+<value>tracking number</value>
 </data>
 <data name="Page.冻结原因" xml:space="preserve">
 <value>Reason for freezing</value>
@@ -7240,7 +7339,7 @@
 <value>Segment</value>
 </data>
 <data name="Page.流水号位数" xml:space="preserve">
-<value>Number of digits in the serial number</value>
+<value>number of digits in serial number</value>
 </data>
 <data name="Page.补位字符" xml:space="preserve">
 <value>Supplementary characters</value>
@@ -7249,7 +7348,7 @@
 <value>date format</value>
 </data>
 <data name="Page.单据类型" xml:space="preserve">
-<value>Document type</value>
+<value>Document Type</value>
 </data>
 <data name="Page.批次规则定义主表" xml:space="preserve">
 <value>Batch rule definition main table</value>
@@ -7270,10 +7369,10 @@
 <value>Original inventory quantity</value>
 </data>
 <data name="Page.拆分数量" xml:space="preserve">
-<value>Split quantity</value>
+<value>Split Quantity</value>
 </data>
 <data name="Page.差异数量" xml:space="preserve">
-<value>Difference quantity</value>
+<value>quantity of differences</value>
 </data>
 <data name="Page.来源库存信息" xml:space="preserve">
 <value>Source inventory information</value>
@@ -7285,10 +7384,10 @@
 <value>Change in the number of sources</value>
 </data>
 <data name="Page.目标数量变化" xml:space="preserve">
-<value>Target quantity change</value>
+<value>Change in target quantity</value>
 </data>
 <data name="Page.供应商简称" xml:space="preserve">
-<value>Supplier abbreviation</value>
+<value>Supplier Abbreviation</value>
 </data>
 <data name="Page.ERP提交人" xml:space="preserve">
 <value>ERP submitter</value>
@@ -7300,19 +7399,19 @@
 <value>supplier</value>
 </data>
 <data name="Page.业务类型" xml:space="preserve">
-<value>Business type</value>
+<value>Business Type</value>
 </data>
 <data name="Page.检验状态" xml:space="preserve">
-<value>inspection status</value>
+<value>Inspection Status</value>
 </data>
 <data name="Page.状态" xml:space="preserve">
-<value>state</value>
+<value>status</value>
 </data>
 <data name="Page.合格数量" xml:space="preserve">
-<value>Qualified quantity</value>
+<value>Qualified Quantity</value>
 </data>
 <data name="Page.不合格数量" xml:space="preserve">
-<value>Unqualified quantity</value>
+<value>unqualified quantity</value>
 </data>
 <data name="Page.不合格接收数量" xml:space="preserve">
 <value>Unqualified acceptance quantity</value>
@@ -7327,7 +7426,7 @@
 <value>Quantity to be inspected</value>
 </data>
 <data name="Page.待入库数量" xml:space="preserve">
-<value>Quantity to be stocked</value>
+<value>Quantity to be warehoused</value>
 </data>
 <data name="Page.已检验数量" xml:space="preserve">
 <value>Verified quantity</value>
@@ -7336,7 +7435,7 @@
 <value>Received quantity</value>
 </data>
 <data name="Page.已入库数量" xml:space="preserve">
-<value>Quantity already in stock</value>
+<value>Quantity in Stock</value>
 </data>
 <data name="Page.不合格退料处理方式" xml:space="preserve">
 <value>Unqualified material return handling method</value>
@@ -7348,16 +7447,16 @@
 <value>inspector</value>
 </data>
 <data name="Page.来源单据号" xml:space="preserve">
-<value>Source document number</value>
+<value>Source Document Number</value>
 </data>
 <data name="Page.条码" xml:space="preserve">
-<value>bar code</value>
+<value>barcode</value>
 </data>
 <data name="Page.序料号" xml:space="preserve">
 <value>Serial number</value>
 </data>
 <data name="Page.客户编码" xml:space="preserve">
-<value>customer code</value>
+<value>Customer Code</value>
 </data>
 <data name="Page.客户名称" xml:space="preserve">
 <value>Customer Name</value>
@@ -7468,7 +7567,7 @@
 <value>ERP system modifier</value>
 </data>
 <data name="Page.工号" xml:space="preserve">
-<value>work number</value>
+<value>Employee ID</value>
 </data>
 <data name="Page.OA账号" xml:space="preserve">
 <value>OA account</value>
@@ -7486,7 +7585,7 @@
 <value>department</value>
 </data>
 <data name="Page.联系方式" xml:space="preserve">
-<value>contact information</value>
+<value>Contact Information</value>
 </data>
 <data name="Page.建档时间" xml:space="preserve">
 <value>Filing time</value>
@@ -7495,13 +7594,13 @@
 <value>tool number</value>
 </data>
 <data name="Page.刀具状态" xml:space="preserve">
-<value>tool condition</value>
+<value>Tool Condition</value>
 </data>
 <data name="Page.当前领用人" xml:space="preserve">
 <value>Current recipient</value>
 </data>
 <data name="Page.经办人" xml:space="preserve">
-<value>Handled by</value>
+<value>handler</value>
 </data>
 <data name="Page.最近操作日期" xml:space="preserve">
 <value>Latest operation date</value>
@@ -7525,19 +7624,19 @@
 <value>Miscellaneous issuance ID</value>
 </data>
 <data name="Page.审核时间" xml:space="preserve">
-<value>Audit time</value>
+<value>Review time</value>
 </data>
 <data name="Page.关闭时间" xml:space="preserve">
-<value>closing time</value>
+<value>Closing Time</value>
 </data>
 <data name="Page.组合刀号" xml:space="preserve">
 <value>Combination knife number</value>
 </data>
 <data name="Page.刀具" xml:space="preserve">
-<value>cutting tool</value>
+<value>knife</value>
 </data>
 <data name="Page.操作单号" xml:space="preserve">
-<value>Operation number</value>
+<value>Operation Order Number</value>
 </data>
 <data name="Page.刀具操作类型" xml:space="preserve">
 <value>Tool operation type</value>
@@ -7546,22 +7645,22 @@
 <value>operator</value>
 </data>
 <data name="Page.使用天数" xml:space="preserve">
-<value>Usage days</value>
+<value>Days in Use</value>
 </data>
 <data name="Page.剩余天数" xml:space="preserve">
-<value>Days Remaining</value>
+<value>Days remaining</value>
 </data>
 <data name="Page.U9来源id" xml:space="preserve">
 <value>U9 source ID (receiving bank)</value>
 </data>
 <data name="Page.归还人" xml:space="preserve">
-<value>Returned by</value>
+<value>returner</value>
 </data>
 <data name="Page.归还库位" xml:space="preserve">
 <value>Return the storage location</value>
 </data>
 <data name="Page.领用人" xml:space="preserve">
-<value>Recipient</value>
+<value>recipient</value>
 </data>
 <data name="Page.调出单单号" xml:space="preserve">
 <value>Retrieve the order number</value>
@@ -7573,7 +7672,7 @@
 <value>Material ID</value>
 </data>
 <data name="Page.料号" xml:space="preserve">
-<value>Item number</value>
+<value>Part Number</value>
 </data>
 <data name="Page.品名" xml:space="preserve">
 <value>Product Name</value>
@@ -7582,7 +7681,7 @@
 <value>unit</value>
 </data>
 <data name="Page.已收数量" xml:space="preserve">
-<value>Received quantity</value>
+<value>Received Quantity</value>
 </data>
 <data name="Page.可操作数" xml:space="preserve">
 <value>Operable number</value>
@@ -7636,7 +7735,7 @@
 <value>Submission time</value>
 </data>
 <data name="Page.提交人" xml:space="preserve">
-<value>presenter</value>
+<value>submitter</value>
 </data>
 <data name="Page.审核人" xml:space="preserve">
 <value>reviewer</value>
@@ -7648,7 +7747,7 @@
 <value>Scan barcode</value>
 </data>
 <data name="Page.库存数量" xml:space="preserve">
-<value>Inventory quantity</value>
+<value>Quantity in stock</value>
 </data>
 <data name="Page.实盘库位" xml:space="preserve">
 <value>Actual inventory location</value>
@@ -7669,7 +7768,7 @@
 <value>Is it a tool ledger</value>
 </data>
 <data name="Page.盘点人" xml:space="preserve">
-<value>Inventory personnel</value>
+<value>inventory personnel</value>
 </data>
 <data name="Page.本系统数量" xml:space="preserve">
 <value>Quantity of this system</value>
@@ -7691,6 +7790,9 @@
 </data>
 <data name="Page.WMS数量" xml:space="preserve">
 <value>WMS quantity</value>
+</data>
+<data name="Page.原数量" xml:space="preserve">
+<value>original quantity</value>
 </data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>InventoryStockTakingLocations_Location</value>
@@ -7787,6 +7889,9 @@
 </data>
 <data name="_Model._InventoryErpDiff._ErpDiff" xml:space="preserve">
 <value>ErpDiff</value>
+</data>
+<data name="_Model._InventorySplitSingle._SplitSingle" xml:space="preserve">
+<value>SplitSingle</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -7940,5 +8045,8 @@
 </data>
 <data name="_Group.InventoryErpDiff" xml:space="preserve">
 <value>InventoryErpDiff</value>
+</data>
+<data name="_Group.InventorySplitSingle" xml:space="preserve">
+<value>InventorySplitSingle</value>
 </data>
 </root>
