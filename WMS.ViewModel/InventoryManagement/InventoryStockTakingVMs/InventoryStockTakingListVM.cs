@@ -28,6 +28,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 this.MakeAction("InventoryStockTaking","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("InventoryStockTaking","InventoryStockTakingExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"InventoryManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
                 this.MakeAction("InventoryStockTaking", "ForceClose", "终止关闭", "终止盘点单", GridActionParameterTypesEnum.SingleId, "InventoryManagement", dialogWidth: 1400).SetButtonClass("layui-btn-danger").SetShowInRow(true).SetHideOnToolBar(true).SetBindVisiableColName("IsCloseable"),
+                this.MakeAction("InventoryStockTaking", "Help", "", "帮助", GridActionParameterTypesEnum.NoId, "InventoryManagement", dialogWidth: 1000).SetButtonClass("layui-bg-orange").SetIconCls("layui-icon layui-icon-help")
             };
         }
  

@@ -12,6 +12,7 @@ using WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs;
 using WMS.ViewModel.InventoryManagement.InventoryStockTakingLocationsVMs;
 using Elsa.Models;
 using WMS.ViewModel.InventoryManagement.InventoryStockTakingErpDiffLineVMs;
+using Newtonsoft.Json;
 
 namespace WMS.InventoryManagement.Controllers
 {
@@ -120,7 +121,7 @@ namespace WMS.InventoryManagement.Controllers
         [HttpPost]
         public IActionResult SearchInventoryStockTakingLine(ViewModel.InventoryManagement.InventoryStockTakingLineVMs.InventoryStockTakingLineDetailSearcher searcher)
         {
-            var vm = Wtm.CreateVM< ViewModel.InventoryManagement.InventoryStockTakingLineVMs.InventoryStockTakingLineStockTakingDetailListVM>(passInit: true);
+            var vm = Wtm.CreateVM<ViewModel.InventoryManagement.InventoryStockTakingLineVMs.InventoryStockTakingLineStockTakingDetailListVM>(passInit: true);
             if (ModelState.IsValid)
             {
                 vm.Searcher = searcher;
@@ -284,6 +285,91 @@ namespace WMS.InventoryManagement.Controllers
             vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
             vm.InventoryStockTakingErpDiffLineStockTakingList.Searcher.StockTakingId = id;
             return PartialView(vm);
+        }
+
+        [ActionDescription("帮助")]
+        [AllRights]
+        public IActionResult Help()
+        {
+            List<Help> data = new List<Help>
+            {
+                new Help{
+                    Title = "创建",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "选择盘点单的存储地点、库位。" },
+                        new HelpContent{ Text = "存储地点选定后，无法修改。如果存储地点选择有误，请删除盘点单后重新创建。" },
+                        new HelpContent{ Text = "选择的库位将被“盘点锁定”。" },
+                        new HelpContent{ Text = "操作后盘点单状态：开立" },
+                    }
+                },
+                new Help{
+                    Title = "修改",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "维护盘点的库位（增、删）" },
+                        new HelpContent{ Text = "操作后盘点单状态：开立" },
+                    }
+                },
+                new Help{
+                    Title = "提交",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "根据选择的库位，生成盘点库存明细表。" },
+                        new HelpContent{ Text = "提交后，盘点单无法删除。如需取消，请进行“终止”操作。" },
+                        new HelpContent{ Text = "操作后盘点单状态：核准中" },
+                        new HelpContent {Text = "提交操作不可逆，请谨慎操作。" },
+                    }
+                },
+                new Help{
+                    Title = "盘点（PDA端）",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "“核准中”状态的盘点单，可以进行盘点操作。" },
+                        new HelpContent{ Text = "可多人同时对一张盘点单进行盘点" },
+                        new HelpContent{ Text = "操作后盘点单状态：核准中" },
+                    }
+                },
+                new Help{
+                    Title = "审核",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "操作后盘点单状态：已审核" },
+                        new HelpContent {Text = "审核操作不可逆，请谨慎操作。" },
+                    }
+                },
+                new Help{
+                    Title = "删除",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent {Text = "“开立”状态的盘点单，可以进行删除操作。"},
+                        new HelpContent {Text = "任何人可以删除任意开立状态的盘点单。"},
+                        new HelpContent {Text = "删除操作会将盘点范围内的库位进行“解除锁定”" },
+                        new HelpContent {Text = "删除操作不可逆，请谨慎操作。" },
+                    }
+                },
+                new Help{
+                    Title = "终止",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent {Text = "只有创建人可以终止对应的盘点单"},
+                        new HelpContent {Text = "终止操作会将盘点范围内的库位进行“解除锁定”" },
+                        new HelpContent {Text = "提交后，但未审核的盘点单，可以终止，终止后，盘点单将无法进行任何操作，只可查看。" },
+                        new HelpContent {Text = "终止操作不可逆，请谨慎操作。" },
+                    }
+                },
+                new Help
+                {
+                    Title = "注意事项",
+                    Contents = new List<HelpContent>
+                    {
+                        new HelpContent{ Text = "" },
+                    }
+                }
+            };
+            TempData["help"] = JsonConvert.SerializeObject(data);    // 存入TempData，用于传递参数。下面的RedirectToAction无法传递复杂对象
+            return RedirectToAction("Help", "Home", new { Area = "" });
+            //return PartialView("/Home/Help");
         }
     }
 }
