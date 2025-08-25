@@ -147,7 +147,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     return;
                 }
                 var knifeIDs = info.Knifes.Select(x => x.KnifeId).ToList();
-                var knifes = DC.Set<Knife>().Where(x => knifeIDs.Contains(x.ID.ToString())).ToList();
+                var knifes = DC.Set<Knife>()
+                    .Include(x=>x.WhLocation).ThenInclude(x=>x.WhArea).ThenInclude(x=>x.WareHouse)
+                    .Include(x=>x.ItemMaster).ThenInclude(x=>x.ItemCategory)
+                    .Where(x => knifeIDs.Contains(x.ID.ToString())).ToList();
                 if (knifes is null || knifes.Count != info.Knifes.Count)
                 {
                     MSD.AddModelError("", $"错误的刀具id 请检查输入");
