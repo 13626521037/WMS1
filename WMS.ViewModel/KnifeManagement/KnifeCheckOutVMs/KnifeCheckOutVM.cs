@@ -379,7 +379,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 var inledgerItemLives = new List<U9KnifeLivesReturn_Line>();//进台账库存信息寿命
                 var inLedgerItemCodes = new List<string>();
                 var inLedgerInventorys = new List<BaseInventory>();//进台账库存信息(可能1可能n  不能直接用)
-                var knifeCombinesInfo_combineType2 = new List<(BaseInventory Order,List<BaseInventory> Line)>();//生成组合单情况2用的  记录库存拆零信息
+                var knifeCombinesInfo_combineType2 = new List<(string BarCode,List<BaseInventory> Line)>();//生成组合单情况2用的  记录库存拆零信息
                 var knifes_combineType2 = new List<Knife>();//生成组合单情况2用的 记录刀具信息
                 var knifeCombine_combineType3 = new KnifeCombine();//生成组合领用情况3用的 原来的组合单
                 var inLedgerTotalSplitInventorys = new List<BaseInventory>();//进台账的高价值的库存信息(数量为1) 库存信息变化有用
@@ -698,12 +698,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             }
                             else if(inLedgerInventory.Qty > 1)//组合领用的情况再上面已经校验过了 出现大于1的必定是情况2 只有库存信息且必定大于1  此时可以直接生成组合单
                             {
+                                var tempCombineKnifeNo = $"{(int)inLedgerInventory.ItemSourceType}@{inLedgerInventory.ItemMaster.Code}@{(int)inLedgerInventory.Qty}@{inLedgerInventory.SerialNumber}";
                                 //拆分掉成数量为1的list 
                                 var tempSplitInventorys =inventorySplitSingleVM.Save(inLedgerInventory.ID,true,"");
                                 //加到一会要生成杂发单里的库存信息list里去
                                 inLedgerTotalSplitInventorys.AddRange(tempSplitInventorys);
                                 //加到一会要生成组合单的list里
-                                knifeCombinesInfo_combineType2.Add(new(inLedgerInventory, tempSplitInventorys));
+                                knifeCombinesInfo_combineType2.Add(new(tempCombineKnifeNo, tempSplitInventorys));
                                 //打印信息 这里生成的刀具不需要组合刀号  只是是原有的条码
                                 foreach (var tempInventory in tempSplitInventorys)
                                 {
@@ -831,7 +832,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     //生成已审核的组合单 组合刀号是条码
                     var baseSequenceDefineVM = Wtm.CreateVM<BaseSequenceDefineVM>();
                     
-                    foreach (var (order,lines) in knifeCombinesInfo_combineType2)
+                    foreach (var (tempCombineKnifeNo, lines) in knifeCombinesInfo_combineType2)
                     {
                         var knifeCombineVM = Wtm.CreateVM<KnifeCombineVM>();
                         knifeCombineVM.Entity = new KnifeCombine()
@@ -841,7 +842,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             HandledById = Entity.HandledById,
                             Status = KnifeOrderStatusEnum.Approved,//直接已审核
                             ApprovedTime = currentTime,//currentTime.ToString("yyyyy-MM-dd HH:mm:ss"),
-                            CombineKnifeNo = $"{(int)order.ItemSourceType}@{order.ItemMaster.Code}@{(int)order.Qty}@{order.SerialNumber}",
+                            CombineKnifeNo = tempCombineKnifeNo,
                             CheckOutBy = Entity.CheckOutBy,
                             CheckOutById = Entity.CheckOutById,
                             WareHouseId = whid,

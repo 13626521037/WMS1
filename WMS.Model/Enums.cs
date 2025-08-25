@@ -571,7 +571,7 @@ namespace WMS.Model
         Open,
         [Display(Name = "_Enum._KnifeOrderStatusEnum._Approved")]
         Approved,
-        [Display(Name = "_Enum._KnifeOrderStatusEnum._ApprovedClose")]
+        [Display(Name = "审核关闭")]
         ApproveClose,
         [Display(Name = "中止关闭")]
         SuspendClose
