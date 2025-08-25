@@ -126,6 +126,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
             Entity.ApprovedTime = DateTime.Now;
             DC.SaveChanges();
         }
+        //通过组合归还进行的组合单关闭 是单张的 之后大概率不需要了  
         internal void DoClose(List<KnifeCheckInLine> knifeCheckInLines)
         {
             if (Entity.Status != KnifeOrderStatusEnum.Approved)
@@ -133,7 +134,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
                 MSD.AddModelError("", "状态不是审核 无法关闭");
                 return;
             }
-            Entity.Status = KnifeOrderStatusEnum.Close;
+            Entity.Status = KnifeOrderStatusEnum.ApproveClose;
             Entity.CloseTime = DateTime.Now;
             foreach (var line in Entity.KnifeCombineLine_KnifeCombine)
             {
@@ -254,7 +255,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
             data.OperatorName = LoginUserInfo.Name;
             data.Records = new List<CreatePrintDataLinePara>();
 
-            if (Entity.Status == KnifeOrderStatusEnum.Close)
+            if (Entity.Status == KnifeOrderStatusEnum.ApproveClose)
             {
                 MSD.AddModelError("", $"{Entity.CombineKnifeNo}该组合刀已关闭，无法打印！");
                 return "";

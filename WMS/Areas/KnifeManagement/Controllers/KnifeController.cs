@@ -35,8 +35,14 @@ namespace WMS.KnifeManagement.Controllers
             var vm = Wtm.CreateVM<WMS.ViewModel.KnifeManagement.KnifeVMs.KnifeVM>(id);
             return PartialView(vm);
         }
+        [ActionDescription("刀具在库状态修改")]
+        public ActionResult Edit(string id)
+        {
 
-        
+            var vm = Wtm.CreateVM<WMS.ViewModel.KnifeManagement.KnifeVMs.KnifeVM>(id);
+            return PartialView(vm);
+        }
+
         [ActionDescription("_Page.KnifeManagement.Knife.Import")]
         public ActionResult Import()
         {

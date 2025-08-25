@@ -185,12 +185,19 @@ namespace WMS.Model.KnifeManagement
         public string CheckInByID { get; set; }
         public KnifeCheckInTypeEnum CheckInType { get; set; }
         public List<KnifeCheckInInputInfo_Line> Lines { get; set; }
-        public string CombineKnifeNo { get; set; }
+        public List<KnifeCheckInCombineInputInfo_Line> CombineKnifeNoLines { get; set; }
+        public int CheckInType2 { get; set; }//默认0普通归还 1维修归还 2报废归还
     }
     //刀具归还传入参数_刀具
     public class KnifeCheckInInputInfo_Line
     {
         public string KnifeId { get; set; }
+        public string WhLocationId { get; set; }
+
+    }
+    public class KnifeCheckInCombineInputInfo_Line
+    {
+        public string CombineKnifeNo { get; set; }
         public string WhLocationId { get; set; }
 
     }
@@ -317,6 +324,7 @@ namespace WMS.Model.KnifeManagement
         public string CurrentWhLocationId { get; set; }
         public string CurrentWhLocationCode { get; set; }
         public string CurrentWhLocationName { get; set; }
+        public string CombineKnifeNo { get; set; }
 
     }
 

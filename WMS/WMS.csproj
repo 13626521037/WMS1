@@ -42,6 +42,10 @@
  </ItemGroup>
 
   <ItemGroup>
+    <Content Update="Areas\KnifeManagement\Views\Knife\Edit.cshtml">
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
     <Content Update="Areas\KnifeManagement\Views\Knife\Print.cshtml">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>

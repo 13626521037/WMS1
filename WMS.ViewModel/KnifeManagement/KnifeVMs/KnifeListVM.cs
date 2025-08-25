@@ -23,6 +23,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 //this.MakeAction("Knife","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("Knife","KnifeExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"KnifeManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
                 this.MakeAction("Knife","Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "KnifeManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
+                this.MakeAction("Knife","Edit", "修改", "修改", GridActionParameterTypesEnum.SingleId, "KnifeManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
 
             };
         }
@@ -47,6 +48,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 this.MakeGridHeader(x => x.Knife_RemainingUsedDays).SetTitle("剩余使用天数").SetWidth(100),
                 this.MakeGridHeader(x => x.Knife_ItemMaster).SetTitle("料品").SetWidth(100).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_CreatedDate).SetTitle("建档时间").SetWidth(120),
+                this.MakeGridHeader(x => x.Knife_InStockStatus).SetTitle("在库状态").SetWidth(80),
                 this.MakeGridHeader(x => x.BarCode, width: 235),
 
 
@@ -81,6 +83,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 .CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
                 .CheckContain(Searcher.CreateBy, x => x.CreateBy)
                 .CheckContain(Searcher.UpdateBy, x => x.UpdateBy)
+                .CheckEqual(Searcher.InStockStatus, x => x.InStockStatus)
                 .Select(x => new Knife_View
                 {
                     ID = x.ID,
@@ -105,6 +108,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     Knife_UpdateTime = x.UpdateTime,
                     Knife_CreateBy = x.CreateBy,
                     Knife_UpdateBy = x.UpdateBy,
+                    Knife_InStockStatus = x.InStockStatus,
                     BarCode = Common.AddBarCodeDialog($"{x.BarCode}"),
 
                 })
@@ -139,7 +143,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public string Knife_CreateBy { get; set; }
         public string Knife_UpdateBy { get; set; }
 
-
+        public KnifeInStockStatusEnum Knife_InStockStatus { get; set; }
     }
 
 }

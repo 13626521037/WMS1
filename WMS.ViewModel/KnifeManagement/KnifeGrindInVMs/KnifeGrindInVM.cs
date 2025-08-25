@@ -275,6 +275,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     }
                     );
                 }
+                #region 关闭涉及的组合单
+                var toCloseCombineLines = DC.Set<KnifeCombineLine>()
+                    .Include(x => x.KnifeCombine)
+                    .Where(x => x.KnifeCombine.Status == KnifeOrderStatusEnum.Approved)//组合单是已核准状态
+                    .Where(x => knifes.Contains(x.Knife))//刀id和组合行的刀id匹配 
+                    .ToList();
+                if (toCloseCombineLines != null) //涉及的组合单不一定有 有的话关闭 
+                {
+                    var toCloseCombines = toCloseCombineLines.Select(x => x.KnifeCombine).Distinct().ToList();
+                    foreach (var toCloseCombine in toCloseCombines)
+                    {
+                        toCloseCombine.Status = KnifeOrderStatusEnum.ApproveClose;
+                        toCloseCombine.CloseTime = DateTime.Now;
+                    }
+                }
+                #endregion
                 DC.SaveChanges();
 
                 return;
@@ -399,7 +415,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //修磨出库行关闭
                 foreach (var line in grindOutLines)
                 {
-                    line.Status = KnifeOrderStatusEnum.Close;
+                    line.Status = KnifeOrderStatusEnum.ApproveClose;
                 }
                 //如果所有行都已被回写 关闭单
                 var grindOuts = grindOutLines
@@ -408,10 +424,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                    .ToList();
                 foreach (var grindOut in grindOuts)
                 {
-                    var unCloseLines = grindOut.KnifeGrindOutLine_KnifeGrindOut.Where(x => x.Status != KnifeOrderStatusEnum.Close).ToList();
+                    var unCloseLines = grindOut.KnifeGrindOutLine_KnifeGrindOut.Where(x => x.Status != KnifeOrderStatusEnum.ApproveClose).ToList();
                     if (unCloseLines.Count == 0)
                     {
-                        grindOut.Status = KnifeOrderStatusEnum.Close;
+                        grindOut.Status = KnifeOrderStatusEnum.ApproveClose;
                     }
                 }
 

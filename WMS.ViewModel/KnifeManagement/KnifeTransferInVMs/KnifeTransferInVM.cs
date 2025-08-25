@@ -451,14 +451,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     .ToList();//获取未关闭且刀状态为在库(已完成调入,需要关闭)的的调出行 关闭他们
                 foreach (var line in needToCloseLines)
                 {
-                    line.Status = KnifeOrderStatusEnum.Close;
+                    line.Status = KnifeOrderStatusEnum.ApproveClose;
                 }
                 var unCloseLines = transferOut.KnifeTransferOutLine_KnifeTransferOut
                     .Where(x => x.Status == KnifeOrderStatusEnum.Approved && x.Knife.Status == KnifeStatusEnum.Transferring)
                     .ToList();//获取未关闭且刀状态为调拨中的的调出行 看看是否已经整单完成
                 if(unCloseLines is null||unCloseLines .Count == 0)
                 {
-                    transferOut.Status = KnifeOrderStatusEnum.Close;
+                    transferOut.Status = KnifeOrderStatusEnum.ApproveClose;
                 }
 
                 DC.SaveChanges();
@@ -557,6 +557,23 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
 
                     });
                 }
+                #region 关闭涉及的组合单
+                var toCloseKnifeIds = info.Lines.Select(x => Guid.Parse(x.KnifeId)).ToList();
+                var toCloseCombineLines = DC.Set<KnifeCombineLine>()
+                    .Include(x => x.KnifeCombine)
+                    .Where(x => x.KnifeCombine.Status == KnifeOrderStatusEnum.Approved)//组合单是已核准状态
+                    .Where(x => toCloseKnifeIds.Contains(x.Knife.ID))//刀id和组合行的刀id匹配 
+                    .ToList();
+                if (toCloseCombineLines != null) //涉及的组合单不一定有 有的话关闭 
+                {
+                    var toCloseCombines = toCloseCombineLines.Select(x => x.KnifeCombine).Distinct().ToList();
+                    foreach (var toCloseCombine in toCloseCombines)
+                    {
+                        toCloseCombine.Status = KnifeOrderStatusEnum.ApproveClose;
+                        toCloseCombine.CloseTime = DateTime.Now;
+                    }
+                }
+                #endregion
                 DC.SaveChanges();
 
             }

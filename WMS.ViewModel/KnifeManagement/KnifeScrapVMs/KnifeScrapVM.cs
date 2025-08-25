@@ -188,6 +188,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         ToWhLocationId = knife.WhLocationId,
                     });
                 }
+                #region 关闭涉及的组合单
+                var toCloseCombineLines = DC.Set<KnifeCombineLine>()
+                    .Include(x => x.KnifeCombine)
+                    .Where(x => x.KnifeCombine.Status == KnifeOrderStatusEnum.Approved)//组合单是已核准状态
+                    .Where(x => knifes.Contains(x.Knife))//刀id和组合行的刀id匹配 
+                    .ToList();
+                if (toCloseCombineLines != null) //涉及的组合单不一定有 有的话关闭 
+                {
+                    var toCloseCombines = toCloseCombineLines.Select(x => x.KnifeCombine).Distinct().ToList();
+                    foreach (var toCloseCombine in toCloseCombines)
+                    {
+                        toCloseCombine.Status = KnifeOrderStatusEnum.ApproveClose;
+                        toCloseCombine.CloseTime = DateTime.Now;
+                    }
+                }
+                #endregion
                 DC.SaveChanges();
 
 
@@ -290,7 +306,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         {
                             var knife = line.Knife;
                             var usedays = knife.RemainingUsedDays;
-                            line.Knife.Status = KnifeStatusEnum.Scrapped;
+                            line.Knife.Status = KnifeStatusEnum.ScrapRequested;
                             line.Knife.HandledBy = Entity.HandledBy;
                             line.Knife.HandledById = Entity.HandledById;
                             line.Knife.LastOperationDate = currentTime;
@@ -300,7 +316,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 Knife = line.Knife,
                                 KnifeId = line.Knife.ID,
                                 DocNo = Entity.DocNo,
-                                OperationType = KnifeOperationTypeEnum.Scrap,
+                                OperationType = KnifeOperationTypeEnum.ScrapRequested,
                                 OperationTime = currentTime,
                                 OperationBy = handledBy_operator,
                                 OperationById = handledBy_operator.ID,
@@ -400,6 +416,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             //生成对应库存信息
                             BaseInventoryApiVM InventoryVm = Wtm.CreateVM<BaseInventoryApiVM>();
                             InventoryVm.Create(knife.ItemMaster.Code, whLocationCode_DefectiveScrap, 1, null, false, 1, 0);//无番号 非作废 外购  非冻结 
+                            InventoryVm.Entity.SerialNumber = knife.SerialNumber;
                             //生成对应流水记录
                             this.CreateInvLog(OperationTypeEnum.InventoryOtherReceivementCreate, Entity.U9MiscRcvDocNo, null, InventoryVm.Entity.ID, null, 1);//流水记录  类型其他出库  出完
 

@@ -80,7 +80,7 @@ namespace WMS.KnifeManagement.Controllers
             KnifeCombineVM vm = Wtm.CreateVM<KnifeCombineVM>(ID);
             //vm.KnifeCombineLineKnifeCombineList.Searcher.KnifeCombineId = ID;
 
-            if (vm.Entity.Status == KnifeOrderStatusEnum.Close)
+            if (vm.Entity.Status == KnifeOrderStatusEnum.ApproveClose)
             {
                 return FFResult().Message("该组合刀已关闭，无法打印！");
             }

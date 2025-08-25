@@ -181,6 +181,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                         FromWhLocationId = knife.WhLocationId,
                     }) ;
                 }
+                #region 关闭涉及的组合单
+                var toCloseCombineLines = DC.Set<KnifeCombineLine>()
+                    .Include(x => x.KnifeCombine)
+                    .Where(x => x.KnifeCombine.Status == KnifeOrderStatusEnum.Approved)//组合单是已核准状态
+                    .Where(x => knifes.Contains(x.Knife))//刀id和组合行的刀id匹配 
+                    .ToList();
+                if (toCloseCombineLines != null) //涉及的组合单不一定有 有的话关闭 
+                {
+                    var toCloseCombines = toCloseCombineLines.Select(x => x.KnifeCombine).Distinct().ToList();
+                    foreach (var toCloseCombine in toCloseCombines)
+                    {
+                        toCloseCombine.Status = KnifeOrderStatusEnum.ApproveClose;
+                        toCloseCombine.CloseTime = DateTime.Now;
+                    }
+                }
+                #endregion
                 DC.SaveChanges();
 
             }
@@ -366,7 +382,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     {
                         KnifeId = line.KnifeId.ToString(),
                         KnifeSerialNumber = line.Knife.SerialNumber,
-                        IsClose = line.Status == KnifeOrderStatusEnum.Close
+                        IsClose = line.Status == KnifeOrderStatusEnum.ApproveClose
                     });
                 }
 

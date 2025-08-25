@@ -272,7 +272,7 @@ namespace WMS.Controllers
             ReturnResult<List<KnifeDeptReturn>> rr = new ReturnResult<List<KnifeDeptReturn>>();
             rr.Entity = DC.Set<BaseDepartment>().AsNoTracking()
                 .Include(x=>x.Organization)
-                .Where(x => x.IsEffective == EffectiveEnum.Effective && x.IsMFG == true&&x.Organization.Name.Contains("事业"))
+                .Where(x => x.IsEffective == EffectiveEnum.Effective && x.IsMFG == true&&x.Organization.Name.Contains("刀具"))
                 .Select(x => new KnifeDeptReturn{ ID=x.ID.ToString(), Name=x.Name })
                 .ToList();
             if (!ModelState.IsValid)
@@ -349,7 +349,7 @@ namespace WMS.Controllers
         [HttpPost("GetKnifeInfoByBar")]
         public ActionResult GetKnifeInfoByBar(string bar ,int type)//0领用  1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
         {
-            ReturnResult<KnifeItemMasterReturn> rr = new ReturnResult<KnifeItemMasterReturn>();
+            ReturnResult<List<KnifeItemMasterReturn>> rr = new ReturnResult<List<KnifeItemMasterReturn>>();
             try
             {
                 var knifeVM = Wtm.CreateVM<KnifeVM>();
@@ -415,7 +415,10 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm.DoAdd();
+                if (vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count != 0)//只领低价值刀具
+                {
+                    vm.DoAdd();
+                }
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -424,7 +427,10 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm.DoApproved(tran,rr);
+                if (vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count != 0)
+                {
+                    vm.DoApproved(tran, rr);
+                }
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -435,7 +441,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.SetSuccess($"成功领用,涉及刀具数:{vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count}把");
+                rr.SetSuccess($"成功领用,涉及高价值刀具数:{vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count}把");
                 return Ok(rr);
                 }
             catch
@@ -990,7 +996,7 @@ namespace WMS.Controllers
             }
         }
         #endregion
-        [ActionDescription("扫描调出单获取刀具列表信息")]
+        [ActionDescription("刀具调入时扫描调出单获取刀具列表信息")]
         [HttpPost("GetKnifesByTransferOutDocNo")]
         public ActionResult GetKnifesByTransferOutDocNo(string DocNo)
         {

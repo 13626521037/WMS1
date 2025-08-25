@@ -542,7 +542,21 @@ namespace WMS.Model
         [Display(Name = "_Enum._KnifeStatusEnum._GrindingOut")]
         GrindingOut,
         [Display(Name = "不良退回")]
-        DefectiveReturned
+        DefectiveReturned,
+        [Display(Name = "盘亏")]
+        inventoryLoss,
+        [Display(Name = "报废申请")]
+        ScrapRequested,
+    }
+    public enum KnifeInStockStatusEnum
+    {
+        [Display(Name = "在库")]
+        InStock,
+        [Display(Name = "待维修")]
+        ToGrind,
+        [Display(Name = "待报废")]
+        ToScrap,
+        
     }
     public enum KnifeScrapTypeEnum
     {
@@ -557,8 +571,10 @@ namespace WMS.Model
         Open,
         [Display(Name = "_Enum._KnifeOrderStatusEnum._Approved")]
         Approved,
-        [Display(Name = "_Enum._KnifeOrderStatusEnum._Close")]
-        Close
+        [Display(Name = "_Enum._KnifeOrderStatusEnum._ApprovedClose")]
+        ApproveClose,
+        [Display(Name = "中止关闭")]
+        SuspendClose
     }
     public enum KnifeOperationTypeEnum
     {
@@ -580,10 +596,15 @@ namespace WMS.Model
         GrindOut,
         [Display(Name = "_Enum._KnifeOperationTypeEnum._GrindingIn")]
         GrindingIn,
+        [Display(Name = "盘亏")]
+        inventoryLoss,
+        [Display(Name = "报废申请")]
+        ScrapRequested,
         [Display(Name = "月初归还")]
         MonthlyCheckIn,
         [Display(Name = "月初领用")]
-        MonthlyCheckOut
+        MonthlyCheckOut,
+
     }
     public enum KnifeCheckOutTypeEnum
     {

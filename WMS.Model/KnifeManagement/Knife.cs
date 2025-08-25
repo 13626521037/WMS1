@@ -93,6 +93,15 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "MiscShipLineID")]
         [Comment("杂发行id")]
         public string MiscShipLineID { get; set; }
+        [Display(Name = "在库状态")]
+        [Comment("在库状态")]
+        public KnifeInStockStatusEnum InStockStatus { get; set; }
+        [Display(Name = "字段1")]
+        [Comment("字段1")]
+        public string Field1 { get; set; }
+        [Display(Name = "字段2")]
+        [Comment("字段2")]
+        public string Field2 { get; set; }
 
 
         [Display(Name = "_Model._KnifeOperation._Knife")]

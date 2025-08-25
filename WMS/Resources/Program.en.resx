@@ -6087,8 +6087,8 @@
 <data name="_Enum._KnifeOrderStatusEnum._Approved" xml:space="preserve">
 <value>Reviewed</value>
 </data>
-<data name="_Enum._KnifeOrderStatusEnum._Close" xml:space="preserve">
-<value>Close</value>
+<data name="_Enum._KnifeOrderStatusEnum._ApprovedClose" xml:space="preserve">
+<value>ApprovedClose</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._Created" xml:space="preserve">
 <value>create a record</value>

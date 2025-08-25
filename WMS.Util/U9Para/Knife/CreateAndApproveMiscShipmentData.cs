@@ -18,28 +18,28 @@ namespace WMS.Util.U9Para.Knife
         public string stronghold_Org { get; set; }
         public List<CreateAndApproveMiscShipmentDataLine> miscShipmentLine { get; set; }
 
-        public CreateAndApproveMiscShipmentData(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
+        public CreateAndApproveMiscShipmentData(BaseOperator handledBy_operator, List<BaseInventory> inventorys, BaseOperator checkOutBy,bool isLowValue)
         {
             //刀具引起的杂发领用 固定类型固定组织
-            org = "0405";
-            miscShipDocType = "MiscShip001";
-            memo = "刀具台账领用新刀";
-            stronghold_Org = "0405";
+            org = "0405";//isLowValue ? checkOutBy.Department.Organization.SourceSystemId : "0405";//低值也是 刀具中心  受益人用领用人
+            miscShipDocType = isLowValue? "MiscShip002":"MiscShip001";//002低值
+            memo = "刀具台账领用";
+            stronghold_Org = "0405"; //isLowValue ? checkOutBy.Department.Organization.SourceSystemId : "0405";//货主组织都是刀具中心
             miscShipmentLine = new List<CreateAndApproveMiscShipmentDataLine>();
-            foreach (var knife in knifes)
+            foreach (var inventory in inventorys)
             {
                 miscShipmentLine.Add(new CreateAndApproveMiscShipmentDataLine
                 {
-                    knifeId = knife.ID.ToString(),
-                    ItemInfo_ItemCode = knife.ItemMaster.Code,
-                    Wh = knife.WhLocation.WhArea.WareHouse.Code,
-                    StoreUOMQty = "1",
-                    Seiban = "",
-                    BenefitOrg = handledBy_operator.Department.Organization.SourceSystemId,
-                    BenefitDept = handledBy_operator.Department.SourceSystemId,
-                    BenefitPsn = handledBy_operator.SourceSystemId,
-                    KnifeNo = knife.SerialNumber,
-                    CheckOutBy = handledBy_operator.Name,
+                    knifeId ="",
+                    ItemInfo_ItemCode = inventory.ItemMaster.Code,
+                    Wh = inventory.WhLocation.WhArea.WareHouse.SourceSystemId,//刀具当前的存储地点
+                    StoreUOMQty = inventory.Qty.ToString(),
+                    Seiban = inventory.Seiban,
+                    BenefitOrg = isLowValue ? checkOutBy.Department.Organization.SourceSystemId : handledBy_operator.Department.Organization.SourceSystemId,
+                    BenefitDept = isLowValue ? checkOutBy.Department.SourceSystemId :handledBy_operator.Department.SourceSystemId,
+                    BenefitPsn = isLowValue ? checkOutBy.SourceSystemId : handledBy_operator.SourceSystemId,
+                    KnifeNo = inventory.SerialNumber,
+                    CheckOutBy = checkOutBy.Name,
                 });
             }
         }

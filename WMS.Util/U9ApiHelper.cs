@@ -679,9 +679,9 @@ namespace WMS.Util
 
         #region 刀具管理
         //创建并审核杂发单
-        public U9Return<MiscShipmentData> CreateAndApprovedMiscShipment(BaseOperator handledBy_operator, List<Knife> knifes,BaseOperator checkOutBy)
+        public U9Return<MiscShipmentData> CreateAndApprovedMiscShipment(BaseOperator handledBy_operator, List<BaseInventory> inventorys, BaseOperator checkOutBy, bool isLowValue)
         {
-            CreateAndApproveMiscShipmentData para = new CreateAndApproveMiscShipmentData(handledBy_operator, knifes);
+            CreateAndApproveMiscShipmentData para = new CreateAndApproveMiscShipmentData(handledBy_operator, inventorys, checkOutBy, isLowValue);
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.wms_user = WmsUser;

@@ -47,7 +47,7 @@ namespace WMS.Util.U9Para.Knife
                     string json = response.Content;
                     //json = jsonSerializer.Deserialize<string>(json);
                     rr = jsonSerializer.Deserialize<U9KnifeLivesReturn>(json);
-                    if (rr.Success && rr.Data != null)
+                    /*if (rr.Success && rr.Data != null)
                     {
                         foreach (var itemCode in itemCodes)
                         {
@@ -58,13 +58,28 @@ namespace WMS.Util.U9Para.Knife
                                 break;
                             }
                         }
-                    }
-                    if(!rr.Success && (rr.Message== "无效的ItemCode参数"||rr.Message == "没有查询到数据"))
+                    }*///data都返回 原来的3个查到2个返回true   现在3个查2个返回false   就不需要这段报错了
+                    if (!rr.Success)
                     {
-                        rr.Message = $"{itemCodes[0]}料号在U9寿命表未配置 无法获取寿命"; 
+                        if (rr.Data == null||(rr.Data!=null&& rr.Data.Count == 0))
+                        {
+                            //rr.Success = false;
+                            rr.Message = $"料号[{string.Join(",", itemCodes)}]在U9刀具寿命表未配置 无法获取信息";
+                        }
+                        else if (rr.Data != null && rr.Data.Count != 0)
+                        {
+                            var missingItems = itemCodes
+                                .Except(rr.Data.Select(x => x.ItemMaster))
+                                .ToList();
+                            //rr.Success = false;
+                            rr.Message = $"料号[{string.Join(",", missingItems)}]在U9刀具寿命表未配置 无法获取信息";
+                        }
                     }
-
-
+                    if (rr.Success && rr.Data==null|| rr.Success && rr.Data!= null&&rr.Data.Count==0)
+                    {          
+                            rr.Success = false;
+                            rr.Message = $"未查询到刀具寿命";
+                    }
                 }
                 catch (Exception e)
                 {

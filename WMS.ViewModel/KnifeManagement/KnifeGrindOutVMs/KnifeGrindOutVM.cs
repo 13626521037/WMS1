@@ -239,6 +239,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         Status = KnifeOrderStatusEnum.Open,
                     });
                 }
+                #region 关闭涉及的组合单
+                var toCloseCombineLines = DC.Set<KnifeCombineLine>()
+                    .Include(x => x.KnifeCombine)
+                    .Where(x => x.KnifeCombine.Status == KnifeOrderStatusEnum.Approved)//组合单是已核准状态
+                    .Where(x => knifes.Contains(x.Knife))//刀id和组合行的刀id匹配 
+                    .ToList();
+                if (toCloseCombineLines != null) //涉及的组合单不一定有 有的话关闭 
+                {
+                    var toCloseCombines = toCloseCombineLines.Select(x => x.KnifeCombine).Distinct().ToList();
+                    foreach (var toCloseCombine in toCloseCombines)
+                    {
+                        toCloseCombine.Status = KnifeOrderStatusEnum.ApproveClose;
+                        toCloseCombine.CloseTime = DateTime.Now;
+                    }
+                }
+                #endregion
                 DC.SaveChanges();
 
                 return;
@@ -327,7 +343,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 //修磨申请行关闭
                 foreach (var line in grindRequestLines)
                 {
-                    line.Status = KnifeOrderStatusEnum.Close;
+                    line.Status = KnifeOrderStatusEnum.ApproveClose;
                 }
                 //如果所有行都已被回写 关闭单
                 var grindRequests = grindRequestLines
@@ -336,10 +352,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                    .ToList();
                 foreach(var grindRequest in grindRequests)
                 {
-                    var unCloseLines = grindRequest.KnifeGrindRequestLine_KnifeGrindRequest.Where(x => x.Status != KnifeOrderStatusEnum.Close).ToList();
+                    var unCloseLines = grindRequest.KnifeGrindRequestLine_KnifeGrindRequest.Where(x => x.Status != KnifeOrderStatusEnum.ApproveClose).ToList();
                     if (unCloseLines.Count == 0)
                     {
-                        grindRequest.Status = KnifeOrderStatusEnum.Close;
+                        grindRequest.Status = KnifeOrderStatusEnum.ApproveClose;
                     }
                 }
                 #endregion
