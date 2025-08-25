@@ -39,30 +39,53 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
                 this.MakeGridHeader(x => x.Qty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库存数量"].Value),
                 this.MakeGridHeader(x => x.StockTakingQty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.已盘数量"].Value),
                 this.MakeGridHeader(x => x.DiffQty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盈亏数量"].Value),
-                this.MakeGridHeader(x => x.GainLossStatus, width: 75).SetEditType(EditTypeEnum.Text).SetTitle("盈亏").SetBackGroundFunc
-                (
-                    (a) =>
+                this.MakeGridHeader(x => x.GainLossStatus, width: 75).SetEditType(EditTypeEnum.Text).SetTitle("盈亏").SetFormat(
+                    (a, b) => 
                     {
-                        //前端未生效，待排查
-                        string color = "";
+                        string backcolor = "";
+                        string fontcolor = "#ffffff";
                         switch (a.GainLossStatus)
                         {
                             case GainLossStatusEnum.NotStart:
-                                color = "#ffffff";
+                                backcolor = "#ccc";
+                                //fontcolor = "#000000";
                                 break;
                             case GainLossStatusEnum.Equal:
-                                color = "#2ee12c";
+                                backcolor = "#2ee12c";
                                 break;
                             case GainLossStatusEnum.Loss:
-                                color = "#e13d2c";
+                                backcolor = "#e13d2c";
                                 break;
                             case GainLossStatusEnum.Gain:
-                                color = "#dee12c";
+                                backcolor = "#dee12c";
                                 break;
                         }
-                        return color;
-                    }
-                ),
+                        return $"<div style='background-color:{backcolor};color:{fontcolor}'>" + a.GainLossStatus.GetEnumDisplayName() + "</div>";
+                    }),
+                //.SetBackGroundFunc
+                //(
+                //    (a) =>
+                //    {
+                //        //前端未生效，待排查
+                //        string color = "";
+                //        switch (a.GainLossStatus)
+                //        {
+                //            case GainLossStatusEnum.NotStart:
+                //                color = "#ffffff";
+                //                break;
+                //            case GainLossStatusEnum.Equal:
+                //                color = "#2ee12c";
+                //                break;
+                //            case GainLossStatusEnum.Loss:
+                //                color = "#e13d2c";
+                //                break;
+                //            case GainLossStatusEnum.Gain:
+                //                color = "#dee12c";
+                //                break;
+                //        }
+                //        return color;
+                //    }
+                //),
                 this.MakeGridHeader(x => x.IsNew, width: 80).SetEditType(EditTypeEnum.Text).SetTitle("新条码"),
                 this.MakeGridHeader(x => x.IsKnifeLedger, width: 80).SetEditType(EditTypeEnum.Text).SetTitle("刀具台账"),
                 this.MakeGridHeader(x => x.OperatingUser, width: 100).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盘点人"].Value),
