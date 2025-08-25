@@ -178,15 +178,22 @@ namespace WMS.Model.KnifeManagement
         public bool IsAccident { get; set; }
     }
 
+    //OA刀具报废传入参数
+    public class OAKnifeScrapInputInfo
+    {
+        public string ScrapDocNo { get; set; }
+    }
 
     //刀具归还传入参数
     public class KnifeCheckInInputInfo
     {
         public string CheckInByID { get; set; }
-        public KnifeCheckInTypeEnum CheckInType { get; set; }
+        public KnifeCheckInTypeEnum CheckInType { get; set; }//0普通归还 1错领归还   4组合归还   
         public List<KnifeCheckInInputInfo_Line> Lines { get; set; }
         public List<KnifeCheckInCombineInputInfo_Line> CombineKnifeNoLines { get; set; }
         public int CheckInType2 { get; set; }//默认0普通归还 1维修归还 2报废归还
+        public int CheckInTypeUnion { get; set; }//0普通归还 1错领归还 2维修归还 3报废归还 4组合归还 
+
     }
     //刀具归还传入参数_刀具
     public class KnifeCheckInInputInfo_Line
@@ -263,14 +270,14 @@ namespace WMS.Model.KnifeManagement
     public class KnifeGrindInLineReturn
     {
         public string KnifeId { get; set; }
-        public string KnifeSerialNumber { get; set; }
+        public string SerialNumber { get; set; }
         public string U9RcvLineId { get; set; }
     }
     //修磨出库扫采购单获取刀具列表信息返回参数
     public class KnifeGrindOutLineGetFromU9POReturn
     {
         public string KnifeId { get; set; }
-        public string KnifeSerialNumber { get; set; }
+        public string SerialNumber { get; set; }
         public bool IsClose { get; set; }
         public string POShipLineId { get; set; }
         public string PRDocNo { get; set; }
@@ -284,7 +291,7 @@ namespace WMS.Model.KnifeManagement
     public class KnifeTransferOutLineReturn
     {
         public string KnifeId { get; set; }
-        public string KnifeSerialNumber { get; set; }
+        public string SerialNumber { get; set; }
         public bool IsClose { get; set; }
 
     }
@@ -342,6 +349,7 @@ namespace WMS.Model.KnifeManagement
         public string HandledBy { get; set; }
         public decimal? UsedDays { get; set; }
         public decimal? TotalUsedDays { get; set; }
+        public decimal? RemainingDays { get; set; }
         public decimal? CurrentLife { get; set; }
         public string WhLocation { get; set; }
         public string WareHouseId { get; set; }
@@ -358,6 +366,7 @@ namespace WMS.Model.KnifeManagement
         public string OperationDeptCode { get; set; }
         public string OperationDeptName { get; set; }
         public string MsicShipLineID { get; set; }
+        
     }
     //获取刀具料品寿命返回参数
     public class KnifeItemLivesReturn

@@ -156,7 +156,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     result.Add(new KnifeGrindOutLineGetFromU9POReturn()
                     {
                         KnifeId=k.ID.ToString(),
-                        KnifeSerialNumber=k.SerialNumber,
+                        SerialNumber=k.SerialNumber,
                         IsClose=false,//是否已修磨出库的判断在U9的采购子行上了  不在这边  只要获取到就不是关闭
                         POShipLineId = u9Line.POShipLineId,
                         PRDocNo = u9Line.PRDocNo,

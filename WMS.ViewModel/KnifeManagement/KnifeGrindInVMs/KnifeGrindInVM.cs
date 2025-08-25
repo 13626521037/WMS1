@@ -156,7 +156,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     result.Add(new KnifeGrindInLineReturn
                     {
                         KnifeId = knife.ID.ToString(),
-                        KnifeSerialNumber = knife.SerialNumber,
+                        SerialNumber = knife.SerialNumber,
                         U9RcvLineId = line.RcvlineId
                     });
                 }

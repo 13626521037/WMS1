@@ -381,7 +381,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     result.Add(new KnifeTransferOutLineReturn
                     {
                         KnifeId = line.KnifeId.ToString(),
-                        KnifeSerialNumber = line.Knife.SerialNumber,
+                        SerialNumber = line.Knife.SerialNumber,
                         IsClose = line.Status == KnifeOrderStatusEnum.ApproveClose
                     });
                 }

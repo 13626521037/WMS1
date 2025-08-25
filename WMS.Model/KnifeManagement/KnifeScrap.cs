@@ -43,6 +43,9 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "_Model._KnifeScrap._ApprovedTime")]
         [Comment("审核时间")]
         public DateTime? ApprovedTime { get; set; }
+        [Display(Name = "关闭时间")]
+        [Comment("关闭时间")]
+        public DateTime? CloseTime { get; set; }
         [Display(Name = "_Model._KnifeScrap._U9MiscRcvDocNo")]
         [Comment("U9杂收单单号")]
         public string U9MiscRcvDocNo { get; set; }
@@ -52,6 +55,8 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "存储地点")]
         [Comment("存储地点")]
         public Guid? WareHouseId { get; set; }
+
+
         [Display(Name = "_Model._KnifeScrapLine._KnifeScrap")]
         [InverseProperty("KnifeScrap")]
         public List<KnifeScrapLine> KnifeScrapLine_KnifeScrap { get; set; }

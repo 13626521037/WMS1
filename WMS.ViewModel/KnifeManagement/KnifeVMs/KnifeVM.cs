@@ -957,6 +957,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             CheckOutByID
                             DeptName*///领用状态再加这三个
                         };
+                        //如果它在组合中存在  把组合刀号的@末尾的字符串给上
+                        var tempKnifeCombineLine =DC.Set<KnifeCombineLine>()
+                            .Include(x=>x.KnifeCombine)
+                            .Where(x => x.KnifeCombine.Status == KnifeOrderStatusEnum.Approved)
+                            .Where(x => x.KnifeId == knife.ID)
+                            .FirstOrDefault();
+                        if (tempKnifeCombineLine != null)
+                        {
+                            knife_KnifeItemMasterReturn.CombineKnifeNo = tempKnifeCombineLine.KnifeCombine.CombineKnifeNo.Split('@').Last();
+                        }
                         #endregion
                         #region 额外操作:当前界面和刀具的状态的校验与赋值
                         if (type == 0)//领用时
@@ -1208,6 +1218,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                                 CurrentWhLocationId = tempKnife.WhLocationId.ToString(),
                                 CurrentWhLocationCode = tempKnife.WhLocation.Code,
                                 CurrentWhLocationName = tempKnife.WhLocation.Name,
+                                CombineKnifeNo = line.KnifeCombine.CombineKnifeNo.Split('@').Last(),
                             };
                             #region 转到这里的额外操作
                             if (type == 0)//领用时

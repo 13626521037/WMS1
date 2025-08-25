@@ -462,6 +462,39 @@ namespace WMS.Controllers
             var tran = DC.Database.BeginTransaction();
             try
             {
+                #region 归还类型二次划分//对于前端改动更大 不用了   CheckInTypeUnion //0普通归还 1错领归还 2维修归还 3报废归还 4组合归还 
+                //CheckInType //0普通归还 1错领归还   4组合归还
+                //CheckInType2 //0普通归还 1维修归还 2报废归还
+                /*switch (info.CheckInTypeUnion)
+                {
+                    case 0:
+                        info.CheckInType = KnifeCheckInTypeEnum.NormalCheckIn;
+                        info.CheckInType2 = 0;
+                        break;
+                    case 1:
+                        info.CheckInType = KnifeCheckInTypeEnum.WrongPickupCheckIn;
+                        info.CheckInType2 = 0;
+                        break;
+                    case 2:
+                        info.CheckInType = KnifeCheckInTypeEnum.NormalCheckIn;
+                        info.CheckInType2 = 1;
+                        break;
+                    case 3:
+                        info.CheckInType = KnifeCheckInTypeEnum.NormalCheckIn;
+                        info.CheckInType2 = 2;
+                        break;
+                    case 4:
+                        info.CheckInType = KnifeCheckInTypeEnum.CombineCheckIn;
+                        info.CheckInType2 = 0;
+                        break;
+                    default:
+                        tran.Rollback();
+                        rr.Entity = null;
+                        rr.SetFail($"归还失败:未知的归还类型");
+                        return Ok(rr);
+
+                }*/
+                #endregion
                 KnifeCheckInVM vm = Wtm.CreateVM<KnifeCheckInVM>();
                 vm.DoInitByInfo(info, tran);//检验在初始化的时候一起进行 
                 if (!ModelState.IsValid)
@@ -748,7 +781,7 @@ namespace WMS.Controllers
         }
         #endregion
         #region 刀具报废
-        [ActionDescription("[PDA] 刀具报废")]
+        [ActionDescription("[PDA] 刀具报废")]//其实是报废申请 要OA回写的时候才是真报废
         [HttpPost("KnifeScrap")]
         public ActionResult KnifeScrap(KnifeScrapInputInfo info)
         {
@@ -787,6 +820,39 @@ namespace WMS.Controllers
                 DC.SaveChanges();
                 tran.Commit();
                 rr.SetSuccess ($"成功报废,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把");
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail("报废失败:" + ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+        }
+
+        [ActionDescription("刀具报废OA通过")]//
+        [HttpPost("OADoApproved")]
+        [Public]
+        public ActionResult OADoApproved(OAKnifeScrapInputInfo info)
+        {
+            ReturnResult<string> rr = new ReturnResult<string>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeScrapVM vm = Wtm.CreateVM<KnifeScrapVM>();
+                vm.OADoApproved(info);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"报废失败{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                rr.SetSuccess($"成功报废,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把");
                 return Ok(rr);
             }
             catch
