@@ -800,6 +800,7 @@ namespace WMS.Controllers
         #endregion
         #region 刀具调入
         #region 刀具调入 思路有误 这段废弃
+        /*
         //新增
         [ActionDescription("刀具调入单_新增")]
         [HttpPost("KnifeTransferIn_Add")]
@@ -830,7 +831,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.Entity =vm.Entity;
+                rr.Entity = vm.Entity;
                 return Ok(rr);
             }
             catch
@@ -909,23 +910,12 @@ namespace WMS.Controllers
                     rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
                 }
-                /*
-                 * DoEdit()  doedit不能在此使用 报错 不可在遍历集合时修改集合 太麻烦了不研究 减少使用doedit
-                vm.DoEdit(true);
-                if (!ModelState.IsValid)
-                {
-                    tran.Rollback();
-                    rr.Entity = null;
-                    rr.SetFail($"修改调入单失败{ModelState.GetErrorJson().GetFirstError()}");
-                    return Ok(rr);
-
-                }*/ 
                 DC.SaveChanges();
                 tran.Commit();
                 rr.Entity = "修改调入单成功";
                 return Ok(rr);
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 tran.Rollback();
                 rr.Entity = null;
@@ -994,7 +984,7 @@ namespace WMS.Controllers
                 rr.SetFail("审核刀具调入单失败:" + ModelState.GetErrorJson().GetFirstError());
                 return Ok(rr);
             }
-        }
+        }*/
         #endregion
         [ActionDescription("刀具调入时扫描调出单获取刀具列表信息")]
         [HttpPost("GetKnifesByTransferOutDocNo")]
