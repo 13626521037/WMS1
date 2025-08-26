@@ -33,9 +33,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
                 //this.MakeGridHeader(x => x.DocLineNo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Sys.RowIndex"].Value),
                 //this.MakeGridHeader(x => x.InventoryId).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库存信息"].Value),
                 this.MakeGridHeader(x => x.ItemCode, width: 95).SetEditType(EditTypeEnum.Text),
-                this.MakeGridHeader(x => x.SerialNumber, width: 180).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.序列号"].Value),
-                this.MakeGridHeader(x => x.ScanBarCode).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.扫描条码"].Value),
-                this.MakeGridHeader(x => x.LocationCode, width: 180).SetEditType(EditTypeEnum.Text),
+                this.MakeGridHeader(x => x.Seiban, width: 100).SetEditType(EditTypeEnum.Text),
+                this.MakeGridHeader(x => x.SerialNumber, width: 150).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.序列号"].Value),
+                this.MakeGridHeader(x => x.ScanBarCode, width: 230).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.扫描条码"].Value),
+                this.MakeGridHeader(x => x.LocationCode, width: 150).SetEditType(EditTypeEnum.Text),
                 this.MakeGridHeader(x => x.Qty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库存数量"].Value),
                 this.MakeGridHeader(x => x.StockTakingQty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.已盘数量"].Value),
                 this.MakeGridHeader(x => x.DiffQty, width: 80).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盈亏数量"].Value),
@@ -111,8 +112,9 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
                      ItemCode = x.ItemMaster.Code,
                      SerialNumber = x.SerialNumber,
                      ScanBarCode = x.ScanBarCode,
+                     Seiban = x.Seiban,
                      Qty = x.Qty,
-                     LocationCode = x.Location.Code,
+                     LocationCode = x.Inventory.WhLocation.Code ?? x.Knife.WhLocation.Code ?? x.Location.Code,
                      StockTakingQty = x.StockTakingQty,
                      DiffQty = x.DiffQty,
                      GainLossStatus = x.GainLossStatus,
@@ -141,7 +143,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
         [Display(Name = "料号")]
         public string ItemCode { get; set; }
 
-        [Display(Name = "实盘库位")]
+        [Display(Name = "原/实盘库位")]
         public string LocationCode { get; set; }
     }
 }

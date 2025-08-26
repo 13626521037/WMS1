@@ -277,6 +277,17 @@ namespace WMS.InventoryManagement.Controllers
             return PartialView(vm);
         }
 
+        [ActionDescription("审核")]
+        public IActionResult Approve(string id)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>(id);
+            vm.InventoryStockTakingLineStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingErpDiffLineStockTakingList.Searcher.StockTakingId = id;
+            vm.InventoryStockTakingLocationsStockTakingList.HideDeleteButton = true;
+            return PartialView(vm);
+        }
+
         [ActionDescription("终止关闭")]
         public IActionResult ForceClose(string id)
         {

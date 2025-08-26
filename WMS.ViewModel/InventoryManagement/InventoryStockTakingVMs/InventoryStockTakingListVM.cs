@@ -21,6 +21,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 // 注意：此处修改共用新增页面
                 this.MakeAction("InventoryStockTaking","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"), //.SetMax(),
                 this.MakeAction("InventoryStockTaking", "Submit", "提交", "提交盘点单", GridActionParameterTypesEnum.SingleId, "InventoryManagement", dialogWidth: 1400).SetButtonClass("layui-btn-normal").SetShowInRow(true).SetHideOnToolBar(true).SetBindVisiableColName("IsDeleteable"),
+                this.MakeAction("InventoryStockTaking", "Approve", "审核", "审核盘点单", GridActionParameterTypesEnum.SingleId, "InventoryManagement", dialogWidth: 1400).SetButtonClass("layui-btn-normal").SetShowInRow(true).SetHideOnToolBar(true).SetBindVisiableColName("IsApproveable"),
                 this.MakeAction("InventoryStockTaking","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm").SetBindVisiableColName("IsDeleteable"),
                 this.MakeStandardAction("InventoryStockTaking", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger").SetBindVisiableColName("IsDeleteable"),
                 this.MakeStandardAction("InventoryStockTaking", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
@@ -57,6 +58,14 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
                 {
                     if (a.InventoryStockTaking_Status != InventoryStockTakingStatusEnum.Opened)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
+                this.MakeGridHeader(x => "IsApproveable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.InventoryStockTaking_Status != InventoryStockTakingStatusEnum.Approving)
                     {
                         return "false";
                     }

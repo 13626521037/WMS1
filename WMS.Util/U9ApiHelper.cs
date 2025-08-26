@@ -675,6 +675,22 @@ namespace WMS.Util
             U9Return<List<InventoryErpDiff>> ret = GetData<List<InventoryErpDiff>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IStockDataMatch.svc"), paras);
             return ret;
         }
+
+        /// <summary>
+        /// 创建盘点单
+        /// </summary>
+        /// <param name="para"></param>
+        /// <returns></returns>
+        public U9Return CreateInventorySheet(CreateInventorySheetPara para)
+        {
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson();
+            U9Return ret = GetData<string>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateInventorySheet.svc"), paras);
+            return ret;
+        }
         #endregion
 
         #region 刀具管理

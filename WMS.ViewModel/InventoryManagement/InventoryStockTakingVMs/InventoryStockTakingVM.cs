@@ -21,6 +21,8 @@ using EFCore.BulkExtensions;
 using Org.BouncyCastle.Crypto;
 using WMS.Model.KnifeManagement;
 using WMS.ViewModel.BaseData.BaseSysParaVMs;
+using WMS.Util;
+using Aliyun.OSS;
 namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
 {
     public partial class InventoryStockTakingVM : BaseCRUDVM<InventoryStockTaking>
@@ -224,7 +226,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 // 批量添加库位行
                 ((DataContext)DC).BulkInsert(lines);
                 DC.SaveChanges();
-                if(MSD.IsValid)
+                if (MSD.IsValid)
                     trans.Commit();
             }
         }
@@ -274,7 +276,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             {
                 foreach (var line in lines)
                 {
-                    if(line.Location.Locked == true)    // 库位解锁
+                    if (line.Location.Locked == true)    // 库位解锁
                         line.Location.Locked = false;
                     //DC.DeleteEntity(line);
                 }
@@ -337,6 +339,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     line.KnifeId = null;
                     line.ItemMasterId = inv.ItemMasterId;
                     line.SerialNumber = inv.SerialNumber;
+                    line.Seiban = inv.Seiban;
+                    line.BatchNumber = inv.BatchNumber;
                     line.ScanBarCode = "";  // 扫码以后再更新
                     line.Qty = inv.Qty;
                     line.LocationId = null; //inv.WhLocationId;
@@ -470,6 +474,144 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
 
                 trans.Commit();
             }
+        }
+
+        /// <summary>
+        /// 审核盘点单
+        /// </summary>
+        public void Approve(string docId)
+        {
+            if (string.IsNullOrEmpty(docId))
+            {
+                MSD.AddModelError("", "盘点单ID无效");
+                return;
+            }
+
+            Guid docGuid = Guid.Empty;
+            if (!Guid.TryParse(docId, out docGuid))
+            {
+                MSD.AddModelError("", "盘点单ID格式错误");
+                return;
+            }
+
+            // 获取盘点单
+            using (var trans = DC.BeginTransaction())
+            {
+                try
+                {
+                    InventoryStockTaking stockTaking = DC.Set<InventoryStockTaking>()
+                        .Include(x => x.Wh.Organization)
+                        .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.ItemMaster).FirstOrDefault(x => x.ID == docGuid);
+                    if (stockTaking == null)
+                    {
+                        MSD.AddModelError("", "盘点单不存在");
+                        return;
+                    }
+                    if (stockTaking.Status != InventoryStockTakingStatusEnum.Approving)
+                    {
+                        MSD.AddModelError("", "盘点单当前状态无法进行审核");
+                        return;
+                    }
+
+                    // 统一空番号的格式（避免group by时统计为不同的2行）
+                    foreach (var line in stockTaking.InventoryStockTakingLine_StockTaking)
+                    {
+                        if (line.Seiban == null)
+                        {
+                            line.Seiban = "";
+                        }
+                    }
+
+                    // 获取盘点单差异（按料品+番号统计汇总）
+                    CreateInventorySheetPara para = GetStockTakingDiff(stockTaking);
+                    if (para != null)   // 存在差异时，过账U9
+                    {
+                        stockTaking.Status = InventoryStockTakingStatusEnum.Approved;
+                        string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                        string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, stockTaking.Wh.Organization.Code, LoginUserInfo.Name);
+                        U9Return u9Return = apiHelper.CreateInventorySheet(para);
+                        if (!u9Return.Success)
+                        {
+                            MSD.AddModelError("", $"U9过账失败：{u9Return.Msg}");
+                            return;
+                        }
+                    }
+                    else    // 无需过账U9。直接生成库存调整单。盘点单状态直接变为关闭（无论是否需要进行调整，均生成调整单。无需调整时，调整单行为空）
+                    {
+                        stockTaking.Status = InventoryStockTakingStatusEnum.Closed;
+                        // .......................
+                    }
+
+                    if (MSD.IsValid)
+                    {
+                        DC.SaveChanges();
+                        trans.Commit();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    trans.Rollback();
+                    MSD.AddModelError("", $"系统异常，请联系管理员。{ex.Message}");
+                    return;
+                }
+            }
+        }
+
+        /// <summary>
+        /// 获取盘点差异（构造U9盘点单参数）
+        /// </summary>
+        /// <param name="stockTaking"></param>
+        private CreateInventorySheetPara GetStockTakingDiff(InventoryStockTaking stockTaking)
+        {
+            CreateInventorySheetPara para = null;
+            // 删除所有标记为新行，且盘点数为0的行
+            List<InventoryStockTakingLine> lines = stockTaking.InventoryStockTakingLine_StockTaking.Where(x => x.IsNew == true && x.StockTakingQty == 0).ToList();
+            foreach (var line in lines)
+            {
+                DC.DeleteEntity(line);
+            }
+            // 所有状态为“未盘”的行均标记为盘亏
+            lines = stockTaking.InventoryStockTakingLine_StockTaking.Where(x => x.GainLossStatus == GainLossStatusEnum.NotStart).ToList();
+            foreach (var line in lines)
+            {
+                line.GainLossStatus = GainLossStatusEnum.Loss;
+                line.OperatingUser = "";
+                line.StockTakingQty = 0;
+                line.DiffQty = -line.Qty;
+            }
+            DC.SaveChanges();
+            // 按料品+番号统计汇总
+            var groupLines = stockTaking.InventoryStockTakingLine_StockTaking
+                .GroupBy(x => new { x.ItemMaster.Code, x.Seiban })
+                .Select(x => new { x.Key.Code, x.Key.Seiban, DiffQty = x.Sum(y => y.DiffQty) })
+                .ToList();
+            if (groupLines != null && groupLines.Count > 0)
+            {
+                para = new CreateInventorySheetPara();
+                para.org = stockTaking.Wh.Organization.Code;
+                para.inventorySheetDocType = "InvSheet001";
+                para.businessDate = DateTime.Now.ToString("yyyy-MM-dd");
+                para.wh = stockTaking.Wh.Code;
+                para.allSeinban = 0;    // 此参数没用，固定写死0即可
+                para.inventSheetLine = new List<CreateInventorySheetLinePara>();
+                foreach (var line in groupLines)
+                {
+                    if (line.DiffQty != 0)
+                    {
+                        CreateInventorySheetLinePara linePara = new CreateInventorySheetLinePara();
+                        linePara.ItemInfo_ItemCode = line.Code;
+                        linePara.Seiban = line.Seiban;
+                        linePara.CheckingQtyCU = (decimal)line.DiffQty;
+                        para.inventSheetLine.Add(linePara);
+                    }
+                }
+                if (para.inventSheetLine.Count == 0)
+                {
+                    para = null;
+                }
+            }
+            return para;
         }
     }
 }

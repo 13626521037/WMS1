@@ -202,6 +202,27 @@ namespace WMS.InventoryManagement.Controllers
 
         #endregion
 
+        #region Approve
+
+        [ActionDescription("审核")]
+        [HttpPost]
+        public ActionResult Approve(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<InventoryStockTakingVM>();
+            vm.Approve(id);
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid().Message("提交成功");
+            }
+        }
+
+        #endregion
+
         [ActionDescription("终止关闭")]
         [HttpPost]
         public IActionResult ForceClose(string id, IFormCollection nouse)
