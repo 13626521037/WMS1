@@ -846,7 +846,7 @@ namespace WMS.Controllers
                 {
                     tran.Rollback();
                     rr.Entity = null;
-                    rr.SetFail($"报废失败{ModelState.GetErrorJson().GetFirstError()}");
+                    rr.SetFail($"{ModelState.GetErrorJson().GetFirstError()}");
                     return Ok(rr);
 
                 }

@@ -444,13 +444,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
         {
             try
             {
-                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
-                {
-                    MSD.AddModelError("", "登录信息已过期，请重新登录");
-                    return;
-                }
-                Guid whid;//当前pda持有者(仓管员)的存储地点
-                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+               
                 //重载entity
                 Entity = DC.Set<KnifeScrap>()
                     .Include(x => x.KnifeScrapLine_KnifeScrap)
@@ -480,9 +474,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     MSD.AddModelError("", "报废单审核时无有效单据类型");
                     return;
                 }
-                if (Entity.Status != KnifeOrderStatusEnum.Open)
+                if (Entity.Status != KnifeOrderStatusEnum.Approved)
                 {
-                    MSD.AddModelError("", "报废单审核时状态不可为开立");
+                    MSD.AddModelError("", "此报废单状态不为审核");
                     return;
                 }
                 /*if (Entity.HandledById is null)
@@ -508,11 +502,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 
                 //修改阶段
                 var currentTime = DateTime.Now;
-               /* var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
-                var handledBy_operator = DC.Set<BaseOperator>()
-                     .Include(x => x.Department)
-                        .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");*/
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode =="admin");//经办人就是系统
                 var knifes = Entity.KnifeScrapLine_KnifeScrap
                     .Select(x => x.Knife)
                     .ToList();
@@ -522,9 +512,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     case KnifeScrapTypeEnum.NormalScrap://正常报废通过了
                         //修改自身报废单  刀具信息   操作记录
                         Entity.Status = KnifeOrderStatusEnum.ApproveClose;
-                        
+                        Entity.HandledBy = handledBy;
+                        Entity.HandledById = handledBy.ID.ToString();
                         Entity.CloseTime = currentTime;
-                        Entity.UpdateBy = LoginUserInfo.Name;
+                        Entity.UpdateBy = handledBy.Name;
                         Entity.UpdateTime = currentTime;
                         //遍历刀具列表 刀具信息和操作
                         foreach (var line in Entity.KnifeScrapLine_KnifeScrap)
@@ -543,7 +534,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 DocNo = Entity.DocNo,
                                 OperationType = KnifeOperationTypeEnum.Scrap,
                                 OperationTime = currentTime,
-
+                                HandledBy = Entity.HandledBy,
+                                HandledById = Entity.HandledById,
                                 UsedDays = usedays,//报废  使用天数为剩余天数  方便折旧时计算
                                 TotalUsedDays = knife.TotalUsedDays,//累计使用天数不变
                                 RemainingDays = 0,//剩余归零
@@ -552,7 +544,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum = knife.GrindCount,
                                 IsAccident = line.IsAccident,
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = handledBy.Name,
                                 CreateTime = currentTime
                             });
 
