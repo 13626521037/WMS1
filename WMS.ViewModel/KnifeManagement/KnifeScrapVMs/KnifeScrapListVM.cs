@@ -25,6 +25,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 //this.MakeAction("KnifeScrap","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("KnifeScrap","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("KnifeScrap","KnifeScrapExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"KnifeManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                this.MakeAction("KnifeScrap","KnifeScrapClose","关闭","关闭",GridActionParameterTypesEnum.SingleId,"KnifeManagement").SetShowInRow(true).SetHideOnToolBar(true).SetBindVisiableColName("IsCloseable"),
+                
             };
         }
  
@@ -45,8 +47,19 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 this.MakeGridHeader(x => x.KnifeScrap_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value).SetWidth(120),
                 this.MakeGridHeader(x => x.KnifeScrap_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 this.MakeGridHeader(x => x.KnifeScrap_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
-
-                this.MakeGridHeaderAction(width: 60)
+                this.MakeGridHeader(x => "IsCloseable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.KnifeScrap_Status != KnifeOrderStatusEnum.Approved)
+                    {
+                        return "false";
+                    }
+                    if (a.KnifeScrap_CreateBy != LoginUserInfo.ITCode)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
+                this.MakeGridHeaderAction(width: 250)
             };
         }
 

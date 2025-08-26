@@ -819,7 +819,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.SetSuccess ($"成功报废,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把");
+                rr.SetSuccess ($"报废申请提交成功,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把");
                 return Ok(rr);
             }
             catch
@@ -852,7 +852,7 @@ namespace WMS.Controllers
                 }
                 DC.SaveChanges();
                 tran.Commit();
-                rr.SetSuccess($"成功报废,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把");
+                rr.SetSuccess($"报废成功,涉及刀具数:{vm.Entity.KnifeScrapLine_KnifeScrap.Count}把");
                 return Ok(rr);
             }
             catch

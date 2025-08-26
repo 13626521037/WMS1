@@ -9,6 +9,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.KnifeManagement.KnifeScrapVMs;
+using System.Threading.Tasks;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -99,7 +100,35 @@ namespace WMS.KnifeManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+
+
+        [ActionDescription("报废单关闭")]
+        public IActionResult  KnifeScrapClose(string id)
+        {
+            var vm = Wtm.CreateVM<WMS.ViewModel.KnifeManagement.KnifeScrapVMs.KnifeScrapVM>(id);
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+
+
+                vm.DoClose(id);
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+                }
+                DC.SaveChanges();
+                tran.Commit();
+                return FFResult().RefreshGrid();
+            }
+            catch
+            {
+                tran.Rollback();
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+        }
+
     }
 }
 

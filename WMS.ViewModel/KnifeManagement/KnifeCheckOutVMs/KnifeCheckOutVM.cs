@@ -491,6 +491,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     inLedgerItemCodes = inledgerItemLives.Select(x => x.ItemMaster).ToList();
                     inLedgerInventorys = inventorys.Where(x => inLedgerItemCodes.Contains(x.ItemMaster.Code)).ToList();
                 }
+
+
                 //类型为组合领用做校验:非台账库存信息不计入在内
                 //1.台账刀/库存信息都为1 ZHDH(必定两条及以上 不然报错)
                 //2.只有库存信息(数量必定2及以上 不然报错)

@@ -604,6 +604,8 @@ namespace WMS.Model
         MonthlyCheckIn,
         [Display(Name = "月初领用")]
         MonthlyCheckOut,
+        [Display(Name = "中止关闭")]
+        SuspendClose
 
     }
     public enum KnifeCheckOutTypeEnum

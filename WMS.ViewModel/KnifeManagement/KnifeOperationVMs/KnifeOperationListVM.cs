@@ -95,7 +95,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     KnifeOperation_CreateBy = x.CreateBy,
                     KnifeOperation_UpdateBy = x.UpdateBy,
                 })
-                .OrderByDescending(x => x.ID);
+                .OrderByDescending(x => x.OperationTime);
             return query;
         }
 

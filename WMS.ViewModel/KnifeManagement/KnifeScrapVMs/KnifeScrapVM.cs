@@ -112,7 +112,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
             base.DoDelete();
 
         }
-
+        
 
         public void DoInitByInfo(KnifeScrapInputInfo info, IDbContextTransaction tran)
         {
@@ -562,6 +562,117 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
             catch (Exception ex)
             {
                 MSD.AddModelError("", "报废单审核操作失败 异常错误信息:" + ex.Message);
+                return;
+            }
+        }
+
+        public void DoClose(string id)
+        {
+            try
+            {
+                throw new InvalidOperationException("这是一个自定义异常消息");
+
+                //登录存储地点未失效
+                if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
+                {
+                    MSD.AddModelError("", "登录信息已过期，请重新登录");
+                    return;
+                }
+                Guid whid;//当前pda持有者(仓管员)的存储地点
+                Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+                var currentTime = DateTime.Now;
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
+                var handledBy_operator = DC.Set<BaseOperator>()
+                     .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
+
+                if(handledBy is null)
+                {
+                    MSD.AddModelError("", "未检测到登录人");
+                    return;
+                }
+                //重载entity
+                Entity = DC.Set<KnifeScrap>()
+                    .Include(x => x.KnifeScrapLine_KnifeScrap)
+                        .ThenInclude(x => x.Knife)
+                            .ThenInclude(x => x.ItemMaster)
+                    .Include(x => x.KnifeScrapLine_KnifeScrap)
+                        .ThenInclude(x => x.Knife)
+                            .ThenInclude(x => x.WhLocation)
+                                .ThenInclude(x => x.WhArea)
+                                    .ThenInclude(x => x.WareHouse)
+                    .Where(x => x.ID == Guid.Parse(id)).FirstOrDefault();
+                if (Entity is null)
+                {
+                    MSD.AddModelError("", "未找到报废单");
+                    return;
+                }
+                var knifes = Entity.KnifeScrapLine_KnifeScrap
+                    .Select(x => x.Knife)
+                    .ToList();
+                //校验阶段 :审核单单据状态正常  
+                if (Entity.Status != KnifeOrderStatusEnum.Approved)
+                {
+                    MSD.AddModelError("", "报废单状态不为审核 无法关闭");
+                    return;
+                }
+
+                //校验阶段: 对应的刀状态为报废申请
+                foreach (var scrapLine in Entity.KnifeScrapLine_KnifeScrap)
+                {
+                    if (scrapLine.Knife.Status != KnifeStatusEnum.ScrapRequested)
+                    {
+                        MSD.AddModelError("", $"检测到刀具{scrapLine.Knife.SerialNumber}不为报废申请 无法关闭报废单");
+                        return;
+                    }
+                    if (string.IsNullOrEmpty(scrapLine.Knife.MiscShipLineID))
+                    {
+                        MSD.AddModelError("", $"检测到刀具{scrapLine.Knife.SerialNumber}的杂发行id为空 从PDA领用的刀才可以进行报废操作");
+                        return;
+                    }
+                }
+
+                //修改阶段 关闭报废单  修改自身报废单  刀具信息   操作记录
+
+                Entity.Status = KnifeOrderStatusEnum.SuspendClose;
+                Entity.HandledBy = handledBy;
+                Entity.HandledById = handledBy.ID.ToString();
+                Entity.ApprovedTime = currentTime;
+                Entity.UpdateBy = LoginUserInfo.Name;
+                Entity.UpdateTime = currentTime;
+                //遍历刀具列表 刀具信息和操作
+                foreach (var line in Entity.KnifeScrapLine_KnifeScrap)
+                {
+                    var knife = line.Knife;
+                    line.Knife.Status = KnifeStatusEnum.InStock;
+                    line.Knife.HandledBy = Entity.HandledBy;
+                    line.Knife.HandledById = Entity.HandledById;
+                    line.Knife.LastOperationDate = currentTime;
+                    DC.Set<KnifeOperation>().Add(new KnifeOperation
+                    {
+                        Knife = line.Knife,
+                        KnifeId = line.Knife.ID,
+                        DocNo = Entity.DocNo,
+                        OperationType = KnifeOperationTypeEnum.SuspendClose,
+                        OperationTime = currentTime,
+                        OperationBy = handledBy_operator,
+                        OperationById = handledBy_operator.ID,
+                        HandledBy = Entity.HandledBy,
+                        HandledById = handledBy.ID.ToString(),
+                        CreateBy = LoginUserInfo.Name,
+                        CreateTime = currentTime
+                    });
+
+                }
+
+                   
+
+
+            }
+            catch (Exception ex)
+            {
+                MSD.AddModelError("", "报废单审核操作失败 异常 错误信息:" + ex.Message);
                 return;
             }
         }
