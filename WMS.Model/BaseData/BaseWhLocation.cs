@@ -125,6 +125,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryStockTakingLine._Location")]
         [InverseProperty("Location")]
         public List<InventoryStockTakingLine> InventoryStockTakingLine_Location { get; set; }
+        [Display(Name = "_Model._InventoryAdjustLine._Location")]
+        [InverseProperty("Location")]
+        public List<InventoryAdjustLine> InventoryAdjustLine_Location { get; set; }
     }
 
 }

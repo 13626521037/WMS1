@@ -613,5 +613,14 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             }
             return para;
         }
+
+        /// <summary>
+        /// 库存调账（生成库存调整单）
+        /// </summary>
+        /// <param name="stockTaking"></param>
+        public void Adjust(InventoryStockTaking stockTaking)
+        {
+
+        }
     }
 }

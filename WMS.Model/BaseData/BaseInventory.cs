@@ -114,6 +114,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventorySplitSingleLine._NewInv")]
         [InverseProperty("NewInv")]
         public List<InventorySplitSingleLine> InventorySplitSingleLine_NewInv { get; set; }
+        [Display(Name = "_Model._InventoryAdjustLine._Inventory")]
+        [InverseProperty("Inventory")]
+        public List<InventoryAdjustLine> InventoryAdjustLine_Inventory { get; set; }
         [Display(Name = "料品")]
         [Comment("料品")]
         [NotMapped]

@@ -94,6 +94,10 @@ namespace WMS.DataAccess
         public DbSet<InventoryStockTakingLine> InventoryStockTakingLines { get; set; }
         public DbSet<InventoryStockTakingErpDiffLine> InventoryStockTakingErpDiffLines { get; set; }
 
+        // 库存调整
+        public DbSet<InventoryAdjust> InventoryAdjusts { get; set; }
+        public DbSet<InventoryAdjustLine> InventoryAdjustLines { get; set; }
+
         // ERP对账
         public DbSet<InventoryErpDiff> InventoryErpDiffs { get; set; }
         public DbSet<InventoryErpDiffLine> InventoryErpDiffLines { get; set; }

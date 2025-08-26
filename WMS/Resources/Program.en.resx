@@ -2034,6 +2034,9 @@
 <data name="_Model._BaseWhLocation._InventoryStockTakingLine_Location" xml:space="preserve">
 <value>Inventory count line</value>
 </data>
+<data name="_Model._BaseWhLocation._InventoryAdjustLine_Location" xml:space="preserve">
+<value>Inventory adjustment single line</value>
+</data>
 <data name="_Model.BaseItemCategory" xml:space="preserve">
 <value>Material classification</value>
 </data>
@@ -2342,6 +2345,9 @@
 </data>
 <data name="_Model._BaseInventory._InventorySplitSingleLine_NewInv" xml:space="preserve">
 <value>Inventory split single line</value>
+</data>
+<data name="_Model._BaseInventory._InventoryAdjustLine_Inventory" xml:space="preserve">
+<value>Inventory adjustment single line</value>
 </data>
 <data name="_Model.BaseUserWhRelation" xml:space="preserve">
 <value>User storage location comparison relationship</value>
@@ -2713,7 +2719,7 @@
 <value>Remarks</value>
 </data>
 <data name="_Model._BaseInventoryLog._TargetDiffQty" xml:space="preserve">
-<value>Change in target quantity</value>
+<value>Target quantity change</value>
 </data>
 <data name="_Model._BaseInventoryLog._ID" xml:space="preserve">
 <value>id</value>
@@ -3300,8 +3306,8 @@
 <data name="_Model._Knife._CreatedDate" xml:space="preserve">
 <value>Filing time</value>
 </data>
-<data name="_Model._Knife._KnifeNo" xml:space="preserve">
-<value>tool number</value>
+<data name="_Model._Knife._SerialNumber" xml:space="preserve">
+<value>serial number</value>
 </data>
 <data name="_Model._Knife._Status" xml:space="preserve">
 <value>Tool Condition</value>
@@ -3338,6 +3344,18 @@
 </data>
 <data name="_Model._Knife._MiscShipLineID" xml:space="preserve">
 <value>Miscellaneous issuance ID</value>
+</data>
+<data name="_Model._Knife._BarCode" xml:space="preserve">
+<value>Original barcode</value>
+</data>
+<data name="_Model._Knife._InStockStatus" xml:space="preserve">
+<value>In stock status</value>
+</data>
+<data name="_Model._Knife._Field1" xml:space="preserve">
+<value>Field 1</value>
+</data>
+<data name="_Model._Knife._Field2" xml:space="preserve">
+<value>Field 2</value>
 </data>
 <data name="_Model._Knife._ID" xml:space="preserve">
 <value>id</value>
@@ -5238,6 +5256,9 @@
 <data name="_Model._InventoryStockTaking._InventoryStockTakingErpDiffLine_StockTaking" xml:space="preserve">
 <value>Inventory sheet ERP discrepancy data</value>
 </data>
+<data name="_Model._InventoryStockTaking._InventoryAdjust_StockTaking" xml:space="preserve">
+<value>Inventory Adjustment Form</value>
+</data>
 <data name="_Model.InventoryStockTakingAreas" xml:space="preserve">
 <value>Inventory Count Sheet (Warehouse Area Table)</value>
 </data>
@@ -5357,6 +5378,9 @@
 </data>
 <data name="_Model._InventoryStockTakingLine._UpdateBy" xml:space="preserve">
 <value>modifier</value>
+</data>
+<data name="_Model._InventoryStockTakingLine._InventoryAdjustLine_StockTakingLine" xml:space="preserve">
+<value>Inventory adjustment single line</value>
 </data>
 <data name="_Model.InventoryStockTakingErpDiffLine" xml:space="preserve">
 <value>Inventory sheet ERP discrepancy data</value>
@@ -5518,6 +5542,81 @@
 <value>Creator</value>
 </data>
 <data name="_Model._InventorySplitSingleLine._UpdateBy" xml:space="preserve">
+<value>modifier</value>
+</data>
+<data name="_Model.InventoryAdjust" xml:space="preserve">
+<value>Inventory Adjustment Form</value>
+</data>
+<data name="_Model._InventoryAdjust._StockTaking" xml:space="preserve">
+<value>Inventory List</value>
+</data>
+<data name="_Model._InventoryAdjust._DocNo" xml:space="preserve">
+<value>tracking number</value>
+</data>
+<data name="_Model._InventoryAdjust._Memo" xml:space="preserve">
+<value>Remarks</value>
+</data>
+<data name="_Model._InventoryAdjust._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryAdjust._CreateTime" xml:space="preserve">
+<value>Creation Time</value>
+</data>
+<data name="_Model._InventoryAdjust._UpdateTime" xml:space="preserve">
+<value>modification time</value>
+</data>
+<data name="_Model._InventoryAdjust._CreateBy" xml:space="preserve">
+<value>Creator</value>
+</data>
+<data name="_Model._InventoryAdjust._UpdateBy" xml:space="preserve">
+<value>modifier</value>
+</data>
+<data name="_Model._InventoryAdjust._InventoryAdjustLine_InvAdjust" xml:space="preserve">
+<value>Inventory adjustment single line</value>
+</data>
+<data name="_Model.InventoryAdjustLine" xml:space="preserve">
+<value>Inventory adjustment single line</value>
+</data>
+<data name="_Model._InventoryAdjustLine._InvAdjust" xml:space="preserve">
+<value>Inventory Adjustment Form</value>
+</data>
+<data name="_Model._InventoryAdjustLine._StockTakingLine" xml:space="preserve">
+<value>Inventory single line</value>
+</data>
+<data name="_Model._InventoryAdjustLine._Inventory" xml:space="preserve">
+<value>inventory information</value>
+</data>
+<data name="_Model._InventoryAdjustLine._Location" xml:space="preserve">
+<value>location</value>
+</data>
+<data name="_Model._InventoryAdjustLine._Qty" xml:space="preserve">
+<value>Original inventory quantity</value>
+</data>
+<data name="_Model._InventoryAdjustLine._StockTakingQty" xml:space="preserve">
+<value>Inventory count</value>
+</data>
+<data name="_Model._InventoryAdjustLine._DiffQty" xml:space="preserve">
+<value>Profit and loss quantity</value>
+</data>
+<data name="_Model._InventoryAdjustLine._GainLossStatus" xml:space="preserve">
+<value>Profit and loss status</value>
+</data>
+<data name="_Model._InventoryAdjustLine._Memo" xml:space="preserve">
+<value>Remarks</value>
+</data>
+<data name="_Model._InventoryAdjustLine._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._InventoryAdjustLine._CreateTime" xml:space="preserve">
+<value>Creation Time</value>
+</data>
+<data name="_Model._InventoryAdjustLine._UpdateTime" xml:space="preserve">
+<value>modification time</value>
+</data>
+<data name="_Model._InventoryAdjustLine._CreateBy" xml:space="preserve">
+<value>Creator</value>
+</data>
+<data name="_Model._InventoryAdjustLine._UpdateBy" xml:space="preserve">
 <value>modifier</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -5739,6 +5838,12 @@
 <data name="_Enum._DocTypeEnum._KnifeNo" xml:space="preserve">
 <value>tool number</value>
 </data>
+<data name="_Enum._DocTypeEnum._InventorySplitSingle" xml:space="preserve">
+<value>Inventory dismantling</value>
+</data>
+<data name="_Enum._DocTypeEnum._InventoryAdjust" xml:space="preserve">
+<value>Inventory Adjustment Form</value>
+</data>
 <data name="_Enum._SegmentTypeEnum._Constant" xml:space="preserve">
 <value>constant</value>
 </data>
@@ -5952,6 +6057,12 @@
 <data name="_Enum._OperationTypeEnum._InventoryMoveLocation" xml:space="preserve">
 <value>relocation of inventory</value>
 </data>
+<data name="_Enum._OperationTypeEnum._InventorySplitSingleCreate" xml:space="preserve">
+<value>Inventory split order creation</value>
+</data>
+<data name="_Enum._OperationTypeEnum._InventoryAdjustCreate" xml:space="preserve">
+<value>Inventory adjustment creation</value>
+</data>
 <data name="_Enum._PurchaseReceivementInspectStatusEnum._NotInspect" xml:space="preserve">
 <value>Unchecked</value>
 </data>
@@ -6075,6 +6186,9 @@
 <data name="_Enum._KnifeStatusEnum._inventoryLoss" xml:space="preserve">
 <value>inventory loss</value>
 </data>
+<data name="_Enum._KnifeStatusEnum._ScrapRequested" xml:space="preserve">
+<value>Scrap Application</value>
+</data>
 <data name="_Enum._KnifeScrapTypeEnum._NormalScrap" xml:space="preserve">
 <value>Ordinary scrap</value>
 </data>
@@ -6087,8 +6201,11 @@
 <data name="_Enum._KnifeOrderStatusEnum._Approved" xml:space="preserve">
 <value>Reviewed</value>
 </data>
-<data name="_Enum._KnifeOrderStatusEnum._ApprovedClose" xml:space="preserve">
-<value>ApprovedClose</value>
+<data name="_Enum._KnifeOrderStatusEnum._ApproveClose" xml:space="preserve">
+<value>Audit closed</value>
+</data>
+<data name="_Enum._KnifeOrderStatusEnum._SuspendClose" xml:space="preserve">
+<value>Suspend closure</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._Created" xml:space="preserve">
 <value>create a record</value>
@@ -6116,6 +6233,21 @@
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._GrindingIn" xml:space="preserve">
 <value>Grinding and storage</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._inventoryLoss" xml:space="preserve">
+<value>inventory loss</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._ScrapRequested" xml:space="preserve">
+<value>Scrap Application</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._MonthlyCheckIn" xml:space="preserve">
+<value>Return at the beginning of the month</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._MonthlyCheckOut" xml:space="preserve">
+<value>Received at the beginning of the month</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._SuspendClose" xml:space="preserve">
+<value>Suspend closure</value>
 </data>
 <data name="_Enum._KnifeCheckOutTypeEnum._NormalCheckOut" xml:space="preserve">
 <value>Ordinary use</value>
@@ -6248,6 +6380,15 @@
 </data>
 <data name="_Enum._GainLossStatusEnum._Gain" xml:space="preserve">
 <value>profit</value>
+</data>
+<data name="_Enum._KnifeInStockStatusEnum._InStock" xml:space="preserve">
+<value>in stock</value>
+</data>
+<data name="_Enum._KnifeInStockStatusEnum._ToGrind" xml:space="preserve">
+<value>To be repaired</value>
+</data>
+<data name="_Enum._KnifeInStockStatusEnum._TopScrap" xml:space="preserve">
+<value>To be scrapped</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>add</value>
@@ -7161,6 +7302,24 @@
 <data name="_Page.InventoryManagement.InventorySplitSingle.BatchEdit" xml:space="preserve">
 <value>Batch operation</value>
 </data>
+<data name="_Page.InventoryManagement.InventoryAdjust.Create" xml:space="preserve">
+<value>add</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjust.Edit" xml:space="preserve">
+<value>revise  amend  modify  edit  alter</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjust.Index" xml:space="preserve">
+<value>Inventory Adjustment Order List</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjust.Details" xml:space="preserve">
+<value>Details</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjust.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.InventoryManagement.InventoryAdjust.BatchEdit" xml:space="preserve">
+<value>Batch operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>Details</value>
 </data>
@@ -7384,7 +7543,7 @@
 <value>Change in the number of sources</value>
 </data>
 <data name="Page.目标数量变化" xml:space="preserve">
-<value>Change in target quantity</value>
+<value>Target quantity change</value>
 </data>
 <data name="Page.供应商简称" xml:space="preserve">
 <value>Supplier Abbreviation</value>
@@ -7794,6 +7953,15 @@
 <data name="Page.原数量" xml:space="preserve">
 <value>original quantity</value>
 </data>
+<data name="Page.盘点单" xml:space="preserve">
+<value>Inventory List</value>
+</data>
+<data name="Page.盘点单行" xml:space="preserve">
+<value>Inventory single line</value>
+</data>
+<data name="Page.盘点数量" xml:space="preserve">
+<value>Inventory count</value>
+</data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>InventoryStockTakingLocations_Location</value>
 </data>
@@ -7892,6 +8060,9 @@
 </data>
 <data name="_Model._InventorySplitSingle._SplitSingle" xml:space="preserve">
 <value>SplitSingle</value>
+</data>
+<data name="_Model._InventoryAdjust._InvAdjust" xml:space="preserve">
+<value>InvAdjust</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>FrameworkUser</value>
@@ -8048,5 +8219,8 @@
 </data>
 <data name="_Group.InventorySplitSingle" xml:space="preserve">
 <value>InventorySplitSingle</value>
+</data>
+<data name="_Group.InventoryAdjust" xml:space="preserve">
+<value>InventoryAdjust</value>
 </data>
 </root>

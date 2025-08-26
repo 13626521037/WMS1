@@ -175,7 +175,9 @@ namespace WMS.Model
         [Display(Name = "刀号")]
         KnifeNo = 38,
         [Display(Name = "库存拆零")]
-        InventorySplitSingle = 39
+        InventorySplitSingle = 39,
+        [Display(Name = "库存调整单")]
+        InventoryAdjust = 40
 
     }
     public enum SegmentTypeEnum
@@ -332,6 +334,8 @@ namespace WMS.Model
         InventoryMoveLocation = 61,
         [Display(Name = "库存拆零单创建")]
         InventorySplitSingleCreate = 62,
+        [Display(Name = "库存调整创建")]
+        InventoryAdjustCreate = 63
     }
 
     public enum PurchaseReceivementInspectStatusEnum

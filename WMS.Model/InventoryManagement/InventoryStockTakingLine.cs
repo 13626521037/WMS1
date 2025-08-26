@@ -101,7 +101,9 @@ namespace WMS.Model.InventoryManagement
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("备注")]
         public string Memo { get; set; }
-
-	}
+        [Display(Name = "_Model._InventoryAdjustLine._StockTakingLine")]
+        [InverseProperty("StockTakingLine")]
+        public List<InventoryAdjustLine> InventoryAdjustLine_StockTakingLine { get; set; }
+    }
 
 }
