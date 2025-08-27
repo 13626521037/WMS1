@@ -90,7 +90,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     GrindNum = 0,
                     U9SourceLineID = operationU9SourceLineID,
                     CreateTime = currentTime,
-                    CreateBy = LoginUserInfo.Name,
+                    CreateBy = LoginUserInfo.ITCode,
                 });
                 DC.SaveChanges();
             }
@@ -305,7 +305,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 }
                 //3.4 组合刀具有效性校验 准备数据   
                 var currentTime = DateTime.Now;//当前时间
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
@@ -411,7 +411,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     //U9生成杂发单
                     string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                     string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//新刀领用固定组织
+                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//新刀领用固定组织
                     U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, newKnifes_Inventory, knifeReplaceBy,false);//高价值
                     if (!u9Return.Success)
                     {
@@ -674,7 +674,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
                 //校验通过 进行修改 给两个vm赋值
                 //先调出
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
@@ -797,7 +797,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
             CreatePrintDataPara data = new CreatePrintDataPara();
             data.ModuleId = SelectedPrintModule;
-            data.OperatorName = LoginUserInfo.Name;
+            data.OperatorName = LoginUserInfo.ITCode;
             data.Records = new List<CreatePrintDataLinePara>();
 
             if (Entity.Status == KnifeStatusEnum.Scrapped)
@@ -848,6 +848,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             
             try
             {
+
                 #region 校验登录存储地点
                 if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
                 {
@@ -863,6 +864,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     MSD.AddModelError("", "条码不可为空");
                     return null;
                 }
+                bar = bar.Trim();
+
                 #endregion
                 #region 判断条码类型
                 int bartype = 0;//条码类型 1台账刀 2库存信息  3组合刀号

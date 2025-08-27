@@ -158,7 +158,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     }
                 }
                 //给调出单vm赋值
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeTransferOutDocNo = DocNoVm.GetSequence("KnifeTransferOutRule", tran);//生成调出单单号
 
@@ -295,7 +295,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                         CurrentLife = knife.CurrentLife,
                         WhLocationId = knife.WhLocationId,
                         GrindNum = knife.GrindCount,
-                        CreateBy = LoginUserInfo.Name,
+                        CreateBy = LoginUserInfo.ITCode,
                         CreateTime = currentTime
                     });
                 }

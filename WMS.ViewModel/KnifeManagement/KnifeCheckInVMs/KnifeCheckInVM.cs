@@ -143,7 +143,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     MSD.AddModelError("", "无效的领用人 请检查输入");
                     return;
                 }
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
 
                 //特化参数
                 var knifeCombines = new List<KnifeCombine>();//组合单
@@ -501,7 +501,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.Name;
+                Entity.UpdateBy = LoginUserInfo.ITCode;
                 Entity.UpdateTime = currentTime;
 
                 //25.8.22 逻辑修改 归还只分普通和错领的逻辑区别   组合单的逻辑在预处理那里 审核这里 组合归还和普通归还的完全一样
@@ -535,7 +535,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
 
 
-                            knife.UpdateBy = LoginUserInfo.Name;
+                            knife.UpdateBy = LoginUserInfo.ITCode;
                             knife.UpdateTime = currentTime;
                             //新增 操作记录-归还
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -555,7 +555,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 TotalUsedDays = knife.TotalUsedDays,
                                 CurrentLife = knife.CurrentLife,
                                 GrindNum = knife.GrindCount,
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = currentTime,
                             });
                         }
@@ -583,7 +583,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.WhLocation = checkInline.ToWhLocation;
                             knife.WhLocationId = checkInline.ToWhLocationId;
 
-                            knife.UpdateBy = LoginUserInfo.Name;
+                            knife.UpdateBy = LoginUserInfo.ITCode;
                             knife.UpdateTime = currentTime;
                             //新增 操作记录-归还
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -604,7 +604,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 CurrentLife = knife.CurrentLife,
                                 GrindNum = knife.GrindCount,
 
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = currentTime,
 
                                
@@ -641,7 +641,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
                            
 
-                            knife.UpdateBy = LoginUserInfo.Name;
+                            knife.UpdateBy = LoginUserInfo.ITCode;
                             knife.UpdateTime = currentTime;
                             //新增 操作记录-归还
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -661,7 +661,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 TotalUsedDays = knife.TotalUsedDays,
                                 CurrentLife = knife.CurrentLife,
                                 GrindNum = knife.GrindCount,
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = currentTime,
                             });
                         }
@@ -717,7 +717,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.LastOperationDate = currentTime;
                             knife.TotalUsedDays += usedDays;//累计使用天数
                             knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
-                            knife.UpdateBy = LoginUserInfo.Name;
+                            knife.UpdateBy = LoginUserInfo.ITCode;
                             knife.UpdateTime = currentTime;
                             //新增 操作记录-归还
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -737,7 +737,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 TotalUsedDays = knife.TotalUsedDays,
                                 CurrentLife = knife.CurrentLife,
                                 GrindNum = knife.GrindCount,
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = currentTime,
                             });
                         }
@@ -770,7 +770,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
 
 
 
-                        knife.UpdateBy = LoginUserInfo.Name;
+                        knife.UpdateBy = LoginUserInfo.ITCode;
                         knife.UpdateTime = currentTime;
                         //新增 操作记录-归还
                         DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -790,7 +790,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             TotalUsedDays = knife.TotalUsedDays,
                             CurrentLife = knife.CurrentLife,
                             GrindNum = knife.GrindCount,
-                            CreateBy = LoginUserInfo.Name,
+                            CreateBy = LoginUserInfo.ITCode,
                             CreateTime = currentTime,
                         });
                     }

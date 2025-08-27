@@ -174,7 +174,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 WhLocationId = line.Knife.WhLocationId,
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum = line.Knife.GrindCount,
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = currentTime
                             });
                         }
@@ -211,7 +211,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         Entity.Status = KnifeOrderStatusEnum.Approved;
                         Entity.HandledBy =Entity.HandledBy;
                         Entity.ApprovedTime = currentTime;
-                        Entity.UpdateBy = LoginUserInfo.Name;
+                        Entity.UpdateBy = LoginUserInfo.ITCode;
                         Entity.UpdateTime = currentTime;
                         //刀具变化  状态 当前领用人 经办人 最近操作日期
                         foreach (KnifeCheckOutLine line in Entity.KnifeCheckOutLine_KnifeCheckOut)
@@ -238,7 +238,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 WhLocationId = line.Knife.WhLocationId,
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum = line.Knife.GrindCount,
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = currentTime
                             });
                         }
@@ -293,7 +293,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         WhLocationId = line.Knife.WhLocationId,
                         WhLocation = line.Knife.WhLocation,
                         GrindNum = line.Knife.GrindCount,
-                        CreateBy = LoginUserInfo.Name,
+                        CreateBy = LoginUserInfo.ITCode,
                         CreateTime = currentTime
                     });
                 }
@@ -582,7 +582,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     MSD.AddModelError("", "未找到有效的领用人");
                     return;
                 }
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//仓管员
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
                 if (handledBy is null)
                 {
                     MSD.AddModelError("", "未找到有效的仓管员");
@@ -663,7 +663,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         // U9生成杂发单  低值刀具杂发
                         string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//刀具领用固定组织
+                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//刀具领用固定组织
                         U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, notLedgerInventorys, checkOutBy, true);//低值刀具杂发
                         if (!u9Return.Success)
                         {
@@ -730,7 +730,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         // U9生成杂发单   台账刀具杂发
                         string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//刀具领用固定组织
+                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//刀具领用固定组织
                         U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, inLedgerTotalSplitInventorys, checkOutBy, false);//台账高价值刀具杂发
                         if (!u9Return.Success)
                         {

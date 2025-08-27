@@ -141,7 +141,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeGrindRequestDocNo = DocNoVm.GetSequence("KnifeGrindRequestRule", tran);//生成归还单单号
                 var currentTime = DateTime.Now;//当前时间
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 //info 非空校验
                 if (info is null||info.Lines.Count==0)
                 {
@@ -244,12 +244,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.Name;
+                Entity.UpdateBy = LoginUserInfo.ITCode;
                 Entity.UpdateTime = currentTime;
                 //U9 创建并审核请购单
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//刀具修磨申请 固定组织
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//刀具修磨申请 固定组织
                 U9Return<PRInfoReturn> u9Return = apiHelper.CreateAndApprovedPR(handledBy_operator, knifes,Entity.DocNo);
                 if (!u9Return.Success)
                 {
@@ -265,7 +265,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     knife.Status = KnifeStatusEnum.GrindRequested;
                     knife.HandledById = Entity.HandledById;
                     knife.LastOperationDate = currentTime;
-                    knife.UpdateBy = LoginUserInfo.Name;
+                    knife.UpdateBy = LoginUserInfo.ITCode;
                     knife.UpdateTime = currentTime;
                     //新增 操作记录-归还
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -287,7 +287,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                         GrindNum = line.Knife.GrindCount,
 
                         U9SourceLineID = u9Return.Entity.Lines.Where(x=>x.KnifeNO==knife.SerialNumber).Select(x=>x.PrlineId).First().ToString(),
-                        CreateBy = LoginUserInfo.Name,
+                        CreateBy = LoginUserInfo.ITCode,
                         CreateTime = currentTime,
                     });
                 }

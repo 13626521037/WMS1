@@ -131,7 +131,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //调u9接口  根据单号 获取请购行list
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);// 固定组织
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);// 固定组织
                 U9Return<List<GetKnifeInfosByRcvDocNoResult>> u9Return = (U9Return<List<GetKnifeInfosByRcvDocNoResult>>)apiHelper.GetKnifeInfosByRcvDocNo(RcvDocNo);
                 if (!u9Return.Success)
                 {
@@ -256,7 +256,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //生成修磨入库单
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeGrindInDocNo = DocNoVm.GetSequence("KnifeGrindInRule", tran);//生成归还单单号
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
 
                 Entity.DocNo = KnifeGrindInDocNo;
                 Entity.HandledBy = handledBy;
@@ -319,7 +319,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.Name;
+                Entity.UpdateBy = LoginUserInfo.ITCode;
                 Entity.UpdateTime = currentTime;
 
                 //U9访问寿命接口 取寿命表 一会给刀具的修磨寿命赋值 一次访问所有料号
@@ -374,7 +374,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     knife.CurrentLife = currentLife;
                     knife.RemainingUsedDays = currentLife;
 
-                    knife.UpdateBy = LoginUserInfo.Name;
+                    knife.UpdateBy = LoginUserInfo.ITCode;
                     knife.UpdateTime = currentTime;
                     //新增 操作记录-
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -394,7 +394,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         WhLocationId = line.ToWhLocationId,
                         GrindNum = knife.GrindCount,
                         U9SourceLineID = info.Lines.Where(x => Guid.Parse(x.KnifeId) == knife.ID).Select(x => x.U9RcvLineId).FirstOrDefault(),
-                        CreateBy = LoginUserInfo.Name,
+                        CreateBy = LoginUserInfo.ITCode,
                         CreateTime = currentTime,
                     });
 
@@ -434,7 +434,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //调用U9接口  审核收货单
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);
                 U9Return u9Return = apiHelper.ApproveRcv(info.RcvDocNo);
                 if (!u9Return.Success)
                 {

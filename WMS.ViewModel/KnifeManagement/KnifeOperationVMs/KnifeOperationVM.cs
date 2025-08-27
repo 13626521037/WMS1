@@ -12,6 +12,7 @@ using WMS.Model;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
 using Microsoft.AspNetCore.Http;
 using NPOI.SS.Formula.Functions;
+using Jint.Native;
 namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 {
     public partial class KnifeOperationVM : BaseCRUDVM<KnifeOperation>
@@ -111,7 +112,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         KnifeNo = x.Knife.SerialNumber,
                         OperationType = (KnifeOperationTypeEnum)x.OperationType,
                         OperationType_Trl = x.OperationType.GetEnumDisplayName(),
-                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
+                        OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss.fff"),
                         OperationBy = x.OperationBy.Name,
                         HandledBy = x.HandledById,
                         UsedDays = x.UsedDays,
@@ -124,7 +125,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                         GrindNum = x.GrindNum ==null?0:(decimal)x.GrindNum,//
                         U9SourceLineID = x.U9SourceLineID,
-                        U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn || x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),
+                        U9SourceLineType = (x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : null)
+                                            ?? (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null)
+                                            ?? ((x.OperationType == KnifeOperationTypeEnum.Created && !string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)
+                                            ?? "其他",
                         MsicShipLineID = x.Knife.MiscShipLineID,
                         ItemCode = x.Knife.ItemMaster.Code,
                         ItemId = x.Knife.ItemMaster.SourceSystemId,
@@ -150,7 +154,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        KnifeNo = x.Knife.SerialNumber,
                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
                        OperationType_Trl = x.OperationType.GetEnumDisplayName(),
-                       OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
+                       OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss.fff"),
                        OperationBy = x.OperationBy.Name,
                        HandledBy = x.HandledById,
                        TotalUsedDays = x.TotalUsedDays,
@@ -164,7 +168,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
                        U9SourceLineID = x.U9SourceLineID,
-                       U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn || x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),
+                       U9SourceLineType = (x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : null)
+                                            ?? (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null)
+                                            ?? ((x.OperationType == KnifeOperationTypeEnum.Created && !string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)
+                                            ?? "其他",
                        MsicShipLineID = x.Knife.MiscShipLineID,
                        ItemCode = x.Knife.ItemMaster.Code,
                        ItemId = x.Knife.ItemMaster.SourceSystemId,
@@ -192,7 +199,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        KnifeNo = x.Knife.SerialNumber,
                        OperationType = (KnifeOperationTypeEnum)x.OperationType,
                        OperationType_Trl = x.OperationType.GetEnumDisplayName(),
-                       OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss"),
+                       OperationTime = ((DateTime)x.OperationTime).ToString("yyyy-MM-dd HH:mm:ss.fff"),
                        OperationBy = x.OperationBy.Name,
                        HandledBy = x.HandledById,
                        UsedDays = x.UsedDays,
@@ -205,7 +212,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
                        U9SourceLineID = x.U9SourceLineID,
-                       U9SourceLineType = x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : ((x.OperationType == KnifeOperationTypeEnum.GrindingIn|| x.OperationType == KnifeOperationTypeEnum.Created) ? "收货" : null),
+                       U9SourceLineType = (x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" :null)
+                                            ?? (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null)
+                                            ?? ((x.OperationType == KnifeOperationTypeEnum.Created&&!string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)
+                                            ??"其他",
                        MsicShipLineID = x.Knife.MiscShipLineID,
                        ItemCode = x.Knife.ItemMaster.Code,
                        ItemId = x.Knife.ItemMaster.SourceSystemId,

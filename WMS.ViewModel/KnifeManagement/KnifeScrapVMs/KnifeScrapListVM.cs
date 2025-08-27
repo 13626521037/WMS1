@@ -49,7 +49,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 this.MakeGridHeader(x => x.KnifeScrap_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
                 this.MakeGridHeader(x => "IsCloseable").SetHide().SetFormat((a, b) =>
                 {
-                    if (a.KnifeScrap_Status != KnifeOrderStatusEnum.Approved)
+                    if (a.KnifeScrap_Status != KnifeOrderStatusEnum.Approved&&a.KnifeScrap_DocType==KnifeScrapTypeEnum.NormalScrap)
+                    {
+                        return "false";
+                    }
+                    if (a.KnifeScrap_DocType!=KnifeScrapTypeEnum.NormalScrap)
                     {
                         return "false";
                     }

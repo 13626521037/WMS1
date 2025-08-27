@@ -290,7 +290,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         .ThenInclude(x => x.Organization)
                     .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
                 var knifes = Entity.KnifeScrapLine_KnifeScrap
-                    
                     .Select(x => x.Knife)
                     .ToList();
 
@@ -302,7 +301,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         Entity.HandledBy = handledBy;
                         Entity.HandledById = handledBy.ID.ToString();
                         Entity.ApprovedTime = currentTime;
-                        Entity.UpdateBy = LoginUserInfo.Name;
+                        Entity.UpdateBy = LoginUserInfo.ITCode;
                         Entity.UpdateTime = currentTime;
                         //遍历刀具列表 刀具信息和操作
                         foreach(var line in Entity.KnifeScrapLine_KnifeScrap)
@@ -313,7 +312,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             line.Knife.HandledBy = Entity.HandledBy;
                             line.Knife.HandledById = Entity.HandledById;
                             line.Knife.LastOperationDate = currentTime;
-                            knife.RemainingUsedDays = 0;
+                            //knife.RemainingUsedDays = 0;
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
                             {
                                 Knife = line.Knife,
@@ -333,10 +332,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum = knife.GrindCount,
                                 IsAccident = line.IsAccident,
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = currentTime
                             });
-                            line.Knife.RemainingUsedDays = 0;
 
                         }
 
@@ -354,7 +352,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         //U9
                         string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//不良品退回固定组织
+                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//不良品退回固定组织
                         U9Return<MiscRcvTransData> u9Return = apiHelper.CreateAndApprovedMiscRcvTrans(handledBy_operator, knifes);
                         if (!u9Return.Success)
                         {
@@ -362,13 +360,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             return;
                         }
                         //修改自身报废单  刀具信息   操作记录
-                        Entity.Status = KnifeOrderStatusEnum.Approved;
+                        Entity.Status = KnifeOrderStatusEnum.ApproveClose;
                         Entity.HandledBy = handledBy;
                         Entity.HandledById = handledBy.ID.ToString();
                         Entity.ApprovedTime = currentTime;
                         //Entity.U9MiscRcvDocNo = u9Return.Entity.DocNo;//杂收单单号 目前放在msg里
                         Entity.U9MiscRcvDocNo = u9Return.Msg;//杂收单单号 目前放在msg里
-                        Entity.UpdateBy = LoginUserInfo.Name;
+                        Entity.UpdateBy = LoginUserInfo.ITCode;
                         Entity.UpdateTime = currentTime;
                         //遍历刀具列表 刀具信息和操作
                         foreach (var line in Entity.KnifeScrapLine_KnifeScrap)
@@ -399,7 +397,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum =knife.GrindCount,
                                 IsAccident = line.IsAccident,
-                                CreateBy = LoginUserInfo.Name,
+                                CreateBy = LoginUserInfo.ITCode,
                                 CreateTime = currentTime
                             });
                             //knife.RemainingUsedDays = 0;//剩余使用天数归零 为了操作记录里写入剩余使用天数所以后置
@@ -455,7 +453,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             .ThenInclude(x => x.WhLocation)
                                 .ThenInclude(x => x.WhArea)
                                     .ThenInclude(x => x.WareHouse)
-                    .Where(x => x.Status == KnifeOrderStatusEnum.Approved)//审核中的
                     .Where(x => x.DocNo == info.ScrapDocNo)
                     .FirstOrDefault();
                 if (Entity is null)
@@ -463,6 +460,27 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     MSD.AddModelError("", "报废单单号无效");
                     return;
                 }
+                if (Entity.Status == KnifeOrderStatusEnum.Open)
+                {
+                    MSD.AddModelError("", $"报废单{Entity.DocNo}未审核 ");
+                    return;
+                }
+                if (Entity.Status == KnifeOrderStatusEnum.ApproveClose|| Entity.Status == KnifeOrderStatusEnum.SuspendClose)
+                {
+                    MSD.AddModelError("", $"报废单{Entity.DocNo}已关闭 ");
+                    return;
+                }
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ID.ToString() == Entity.HandledById);
+                var handledBy_operator = DC.Set<BaseOperator>()
+                     .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code == handledBy.ITCode && x.Department.Organization.Code == "0405");
+                if(handledBy_operator is null)
+                {
+                    MSD.AddModelError("", $"{handledBy.ITCode}在刀具中心的操作人未配置 请配置后同步到g2");
+                    return;
+                }
+                
                 //校验阶段 :审核单单据状态正常  
                 if (string.IsNullOrEmpty(Entity.DocNo))
                 {
@@ -502,7 +520,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 
                 //修改阶段
                 var currentTime = DateTime.Now;
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode =="admin");//经办人就是系统
                 var knifes = Entity.KnifeScrapLine_KnifeScrap
                     .Select(x => x.Knife)
                     .ToList();
@@ -517,6 +534,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         Entity.CloseTime = currentTime;
                         Entity.UpdateBy = handledBy.Name;
                         Entity.UpdateTime = currentTime;
+
                         //遍历刀具列表 刀具信息和操作
                         foreach (var line in Entity.KnifeScrapLine_KnifeScrap)
                         {
@@ -536,6 +554,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 OperationTime = currentTime,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
+                                OperationBy = handledBy_operator,
+                                OperationById = handledBy_operator.ID,
                                 UsedDays = usedays,//报废  使用天数为剩余天数  方便折旧时计算
                                 TotalUsedDays = knife.TotalUsedDays,//累计使用天数不变
                                 RemainingDays = 0,//剩余归零
@@ -570,7 +590,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
         {
             try
             {
-                throw new InvalidOperationException("这是一个自定义异常消息");
 
                 //登录存储地点未失效
                 if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
@@ -639,7 +658,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 Entity.HandledBy = handledBy;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.Name;
+                Entity.UpdateBy = LoginUserInfo.ITCode;
                 Entity.UpdateTime = currentTime;
                 //遍历刀具列表 刀具信息和操作
                 foreach (var line in Entity.KnifeScrapLine_KnifeScrap)
@@ -660,7 +679,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = handledBy.ID.ToString(),
-                        CreateBy = LoginUserInfo.Name,
+                        UsedDays = 0,
+                        TotalUsedDays = line.Knife.TotalUsedDays,
+                        RemainingDays = line.Knife.RemainingUsedDays,
+                        CurrentLife = line.Knife.CurrentLife,
+                        WhLocationId = line.Knife.WhLocationId,
+                        WhLocation = line.Knife.WhLocation,
+                        GrindNum = line.Knife.GrindCount,
+
+                        CreateBy = LoginUserInfo.ITCode,
                         CreateTime = currentTime
                     });
 

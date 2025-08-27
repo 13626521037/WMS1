@@ -54,7 +54,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
         public override IOrderedQueryable<KnifeOperation_View> GetSearchQuery()
         {
             var query = DC.Set<KnifeOperation>()
-
                 .CheckEqual(Searcher.KnifeId, x => x.KnifeId)
                 .CheckContain(Searcher.DocNo, x => x.DocNo)
                 .CheckEqual(Searcher.OperationType, x => x.OperationType)
@@ -95,7 +94,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     KnifeOperation_CreateBy = x.CreateBy,
                     KnifeOperation_UpdateBy = x.UpdateBy,
                 })
-                .OrderByDescending(x => x.OperationTime);
+                .OrderByDescending(x => x.ID);
             return query;
         }
 

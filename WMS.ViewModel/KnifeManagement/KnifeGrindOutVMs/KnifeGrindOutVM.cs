@@ -130,7 +130,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 //调u9接口  根据单号 获取采购单-采购行list -请购行list
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);// 固定组织
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);// 固定组织
                 U9Return<List<GetKnifeNosByPODocNoResult>> u9Return = (U9Return<List<GetKnifeNosByPODocNoResult>>)apiHelper.GetKnifesByPODocNo(PODocNo);
                 if (!u9Return.Success)
                 {
@@ -221,7 +221,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 //生成修磨出库单
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeGrindOutDocNo = DocNoVm.GetSequence("KnifeGrindOutRule", tran);//生成归还单单号
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
 
                 Entity.DocNo = KnifeGrindOutDocNo;
                 Entity.HandledBy = handledBy;
@@ -285,21 +285,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.Name;
+                Entity.UpdateBy = LoginUserInfo.ITCode;
                 Entity.UpdateTime = currentTime;
 
                 foreach (var line in Entity.KnifeGrindOutLine_KnifeGrindOut)
                 {
                     line.Status = KnifeOrderStatusEnum.Approved;//行状态开立变为已审核
                     var knife = line.Knife;
-
+                    var usedays = knife.RemainingUsedDays;
                     //修改 刀具
                     knife.Status = KnifeStatusEnum.GrindingOut;
                     knife.HandledBy = Entity.HandledBy;
                     knife.HandledById = Entity.HandledById;
                     knife.LastOperationDate = currentTime;
-                    //
-                    knife.UpdateBy = LoginUserInfo.Name;
+                    //刀具剩余天数归零
+                    knife.RemainingUsedDays = 0;
+                    knife.UpdateBy = LoginUserInfo.ITCode;
                     knife.UpdateTime = currentTime;
                     //新增 操作记录-
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -312,19 +313,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
-                        UsedDays = 0,
+                        UsedDays = usedays,
                         TotalUsedDays = line.Knife.TotalUsedDays,
-                        RemainingDays = knife.RemainingUsedDays,
+                        RemainingDays = 0,
                         CurrentLife = line.Knife.CurrentLife,
                         WhLocationId = line.Knife.WhLocationId,
                         WhLocation = line.Knife.WhLocation,
                         GrindNum = line.Knife.GrindCount,
-                        CreateBy = LoginUserInfo.Name,
+                        CreateBy = LoginUserInfo.ITCode,
                         CreateTime = currentTime
 
                     });
-                    //刀具剩余天数归零
-                    knife.RemainingUsedDays = 0;
                 }
                 #region 回写修磨申请
                 //修磨出库单涉及的刀
@@ -364,7 +363,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 List<Int64> POShipLineIds = info.Lines.Select(x => Int64.Parse(x.POShipLineId)).ToList();
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.Name);//新刀领用固定组织
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//新刀领用固定组织
                 U9Return<List<string>> u9Return = apiHelper.POShipLineGrindOutDone(POShipLineIds);
                 if (!u9Return.Success)
                 {

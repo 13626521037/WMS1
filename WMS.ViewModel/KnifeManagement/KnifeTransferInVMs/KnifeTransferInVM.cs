@@ -106,7 +106,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
             try
             {
                 //新建  直接调入单赋值
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeTransferInDocNo = DocNoVm.GetSequence("KnifeTransferInRule", tran);//生成调出单单号
 
@@ -132,7 +132,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         {
             try
             {
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var result = DC.Set<KnifeTransferIn>()
                     .Where(x => x.Status == KnifeOrderStatusEnum.Open && x.HandledById == handledBy.ID.ToString())
                     .ToList();
@@ -155,7 +155,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         {
             try
             {
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var result = DC.Set<KnifeTransferIn>()
                     .Where(x => x.Status == KnifeOrderStatusEnum.Open && x.HandledById == handledBy.ID.ToString()&&x.DocNo==DocNo)
                     .FirstOrDefault();
@@ -192,7 +192,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     return;
                 }
                 //有效性校验 调入单有效   库位有效  刀具有效
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 Entity = DC.Set<KnifeTransferIn>()
                     .Where(x => x.DocNo == info.DocNo && x.Status == KnifeOrderStatusEnum.Open&&x.HandledById ==handledBy.ID.ToString())
                     .FirstOrDefault();
@@ -276,7 +276,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
         {
             try
             {
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var knifeTransferIn = DC.Set<KnifeTransferIn>()
                     .Where(x => x.Status == KnifeOrderStatusEnum.Open && x.HandledById == handledBy.ID.ToString() && x.DocNo == DocNo)
                     .First();
@@ -313,7 +313,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     return;
                 }
                 //有效性校验 调入单有效   库位有效  刀具有效
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var knifeTransferIn = DC.Set<KnifeTransferIn>()
                                /* .Include(x => x.WhLocation)
                                     .ThenInclude(x => x.WhArea)
@@ -356,7 +356,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 //校验  非空  有效  刀的对应的调出单的调入地点与当前用户相符  
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
@@ -475,7 +475,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
             try
             {
                 //校验info的信息
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.Name == LoginUserInfo.Name);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
                 Guid whid;
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);//当前pda持有者(仓管员)的存储地点
                 var transferOut = DC.Set<KnifeTransferOut>()
