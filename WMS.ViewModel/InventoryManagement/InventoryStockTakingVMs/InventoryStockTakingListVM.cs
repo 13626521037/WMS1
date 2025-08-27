@@ -52,6 +52,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 this.MakeGridHeader(x => x.InventoryStockTaking_CloseUser, width: 90).SetTitle(@Localizer["Page.关闭人"].Value),
                 this.MakeGridHeader(x => x.InventoryStockTaking_CreateTime, width: 135).SetTitle(@Localizer["_Admin.CreateTime"].Value),
                 this.MakeGridHeader(x => x.InventoryStockTaking_CreateBy, width: 90).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                this.MakeGridHeader(x => x.Mode, width: 90),
                 this.MakeGridHeader(x => x.InventoryStockTaking_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
                 //this.MakeGridHeader(x => x.InventoryStockTaking_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
                 //this.MakeGridHeader(x => x.InventoryStockTaking_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
@@ -134,6 +135,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     InventoryStockTaking_UpdateTime = x.UpdateTime,
                     InventoryStockTaking_CreateBy = x.CreateBy,
                     InventoryStockTaking_UpdateBy = x.UpdateBy,
+                    Mode = x.Mode,
                 })
                 .OrderByDescending(x => x.InventoryStockTaking_CreateTime);
             return query;

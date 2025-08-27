@@ -525,6 +525,14 @@ namespace WMS.Model
         Gain
     }
 
+    public enum InventoryStockTakingModeEnum
+    {
+        [Display(Name = "_Enum._InventoryStockTakingModeEnum._ErpWms")]
+        ErpWms = 0,
+        [Display(Name = "_Enum._InventoryStockTakingModeEnum._Wms")]
+        Wms = 1
+    }
+
     public class RefDicNameAttribute : Attribute
     {
         public string Name { get; set; }

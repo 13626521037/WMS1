@@ -32,9 +32,12 @@ namespace WMS.InventoryManagement.Controllers
                 vm.SetEntityById(id);
                 vm.InventoryStockTakingLocationsStockTakingList.Searcher.StockTakingId = id;
             }
-
-            vm.Entity.Dimension = InventoryStockTakingDimensionEnum.Location;   // 此字段已取消。一律设置为按库位进行盘点。
-            vm.Entity.Status = InventoryStockTakingStatusEnum.Opened;
+            else
+            {
+                vm.Entity.Dimension = InventoryStockTakingDimensionEnum.Location;   // 此字段已取消。一律设置为按库位进行盘点。
+                vm.Entity.Status = InventoryStockTakingStatusEnum.Opened;
+                vm.Entity.Mode = InventoryStockTakingModeEnum.ErpWms;
+            }
             return PartialView(vm);
         }
 
@@ -374,7 +377,7 @@ namespace WMS.InventoryManagement.Controllers
                     Title = "注意事项",
                     Contents = new List<HelpContent>
                     {
-                        new HelpContent{ Text = "" },
+                        new HelpContent{ Text = "盘点模式默认为“ERP+WMS”。仓管员无法修改。如果需要改为“仅WMS”模式，请联系信息部进行评估后修改。" },
                     }
                 }
             };

@@ -5232,6 +5232,9 @@
 <data name="_Model._InventoryStockTaking._Memo" xml:space="preserve">
 <value>Remarks</value>
 </data>
+<data name="_Model._InventoryStockTaking._Mode" xml:space="preserve">
+<value>Inventory mode</value>
+</data>
 <data name="_Model._InventoryStockTaking._ID" xml:space="preserve">
 <value>id</value>
 </data>
@@ -6389,6 +6392,12 @@
 </data>
 <data name="_Enum._KnifeInStockStatusEnum._TopScrap" xml:space="preserve">
 <value>To be scrapped</value>
+</data>
+<data name="_Enum._InventoryStockTakingModeEnum._ErpWms" xml:space="preserve">
+<value>ERP and WMS</value>
+</data>
+<data name="_Enum._InventoryStockTakingModeEnum._Wms" xml:space="preserve">
+<value>Only WMS</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>add</value>

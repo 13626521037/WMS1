@@ -23,6 +23,7 @@ using WMS.Model.KnifeManagement;
 using WMS.ViewModel.BaseData.BaseSysParaVMs;
 using WMS.Util;
 using Aliyun.OSS;
+using Elsa.Models;
 namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
 {
     public partial class InventoryStockTakingVM : BaseCRUDVM<InventoryStockTaking>
@@ -85,7 +86,18 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             await Task.Run(() =>
             {
                 // 只修改备注字段
+                Entity.UpdateTime = DateTime.Now;
+                Entity.UpdateBy = LoginUserInfo.ITCode;
                 DC.UpdateProperty(Entity, x => x.Memo);
+                DC.UpdateProperty(Entity, x => x.UpdateBy);
+                DC.UpdateProperty(Entity, x => x.UpdateTime);
+                // 只有超级管理员可以修改盘点模式。只有开立和审核中状态的单据才能修改盘点模式
+                if (Entity.Mode != null 
+                    && LoginUserInfo != null && LoginUserInfo.Roles.Any(x => x.RoleName == "超级管理员" && x.RoleCode == "001")
+                    && Entity.Status == InventoryStockTakingStatusEnum.Opened || Entity.Status == InventoryStockTakingStatusEnum.Approving)
+                {
+                    DC.UpdateProperty(Entity, x => x.Mode);
+                }
                 DC.SaveChanges();
             });
             //await base.DoEditAsync();
@@ -581,6 +593,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 line.DiffQty = -line.Qty;
             }
             DC.SaveChanges();
+            if(stockTaking.Mode == InventoryStockTakingModeEnum.Wms)    // 盘点只调整WMS库存，无需构造U9参数
+            {
+                return null;
+            }
             // 按料品+番号统计汇总
             var groupLines = stockTaking.InventoryStockTakingLine_StockTaking
                 .GroupBy(x => new { x.ItemMaster.Code, x.Seiban })

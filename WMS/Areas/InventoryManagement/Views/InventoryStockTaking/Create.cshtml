@@ -4,21 +4,32 @@
 
 <style>
     .unclickable-div {
-        pointer-events: none;
-        opacity: 0.6; /* 可选：降低透明度，表示不可点击状态 */
+    pointer-events: none;
+    opacity: 0.6; /* 可选：降低透明度，表示不可点击状态 */
     }
 </style>
 <wt:container>
     <wt:form vm="@Model" url="/InventoryManagement/InventoryStockTaking/Create">
         <wt:row items-per-row="ItemsPerRowEnum.Four">
             <wt:hidden field="Entity.ID" />
-            <wt:hidden field="Entity.Dimension" />
+            
             <wt:hidden field="Entity.Status" />
             <wt:textbox field="Entity.DocNo" disabled="true" empty-text="保存后自动生成" />
             <wt:combobox field="Entity.WhId" item-url="/InventoryManagement/InventoryStockTaking/GetBaseWareHouses" label-text="@Localizer["Page.存储地点"].Value" empty-text="@Localizer["Sys.PleaseSelect"]" id="gd81ea5d208b24e39888ba2ecdeae828a" multi-select="false" />
             <wt:textbox field="Entity.Memo" />
             <wt:submitbutton class="layui-btn layui-btn-sm" text="保存" style="height:30px;width:100px;line-height:30px;" />
             @* <input id="add_location_btn" value="添加盘点库位" class="layui-btn layui-btn-sm" style="height:30px;width:100px;line-height:30px;" /> *@
+        </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Four">
+            <wt:hidden field="Entity.Dimension" />
+            @if (Model.LoginUserInfo.Roles.Any(x => x.RoleName == "超级管理员"))
+            {
+                <wt:combobox field="Entity.Mode" />
+            }
+            else
+            {
+                <wt:hidden field="Entity.Mode" />
+            }
         </wt:row>
         <div>（说明：盘点单保存后，存储地点不可修改。盘点单创建后，可添加盘点库位。添加盘点库位无需再点保存）</div>
         <wt:container id="InventoryStockTaking_Create_Locations">

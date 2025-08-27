@@ -70,6 +70,10 @@ namespace WMS.Model.InventoryManagement
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("备注")]
         public string Memo { get; set; }
+        [Display(Name = "_Model._InventoryStockTaking._Mode")]
+        [Comment("盘点模式")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public InventoryStockTakingModeEnum? Mode { get; set; }
         [Display(Name = "_Model._InventoryStockTakingAreas._StockTaking")]
         [InverseProperty("StockTaking")]
         public List<InventoryStockTakingAreas> InventoryStockTakingAreas_StockTaking { get; set; }

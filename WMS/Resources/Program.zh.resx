@@ -5238,6 +5238,9 @@
 <data name="_Model._InventoryStockTaking._Memo" xml:space="preserve">
 <value>备注</value>
 </data>
+<data name="_Model._InventoryStockTaking._Mode" xml:space="preserve">
+<value>盘点模式</value>
+</data>
 <data name="_Model._InventoryStockTaking._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -6395,6 +6398,12 @@
 </data>
 <data name="_Enum._KnifeInStockStatusEnum._TopScrap" xml:space="preserve">
 <value>待报废</value>
+</data>
+<data name="_Enum._InventoryStockTakingModeEnum._ErpWms" xml:space="preserve">
+<value>ERP和WMS</value>
+</data>
+<data name="_Enum._InventoryStockTakingModeEnum._Wms" xml:space="preserve">
+<value>仅WMS</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
