@@ -49,6 +49,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 this.MakeGridHeader(x => x.Knife_ItemMaster).SetTitle("料品").SetWidth(100).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_CreatedDate).SetTitle("建档时间").SetWidth(120),
                 this.MakeGridHeader(x => x.Knife_InStockStatus).SetTitle("在库状态").SetWidth(80),
+                this.MakeGridHeader(x => x.Knife_ActualItemCode).SetTitle("实际料号").SetWidth(80),
                 this.MakeGridHeader(x => x.BarCode, width: 235),
 
 
@@ -84,6 +85,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 .CheckContain(Searcher.CreateBy, x => x.CreateBy)
                 .CheckContain(Searcher.UpdateBy, x => x.UpdateBy)
                 .CheckEqual(Searcher.InStockStatus, x => x.InStockStatus)
+                .CheckEqual(Searcher.ActualItemCode, x => x.ActualItemCode)
                 .Select(x => new Knife_View
                 {
                     ID = x.ID,
@@ -109,6 +111,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     Knife_CreateBy = x.CreateBy,
                     Knife_UpdateBy = x.UpdateBy,
                     Knife_InStockStatus = x.InStockStatus,
+                    Knife_ActualItemCode= x.ActualItemCode,
                     BarCode = Common.AddBarCodeDialog($"{x.BarCode}"),
 
                 })
@@ -138,6 +141,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public decimal? Knife_RemainingUsedDays { get; set; }
         public string Knife_ItemMaster { get; set; }
         public string Knife_MiscShipLineID { get; set; }
+        public string Knife_ActualItemCode { get; set; }
         public DateTime? Knife_CreateTime { get; set; }
         public DateTime? Knife_UpdateTime { get; set; }
         public string Knife_CreateBy { get; set; }

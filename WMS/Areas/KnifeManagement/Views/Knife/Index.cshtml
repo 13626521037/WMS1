@@ -20,9 +20,13 @@
   </wt:row>
   <wt:row  items-per-row="ItemsPerRowEnum.Three">
     <wt:textbox field="Searcher.CurrentLife"/>
-        <wt:textbox field="Searcher.ItemMasterCode" item-url="/KnifeManagement/Knife/GetBaseItemMasters" label-text="@Localizer["Page.料品"].Value" empty-text="@Localizer["Sys.All"]" id="g68bd60f667fe461a9c008003e6bd834d" />
-        <wt:combobox field="Searcher.WareHouseId" item-url="/KnifeManagement/Knife/GetBaseWareHouses"  />
+    <wt:textbox field="Searcher.ItemMasterCode" item-url="/KnifeManagement/Knife/GetBaseItemMasters" label-text="@Localizer["Page.料品"].Value" empty-text="@Localizer["Sys.All"]" id="g68bd60f667fe461a9c008003e6bd834d" />
+    <wt:combobox field="Searcher.WareHouseId" item-url="/KnifeManagement/Knife/GetBaseWareHouses"  />
+   </wt:row>
+
+    <wt:row items-per-row="ItemsPerRowEnum.Three">
         <wt:combobox field="Searcher.InStockStatus" />
+        <wt:textbox field="Searcher.ActualItemCode" />
     </wt:row>
 
 </wt:searchpanel>

@@ -774,8 +774,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 ItemMaster = line.ItemMaster,
                                 ItemMasterId = line.ItemMaster.ID,
                                 MiscShipLineID = U9MiscShipLineId,//杂发行id
-                               
                                 InStockStatus = KnifeInStockStatusEnum.InStock,
+                                ActualItemCode = line.ItemMaster.Code,
                             };
                             knifeVM.DoAdd(U9RcvLineId, u9Return.Entity.DocNo);//采购行id(可能为空)杂发单单号 在刀具操作记录里
                             knifes_combineType2.Add(knifeVM.Entity);//刀具信息记下来 待会组合用

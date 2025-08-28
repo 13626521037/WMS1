@@ -469,6 +469,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             ItemMasterId = line.ItemMaster.ID,
                             MiscShipLineID = U9MiscShipLineId,//杂发行id
                             InStockStatus = KnifeInStockStatusEnum.InStock,
+                            ActualItemCode = line.ItemMaster.Code,
 
                         };
                         knifeVM.DoAdd(U9RcvLineId, u9Return.Entity.DocNo);//采购行id(可能为空)杂发单单号 在刀具操作记录里
@@ -1419,7 +1420,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     .WhereIf(!string.IsNullOrEmpty(info.ItemCode), x => x.ItemMaster.Code == info.ItemCode)
                     .WhereIf(!string.IsNullOrEmpty(info.WhLocationCode), x => x.WhLocation.Code == info.WhLocationCode)
                     .WhereIf(!string.IsNullOrEmpty(info.Seiban), x => x.Seiban == info.Seiban)
-                    .WhereIf(!string.IsNullOrEmpty(info.Bar), x => ((int)x.ItemSourceType).ToString()+"@"+x.ItemMaster.Code+ "@" + x.Qty.ToString()+ "@" +x.SerialNumber == info.Bar)
+                    .WhereIf(!string.IsNullOrEmpty(info.Bar), x => ((int)x.ItemSourceType).ToString()+"@"+x.ItemMaster.Code+ "@" + ((int)x.Qty).ToString()+ "@" +x.SerialNumber == info.Bar)
                     .ToList();
                 foreach (var i in inventorys)
                 {

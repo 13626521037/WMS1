@@ -59,6 +59,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public string UpdateBy { get; set; }
         [Display(Name = "在库状态")]
         public KnifeInStockStatusEnum? InStockStatus { get; set; }
+
+        [Display(Name = "实际料号")]
+        public string ActualItemCode { get; set; }
+        
+
         protected override void InitVM()
         {
 

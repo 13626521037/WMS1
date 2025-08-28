@@ -101,7 +101,9 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "字段2")]
         [Comment("字段2")]
         public string Field2 { get; set; }
-
+        [Display(Name = "实际料号")]
+        [Comment("实际料号")]
+        public string ActualItemCode { get; set; }
 
         [Display(Name = "_Model._KnifeOperation._Knife")]
         [InverseProperty("Knife")]
