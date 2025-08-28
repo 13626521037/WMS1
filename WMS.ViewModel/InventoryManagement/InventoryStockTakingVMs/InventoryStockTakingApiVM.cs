@@ -527,10 +527,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 Seiban = inventory?.Seiban ?? barCode?.Seiban ?? "",
                 BatchNumber = inventory?.BatchNumber ?? barCode?.BatchNumber ?? "",
                 ScanBarCode = scanBarCode,
-                Qty = inventory?.Qty ?? barCode?.Qty ?? 1,
+                Qty = 0,
                 LocationId = locationId,
                 StockTakingQty = inventory?.Qty ?? barCode?.Qty ?? 1,
-                DiffQty = 0,
+                DiffQty = inventory?.Qty ?? barCode?.Qty ?? 1,
                 GainLossStatus = GainLossStatusEnum.Gain,   // 新增行均为盘盈
                 IsNew = true,
                 IsKnifeLedger = knife == null ? false : true,
