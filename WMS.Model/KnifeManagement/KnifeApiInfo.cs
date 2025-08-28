@@ -332,6 +332,7 @@ namespace WMS.Model.KnifeManagement
         public string CurrentWhLocationCode { get; set; }
         public string CurrentWhLocationName { get; set; }
         public string CombineKnifeNo { get; set; }
+        public string CombineKnifeNo_bar { get; set; }
 
     }
 

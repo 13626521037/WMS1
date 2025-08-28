@@ -617,7 +617,9 @@ namespace WMS.Model
         [Display(Name = "月初领用")]
         MonthlyCheckOut,
         [Display(Name = "中止关闭")]
-        SuspendClose
+        SuspendClose,
+        [Display(Name = "强制修改")]
+        ForcedModify
 
     }
     public enum KnifeCheckOutTypeEnum

@@ -246,7 +246,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         }
                     }
 
-                    if (whLocationIds.Count != whLocations.Count)
+                    if (whLocationIds.All(x => whLocations.Select(x => x.ID).ToList().Contains(x)))
                     {
                         MSD.AddModelError("", "存在无效库位");
                         return;

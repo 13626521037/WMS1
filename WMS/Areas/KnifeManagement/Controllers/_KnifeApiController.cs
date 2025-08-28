@@ -12,6 +12,7 @@ using WMS.Model.KnifeManagement;
 using WMS.ViewModel.KnifeManagement.KnifeVMs;
 using WMS.Model;
 using WMS.ViewModel;
+using WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs;
 
 namespace WMS.KnifeManagement.Controllers
 {
@@ -75,8 +76,48 @@ namespace WMS.KnifeManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+
+        #region EditKnifeStatus
+        [ActionDescription("修改刀具状态")]
+        [HttpPost]
+        public ActionResult EditKnifeStatus(KnifeVM vm)
+        {
+            var tran = DC.Database.BeginTransaction();
+            ModelState.Clear();
+            try
+            {
+
+                if (!ModelState.IsValid)
+                {
+                    return PartialView(vm.FromView, vm);
+                }
+                else
+                {
+                    vm.DoEditKnifeStatus();//取原来的刀的状态记下来  取当前vm的状态记下来 调用doedit方法  建一条操作记录
+                    if (!ModelState.IsValid)
+                    {
+
+                        vm.DoReInit();
+                        return FFResult().RefreshGrid().Alert(ModelState.GetErrorJson().GetFirstError());
+                    }
+                    else
+                    {
+                        tran.Commit();
+                        return FFResult().RefreshGrid().CloseDialog();
+                    }
+                }
+
+            }
+            catch
+            {
+                tran.Rollback();
+                return FFResult().RefreshGrid().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+
+        }
+        #endregion
+
 
 
         #region BatchEdit

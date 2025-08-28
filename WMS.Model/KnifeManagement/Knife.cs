@@ -32,7 +32,6 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "条码")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("条码")]
-        [Required(ErrorMessage = "Validate.{0}required")]
         public string BarCode { get; set; }
         [Display(Name = "_Model._Knife._Status")]
         [Comment("刀具状态")]

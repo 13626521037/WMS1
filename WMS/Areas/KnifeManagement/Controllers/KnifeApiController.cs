@@ -1290,7 +1290,10 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm_checkIn.DoAdd();
+                if (vm_checkIn.Entity.KnifeCheckInLine_KnifeCheckIn!=null&& vm_checkIn.Entity.KnifeCheckInLine_KnifeCheckIn.Count != 0)
+                {
+                    vm_checkIn.DoAdd();
+                }
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -1299,7 +1302,10 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm_checkOut.DoAdd();
+                if (vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut!=null&& vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Count != 0)
+                {
+                    vm_checkOut.DoAdd();
+                }
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -1308,7 +1314,10 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm_checkIn.DoApproved(tran);
+                if (vm_checkIn.Entity.KnifeCheckInLine_KnifeCheckIn != null && vm_checkIn.Entity.KnifeCheckInLine_KnifeCheckIn.Count != 0)
+                {
+                    vm_checkIn.DoApproved(tran);
+                }
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();
@@ -1317,7 +1326,10 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                vm_checkOut.DoApproved(tran, rr);
+                if (vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut != null && vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut.Count != 0)
+                {
+                    vm_checkOut.DoApproved(tran, rr);
+                }
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();

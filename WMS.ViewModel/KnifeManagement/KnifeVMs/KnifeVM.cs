@@ -27,6 +27,7 @@ using Elsa.Models;
 using NPOI.POIFS.FileSystem;
 using NetTopologySuite.Index.HPRtree;
 using WMS.ViewModel.KnifeManagement.KnifeCombineVMs;
+using static NPOI.HSSF.Util.HSSFColor;
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
     public partial class KnifeVM : BaseCRUDVM<Knife>
@@ -161,6 +162,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     &&knifeCombine.KnifeCombineLine_KnifeCombine[0].Knife.CurrentCheckOutById !=Guid.Parse(info.KnifeReplaceByID))
                 {
                     MSD.AddModelError("", "替换人不是领用人 无法替换");
+                    return;
+                }
+                //替换人和组合单的领用人保持一致
+                if (knifeCombine.CheckOutById!= Guid.Parse(info.KnifeReplaceByID))
+                {
+                    MSD.AddModelError("", "替换人不是组合单的领用人 无法替换");
                     return;
                 }
                 //3.2 替换人有效性校验 
@@ -312,15 +319,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);//经办人_业务员类型
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
 
-                var combineKnifeIds = knifeCombine.KnifeCombineLine_KnifeCombine.Select(line => line.KnifeId.ToString().ToUpper()).ToList();//组合单的所有行的刀id
-                var combineKnifes = DC.Set<Knife>().Where(x => combineKnifeIds.Contains(x.ID.ToString().ToUpper())).ToList();//组合单的所有行的刀
-                var oldKnifeIds = info.Lines.Select(x => x.OldKnifeId.ToUpper()).ToList();//被替换的老刀id
+                var combineKnifeIds = knifeCombine.KnifeCombineLine_KnifeCombine.Select(line => (Guid)line.KnifeId).ToList();//组合单的所有行的刀id
+                var combineKnifes = DC.Set<Knife>().Where(x => combineKnifeIds.Contains(x.ID)).ToList();//组合单的所有行的刀
+                var oldKnifeIds = info.Lines.Select(x => Guid.Parse(x.OldKnifeId)).ToList();//被替换的老刀id
                 var oldKnifes = DC.Set<Knife>()
-                    .Where(x => oldKnifeIds.Contains(x.ID.ToString().ToUpper())).ToList();//被替换的老刀
-                var unChangeOldKnifeIds = combineKnifeIds.Where(x => !oldKnifeIds.Contains(x.ToUpper())).ToList();//不变的老刀
+                    .Where(x => oldKnifeIds.Contains(x.ID)).ToList();//被替换的老刀
+                var unChangeOldKnifeIds = combineKnifeIds.Where(x => !oldKnifeIds.Contains(x)).ToList();//不变的老刀
                 var unChangeOldKnifes = DC.Set<Knife>()
                     .Include(x=>x.WhLocation)
-                    .Where(x => unChangeOldKnifeIds.Contains(x.ID.ToString().ToUpper()))
+                    .Where(x => unChangeOldKnifeIds.Contains(x.ID))
                     .ToList();//不变的老刀
 
                 var newKnifeIds_instock = info.Lines.Where(x=>x.NewKnifeInfo.IsNew==false).Select(x => x.NewKnifeInfo.KnifeId).ToList();//用于替换的 台账内的刀id
@@ -390,12 +397,19 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
                 //校验通过 进行修改
                 //关闭原有的组合单
+
                 var ledgerKnifeCombineLines = DC.Set<KnifeCombineLine>()
                         .Include(x => x.KnifeCombine)
                         .Where(x => x.KnifeCombine.Status == KnifeOrderStatusEnum.Approved)//组合单是已核准状态
-                        .Where(x => combineKnifeIds.Contains(x.ID.ToString()))//刀id和组合行的刀id匹配 
+                        .Where(x => combineKnifeIds.Contains((Guid)x.KnifeId))//刀id和组合行的刀id匹配 
                         .ToList();
                 var ledgerKnifeCombines = ledgerKnifeCombineLines.Select(x => x.KnifeCombine).Distinct().ToList();
+                if (ledgerKnifeCombines.Count == 0)
+                {
+                    MSD.AddModelError("", "未找到有效的组合单" );
+                    return;
+
+                }
                 foreach (var ledgerKnifeCombine in ledgerKnifeCombines)
                 {
                     ledgerKnifeCombine.Status = KnifeOrderStatusEnum.ApproveClose;
@@ -548,8 +562,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 knifeCombineVM.Entity = new KnifeCombine()
                 {
                     DocNo = baseSequenceDefineVM.GetSequence("KnifeCombineDocNoRule", tran),//组合单号
-                    HandledBy = Entity.HandledBy,
-                    HandledById = Entity.HandledById,
+                    HandledBy = handledBy,
+                    HandledById = handledBy.ID.ToString(),
                     Status = KnifeOrderStatusEnum.Approved,//直接已审核
                     ApprovedTime = currentTime,//currentTime.ToString("yyyyy-MM-dd HH:mm:ss"),
                     CombineKnifeNo = combineKnifeNo,
@@ -876,6 +890,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     .Include(x=>x.KnifeCombineLine_KnifeCombine).ThenInclude(x=>x.Knife).ThenInclude(x=>x.CurrentCheckOutBy).ThenInclude(x => x.Department).ThenInclude(x => x.Organization)
                     .Include(x => x.KnifeCombineLine_KnifeCombine).ThenInclude(x => x.Knife).ThenInclude(x => x.ItemMaster).ThenInclude(x => x.ItemCategory)
                     .Include(x => x.KnifeCombineLine_KnifeCombine).ThenInclude(x => x.Knife).ThenInclude(x => x.WhLocation).ThenInclude(x => x.WhArea).ThenInclude(x=>x.WareHouse)
+                    .Include(x=>x.CheckOutBy).ThenInclude(x=>x.Department).ThenInclude(x=>x.Organization)
                     .Where(x => x.Status == KnifeOrderStatusEnum.Approved)
                     .Where(x => x.CombineKnifeNo == bar)
                     .FirstOrDefault();
@@ -1222,6 +1237,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                                 CurrentWhLocationCode = tempKnife.WhLocation.Code,
                                 CurrentWhLocationName = tempKnife.WhLocation.Name,
                                 CombineKnifeNo = line.KnifeCombine.CombineKnifeNo.Split('@').Last(),
+                                CombineKnifeNo_bar = line.KnifeCombine.CombineKnifeNo,
+
+                                DeptName = knifeCombine.CheckOutBy.Department.Name,
+                                CheckOutByID = knifeCombine.CheckOutBy.ID.ToString(),
+                                CheckOutByName = knifeCombine.CheckOutBy.Name,
                             };
                             #region 转到这里的额外操作
                             if (type == 0)//领用时
@@ -1239,12 +1259,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                                     MSD.AddModelError("", "此组合刀号存在刀具未被领用 不可归还");
                                     return null;
                                 }
-                                if (tempKnife.Status == KnifeStatusEnum.CheckOut)//归还时 把刀的领用人部门信息给上  三个字段 
+                                //不需要归还时才有 可以用组合单上的领用人字段
+                                /*if (tempKnife.Status == KnifeStatusEnum.CheckOut)//归还时 把刀的领用人部门信息给上  三个字段 
                                 {
                                     combineKnife_KnifeItemMasterReturn.DeptName = tempKnife.CurrentCheckOutBy.Department.Name;
                                     combineKnife_KnifeItemMasterReturn.CheckOutByID = tempKnife.CurrentCheckOutBy.ID.ToString();
                                     combineKnife_KnifeItemMasterReturn.CheckOutByName = tempKnife.CurrentCheckOutBy.Name;
-                                }
+                                }*/
                             }
                             if (type == 2)//报废时
                             {
@@ -1257,10 +1278,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                                 return null;
                             }
 
-                            if (type == 3)//组合替换时 扫描老刀 扫描新刀 扫组合不能一对一
+                            if (type == 3)//组合替换时 扫描老刀 扫描新刀 扫组合不能一对一 但是需要先扫描组合刀号 所以放开限制
                             {
-                                MSD.AddModelError("", "组合刀号不可用于组合替换");
-                                return null;
+                                /*MSD.AddModelError("", "组合刀号不可用于组合替换");
+                                return null;*/
                             }
                             if (type == 4)//调出时
                             {
@@ -1427,6 +1448,82 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             {
                 MSD.AddModelError("", "异常:" + e.Message);
                 return null;
+            }
+        }
+
+        public void DoEditKnifeStatus()
+        {
+            try
+            {
+                var beforeKnife = DC.Set<Knife>()
+                    .Include(x=>x.WhLocation)
+                    .Where(x => x.ID == Entity.ID).FirstOrDefault();
+                if (beforeKnife == null)
+                {
+                    MSD.AddModelError("", $"无效刀具id");
+                    return;
+                }
+                var beforeKnifeStatus = beforeKnife.Status;
+
+                var afterKnifeStatus = Entity.Status;
+                if(afterKnifeStatus== beforeKnifeStatus)
+                {
+                    MSD.AddModelError("", $"未检测到修改内容");
+                    return;
+                }
+                beforeKnife.Status = afterKnifeStatus;
+                var knife = beforeKnife;
+                var currentTime = DateTime.Now;
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
+                if (handledBy is null)
+                {
+                    MSD.AddModelError("", "未找到有效的仓管员");
+                    return;
+                }
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                if (handledBy_operator is null)
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
+                    return;
+                }
+                if (knife.WhLocation.Locked == true)
+                {
+                    MSD.AddModelError("", $"刀具所在库位已锁定");
+                    return ;
+                }
+
+                DC.Set<KnifeOperation>().Add(new KnifeOperation
+                {
+                    KnifeId = knife.ID,
+                    DocNo = "强制修改",
+                    OperationType = KnifeOperationTypeEnum.ForcedModify,
+                    OperationTime = currentTime,
+                    OperationBy = handledBy_operator,//操作人=归还人
+                    OperationById = handledBy_operator.ID,//操作人=归还人
+                    WhLocation = knife.WhLocation,
+                    WhLocationId = knife.WhLocationId,
+                    HandledBy = handledBy,
+                    HandledById = handledBy.ID.ToString(),
+                    UsedDays = 0,
+                    RemainingDays = knife.RemainingUsedDays,
+                    TotalUsedDays = knife.TotalUsedDays,
+                    CurrentLife = knife.CurrentLife,
+                    GrindNum = knife.GrindCount,
+                    BeforeStatus = beforeKnifeStatus,
+                    AfterStatus = afterKnifeStatus,
+                    CreateBy = LoginUserInfo.ITCode,
+                    CreateTime = currentTime,
+                });
+
+                DC.SaveChanges();
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", $" "+e.Message);
+                return;
             }
         }
     }

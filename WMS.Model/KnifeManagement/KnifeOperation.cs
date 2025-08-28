@@ -84,7 +84,12 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "当前寿命")]
         [Comment("当前寿命")]
         public decimal? CurrentLife { get; set; }
-
+        [Display(Name = "前状态")]
+        [Comment("前状态")]
+        public KnifeStatusEnum? BeforeStatus { get; set; }
+        [Display(Name = "后状态")]
+        [Comment("后状态")]
+        public KnifeStatusEnum? AfterStatus { get; set; }
 
 
     }

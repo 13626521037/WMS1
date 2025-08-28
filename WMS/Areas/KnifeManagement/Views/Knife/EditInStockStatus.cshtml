@@ -1,0 +1,56 @@
+﻿
+@model WMS.ViewModel.KnifeManagement.KnifeVMs.KnifeVM
+@using WalkingTec.Mvvm.Core.Extensions;
+@inject IStringLocalizer<Program> Localizer;
+
+<wt:container>
+    <wt:form vm="@Model" url="/KnifeManagement/Knife/Edit">
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:datetime field="Entity.CreatedDate" type="DateTime" disabled="true" />
+            <wt:textbox field="Entity.SerialNumber" disabled="true" />
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:combobox field="Entity.Status" disabled="true" />
+            <wt:textbox field="Entity.CurrentCheckOutBy.Name" disabled="true" label-text="@Localizer["Page.当前领用人"].Value" />
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:textbox field="Entity.HandledBy.Name" disabled="true" label-text="@Localizer["Page.经办人"].Value" />
+            <wt:datetime field="Entity.LastOperationDate" type="DateTime" disabled="true" />
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:textbox field="Entity.WhLocation.Code" disabled="true" label-text="@Localizer["Page.库位"].Value" />
+            <wt:textbox field="Entity.GrindCount" disabled="true" />
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:textbox field="Entity.InitialLife" disabled="true" />
+            <wt:textbox field="Entity.CurrentLife" disabled="true" />
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:textbox field="Entity.TotalUsedDays" disabled="true" />
+            <wt:textbox field="Entity.RemainingUsedDays" disabled="true" />
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:textbox field="Entity.ItemMaster.Code" disabled="true" label-text="@Localizer["Page.料品"].Value" />
+            <wt:textbox field="Entity.MiscShipLineID" disabled="true" />
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:datetime field="Entity.CreateTime" type="DateTime" disabled="true" />
+            <wt:datetime field="Entity.UpdateTime" type="DateTime" disabled="true" />
+    </wt:row>
+    <wt:row  items-per-row="ItemsPerRowEnum.Two">
+            <wt:textbox field="Entity.CreateBy" disabled="true" />
+            <wt:textbox field="Entity.UpdateBy" disabled="true" />
+    </wt:row>
+        <wt:row items-per-row="ItemsPerRowEnum.Two">
+            <wt:combobox field="Entity.InStockStatus" multi-select="false" />
+        </wt:row>
+    <wt:container align="AlignEnum.Right">
+            <wt:submitbutton text="@Localizer["Sys.Submit"].Value" />
+      <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>
+    </wt:container>
+        <wt:hidden field="Entity.ID" />
+  </wt:form>
+
+</wt:container>
+
+
