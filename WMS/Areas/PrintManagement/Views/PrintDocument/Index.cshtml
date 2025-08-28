@@ -2,7 +2,7 @@
 @using WalkingTec.Mvvm.Core.Extensions;
 @inject IStringLocalizer<Program> Localizer;
 
-<wt:searchpanel vm="@Model" reset-btn="true" chart-prefix="Searcher" grid-id="Gfc63f582e9564cd7afb7b3876958269e" id="gridGfc63f582e9564cd7afb7b3876958269e">
+<wt:searchpanel vm="@Model" reset-btn="true" chart-prefix="Searcher" grid-id="Gfc63f582e9564cd7afb7b3876958269e" id="gridGfc63f582e9564cd7afb7b3876958269e" >
     <wt:row items-per-row="ItemsPerRowEnum.Two">
         <wt:textbox field="Searcher.DocNo" empty-text="右模糊匹配" />
         <wt:textbox field="Searcher.ItemCode" empty-text="精准匹配，请输入完整料号" />
@@ -18,3 +18,15 @@
 </wt:searchpanel>
 
 <wt:grid vm="@Model" url="/PrintManagement/PrintDocument/SearchPrintDocument" limit="100" id="Gfc63f582e9564cd7afb7b3876958269e" search-panel-id="gridGfc63f582e9564cd7afb7b3876958269e" />
+<script>
+    $("a[issearchbutton]").on('click', function () {
+        //alert();
+        var searchbtn = $(this);
+        searchbtn.css("pointer-events", "none");
+        searchbtn.css("background-color", "gray");
+        setTimeout(function () {
+            searchbtn.css("pointer-events", "");
+            searchbtn.css("background-color", "");
+        }, 2000);
+    });
+</script>

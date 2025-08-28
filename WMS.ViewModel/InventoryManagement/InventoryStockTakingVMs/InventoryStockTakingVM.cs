@@ -670,9 +670,9 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 MSD.AddModelError("", "盘点单不存在");
                 return;
             }
-            if (stockTaking.Status != InventoryStockTakingStatusEnum.Approving)
+            if (stockTaking.Status != InventoryStockTakingStatusEnum.Approved)
             {
-                MSD.AddModelError("", $"盘点单当前状态{stockTaking.Status.GetEnumDisplayName()}无法进行审核");
+                MSD.AddModelError("", $"盘点单当前状态“{stockTaking.Status.GetEnumDisplayName()}”无法进行库存调账");
                 return;
             }
             Adjust(stockTaking);
@@ -702,7 +702,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             invAdjustVM.Entity = new InventoryAdjust
             {
                 StockTakingId = stockTaking.ID,
-                DocNo = Wtm.CreateVM<BaseSequenceDefineVM>().GetSequence("InventoryAdjustDocNoRule", transaction),
+                DocNo = Wtm.CreateVM<BaseSequenceDefineVM>().GetSequence("InventoryAdjustDocNoRule", tran),
                 InventoryAdjustLine_InvAdjust = new List<InventoryAdjustLine>(),
             };
             foreach (var line in stockTaking.InventoryStockTakingLine_StockTaking)
@@ -751,13 +751,14 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                         {
                             ItemMasterId = line.ItemMasterId,
                             WhLocationId = line.LocationId,
-                            BatchNumber = barcode.BatchNumber,
+                            BatchNumber = barcode.BatchNumber ?? "",
                             SerialNumber = barcode.Sn,
                             Seiban = barcode.Seiban,
                             SeibanRandom = barcode.SeibanRandom,
                             Qty = adjustLine.StockTakingQty,
                             ItemSourceType = (ItemSourceTypeEnum)scanType,
                             FrozenStatus = FrozenStatusEnum.Normal,
+                            IsAbandoned = false,
                         };
                         baseInvVM.DoAdd();
                         if (!MSD.IsValid)

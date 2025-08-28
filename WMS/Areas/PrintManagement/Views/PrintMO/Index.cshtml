@@ -11,4 +11,15 @@
 
 <wt:grid vm="@Model" url="/PrintManagement/PrintMO/SearchPrintMO" id="G11a32d506f194863a6a7a5c514ba74ff" search-panel-id="gridG11a32d506f194863a6a7a5c514ba74ff" />
 
-
+<script>
+    $("a[issearchbutton]").on('click', function () {
+        //alert();
+        var searchbtn = $(this);
+        searchbtn.css("pointer-events", "none");
+        searchbtn.css("background-color", "gray");
+        setTimeout(function () {
+            searchbtn.css("pointer-events", "");
+            searchbtn.css("background-color", "");
+        }, 2000);
+    });
+</script>

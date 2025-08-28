@@ -14,3 +14,15 @@
 <wt:grid vm="@Model" url="/PrintManagement/PrintSupplier/SearchPrintSupplier" id="G4cf761832ed64e24845e2d4fb3982914" search-panel-id="gridG4cf761832ed64e24845e2d4fb3982914" />
 
 
+<script>
+    $("a[issearchbutton]").on('click', function () {
+        //alert();
+        var searchbtn = $(this);
+        searchbtn.css("pointer-events", "none");
+        searchbtn.css("background-color", "gray");
+        setTimeout(function () {
+            searchbtn.css("pointer-events", "");
+            searchbtn.css("background-color", "");
+        }, 2000);
+    });
+</script>
