@@ -6214,7 +6214,7 @@
 <value>审核关闭</value>
 </data>
 <data name="_Enum._KnifeOrderStatusEnum._SuspendClose" xml:space="preserve">
-<value>中止关闭</value>
+<value>终止关闭</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._Created" xml:space="preserve">
 <value>建档</value>
@@ -6256,7 +6256,7 @@
 <value>月初领用</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._SuspendClose" xml:space="preserve">
-<value>中止关闭</value>
+<value>终止关闭</value>
 </data>
 <data name="_Enum._KnifeCheckOutTypeEnum._NormalCheckOut" xml:space="preserve">
 <value>普通领用</value>

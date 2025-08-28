@@ -127,11 +127,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         MSD.AddModelError("", $"刀具{line.Knife.SerialNumber}不在库 无法领用");
                         return;
                     }
-                    if (line.Knife.RemainingUsedDays <= 0)
+                    /*if (line.Knife.RemainingUsedDays <= 0)
                     {
                         MSD.AddModelError("", $"刀具{line.Knife.SerialNumber}寿命已归零 无法领用");
                         return;
-                    }
+                    }*/
                 }
 
                 //修改阶段
@@ -624,7 +624,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         var ledgerKnifeCombineLines = DC.Set<KnifeCombineLine>()
                         .Include(x => x.KnifeCombine)
                         .Where(x => x.KnifeCombine.Status == KnifeOrderStatusEnum.Approved)//组合单是已核准状态
-                        .Where(x => ledgerKnifesIds.Contains(x.ID))//刀id和组合行的刀id匹配 
+                        .Where(x => ledgerKnifesIds.Contains((Guid)x.KnifeId))//刀id和组合行的刀id匹配 
                         .ToList();
                         if (ledgerKnifeCombineLines != null) //涉及的组合单不一定有 有的话关闭 
                         {
@@ -872,7 +872,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         .Include(x => x.KnifeCombineLine_KnifeCombine).ThenInclude(x => x.Knife).ThenInclude(x => x.WhLocation)
                         .Where(x => x.ID == knifeCombine_combineType3.ID)
                         .FirstOrDefault();
-                    foreach(var line in originalKnifeCombine.KnifeCombineLine_KnifeCombine)
+                    originalKnifeCombine.CheckOutById = checkOutBy.ID;
+                    originalKnifeCombine.CheckOutBy = checkOutBy;
+                    foreach (var line in originalKnifeCombine.KnifeCombineLine_KnifeCombine)
                     {
                         line.FromWhLocation = line.Knife.WhLocation;
                         line.FromWhLocationId = line.Knife.WhLocation.ID;//领用库位改为刀具当前库位

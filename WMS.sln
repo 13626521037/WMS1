@@ -13,7 +13,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WMS.ViewModel", "WMS.ViewMo
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WMS.Test", "WMS.Test\WMS.Test.csproj", "{5A0937F6-1C7B-4DF2-964E-C697E92D8636}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WMS.Util", "WMS.Util\WMS.Util.csproj", "{659120EA-D148-4C0C-8CBE-A78CE545EEB3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WMS.Util", "WMS.Util\WMS.Util.csproj", "{659120EA-D148-4C0C-8CBE-A78CE545EEB3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -38,7 +38,6 @@ Global
 		{FBF87466-BC17-4619-8B3D-CA9C71743B18}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FBF87466-BC17-4619-8B3D-CA9C71743B18}.Release|Any CPU.Build.0 = Release|Any CPU
 		{5A0937F6-1C7B-4DF2-964E-C697E92D8636}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5A0937F6-1C7B-4DF2-964E-C697E92D8636}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5A0937F6-1C7B-4DF2-964E-C697E92D8636}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5A0937F6-1C7B-4DF2-964E-C697E92D8636}.Release|Any CPU.Build.0 = Release|Any CPU
 		{659120EA-D148-4C0C-8CBE-A78CE545EEB3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU

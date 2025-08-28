@@ -246,11 +246,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                         }
                     }
 
-                    if (whLocationIds.All(x => whLocations.Select(x => x.ID).ToList().Contains(x)))
+                    if (whLocationIds.Any(x => !whLocations.Select(x => x.ID).ToList().Contains(x)))
                     {
                         MSD.AddModelError("", "存在无效库位");
                         return;
                     }
+                   
                     foreach (var w in whLocations)
                     {
                         if (w.Locked == true)
