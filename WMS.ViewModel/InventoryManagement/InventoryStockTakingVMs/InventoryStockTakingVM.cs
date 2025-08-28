@@ -552,6 +552,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                             MSD.AddModelError("", $"U9过账失败：{u9Return.Msg}");
                             return;
                         }
+                        stockTaking.ErpDocNo = u9Return.Msg;    // ERP单号绑定
                     }
                     else    // 无需过账U9。直接生成库存调整单。盘点单状态直接变为关闭（无论是否需要进行调整，均生成调整单。无需调整时，调整单行为空）
                     {

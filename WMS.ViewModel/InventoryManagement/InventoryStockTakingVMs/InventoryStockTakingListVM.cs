@@ -147,7 +147,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
     {
         
         public string InventoryStockTaking_ErpID { get; set; }
-        public short? InventoryStockTaking_ErpDocNo { get; set; }
+        public string InventoryStockTaking_ErpDocNo { get; set; }
         public string InventoryStockTaking_DocNo { get; set; }
         public InventoryStockTakingDimensionEnum? InventoryStockTaking_Dimension { get; set; }
         public string InventoryStockTaking_Wh { get; set; }

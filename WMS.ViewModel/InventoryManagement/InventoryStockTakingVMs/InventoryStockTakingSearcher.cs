@@ -18,7 +18,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         [Display(Name = "_Model._InventoryStockTaking._ErpID")]
         public string ErpID { get; set; }
         [Display(Name = "_Model._InventoryStockTaking._ErpDocNo")]
-        public short? ErpDocNo { get; set; }
+        public string ErpDocNo { get; set; }
         [Display(Name = "_Model._InventoryStockTaking._DocNo")]
         public string DocNo { get; set; }
         [Display(Name = "_Model._InventoryStockTaking._Dimension")]
