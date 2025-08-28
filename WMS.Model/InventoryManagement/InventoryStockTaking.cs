@@ -24,8 +24,9 @@ namespace WMS.Model.InventoryManagement
         [Comment("ERP单据ID")]
         public string ErpID { get; set; }
         [Display(Name = "_Model._InventoryStockTaking._ErpDocNo")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("ERP单号")]
-        public short? ErpDocNo { get; set; }
+        public string ErpDocNo { get; set; }
         [Display(Name = "_Model._InventoryStockTaking._DocNo")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("单号")]

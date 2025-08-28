@@ -24,6 +24,7 @@ using WMS.ViewModel.BaseData.BaseSysParaVMs;
 using WMS.Util;
 using Aliyun.OSS;
 using Elsa.Models;
+using Microsoft.AspNetCore.Components.Web;
 namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
 {
     public partial class InventoryStockTakingVM : BaseCRUDVM<InventoryStockTaking>
@@ -513,7 +514,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 {
                     InventoryStockTaking stockTaking = DC.Set<InventoryStockTaking>()
                         .Include(x => x.Wh.Organization)
-                        .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.ItemMaster).FirstOrDefault(x => x.ID == docGuid);
+                        .Include(x => x.InventoryStockTakingLocations_StockTaking).ThenInclude(x => x.Location)
+                        .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.ItemMaster)
+                        .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.Inventory)
+                        .FirstOrDefault(x => x.ID == docGuid);
                     if (stockTaking == null)
                     {
                         MSD.AddModelError("", "盘点单不存在");
@@ -521,7 +525,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     }
                     if (stockTaking.Status != InventoryStockTakingStatusEnum.Approving)
                     {
-                        MSD.AddModelError("", "盘点单当前状态无法进行审核");
+                        MSD.AddModelError("", $"盘点单当前状态{stockTaking.Status.GetEnumDisplayName()}无法进行审核");
                         return;
                     }
 
@@ -551,8 +555,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     }
                     else    // 无需过账U9。直接生成库存调整单。盘点单状态直接变为关闭（无论是否需要进行调整，均生成调整单。无需调整时，调整单行为空）
                     {
-                        stockTaking.Status = InventoryStockTakingStatusEnum.Closed;
-                        // .......................
+                        stockTaking.Status = InventoryStockTakingStatusEnum.Approved;   // 不能直接改为关闭。要由差异单生成事件来改（为了和U9审核差异单生成调整单统一处理）
+                        Adjust(stockTaking, trans);
                     }
 
                     if (MSD.IsValid)
@@ -631,12 +635,137 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         }
 
         /// <summary>
+        /// 库存调账
+        /// </summary>
+        public void Adjust(string u9DocNo)
+        {
+            InventoryStockTaking stockTaking = DC.Set<InventoryStockTaking>()
+                .Include(x => x.Wh.Organization)
+                .Include(x => x.InventoryStockTakingLocations_StockTaking).ThenInclude(x => x.Location)
+                .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.ItemMaster)
+                .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.Inventory)
+                .Where(x => x.ErpDocNo == u9DocNo).FirstOrDefault();
+            if (stockTaking == null)
+            {
+                MSD.AddModelError("", "盘点单不存在");
+                return;
+            }
+            if (stockTaking.Status != InventoryStockTakingStatusEnum.Approving)
+            {
+                MSD.AddModelError("", $"盘点单当前状态{stockTaking.Status.GetEnumDisplayName()}无法进行审核");
+                return;
+            }
+            Adjust(stockTaking);
+        }
+
+        /// <summary>
         /// 库存调账（生成库存调整单）
         /// </summary>
         /// <param name="stockTaking"></param>
-        public void Adjust(InventoryStockTaking stockTaking)
+        public void Adjust(InventoryStockTaking stockTaking, Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = null)
         {
+            var tran = transaction ?? DC.Database.BeginTransaction();
+            if (stockTaking == null)
+            {
+                MSD.AddModelError("", "盘点单不存在");
+                return;
+            }
+            if (stockTaking.Status != InventoryStockTakingStatusEnum.Approved)
+            {
+                MSD.AddModelError("", "盘点单当前状态无法进行库存调账");
+                return;
+            }
+            stockTaking.Status = InventoryStockTakingStatusEnum.Closed; // 修改盘点单状态为“关闭”
+            BaseData.BaseInventoryVMs.BaseInventoryVM baseInvVM = Wtm.CreateVM<BaseData.BaseInventoryVMs.BaseInventoryVM>();
+            InventoryAdjustVMs.InventoryAdjustVM invAdjustVM = Wtm.CreateVM<InventoryAdjustVMs.InventoryAdjustVM>();
+            // 创建库存调整单
+            invAdjustVM.Entity = new InventoryAdjust
+            {
+                StockTakingId = stockTaking.ID,
+                DocNo = Wtm.CreateVM<BaseSequenceDefineVM>().GetSequence("InventoryAdjustDocNoRule", transaction),
+                InventoryAdjustLine_InvAdjust = new List<InventoryAdjustLine>(),
+            };
+            foreach (var line in stockTaking.InventoryStockTakingLine_StockTaking)
+            {
+                if (line.DiffQty != 0)
+                {
+                    var targetInv = line.Inventory;
+                    InventoryAdjustLine adjustLine = new InventoryAdjustLine
+                    {
+                        StockTakingLineId = line.ID,
+                        InventoryId = line.InventoryId,
+                        Inventory = line.Inventory, // 下面都用adjustLine，所以给一下值
+                        LocationId = line.LocationId,
+                        Qty = line.Inventory?.Qty ?? 0,
+                        StockTakingQty = line.StockTakingQty,
+                        DiffQty = line.DiffQty,
+                        GainLossStatus = line.GainLossStatus,
+                        Memo = line.Memo,
+                    };
+                    invAdjustVM.Entity.InventoryAdjustLine_InvAdjust.Add(adjustLine);
 
+                    // 更新原库存信息
+                    if (adjustLine.InventoryId != null)
+                    {
+                        adjustLine.Inventory.Qty += adjustLine.DiffQty;
+                        if(adjustLine.Inventory.Qty < 0)
+                        {
+                            MSD.AddModelError("", $"条码：{line.ScanBarCode}库存数量不足，无法完成库存调账。");
+                            return;
+                        }
+                    }
+                    else    // 创建库存信息
+                    {
+                        // 查找条码表，找到对应信息
+                        var barcode = DC.Set<BaseBarCode>()
+                           .Include(x => x.Item)
+                           .AsNoTracking()
+                           .FirstOrDefault(x => x.Code == line.ScanBarCode);
+                        if (barcode == null)    // 正常不会出现
+                        {
+                            MSD.AddModelError("", $"条码：{line.ScanBarCode}在条码表中不存在，无法完成库存调账。");
+                            return;
+                        }
+                        int scanType = int.Parse(line.ScanBarCode.Substring(0, 1));
+                        baseInvVM.Entity = new BaseInventory
+                        {
+                            ItemMasterId = line.ItemMasterId,
+                            WhLocationId = line.LocationId,
+                            BatchNumber = barcode.BatchNumber,
+                            SerialNumber = barcode.Sn,
+                            Seiban = barcode.Seiban,
+                            SeibanRandom = barcode.SeibanRandom,
+                            Qty = adjustLine.StockTakingQty,
+                            ItemSourceType = (ItemSourceTypeEnum)scanType,
+                            FrozenStatus = FrozenStatusEnum.Normal,
+                        };
+                        baseInvVM.DoAdd();
+                        if (!MSD.IsValid)
+                        {
+                            return;
+                        }
+                        targetInv = baseInvVM.Entity;
+                    }
+
+                    // 创建库存流水
+                    if (!this.CreateInvLog(OperationTypeEnum.InventoryAdjustCreate, invAdjustVM.Entity.DocNo, null, targetInv.ID, null, adjustLine.DiffQty, invAdjustVM.Entity.Memo))
+                    {
+                        return;
+                    }
+                }
+            }
+            invAdjustVM.DoAdd();
+
+            // 解锁库位
+            foreach (var line in stockTaking.InventoryStockTakingLocations_StockTaking)
+            {
+                line.Location.Locked = false;
+            }
+
+            if (MSD.IsValid && transaction == null)
+            {
+                tran.Commit();
+            }
         }
     }
 }

@@ -19,7 +19,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustVMs
             {
                 this.MakeAction("InventoryAdjust","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
                 this.MakeAction("InventoryAdjust","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("InventoryAdjust","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeAction("InventoryAdjust","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"InventoryManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
                 this.MakeStandardAction("InventoryAdjust", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 this.MakeStandardAction("InventoryAdjust", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "InventoryManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 this.MakeAction("InventoryAdjust","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"InventoryManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
@@ -33,15 +33,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustVMs
         {
             return new List<GridColumn<InventoryAdjust_View>>{
                 
-                this.MakeGridHeader(x => x.InventoryAdjust_StockTaking).SetTitle(@Localizer["Page.盘点单"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjust_DocNo).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.InventoryAdjust_DocNo, width: 120).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.InventoryAdjust_StockTaking, width: 120).SetTitle("来源盘点单"),
                 this.MakeGridHeader(x => x.InventoryAdjust_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjust_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjust_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjust_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.InventoryAdjust_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.InventoryAdjust_CreateTime, width: 145).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                this.MakeGridHeader(x => x.InventoryAdjust_CreateBy, width: 120).SetTitle(@Localizer["_Admin.CreateBy"].Value),
 
-                this.MakeGridHeaderAction(width: 200)
+                this.MakeGridHeaderAction(width: 100)
             };
         }
 
@@ -59,7 +57,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustVMs
                 {
 				    ID = x.ID,
                     
-                    InventoryAdjust_StockTaking = x.StockTaking.ErpID,
+                    InventoryAdjust_StockTaking = x.StockTaking.DocNo,
                     InventoryAdjust_DocNo = x.DocNo,
                     InventoryAdjust_Memo = x.Memo,
                     InventoryAdjust_CreateTime = x.CreateTime,

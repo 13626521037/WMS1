@@ -11,11 +11,12 @@ using WMS.Model;
 
 using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryAdjustLineVMs
 {
-    public partial class InventoryAdjustLineInvAdjustDetailListVM : BasePagedListVM<InventoryAdjustLine, InventoryAdjustLineDetailSearcher>
+    public partial class InventoryAdjustLineInvAdjustDetailListVM : BasePagedListVM<InventoryAdjustLine_DetailView, InventoryAdjustLineDetailSearcher>
     {
         
         protected override List<GridAction> InitGridAction()
@@ -25,33 +26,52 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustLineVMs
             };
         }
  
-        protected override IEnumerable<IGridColumn<InventoryAdjustLine>> InitGridHeader()
+        protected override IEnumerable<IGridColumn<InventoryAdjustLine_DetailView>> InitGridHeader()
         {
-            return new List<GridColumn<InventoryAdjustLine>>{
+            return new List<GridColumn<InventoryAdjustLine_DetailView>>{
                 
-                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.ID"].Value),
-                this.MakeGridHeader(x => x.StockTakingLineId).SetEditType(EditTypeEnum.ComboBox,DC.Set<InventoryStockTakingLine>().GetSelectListItems(Wtm, x => x.SerialNumber,SortByName:true)).SetTitle(@Localizer["Page.盘点单行"].Value),
-                this.MakeGridHeader(x => x.InventoryId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseInventory>().GetSelectListItems(Wtm, x => x.BatchNumber,SortByName:true)).SetTitle(@Localizer["Page.库存信息"].Value),
-                this.MakeGridHeader(x => x.LocationId).SetEditType(EditTypeEnum.ComboBox,DC.Set<BaseWhLocation>().GetSelectListItems(Wtm, x => x.Code,SortByName:true)).SetTitle(@Localizer["Page.库位"].Value),
-                this.MakeGridHeader(x => x.Qty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.原库存数量"].Value),
-                this.MakeGridHeader(x => x.StockTakingQty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.盘点数量"].Value),
-                this.MakeGridHeader(x => x.DiffQty).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["Page.盈亏数量"].Value),
-                this.MakeGridHeader(x => x.GainLossStatus).SetEditType(EditTypeEnum.ComboBox,typeof(GainLossStatusEnum).ToListItems(null,true)).SetTitle(@Localizer["Page.盈亏状态"].Value),
-                this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.TextBox).SetTitle(@Localizer["_Admin.Remark"].Value),
+                this.MakeGridHeader(x => x.ID).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.ID"].Value).SetHide(),
+                this.MakeGridHeader(x => x.ItemCode, width: 90).SetEditType(EditTypeEnum.Text),
+                this.MakeGridHeader(x => x.ItemName).SetEditType(EditTypeEnum.Text),
+                this.MakeGridHeader(x => x.SPECS).SetEditType(EditTypeEnum.Text),
+                this.MakeGridHeader(x => x.LocationCode, width:80).SetEditType(EditTypeEnum.Text),
+                //this.MakeGridHeader(x => x.StockTakingLineId).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盘点单行"].Value),
+                //this.MakeGridHeader(x => x.InventoryId).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库存信息"].Value),
+                //this.MakeGridHeader(x => x.LocationId).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.库位"].Value),
+                this.MakeGridHeader(x => x.Qty, width:75).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.原库存数量"].Value),
+                this.MakeGridHeader(x => x.StockTakingQty, width:75).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盘点数量"].Value),
+                this.MakeGridHeader(x => x.DiffQty, width:75).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盈亏数量"].Value),
+                this.MakeGridHeader(x => x.GainLossStatus, width:75).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["Page.盈亏状态"].Value),
+                this.MakeGridHeader(x => x.Memo).SetEditType(EditTypeEnum.Text).SetTitle(@Localizer["_Admin.Remark"].Value).SetHide(),
 
             };
         }
 
         
-        public override IOrderedQueryable<InventoryAdjustLine> GetSearchQuery()
+        public override IOrderedQueryable<InventoryAdjustLine_DetailView> GetSearchQuery()
         {
                 
             var id = (Guid?)Searcher.InvAdjustId.ConvertValue(typeof(Guid?));
             if (id == null)
-                return new List<InventoryAdjustLine>().AsQueryable().OrderBy(x => x.ID);
+                return new List<InventoryAdjustLine_DetailView>().AsQueryable().OrderBy(x => x.ID);
             var query = DC.Set<InventoryAdjustLine>()
                 .Where(x => id == x.InvAdjustId)
-
+                .Select(x => new InventoryAdjustLine_DetailView
+                {
+                     ID = x.ID,
+                     ItemCode = x.StockTakingLine.ItemMaster.Code,
+                     ItemName = x.StockTakingLine.ItemMaster.Name,
+                     SPECS = x.StockTakingLine.ItemMaster.SPECS,
+                     LocationCode = x.Location.Code,
+                     //StockTakingLineId = x.StockTakingLineId,
+                     //InventoryId = x.InventoryId,
+                     //LocationId = x.LocationId,
+                     Qty = x.Qty,
+                     StockTakingQty = x.StockTakingQty,
+                     DiffQty = x.DiffQty,
+                     GainLossStatus = x.GainLossStatus,
+                     Memo = x.Memo
+                })
                 .OrderBy(x => x.ID);
             return query;
         }
@@ -65,5 +85,19 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustLineVMs
         public string InvAdjustId { get; set; }
     }
 
+    public class InventoryAdjustLine_DetailView: InventoryAdjustLine
+    {
+        [Display(Name = "料号")]
+        public string ItemCode { get; set; }
+
+        [Display(Name = "品名")]
+        public string ItemName { get; set; }
+
+        [Display(Name = "规格")]
+        public string SPECS { get; set; }
+
+        [Display(Name = "库位")]
+        public string LocationCode { get; set; }
+    }
 }
 
