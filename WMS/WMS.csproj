@@ -42,7 +42,7 @@
  </ItemGroup>
 
   <ItemGroup>
-    <Content Update="Areas\KnifeManagement\Views\Knife\Edit.cshtml">
+    <Content Update="Areas\KnifeManagement\Views\Knife\EditInStockStatus.cshtml">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
