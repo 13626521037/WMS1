@@ -623,6 +623,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             }
             // 按料品+番号统计汇总
             var groupLines = stockTaking.InventoryStockTakingLine_StockTaking
+                .Where(x => x.IsKnifeLedger == false)   // 过滤刀具台账行
                 .GroupBy(x => new { x.ItemMaster.Code, x.Seiban })
                 .Select(x => new { x.Key.Code, x.Key.Seiban, DiffQty = x.Sum(y => y.DiffQty) })
                 .ToList();
@@ -707,7 +708,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             };
             foreach (var line in stockTaking.InventoryStockTakingLine_StockTaking)
             {
-                if (line.DiffQty != 0)
+                if (line.DiffQty != 0 && line.IsKnifeLedger == false)   // 刀具台账不调账
                 {
                     var targetInv = line.Inventory;
                     InventoryAdjustLine adjustLine = new InventoryAdjustLine
