@@ -691,6 +691,24 @@ namespace WMS.Util
             U9Return ret = GetData<string>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ICreateInventorySheet.svc"), paras);
             return ret;
         }
+
+        /// <summary>
+        /// 判断U9盘点单是否存在
+        /// </summary>
+        /// <param name="docNo">U9盘点单号</param>
+        /// <returns></returns>
+        public U9Return<int> IsInventorySheetExist(string docNo)
+        {
+            IsInventorySheetExistPara para = new IsInventorySheetExistPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+            para.docNo = docNo;
+
+            string paras = para.ToJson();
+            U9Return<int> ret = GetData<int>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IIsInventSheetExist.svc"), paras);
+            return ret;
+        }
         #endregion
 
         #region 刀具管理

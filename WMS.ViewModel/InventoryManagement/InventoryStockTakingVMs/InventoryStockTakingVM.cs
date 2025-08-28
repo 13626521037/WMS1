@@ -93,7 +93,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 DC.UpdateProperty(Entity, x => x.UpdateBy);
                 DC.UpdateProperty(Entity, x => x.UpdateTime);
                 // 只有超级管理员可以修改盘点模式。只有开立和审核中状态的单据才能修改盘点模式
-                if (Entity.Mode != null 
+                if (Entity.Mode != null
                     && LoginUserInfo != null && LoginUserInfo.Roles.Any(x => x.RoleName == "超级管理员" && x.RoleCode == "001")
                     && Entity.Status == InventoryStockTakingStatusEnum.Opened || Entity.Status == InventoryStockTakingStatusEnum.Approving)
                 {
@@ -461,6 +461,25 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 return;
             }
 
+            // 已审核的盘点单。要判断U9是否已删除盘点单。如果已经删除，允许终止。否则，不允许终止。（标准操作：由信息部管理员弃审并删除U9的盘点单，再由库管员或管理员在G2WMS中进行终止操作）
+            if (Entity.Status == InventoryStockTakingStatusEnum.Approved && Entity.ErpDocNo != null && Entity.Mode == InventoryStockTakingModeEnum.ErpWms)
+            {
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0300", LoginUserInfo.Name);
+                U9Return<int> u9Return = apiHelper.IsInventorySheetExist(Entity.ErpDocNo);
+                if (!u9Return.Success)
+                {
+                    MSD.AddModelError("", $"U9接口调用失败：{u9Return.Msg}");
+                    return;
+                }
+                if (u9Return.Entity == 1)
+                {
+                    MSD.AddModelError("", $"请先删除U9关联的盘点单{Entity.ErpDocNo}");
+                    return;
+                }
+            }
+
             // 修改盘点单状态为“终止”，并将关联的库位解锁
             using (var trans = DC.BeginTransaction())
             {
@@ -598,7 +617,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 line.DiffQty = -line.Qty;
             }
             DC.SaveChanges();
-            if(stockTaking.Mode == InventoryStockTakingModeEnum.Wms)    // 盘点只调整WMS库存，无需构造U9参数
+            if (stockTaking.Mode == InventoryStockTakingModeEnum.Wms)    // 盘点只调整WMS库存，无需构造U9参数
             {
                 return null;
             }
@@ -709,7 +728,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     if (adjustLine.InventoryId != null)
                     {
                         adjustLine.Inventory.Qty += adjustLine.DiffQty;
-                        if(adjustLine.Inventory.Qty < 0)
+                        if (adjustLine.Inventory.Qty < 0)
                         {
                             MSD.AddModelError("", $"条码：{line.ScanBarCode}库存数量不足，无法完成库存调账。");
                             return;
