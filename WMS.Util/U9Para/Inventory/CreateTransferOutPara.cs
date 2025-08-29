@@ -26,6 +26,7 @@ namespace WMS.Util
             transOutDTO.TransInOrg_Code = transferOut.TransInOrganization.Code;
             transOutDTO.TransInWh_Code = transferOut.TransInWh.Code;
             transOutDTO.Memo = transferOut.Memo;
+            businessId = transferOut.ID;
             transOutDTO.TransOutLineDTOList = new List<CreateTransferOutLinePara>();
             foreach (var transferOutLine in transferOut.InventoryTransferOutDirectLine_InventoryTransferOutDirect)
             {

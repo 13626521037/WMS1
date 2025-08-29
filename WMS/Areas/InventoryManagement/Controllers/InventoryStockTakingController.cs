@@ -378,6 +378,7 @@ namespace WMS.InventoryManagement.Controllers
                     Contents = new List<HelpContent>
                     {
                         new HelpContent{ Text = "盘点模式默认为“ERP+WMS”。仓管员无法修改。如果需要改为“仅WMS”模式，请联系信息部进行评估后修改。" },
+                        new HelpContent{ Text = "盘点单状态为“关闭”，为何ERP单号为空。以下三种情况无需过账ERP：1. 盘点模式为“仅WMS”。2. 盘点单全部盘平。3. 盘点单按料号和番号统计后，盘亏+盘盈=0" },
                     }
                 }
             };

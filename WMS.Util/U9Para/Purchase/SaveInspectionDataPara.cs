@@ -21,6 +21,7 @@ namespace WMS.Util
             long.TryParse(data.SourceSystemId, out id);
             iD = id;
             inspector = "";
+            businessId = data.ID;
             lines = new List<SaveInspectionDataLinePara>();
             foreach (var item in data.PurchaseReceivementLine_PurchaseReceivement)
             {

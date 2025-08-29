@@ -907,6 +907,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                 ApproveTransferOutPara para = new ApproveTransferOutPara
                 {
                     docNo = doc.DocNo,
+                    businessId = doc.ID,
                     orgCode = doc.Organization?.Code,
                     transOutLineDTOList = new List<ApproveTransferOutLinePara>(),
                 };

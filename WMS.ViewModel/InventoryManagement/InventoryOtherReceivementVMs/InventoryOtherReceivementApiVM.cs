@@ -377,6 +377,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementVMs
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, wh.Organization.Code, LoginUserInfo.Name);
+                data.businessId = doc.ID;
                 U9Return<CreateMiscRcvResult> u9Return = apiHelper.CreateMiscRcvTrans(data);
                 if (!u9Return.Success)
                 {

@@ -26,11 +26,17 @@ namespace WMS.Util
 
         public string wms_user { get; set; }
 
+        /// <summary>
+        /// 业务主键（作用：为了避免构造guid参数的哈希值时，多张单据可能存在相同的参数，导致生成的哈希值相同。增加业务主键，当前业务场景下，可以保证哈希值唯一性）
+        /// </summary>
+        public Guid? businessId { get; set; }
+
         public U9ApiBasePara()
         {
             lastUpdateTime = "";
             guid = "";
             wms_user = "";
+            businessId = Guid.Empty;
         }
 
         public void InitGuid()

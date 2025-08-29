@@ -46,6 +46,7 @@ namespace WMS.Util.U9Para.Knife
 
         public CreateAndApproveMiscShipmentData(InventoryOtherShip data)
         {
+            businessId = data.ID;
             org = data.OwnerOrganization.Code;
             miscShipDocType = data.DocType.Code;
             memo = data.Memo;

@@ -636,6 +636,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 para.wh = stockTaking.Wh.Code;
                 para.allSeinban = 0;    // 此参数没用，固定写死0即可
                 para.inventSheetLine = new List<CreateInventorySheetLinePara>();
+                para.businessId = stockTaking.ID;
                 foreach (var line in groupLines)
                 {
                     if (line.DiffQty != 0)

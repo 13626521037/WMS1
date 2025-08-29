@@ -720,6 +720,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
                 U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, org.Code, LoginUserInfo.Name);
+                data.businessId = doc.ID;
                 U9Return<CreateTransferInResult> u9Return = apiHelper.CreateTransferIn(data);
                 if (!u9Return.Success)
                 {

@@ -646,6 +646,11 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 创建杂收单
+        /// </summary>
+        /// <param name="para"></param>
+        /// <returns></returns>
         public U9Return<CreateMiscRcvResult> CreateMiscRcvTrans(CreateMiscRcvPara para)
         {
             para.context.EntCode = EntCode;
