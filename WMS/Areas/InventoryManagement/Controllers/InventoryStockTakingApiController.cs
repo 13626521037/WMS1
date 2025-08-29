@@ -115,5 +115,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("清除库位盘点数据")]
+        [HttpPost("LocationStockTakeClear")]
+        public IActionResult LocationStockTakeClear(Guid? docId, Guid? locationId)
+        {
+            ReturnResult rr = new ReturnResult();
+            InventoryStockTakingApiVM vm = Wtm.CreateVM<InventoryStockTakingApiVM>();
+            vm.LocationStockTakeClear(docId, locationId);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

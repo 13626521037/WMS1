@@ -588,5 +588,68 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 DC.SaveChanges();
             }
         }
+
+        /// <summary>
+        /// 清除库位盘点数据
+        /// </summary>
+        /// <param name="docId">盘点单ID</param>
+        /// <param name="locationId">库位ID</param>
+        public void LocationStockTakeClear(Guid? docId, Guid? locationId)
+        {
+            if (docId == null || locationId == null)
+            {
+                MSD.AddModelError("", "库位盘点数据清除失败。参数不能为空");
+                return;
+            }
+            InventoryStockTaking doc = DC.Set<InventoryStockTaking>()
+                .Include(x => x.InventoryStockTakingLine_StockTaking)
+                .Include(x => x.InventoryStockTakingLocations_StockTaking)
+                .Where(x => x.ID == docId)
+                .FirstOrDefault();
+            if(doc == null)
+            {
+                MSD.AddModelError("", "盘点单不存在");
+                return;
+            }
+            if (doc.Status != InventoryStockTakingStatusEnum.Approving)
+            {
+                MSD.AddModelError("", $"盘点单当前状态({doc.Status.GetEnumDisplayName()})不允许执行清除盘点数据操作");
+                return;
+            }
+            var location = doc.InventoryStockTakingLocations_StockTaking.FirstOrDefault(x => x.LocationId == locationId);
+            if (location == null)
+            {
+                MSD.AddModelError("", "此库位不属于当前盘点单");   // 正常不会出现
+                return;
+            }
+            
+            // 盘点行数据清空
+            var lines = doc.InventoryStockTakingLine_StockTaking.Where(x => x.LocationId == locationId).ToList();
+            if(lines == null || lines.Count == 0)
+            {
+                return;
+            }
+            List<InventoryStockTakingLine> removeLines = new List<InventoryStockTakingLine>();
+            foreach (var line in lines)
+            {
+                // 如果是新行，则删除。如果是旧行，则清除盘点数据
+                if (line.IsNew == true)
+                {
+                    removeLines.Add(line);
+                }
+                else
+                {
+                    // 盘点操作相关的数据清空
+                    line.ScanBarCode = "";
+                    line.StockTakingQty = 0;
+                    line.DiffQty = null;
+                    line.GainLossStatus = GainLossStatusEnum.NotStart;
+                    line.OperatingUser = null;
+                    line.LocationId = null;
+                }
+            }
+            DC.Set<InventoryStockTakingLine>().RemoveRange(removeLines);
+            DC.SaveChanges();
+        }
     }
 }
