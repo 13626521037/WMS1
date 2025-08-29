@@ -696,6 +696,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 MSD.AddModelError("", "盘点单当前状态无法进行库存调账");
                 return;
             }
+            // 解锁库位（必须放在前面处理，放后面会导致未修改。可能是其它保存操作导致跟踪实体失效）
+            foreach (var line in stockTaking.InventoryStockTakingLocations_StockTaking)
+            {
+                line.Location.Locked = false;
+            }
             stockTaking.Status = InventoryStockTakingStatusEnum.Closed; // 修改盘点单状态为“关闭”
             BaseData.BaseInventoryVMs.BaseInventoryVM baseInvVM = Wtm.CreateVM<BaseData.BaseInventoryVMs.BaseInventoryVM>();
             InventoryAdjustVMs.InventoryAdjustVM invAdjustVM = Wtm.CreateVM<InventoryAdjustVMs.InventoryAdjustVM>();
@@ -734,6 +739,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                             MSD.AddModelError("", $"条码：{line.ScanBarCode}库存数量不足，无法完成库存调账。");
                             return;
                         }
+                        if (adjustLine.Inventory.Qty == 0)
+                        {
+                            adjustLine.Inventory.IsAbandoned = true;
+                        }
                     }
                     else    // 创建库存信息
                     {
@@ -741,10 +750,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                         var barcode = DC.Set<BaseBarCode>()
                            .Include(x => x.Item)
                            .AsNoTracking()
-                           .FirstOrDefault(x => x.Code == line.ScanBarCode);
+                           .FirstOrDefault(x => x.Sn == line.SerialNumber);
                         if (barcode == null)    // 正常不会出现
                         {
-                            MSD.AddModelError("", $"条码：{line.ScanBarCode}在条码表中不存在，无法完成库存调账。");
+                            MSD.AddModelError("", $"序列号：{line.SerialNumber}在条码表中不存在，无法完成库存调账。");
                             return;
                         }
                         int scanType = int.Parse(line.ScanBarCode.Substring(0, 1));
@@ -778,11 +787,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             }
             invAdjustVM.DoAdd();
 
-            // 解锁库位
-            foreach (var line in stockTaking.InventoryStockTakingLocations_StockTaking)
-            {
-                line.Location.Locked = false;
-            }
+            
 
             if (MSD.IsValid && transaction == null)
             {
