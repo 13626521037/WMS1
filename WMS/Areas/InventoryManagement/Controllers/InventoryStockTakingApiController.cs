@@ -129,5 +129,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("获取盘点单行数据")]
+        [HttpPost("GetLines")]
+        public IActionResult GetLines(Guid? docId, Guid? locationId, GainLossStatusEnum? status, int pageNum, int pageSize)
+        {
+            ReturnResult<List<InventoryStockTakingLineReturn>> rr = new ReturnResult<List<InventoryStockTakingLineReturn>>();
+            InventoryStockTakingApiVM vm = Wtm.CreateVM<InventoryStockTakingApiVM>();
+            rr.Entity = vm.GetLines(docId, locationId, status, pageNum, pageSize);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

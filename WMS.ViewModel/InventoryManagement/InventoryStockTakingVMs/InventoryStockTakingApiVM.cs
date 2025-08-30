@@ -606,7 +606,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 .Include(x => x.InventoryStockTakingLocations_StockTaking)
                 .Where(x => x.ID == docId)
                 .FirstOrDefault();
-            if(doc == null)
+            if (doc == null)
             {
                 MSD.AddModelError("", "盘点单不存在");
                 return;
@@ -622,10 +622,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 MSD.AddModelError("", "此库位不属于当前盘点单");   // 正常不会出现
                 return;
             }
-            
+
             // 盘点行数据清空
             var lines = doc.InventoryStockTakingLine_StockTaking.Where(x => x.LocationId == locationId).ToList();
-            if(lines == null || lines.Count == 0)
+            if (lines == null || lines.Count == 0)
             {
                 return;
             }
@@ -650,6 +650,78 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             }
             DC.Set<InventoryStockTakingLine>().RemoveRange(removeLines);
             DC.SaveChanges();
+        }
+
+        /// <summary>
+        /// 获取盘点单行数据
+        /// </summary>
+        /// <param name="docId">单据ID</param>
+        /// <param name="locationId">库位ID</param>
+        /// <param name="status">盘点状态</param>
+        /// <param name="pageNum">页码</param>
+        /// <param name="pageSize">每页数量</param>
+        public List<InventoryStockTakingLineReturn> GetLines(Guid? docId, Guid? locationId, GainLossStatusEnum? status, int pageNum, int pageSize)
+        {
+            List<InventoryStockTakingLineReturn> ret = new List<InventoryStockTakingLineReturn>();
+            if (docId == null || locationId == null)
+            {
+                MSD.AddModelError("", "库位盘点数据清除失败。参数不能为空");
+                return ret;
+            }
+            if (pageNum <= 0 || pageSize <= 0)
+            {
+                MSD.AddModelError("", "页码或每页数量不能小于等于0");
+                return ret;
+            }
+            InventoryStockTaking doc = DC.Set<InventoryStockTaking>()
+                .Include(x => x.InventoryStockTakingLine_StockTaking)
+                .ThenInclude(x => x.ItemMaster)
+                .Include(x => x.InventoryStockTakingLine_StockTaking)
+                .ThenInclude(x => x.Location)
+                .AsNoTracking()
+                .Where(x => x.ID == docId)
+                .FirstOrDefault();
+            if (doc == null)
+            {
+                MSD.AddModelError("", "盘点单不存在");
+                return ret;
+            }
+            if (doc.InventoryStockTakingLine_StockTaking == null || doc.InventoryStockTakingLine_StockTaking.Count == 0)
+            {
+                return ret;
+            }
+
+            List<InventoryStockTakingLine> lines = doc.InventoryStockTakingLine_StockTaking
+                .FindAll(x => x.LocationId == locationId && (status == null || x.GainLossStatus == status))
+                .OrderByDescending(x => x.StockTakingTime).ThenBy(x => x.DocLineNo)
+                .Skip((pageNum - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();  // 分页
+            if (lines == null || lines.Count == 0)
+            {
+                return ret;
+            }
+            foreach (var line in lines)
+            {
+                InventoryStockTakingLineReturn lineRet = new InventoryStockTakingLineReturn
+                {
+                    ID = line.ID,
+                    ItemCode = line.ItemMaster.Code,
+                    ItemName = line.ItemMaster.Name,
+                    ItemSPECS = line.ItemMaster.SPECS,
+                    SerialNumber = line.SerialNumber,
+                    BatchNumber = line.BatchNumber,
+                    Seiban = line.Seiban,
+                    LocationCode = line.Location.Code,
+                    IsNew = line.IsNew,
+                    Qty = line.Qty,
+                    StockTakingQty = line.StockTakingQty,
+                    IsKnifeLedger = line.IsKnifeLedger,
+                };
+                ret.Add(lineRet);
+            }
+
+            return ret;
         }
     }
 }

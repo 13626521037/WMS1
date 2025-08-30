@@ -516,13 +516,13 @@ namespace WMS.Model
     public enum GainLossStatusEnum
     {
         [Display(Name = "_Enum._GainLossStatusEnum._NotStart")]
-        NotStart,
+        NotStart = 0,
         [Display(Name = "_Enum._GainLossStatusEnum._Equal")]
-        Equal,
+        Equal = 1,
         [Display(Name = "_Enum._GainLossStatusEnum._Loss")]
-        Loss,
+        Loss = 2,
         [Display(Name = "_Enum._GainLossStatusEnum._Gain")]
-        Gain
+        Gain = 3
     }
 
     public enum InventoryStockTakingModeEnum

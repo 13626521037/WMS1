@@ -97,6 +97,9 @@ namespace WMS.Model.InventoryManagement
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("盘点人")]
         public string OperatingUser { get; set; }
+        [Display(Name = "盘点时间")]
+        [Comment("盘点时间")]
+        public DateTime? StockTakingTime { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._Memo")]
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("备注")]
