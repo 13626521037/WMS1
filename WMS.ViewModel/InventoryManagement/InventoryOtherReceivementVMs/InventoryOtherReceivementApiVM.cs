@@ -91,7 +91,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementVMs
                 u9Return.Entity.SourceOrgID = temp2.ID.ToString();
                 u9Return.Entity.SourceOrgCode = temp2.Code;
                 u9Return.Entity.SourceOrgName = temp2.Name;
-                
+
                 var temp3 = this.GetEntityBySourceSystemId<InventoryOtherReceivement, BaseWareHouse>(u9Return.Entity.SourceWhID);   // 转换来源存储地点
                 if (temp3 == null)
                 {
@@ -165,7 +165,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementVMs
                 MSD.AddModelError("", "参数行数据不能为空");
                 return;
             }
-            if(data.scrap != 0 && data.scrap != 1)
+            if (data.scrap != 0 && data.scrap != 1)
             {
                 MSD.AddModelError("", "参数是否报废字段值错误");
                 return;
@@ -203,6 +203,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementVMs
                     Memo = data.memo,
                     InventoryOtherReceivementLine_InventoryOtherReceivement = new List<InventoryOtherReceivementLine>()
                 };
+                List<string> itemCodes = new List<string>();
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, wh.Organization.Code, LoginUserInfo.Name);
                 // 循环调入行参数
                 foreach (var dataLine in data.lines)
                 {
@@ -211,6 +215,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementVMs
                     {
                         MSD.AddModelError("", $"料号“{dataLine.ItemCode}”在当前登录组织中不存在，可尝试同步料号信息");
                         return;
+                    }
+                    if (!itemCodes.Contains(item.Code))     // 防止相同料号重复添加
+                    {
+                        itemCodes.Add(item.Code);
                     }
                     InventoryOtherReceivementLine line = new InventoryOtherReceivementLine
                     {
@@ -351,7 +359,16 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementVMs
                         return;
                     }
                 }
-
+                var result = apiHelper.GetKnifeInfo(itemCodes);
+                if (result.Entity != null && result.Entity.MatchDatas != null && result.Entity.MatchDatas.Count > 0)
+                {
+                    var matchData = result.Entity.MatchDatas.FindAll(x => x.IsActive && x.LedgerIncluded == true);
+                    if (matchData != null && matchData.Count > 0)
+                    {
+                        MSD.AddModelError("", $"以下料号为高价值刀具，无法进行杂收操作。({matchData.Select(x => x.ItemCode).Aggregate((a, b) => a + "," + b)})");
+                        return;
+                    }
+                }
                 Entity = entity;
                 DoAdd();
                 if (!MSD.IsValid)
@@ -374,9 +391,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementVMs
                 }
 
                 // 创建U9单据
-                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
-                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, wh.Organization.Code, LoginUserInfo.Name);
+
                 data.businessId = doc.ID;
                 U9Return<CreateMiscRcvResult> u9Return = apiHelper.CreateMiscRcvTrans(data);
                 if (!u9Return.Success)

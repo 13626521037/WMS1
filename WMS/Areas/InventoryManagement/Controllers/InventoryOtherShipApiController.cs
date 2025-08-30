@@ -61,7 +61,7 @@ namespace WMS.Controllers
             else
             {
                 rr.Entity = DC.Set<InventoryOtherShipDocType>()
-                    .Where(x => x.OrganizationId == id && x.IsValid == true && x.IsEffective == Model.EffectiveEnum.Effective)
+                    .Where(x => x.OrganizationId == id && x.IsValid == true && x.IsEffective == Model.EffectiveEnum.Effective && !x.Name.Contains("刀具"))    // 过滤掉刀具相关的单据类型
                     .Select(x => new BaseReturn { ID = x.ID, Name = x.Name, Code = x.Code }).ToList();
             }
 

@@ -161,6 +161,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipVMs
                     MSD.AddModelError("", "库存不存在");
                     return;
                 }
+                if (inv.ItemMaster.Code.Substring(0, 2) == "17")
+                {
+                    MSD.AddModelError("", "17开头料号不允许使用“杂发”功能，请通过“刀具领用”功能操作");
+                    return;
+                }
                 invsQty.Add(inv, paraLine.Qty);
                 if (inv.FrozenStatus == FrozenStatusEnum.Freezed)
                 {

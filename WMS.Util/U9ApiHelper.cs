@@ -790,7 +790,23 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 获取刀具配置信息
+        /// </summary>
+        /// <param name="itemCodes">料号集合</param>
+        /// <returns></returns>
+        public U9Return<GetKnifeInfoResult> GetKnifeInfo(List<string> itemCodes)
+        {
+            GetKnifeInfoData para = new GetKnifeInfoData();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+            para.itemCodes = itemCodes;
 
+            string paras = para.ToJson();
+            U9Return<GetKnifeInfoResult> ret = GetData<GetKnifeInfoResult>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetKnifeInfo.svc"), paras);
+            return ret;
+        }
 
 
         #endregion
