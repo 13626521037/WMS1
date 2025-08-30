@@ -93,7 +93,7 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
-        [ActionDescription("盘点扫码")]
+        [ActionDescription("[PDA] 盘点扫码")]
         [HttpPost("StockTakeScan")]
         public IActionResult StockTakeScan(string sn, Guid? locationId, string barCode)
         {
