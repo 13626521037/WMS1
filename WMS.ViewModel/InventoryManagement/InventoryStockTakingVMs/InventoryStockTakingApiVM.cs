@@ -15,6 +15,7 @@ using Microsoft.EntityFrameworkCore;
 using NPOI.SS.Formula.Functions;
 using WMS.Model.KnifeManagement;
 using WMS.ViewModel.BaseData.BaseBarCodeVMs;
+using System.Linq.Expressions;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
@@ -44,6 +45,49 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         public override void DoDelete()
         {
             base.DoDelete();
+        }
+
+        /// <summary>
+        /// 获取单据列表
+        /// </summary>
+        /// <returns></returns>
+        public List<InventoryStockTakingReturn> GetList()
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            if (whid == Guid.Empty)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录2");
+                return null;
+            }
+            List<InventoryStockTakingReturn> list = new List<InventoryStockTakingReturn>();
+            Expression<Func<InventoryStockTaking, bool>> queryable = x => x.Status == InventoryStockTakingStatusEnum.Approving
+                && x.WhId == whid;
+            list = DC.Set<InventoryStockTaking>()
+               .Where(queryable)
+               .AsNoTracking()
+               .Select(x => new InventoryStockTakingReturn
+               {
+                   ID = x.ID,
+                   DocNo = x.DocNo,
+                   Status = x.Status.GetEnumDisplayName(),
+                   StatusValue = (int)x.Status,
+                   WhId = x.WhId,
+                   WhName = x.Wh.Name,
+                   WhCode = x.Wh.Code,
+                   CreateTime = x.CreateTime,
+               }).OrderByDescending(x => x.CreateTime).ToList();
+            if (list.Count > 50)
+            {
+                // 只返回前50条
+                list = list.Take(50).ToList();
+            }
+            return list;
         }
 
         /// <summary>

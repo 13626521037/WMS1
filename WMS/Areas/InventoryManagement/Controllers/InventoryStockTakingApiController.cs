@@ -11,6 +11,7 @@ using WMS.Model;
 using WMS.Model.BaseData;
 using WMS.Util;
 using NPOI.SS.Formula.Functions;
+using Newtonsoft.Json;
 
 
 namespace WMS.Controllers
@@ -22,6 +23,26 @@ namespace WMS.Controllers
     [Route("api/InventoryStockTaking")]
     public partial class InventoryStockTakingApiController : BaseApiController
     {
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList()
+        {
+            ReturnResult<List<InventoryStockTakingReturn>> rr = new ReturnResult<List<InventoryStockTakingReturn>>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            InventoryStockTakingApiVM vm = Wtm.CreateVM<InventoryStockTakingApiVM>();
+            rr.Entity = vm.GetList();
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
         [ActionDescription("扫码获取盘点单")]
         [HttpPost("GetDoc")]
         public IActionResult GetDoc(string docNo)

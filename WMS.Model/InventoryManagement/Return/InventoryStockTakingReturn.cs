@@ -23,6 +23,8 @@ namespace WMS.Model.InventoryManagement
 
         public string WhCode { get; set; }
 
+        public DateTime? CreateTime { get; set; }
+
         public InventoryStockTakingReturn(InventoryStockTaking doc)
         {
             if (doc!= null)
@@ -34,6 +36,7 @@ namespace WMS.Model.InventoryManagement
                 WhId = doc.WhId;
                 WhName = doc.Wh?.Name;
                 WhCode = doc.Wh?.Code;
+                CreateTime = doc.CreateTime;
             }
         }
 
