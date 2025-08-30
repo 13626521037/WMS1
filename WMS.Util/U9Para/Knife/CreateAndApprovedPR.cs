@@ -38,7 +38,7 @@ namespace WMS.Util.U9Para.Knife
             {
                 lines.Add(new CreateAndApprovedPRDataLine
                 {
-                    ItemCode= "1800004577",
+                    ItemCode= "1800004577",//维修费
                     SpecifyType="",
                     Memo="刀具修磨申请",
                     DeliveryDate= currentTime,
@@ -51,12 +51,16 @@ namespace WMS.Util.U9Para.Knife
                     RcvOrg= handledBy_operator.Department.Organization.Code,
                     KnifeNo=k.SerialNumber,
                     KnifeItemCode = k.ItemMaster.Code,
-                    KnifeName=k.ItemMaster.Code,
-                    KnifeSPECS= k.ItemMaster.Code,
-                    KnifeDescription= k.ItemMaster.Code,
-                    //KnifeName = k.ItemMaster.Name,
-                    //KnifeSPECS = k.ItemMaster.SPECS,
-                    //KnifeDescription = k.ItemMaster.Description,
+                    /* KnifeName=k.ItemMaster.Code,
+                     KnifeSPECS= k.ItemMaster.Code,
+                     KnifeDescription= k.ItemMaster.Code,*/
+                    KnifeName = k.ItemMaster.Name,
+                    KnifeSPECS = k.ItemMaster.SPECS,
+                    KnifeDescription = k.ItemMaster.Description,
+                    KnifeBarCode = k.BarCode,
+                    KnifeGrindKnifeNO = k.GrindKnifeNO,
+                    KnifeActualItemCode = k.ActualItemCode,
+
                 });
             }
         }
@@ -82,6 +86,9 @@ namespace WMS.Util.U9Para.Knife
         public string KnifeName { get; set; }
         public string KnifeSPECS { get; set; }
         public string KnifeDescription { get; set; }
+        public string KnifeBarCode { get; set; }
+        public string KnifeGrindKnifeNO { get; set; }
+        public string KnifeActualItemCode { get; set; }
 
         
     }

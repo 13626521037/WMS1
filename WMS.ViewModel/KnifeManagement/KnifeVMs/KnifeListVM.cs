@@ -23,7 +23,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 //this.MakeAction("Knife","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("Knife","KnifeExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"KnifeManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
                 this.MakeAction("Knife","Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "KnifeManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
-                this.MakeAction("Knife","EditInStockStatus", "修改在库状态", "修改在库状态", GridActionParameterTypesEnum.SingleId, "KnifeManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
+                this.MakeAction("Knife","EditInStockStatus", "修改", "修改", GridActionParameterTypesEnum.SingleId, "KnifeManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
                 this.MakeAction("Knife","EditKnifeStatus", "修改刀具状态", "修改刀具状态", GridActionParameterTypesEnum.SingleId, "KnifeManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
             };
         }
@@ -37,7 +37,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 this.MakeGridHeader(x => x.Knife_Status).SetTitle("状态").SetWidth(80),
                 this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy).SetTitle("领用人").SetWidth(60).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_CurrentCheckOutBy_Dept).SetTitle("领用部门").SetWidth(150).SetAlign(GridColumnAlignEnum.Center),
-                this.MakeGridHeader(x => x.Knife_HandledBy).SetTitle("经办人").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
+                this.MakeGridHeader(x => x.Knife_HandledByName).SetTitle("经办人").SetWidth(80).SetAlign(GridColumnAlignEnum.Center),
                 this.MakeGridHeader(x => x.Knife_LastOperationDate).SetTitle("最近操作日期").SetWidth(140),
                 this.MakeGridHeader(x => x.Knife_WareHouse).SetTitle("存储地点").SetWidth(120),
                 this.MakeGridHeader(x => x.Knife_WhLocation).SetTitle("库位").SetWidth(80),
@@ -50,6 +50,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 this.MakeGridHeader(x => x.Knife_CreatedDate).SetTitle("建档时间").SetWidth(120),
                 this.MakeGridHeader(x => x.Knife_InStockStatus).SetTitle("在库状态").SetWidth(80),
                 this.MakeGridHeader(x => x.Knife_ActualItemCode).SetTitle("实际料号").SetWidth(80),
+                this.MakeGridHeader(x => x.Knife_GrindKnifeNO).SetTitle("修磨刀具号").SetWidth(80),
                 this.MakeGridHeader(x => x.BarCode, width: 235),
 
 
@@ -86,6 +87,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 .CheckContain(Searcher.UpdateBy, x => x.UpdateBy)
                 .CheckEqual(Searcher.InStockStatus, x => x.InStockStatus)
                 .CheckEqual(Searcher.ActualItemCode, x => x.ActualItemCode)
+                .CheckContain(Searcher.GrindKnifeNO, x => x.GrindKnifeNO)
                 .Select(x => new Knife_View
                 {
                     ID = x.ID,
@@ -95,7 +97,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     Knife_Status = x.Status,
                     Knife_CurrentCheckOutBy = x.CurrentCheckOutBy.Name,
                     Knife_CurrentCheckOutBy_Dept = x.CurrentCheckOutBy.Department.Name ,
-                    Knife_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    Knife_HandledByName = x.HandledByName,
                     Knife_LastOperationDate = x.LastOperationDate,
                     Knife_WareHouse =x.WhLocation.WhArea.WareHouse.Name,
                     Knife_WhLocation = x.WhLocation.Code,
@@ -112,6 +114,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     Knife_UpdateBy = x.UpdateBy,
                     Knife_InStockStatus = x.InStockStatus,
                     Knife_ActualItemCode= x.ActualItemCode,
+                    Knife_GrindKnifeNO = x.GrindKnifeNO,
                     BarCode = Common.AddBarCodeDialog($"{x.BarCode}"),
 
                 })
@@ -129,7 +132,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public KnifeStatusEnum? Knife_Status { get; set; }
         public string Knife_CurrentCheckOutBy { get; set; }
         public string Knife_CurrentCheckOutBy_Dept { get; set; }
-        public string Knife_HandledBy { get; set; }
+        public string Knife_HandledByName { get; set; }
         public DateTime? Knife_LastOperationDate { get; set; }
         public string Knife_WareHouse { get; set; }
         public string Knife_WhLocation { get; set; }
@@ -142,6 +145,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public string Knife_ItemMaster { get; set; }
         public string Knife_MiscShipLineID { get; set; }
         public string Knife_ActualItemCode { get; set; }
+        public string Knife_GrindKnifeNO { get; set; }
         public DateTime? Knife_CreateTime { get; set; }
         public DateTime? Knife_UpdateTime { get; set; }
         public string Knife_CreateBy { get; set; }

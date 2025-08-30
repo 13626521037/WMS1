@@ -90,7 +90,9 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "后状态")]
         [Comment("后状态")]
         public KnifeStatusEnum? AfterStatus { get; set; }
-
+        [Display(Name = "经办人姓名")]
+        [Comment("经办人姓名")]
+        public string HandledByName { get; set; }
 
     }
 

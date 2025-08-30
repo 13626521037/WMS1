@@ -301,7 +301,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         Entity.HandledBy = handledBy;
                         Entity.HandledById = handledBy.ID.ToString();
                         Entity.ApprovedTime = currentTime;
-                        Entity.UpdateBy = LoginUserInfo.ITCode;
+                        Entity.UpdateBy = LoginUserInfo.Name;
                         Entity.UpdateTime = currentTime;
                         //遍历刀具列表 刀具信息和操作
                         foreach(var line in Entity.KnifeScrapLine_KnifeScrap)
@@ -311,6 +311,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             line.Knife.Status = KnifeStatusEnum.ScrapRequested;
                             line.Knife.HandledBy = Entity.HandledBy;
                             line.Knife.HandledById = Entity.HandledById;
+                            line.Knife.HandledByName = Entity.HandledBy.Name;
                             line.Knife.LastOperationDate = currentTime;
                             //knife.RemainingUsedDays = 0;
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -324,6 +325,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 OperationById = handledBy_operator.ID,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = handledBy.ID.ToString(),
+                                HandledByName = handledBy.Name,
                                 UsedDays = 0,//报废申请  使用天数为0      //剩余天数  方便折旧时计算
                                 TotalUsedDays = knife.TotalUsedDays,//累计使用天数不变
                                 RemainingDays = line.Knife.RemainingUsedDays,//剩余不动
@@ -366,7 +368,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         Entity.ApprovedTime = currentTime;
                         //Entity.U9MiscRcvDocNo = u9Return.Entity.DocNo;//杂收单单号 目前放在msg里
                         Entity.U9MiscRcvDocNo = u9Return.Msg;//杂收单单号 目前放在msg里
-                        Entity.UpdateBy = LoginUserInfo.ITCode;
+                        Entity.UpdateBy = LoginUserInfo.Name;
                         Entity.UpdateTime = currentTime;
                         //遍历刀具列表 刀具信息和操作
                         foreach (var line in Entity.KnifeScrapLine_KnifeScrap)
@@ -543,6 +545,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                             line.Knife.Status = KnifeStatusEnum.Scrapped;
                             line.Knife.HandledBy = Entity.HandledBy;
                             line.Knife.HandledById = Entity.HandledById;
+                            line.Knife.HandledByName = Entity.HandledBy.Name;
                             line.Knife.LastOperationDate = currentTime;
                             knife.RemainingUsedDays = 0;
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -554,6 +557,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 OperationTime = currentTime,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
+                                HandledByName = Entity.HandledBy.Name,
                                 OperationBy = handledBy_operator,
                                 OperationById = handledBy_operator.ID,
                                 UsedDays = usedays,//报废  使用天数为剩余天数  方便折旧时计算
@@ -658,7 +662,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 Entity.HandledBy = handledBy;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.ITCode;
+                Entity.UpdateBy = LoginUserInfo.Name;
                 Entity.UpdateTime = currentTime;
                 //遍历刀具列表 刀具信息和操作
                 foreach (var line in Entity.KnifeScrapLine_KnifeScrap)

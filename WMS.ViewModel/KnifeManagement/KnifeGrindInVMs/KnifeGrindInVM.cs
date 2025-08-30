@@ -157,7 +157,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     {
                         KnifeId = knife.ID.ToString(),
                         SerialNumber = knife.SerialNumber,
-                        U9RcvLineId = line.RcvlineId
+                        U9RcvLineId = line.RcvlineId,
+                        GrindKnifeNO = knife.GrindKnifeNO,
                     });
                 }
                 return result;
@@ -319,7 +320,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.ITCode;
+                Entity.UpdateBy = LoginUserInfo.Name;
                 Entity.UpdateTime = currentTime;
 
                 //U9访问寿命接口 取寿命表 一会给刀具的修磨寿命赋值 一次访问所有料号

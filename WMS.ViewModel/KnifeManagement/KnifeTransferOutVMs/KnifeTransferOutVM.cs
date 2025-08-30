@@ -264,6 +264,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//领用人_业务员类型
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
+                Entity.HandledBy = handledBy;
                 Entity.ApprovedTime = currentTime;
                 Entity.UpdateBy = handledBy.Name;
                 Entity.UpdateTime = currentTime;
@@ -276,6 +277,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     //刀变化
                     knife.Status = KnifeStatusEnum.Transferring;
                     knife.HandledById = Entity.HandledById;
+                    knife.HandledBy = handledBy;
+                    knife.HandledByName = handledBy.Name;
                     knife.LastOperationDate = currentTime;
                     knife.UpdateBy = handledBy.Name;
                     knife.UpdateTime = currentTime;
@@ -289,6 +292,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                         OperationBy = handledBy_operator,
                         OperationById = handledBy_operator.ID,
                         HandledById = handledBy.ID.ToString(),
+                        HandledBy = handledBy,
+                        HandledByName = handledBy.Name,
                         UsedDays = 0,
                         TotalUsedDays = knife.TotalUsedDays,
                         RemainingDays = knife.RemainingUsedDays,

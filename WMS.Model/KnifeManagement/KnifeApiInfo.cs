@@ -272,6 +272,8 @@ namespace WMS.Model.KnifeManagement
         public string KnifeId { get; set; }
         public string SerialNumber { get; set; }
         public string U9RcvLineId { get; set; }
+        public string GrindKnifeNO { get; set; }
+
     }
     //修磨出库扫采购单获取刀具列表信息返回参数
     public class KnifeGrindOutLineGetFromU9POReturn
@@ -284,6 +286,7 @@ namespace WMS.Model.KnifeManagement
         public string PRDocLineNo { get; set; }
         public string PODocNo { get; set; }
         public string PODocLineNo { get; set; }
+        public string GrindKnifeNO { get; set; }
 
     }
 
@@ -333,6 +336,7 @@ namespace WMS.Model.KnifeManagement
         public string CurrentWhLocationName { get; set; }
         public string CombineKnifeNo { get; set; }
         public string CombineKnifeNo_bar { get; set; }
+        public string GrindKnifeNO { get; set; }
 
     }
 

@@ -25,7 +25,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 //this.MakeAction("KnifeScrap","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("KnifeScrap","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"KnifeManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("KnifeScrap","KnifeScrapExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"KnifeManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
-                this.MakeAction("KnifeScrap","KnifeScrapClose","关闭","关闭",GridActionParameterTypesEnum.SingleId,"KnifeManagement").SetShowInRow(true).SetHideOnToolBar(true).SetBindVisiableColName("IsCloseable"),
+                this.MakeAction("KnifeScrap","KnifeScrapClose","终止关闭","终止关闭",GridActionParameterTypesEnum.SingleId,"KnifeManagement").SetShowInRow(true).SetHideOnToolBar(true).SetBindVisiableColName("IsCloseable"),
                 
             };
         }

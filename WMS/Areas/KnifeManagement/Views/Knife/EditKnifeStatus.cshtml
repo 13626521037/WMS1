@@ -11,7 +11,7 @@
     </wt:row>
     <wt:row  items-per-row="ItemsPerRowEnum.Two">
             <wt:combobox field="Entity.Status" multi-select="false"   />
-            <wt:textbox field="Entity.CurrentCheckOutBy.Name" disabled="true" label-text="@Localizer["Page.当前领用人"].Value" />
+            <wt:display field="Entity.CurrentCheckOutBy.Name" disabled="true" label-text="@Localizer["Page.当前领用人"].Value" />
     </wt:row>
     <wt:row  items-per-row="ItemsPerRowEnum.Two">
             <wt:textbox field="Entity.HandledBy.Name" disabled="true" label-text="@Localizer["Page.经办人"].Value" />
@@ -44,8 +44,12 @@
         <wt:row items-per-row="ItemsPerRowEnum.Two">
             <wt:combobox field="Entity.InStockStatus" multi-select="false" disabled="true" />
             <wt:textbox field="Entity.ActualItemCode" disabled="true" />
+    </wt:row>
+    <wt:row items-per-row="ItemsPerRowEnum.Two">
+        <wt:display field="Entity.GrindKnifeNO" disabled="false" />
+    </wt:row>
 
-        </wt:row>
+    <wt:hidden field="Entity.CurrentCheckOutBy" />
     <wt:container align="AlignEnum.Right">
             <wt:submitbutton text="@Localizer["Sys.Submit"].Value" />
       <wt:closebutton  text="@Localizer["Sys.Close"].Value"/>

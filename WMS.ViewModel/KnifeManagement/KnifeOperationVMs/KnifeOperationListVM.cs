@@ -81,7 +81,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                     KnifeOperation_OperationType = x.OperationType,
                     KnifeOperation_OperationTime = x.OperationTime,
                     KnifeOperation_OperationBy = x.OperationBy.Name,
-                    KnifeOperation_HandledBy = DC.Set<FrameworkUser>().Where(z0 => z0.ID.ToString() == x.HandledById).Select(y => y.Name).FirstOrDefault(),
+                    KnifeOperation_HandledBy =x.Knife.HandledByName,
                     KnifeOperation_UsedDays = x.UsedDays,
                     KnifeOperation_RemainingDays = x.RemainingDays,
                     KnifeOperation_TotalUsedDays = x.TotalUsedDays,

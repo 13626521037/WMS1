@@ -36,7 +36,7 @@ namespace WMS.KnifeManagement.Controllers
             return PartialView(vm);
         }
 
-        [ActionDescription("刀具修改在库状态")]
+        [ActionDescription("修改")]
         public ActionResult EditInStockStatus(string id)
         {
 

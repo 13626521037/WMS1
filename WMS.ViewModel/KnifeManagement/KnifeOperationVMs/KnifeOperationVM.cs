@@ -124,10 +124,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
                         WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                         GrindNum = x.GrindNum ==null?0:(decimal)x.GrindNum,//
-                        U9SourceLineID = x.U9SourceLineID,
+                        U9SourceLineID = x.OperationType == KnifeOperationTypeEnum.Created?x.Knife.MiscShipLineID: x.U9SourceLineID,//建档的给杂发行id
                         U9SourceLineType = (x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : null)
                                             ?? (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null)
-                                            ?? ((x.OperationType == KnifeOperationTypeEnum.Created && !string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)
+                                            ?? (x.OperationType == KnifeOperationTypeEnum.Created  ? "杂发" : null)//?? ((x.OperationType == KnifeOperationTypeEnum.Created && !string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)//本来是建档而且有收货行id放收货 现在改为一定会有的杂发行id
                                             ?? "其他",
                         MsicShipLineID = x.Knife.MiscShipLineID,
                         ItemCode = x.Knife.ItemMaster.Code,
@@ -167,10 +167,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
                        WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
-                       U9SourceLineID = x.U9SourceLineID,
+                       U9SourceLineID = x.OperationType == KnifeOperationTypeEnum.Created ? x.Knife.MiscShipLineID : x.U9SourceLineID,//建档的给杂发行id
                        U9SourceLineType = (x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : null)
                                             ?? (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null)
-                                            ?? ((x.OperationType == KnifeOperationTypeEnum.Created && !string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)
+                                            ?? (x.OperationType == KnifeOperationTypeEnum.Created ? "杂发" : null)//?? ((x.OperationType == KnifeOperationTypeEnum.Created && !string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)//本来是建档而且有收货行id放收货 现在改为一定会有的杂发行id
                                             ?? "其他",
                        MsicShipLineID = x.Knife.MiscShipLineID,
                        ItemCode = x.Knife.ItemMaster.Code,
@@ -211,11 +211,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                        WareHouseCode = x.WhLocation.WhArea.WareHouse.Code,
                        WareHouseName = x.WhLocation.WhArea.WareHouse.Name,
                        GrindNum = x.GrindNum == null ? 0 : (decimal)x.GrindNum,//
-                       U9SourceLineID = x.U9SourceLineID,
-                       U9SourceLineType = (x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" :null)
+                       U9SourceLineID = x.OperationType == KnifeOperationTypeEnum.Created ? x.Knife.MiscShipLineID : x.U9SourceLineID,//建档的给杂发行id
+                       U9SourceLineType = (x.OperationType == KnifeOperationTypeEnum.GrindRequest ? "请购" : null)
                                             ?? (x.OperationType == KnifeOperationTypeEnum.GrindingIn ? "收货" : null)
-                                            ?? ((x.OperationType == KnifeOperationTypeEnum.Created&&!string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)
-                                            ??"其他",
+                                            ?? (x.OperationType == KnifeOperationTypeEnum.Created ? "杂发" : null)//?? ((x.OperationType == KnifeOperationTypeEnum.Created && !string.IsNullOrEmpty(x.U9SourceLineID)) ? "收货" : null)//本来是建档而且有收货行id放收货 现在改为一定会有的杂发行id
+                                            ?? "其他",
                        MsicShipLineID = x.Knife.MiscShipLineID,
                        ItemCode = x.Knife.ItemMaster.Code,
                        ItemId = x.Knife.ItemMaster.SourceSystemId,

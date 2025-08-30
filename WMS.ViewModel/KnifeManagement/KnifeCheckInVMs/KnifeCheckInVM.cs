@@ -501,8 +501,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 //归还单变化 状态 审核时间 经办人  修改时间 修改人 
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
+                Entity.HandledById = Entity.HandledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.ITCode;
+                Entity.UpdateBy = LoginUserInfo.Name;
                 Entity.UpdateTime = currentTime;
 
                 //25.8.22 逻辑修改 归还只分普通和错领的逻辑区别   组合单的逻辑在预处理那里 审核这里 组合归还和普通归还的完全一样
@@ -528,6 +529,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.CurrentCheckOutById = null;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledBy.ID.ToString();
+                            knife.HandledByName = Entity.HandledBy.Name;
                             knife.WhLocation = checkInline.ToWhLocation;
                             knife.WhLocationId = checkInline.ToWhLocationId;
                             knife.LastOperationDate = currentTime;
@@ -551,6 +553,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 WhLocationId = checkInline.ToWhLocationId,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
+                                HandledByName = Entity.HandledBy.Name,
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
                                 TotalUsedDays = knife.TotalUsedDays,
@@ -580,6 +583,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.CurrentCheckOutById = null;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledById;
+                            knife.HandledByName = Entity.HandledBy.Name;
                             knife.LastOperationDate = currentTime;
                             knife.WhLocation = checkInline.ToWhLocation;
                             knife.WhLocationId = checkInline.ToWhLocationId;
@@ -599,6 +603,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 WhLocationId = checkInline.ToWhLocationId,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
+                                HandledByName = Entity.HandledBy.Name,
                                 RemainingDays = knife.RemainingUsedDays,
                                 UsedDays = 0,
                                 TotalUsedDays = knife.TotalUsedDays,
@@ -713,6 +718,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.CurrentCheckOutById = null;
                             knife.HandledBy = Entity.HandledBy;
                             knife.HandledById = Entity.HandledBy.ID.ToString();
+                            knife.HandledByName = Entity.HandledBy.Name;
+
                             knife.WhLocation = checkInline.ToWhLocation;
                             knife.WhLocationId = checkInline.ToWhLocationId;
                             knife.LastOperationDate = currentTime;
@@ -733,6 +740,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 WhLocationId = checkInline.ToWhLocationId,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
+                                HandledByName = Entity.HandledBy.Name,
+
                                 UsedDays = usedDays,
                                 RemainingDays = knife.RemainingUsedDays,
                                 TotalUsedDays = knife.TotalUsedDays,

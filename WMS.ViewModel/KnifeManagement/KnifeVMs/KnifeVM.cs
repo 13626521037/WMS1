@@ -67,10 +67,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             try
             {
                 DoAdd();
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
+                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
                 var currentTime = DateTime.Now;
                 //  新增刀具时 操作记录-建档
                 DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -83,6 +84,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     OperationById = handledBy_operator.ID,
                     HandledBy = Entity.HandledBy,
                     HandledById = Entity.HandledById,
+                    HandledByName = Entity.HandledBy.Name,
+
                     UsedDays = 0,//Entity.TotalUsedDays,
                     RemainingDays = Entity.RemainingUsedDays,
                     CurrentLife = Entity.CurrentLife,
@@ -90,6 +93,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     WhLocationId = Entity.WhLocationId,
                     GrindNum = 0,
                     U9SourceLineID = operationU9SourceLineID,
+
                     CreateTime = currentTime,
                     CreateBy = LoginUserInfo.ITCode,
                 });
@@ -392,7 +396,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         }
                     }  
                 }
-
+                //此序列号未在刀具里使用过 唯一校验
+                if (newKnifes_Inventory != null && newKnifes_Inventory.Count != 0)
+                {
+                    var sameKnife = DC.Set<Knife>()
+                        .Where(x => newKnifeIds_serial.Contains(x.SerialNumber))
+                        .ToList();
+                    if (sameKnife.Count != 0)
+                    {
+                        MSD.AddModelError("", $"{sameKnife[0].SerialNumber}此序列号已使用 不可再次使用");
+                        return;
+                    }
+                }
 
 
                 //校验通过 进行修改
@@ -455,8 +470,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             SerialNumber = line.SerialNumber,
                             BarCode = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{(int)line.Qty}@{line.SerialNumber}",
                             Status = KnifeStatusEnum.InStock,
-                            HandledBy = Entity.HandledBy,
-                            HandledById = Entity.HandledById,
+                            HandledBy = handledBy,
+                            HandledById = handledBy.ID.ToString(),
+                            HandledByName = handledBy.Name,
                             LastOperationDate = currentTime,
                             WhLocation = line.WhLocation,
                             WhLocationId = line.WhLocation.ID,
@@ -508,6 +524,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     vm_checkIn.Entity.DocNo = KnifeCheckInDocNo;
                     vm_checkIn.Entity.CheckInById = oldKnifes[0].CurrentCheckOutById;//任意老刀的当前领用人就是归还人
                     vm_checkIn.Entity.HandledById = handledBy.ID.ToString();
+                    vm_checkIn.Entity.HandledBy = handledBy;
                     vm_checkIn.Entity.Status = KnifeOrderStatusEnum.Open;
                     vm_checkIn.Entity.CombineKnifeNo = info.CombineKnifeNo;
                     vm_checkIn.Entity.WareHouseId = whid;
@@ -528,6 +545,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     vm_checkOut.Entity.DocNo = KnifeCheckOutDocNo;
                     vm_checkOut.Entity.CheckOutById = knifeReplaceBy.ID;//领用人就是替换人
                     vm_checkOut.Entity.HandledById = handledBy.ID.ToString();
+                    vm_checkOut.Entity.HandledBy = handledBy;
                     vm_checkOut.Entity.Status = KnifeOrderStatusEnum.Open;
                     vm_checkOut.Entity.WareHouseId = whid;
                     vm_checkOut.Entity.KnifeCheckOutLine_KnifeCheckOut = new List<KnifeCheckOutLine>();
@@ -972,6 +990,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             CurrentWhLocationId = knife.WhLocationId.ToString(),
                             CurrentWhLocationCode= knife.WhLocation.Code,
                             CurrentWhLocationName=knife.WhLocation.Name,
+                            GrindKnifeNO = knife.GrindKnifeNO.Trim(),
                             /*CheckOutByName =
                             CheckOutByID
                             DeptName*///领用状态再加这三个
@@ -1243,6 +1262,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                                 DeptName = knifeCombine.CheckOutBy.Department.Name,
                                 CheckOutByID = knifeCombine.CheckOutBy.ID.ToString(),
                                 CheckOutByName = knifeCombine.CheckOutBy.Name,
+                                GrindKnifeNO = tempKnife.GrindKnifeNO,
+
                             };
                             #region 转到这里的额外操作
                             if (type == 0)//领用时

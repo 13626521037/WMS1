@@ -105,10 +105,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
         {
             try
             {
-                // 重新加载 Entity 并包含导航属性   //一次操作实现新建并审核 所以以一次性的操作 重载会取数据里的数据导致变成0条  不能重载
+                // 重新加载 Entity 并包含导航属性  
                 Entity =  DC.Set<KnifeCheckOut>()
-                    .Include(x => x.KnifeCheckOutLine_KnifeCheckOut)
-                    .ThenInclude(line => line.Knife) // 关键点：加载刀具
+                    .Include(x=>x.CheckOutBy).ThenInclude(x=>x.Department).ThenInclude(x=>x.Organization)
+                    .Include(x => x.KnifeCheckOutLine_KnifeCheckOut).ThenInclude(line => line.Knife)//.ThenInclude(x=>x) 
                     .FirstOrDefault(x => x.ID == Entity.ID);
                 var currentTime = DateTime.Now;
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
@@ -211,7 +211,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         Entity.Status = KnifeOrderStatusEnum.Approved;
                         Entity.HandledBy =Entity.HandledBy;
                         Entity.ApprovedTime = currentTime;
-                        Entity.UpdateBy = LoginUserInfo.ITCode;
+                        Entity.UpdateBy = LoginUserInfo.Name;
                         Entity.UpdateTime = currentTime;
                         //刀具变化  状态 当前领用人 经办人 最近操作日期
                         foreach (KnifeCheckOutLine line in Entity.KnifeCheckOutLine_KnifeCheckOut)
@@ -269,7 +269,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 {
                     line.Knife.Status = KnifeStatusEnum.CheckOut;
                     line.Knife.CurrentCheckOutBy = Entity.CheckOutBy;
+                    line.Knife.CurrentCheckOutById = Entity.CheckOutBy.ID;
                     line.Knife.HandledBy = handledBy;
+                    line.Knife.HandledById = handledBy.ID.ToString();
+                    line.Knife.HandledByName = handledBy.Name;
+
                     line.Knife.LastOperationDate = currentTime;
                 }
                 //操作记录新增 操作记录-领用
@@ -286,6 +290,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         OperationById = Entity.CheckOutBy.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = handledBy.ID.ToString(),
+                        HandledByName = handledBy.Name,
                         UsedDays = 0,
                         TotalUsedDays = line.Knife.TotalUsedDays,
                         RemainingDays = line.Knife.RemainingUsedDays,
@@ -362,6 +367,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .Include(x => x.ItemMaster).ThenInclude(x => x.ItemCategory)
                     .Where(x => ledgerKnifesIds.Contains(x.ID))
                     .ToList();
+                if(ledgerKnifes.Count!= ledgerKnifesIds.Count)
+                {
+                    MSD.AddModelError("", $"台账刀具信息有误 请检查");
+                    return;
+                }
                 var inventorySerialNumbers = info.Knifes.Where(x => x.IsNew).Select(x => x.SerialNumber).ToList();
                 var inventorys = DC.Set<BaseInventory>()//单次复杂查询 优于 多次简单查询
                     .Include(x => x.ItemMaster).ThenInclude(x => x.ItemCategory)
@@ -369,6 +379,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .Where(x => x.IsAbandoned != true && x.Qty != 0)//未失效 不为零 
                     .Where(x => inventorySerialNumbers.Contains(x.SerialNumber))
                     .ToList();
+                if (inventorySerialNumbers.Count != inventorys.Count)
+                {
+                    MSD.AddModelError("", $"库存信息有误 请检查");
+                    return;
+                }
                 var inventoryItemCodes = inventorys.Select(x => x.ItemMaster.Code).Distinct().ToList();//未必有值 可能是空
                 var inventoryItemLivesReturn = GetKnifesLivesSV.GetKnifesLives(inventoryItemCodes);//没有库存信息就是false和空值 但是这里不会报错 下面对库存信息非空判定后的操作才会报错
                 
@@ -611,7 +626,35 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 Entity.WareHouseId = whid;
                 Entity.KnifeCheckOutLine_KnifeCheckOut = new List<KnifeCheckOutLine>();
                 #endregion
-
+                #region 刀具序列号唯一校验(不良退回后移库后再领要报错 此序列号已使用 不可再次领用)
+                /*  //不进台账的和组合刀号还能否使用这个序列号?  暂定:不能  (不进台账能用的话就用inLedgerInventorys进行校验  组合刀号要的话用barcode 不用SerialNumber就行)
+                //进台账的库存信息
+                if (inLedgerInventorys!=null && inLedgerInventorys.Count != 0)
+                {
+                    var inLedgerInventorySerialNumbers = inLedgerInventorys.Select(x => x.SerialNumber);
+                    var sameKnife = DC.Set<Knife>()
+                        .Where(x => inLedgerInventorySerialNumbers.Contains(x.SerialNumber))
+                        .ToList();
+                    if (sameKnife.Count != 0)
+                    {
+                        MSD.AddModelError("", $"{sameKnife[0].SerialNumber}此序列号已使用 不可再次使用");
+                        return;
+                    }
+                }
+                 */
+                //所有库存信息 进不进台账都要唯一序列号 包括作为组合刀号
+                if (inventorys != null && inventorys.Count != 0)
+                {
+                    var sameKnife = DC.Set<Knife>()
+                        .Where(x => inventorySerialNumbers.Contains(x.SerialNumber))
+                        .ToList();
+                    if (sameKnife.Count != 0)
+                    {
+                        MSD.AddModelError("", $"{sameKnife[0].SerialNumber}此序列号已使用 不可再次使用");
+                        return;
+                    }
+                }
+                #endregion
 
                 //操作阶段 分开主要是为了U9等不可逆的操作
                 //台账刀和库存信息分开处理  先处理台账刀 
@@ -763,6 +806,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 Status = KnifeStatusEnum.InStock,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,
+                                HandledByName = Entity.HandledBy.Name,
                                 LastOperationDate = currentTime,
                                 WhLocation = line.WhLocation,
                                 WhLocationId = line.WhLocation.ID,
@@ -829,7 +873,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     }
                     knifeCombineVM.DoAdd();//直接生成已审核的组合单 一张 刀号 ZHDH
                 }
-                if (combineType==2)//2.只有库存信息(数量必定2及以上 不然报错)  在这里就说明已经校验过了是组合且没有台账刀 都是大于2的库存信息(不算不进入台账的)
+                if(combineType==2)//2.只有库存信息(数量必定2及以上 不然报错)  在这里就说明已经校验过了是组合且没有台账刀 都是大于2的库存信息(不算不进入台账的)
                 {
                     //生成已审核的组合单 组合刀号是条码
                     var baseSequenceDefineVM = Wtm.CreateVM<BaseSequenceDefineVM>();

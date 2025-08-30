@@ -163,6 +163,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         PRDocLineNo = u9Line.PRDocLineNo,
                         PODocNo = u9Line.PODocNo,
                         PODocLineNo = u9Line.PODocLineNo,
+                        GrindKnifeNO = k.GrindKnifeNO,
                     });
                 }
 
@@ -284,8 +285,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 //修改对象:   归还单自己  刀具的详细信息  操作记录-修磨出库
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
+                Entity.HandledBy = handledBy;
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.ITCode;
+                Entity.UpdateBy = LoginUserInfo.Name;
                 Entity.UpdateTime = currentTime;
 
                 foreach (var line in Entity.KnifeGrindOutLine_KnifeGrindOut)
@@ -297,6 +299,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     knife.Status = KnifeStatusEnum.GrindingOut;
                     knife.HandledBy = Entity.HandledBy;
                     knife.HandledById = Entity.HandledById;
+                    knife.HandledByName = Entity.HandledBy.Name;
                     knife.LastOperationDate = currentTime;
                     //刀具剩余天数归零
                     knife.RemainingUsedDays = 0;
@@ -313,6 +316,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
+                        HandledByName = Entity.HandledBy.Name,
                         UsedDays = usedays,
                         TotalUsedDays = line.Knife.TotalUsedDays,
                         RemainingDays = 0,

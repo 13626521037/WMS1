@@ -416,6 +416,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.ApprovedTime = currentTime;
                 Entity.HandledById = handledBy.ID.ToString();
+                Entity.HandledBy = handledBy;
                 Entity.UpdateBy = handledBy.Name;
                 Entity.UpdateTime = currentTime;
                 foreach(var inLine in Entity.KnifeTransferInLine_KnifeTransferIn)
@@ -423,6 +424,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     var knife = inLine.Knife;
                     inLine.Knife.Status = KnifeStatusEnum.InStock;
                     inLine.Knife.HandledById = handledBy.ID.ToString();
+                    inLine.Knife.HandledBy = handledBy;
+                    inLine.Knife.HandledByName = handledBy.Name;
                     inLine.Knife.LastOperationDate = currentTime;
                     inLine.Knife.WhLocationId = inLine.ToWhLocationId;
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -434,6 +437,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                         OperationBy = handledBy_operator,
                         OperationById = handledBy_operator.ID,
                         HandledById = handledBy.ID.ToString(),
+                        HandledBy = handledBy,
+                        HandledByName = handledBy.Name,
                         UsedDays = 0,
                         TotalUsedDays = knife.TotalUsedDays,//累计使用天数不变
                         RemainingDays = knife.RemainingUsedDays,
@@ -541,6 +546,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 Entity.DocNo = KnifeTransferInDocNo;
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.HandledById = handledBy.ID.ToString();
+                Entity.HandledBy = handledBy;
                 Entity.TransferOutDocNo = info.TransferOutDocNo;
                 Entity.FromWHId = transferOut.FromWHId;
                 Entity.ToWHId = transferOut.ToWhId;

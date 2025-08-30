@@ -240,11 +240,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 }
                 var knifes = Entity.KnifeGrindRequestLine_KnifeGrindRequest.Select(x => x.Knife).ToList();
                 //审核修改对象:   修磨申请  刀具的详细信息  操作记录-修磨申请(U9请购)
-                //归还单变化 状态 审核时间 经办人  修改时间 修改人 
+                //修磨申请单变化 状态 审核时间 经办人  修改时间 修改人 
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
+                Entity.HandledBy = handledBy;
                 Entity.ApprovedTime = currentTime;
-                Entity.UpdateBy = LoginUserInfo.ITCode;
+                Entity.UpdateBy = LoginUserInfo.Name;
                 Entity.UpdateTime = currentTime;
                 //U9 创建并审核请购单
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
@@ -264,6 +265,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     //修改 刀具
                     knife.Status = KnifeStatusEnum.GrindRequested;
                     knife.HandledById = Entity.HandledById;
+                    knife.HandledBy = Entity.HandledBy;
+                    knife.HandledByName = Entity.HandledBy.Name;
+
                     knife.LastOperationDate = currentTime;
                     knife.UpdateBy = LoginUserInfo.ITCode;
                     knife.UpdateTime = currentTime;
@@ -278,6 +282,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                         OperationById = handledBy_operator.ID,
                         HandledBy = Entity.HandledBy,
                         HandledById = Entity.HandledById,
+                        HandledByName = Entity.HandledBy.Name,
+
                         UsedDays = 0,
                         TotalUsedDays = line.Knife.TotalUsedDays,
                         RemainingDays = line.Knife.RemainingUsedDays,

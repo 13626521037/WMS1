@@ -62,6 +62,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         [Display(Name = "实际料号")]
         public string ActualItemCode { get; set; }
+        [Display(Name = "修磨刀具号")]
+        public string GrindKnifeNO { get; set; }
         
 
         protected override void InitVM()

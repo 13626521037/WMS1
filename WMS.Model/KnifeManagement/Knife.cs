@@ -104,6 +104,13 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "实际料号")]
         [Comment("实际料号")]
         public string ActualItemCode { get; set; }
+        [Display(Name = "修磨刀具号")]
+        [Comment("修磨刀具号")]
+        public string GrindKnifeNO { get; set; }
+        [Display(Name = "经办人姓名")]
+        [Comment("经办人姓名")]
+        public string HandledByName { get; set; }
+        
 
         [Display(Name = "_Model._KnifeOperation._Knife")]
         [InverseProperty("Knife")]
