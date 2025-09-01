@@ -329,6 +329,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 
         public async Task MonthlyCheckInAndOutTask()
         {
+
             //判断月末
             var currentTime = DateTime.Now;
             var lastDayOfMonth = new DateTime(currentTime.Year, currentTime.Month, 1).AddMonths(1).AddDays(-1);
@@ -373,7 +374,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
         private async Task<(int Count, string Message)> MonthlyCheckOutAndInKnifes()
         {
             int processedCount = 0;
-
+            //当前操作人
+            var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
             // 统计刀数量
             var knifes = await DC.Set<Knife>()
                 .Include(x => x.CurrentCheckOutBy)
@@ -396,6 +398,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                 foreach (var knife in batch)
                 {
                     var usedDays = (DateTime.Now.Date - knife.LastOperationDate.Date).Days + 1; // 使用天数包含当天
+                    knife.LastOperationDate = DateTime.Now.AddHours(2);
+                    knife.TotalUsedDays = knife.TotalUsedDays + usedDays;
+                    knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
                     //处理逻辑  月末自动归还 月初自动领用  刀具状态变化
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
                     {
@@ -405,8 +410,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         OperationTime = DateTime.Now,
                         OperationById = knife.CurrentCheckOutById,
                         HandledById = knife.HandledById,
+                        HandledBy = handledBy,
+                        HandledByName = handledBy.Name,
                         UsedDays = usedDays,
-                        RemainingDays = knife.RemainingUsedDays - usedDays,
+                        RemainingDays = knife.RemainingUsedDays,
+                        TotalUsedDays = knife.TotalUsedDays ,
+                        CurrentLife = knife.CurrentLife,
                         WhLocationId = knife.WhLocationId,
                         CreateBy = "系统服务自动生成",
                         CreateTime = DateTime.Now,
@@ -420,13 +429,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
                         OperationTime = DateTime.Now.AddHours(2),//(10-11) +2 =  (0-1)
                         OperationById = knife.CurrentCheckOutById,
                         HandledById = knife.HandledById,
+                        HandledBy = handledBy,
+                        HandledByName = handledBy.Name,
+                        UsedDays = 0,
+                        TotalUsedDays = knife.TotalUsedDays,
+                        RemainingDays = knife.RemainingUsedDays,
+                        CurrentLife = knife.CurrentLife,
                         WhLocationId = knife.WhLocationId,
                         CreateBy = "系统服务自动生成",
                         CreateTime = DateTime.Now,
                     });
-                    knife.LastOperationDate = DateTime.Now.AddHours(2);
-                    knife.TotalUsedDays = knife.TotalUsedDays + usedDays;
-                    knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
+                   
 
                 }
 

@@ -28,6 +28,9 @@ using NPOI.POIFS.FileSystem;
 using NetTopologySuite.Index.HPRtree;
 using WMS.ViewModel.KnifeManagement.KnifeCombineVMs;
 using static NPOI.HSSF.Util.HSSFColor;
+using Nancy.Json;
+using Newtonsoft.Json;
+using RestSharp;
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
     public partial class KnifeVM : BaseCRUDVM<Knife>
@@ -85,7 +88,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     HandledBy = Entity.HandledBy,
                     HandledById = Entity.HandledById,
                     HandledByName = Entity.HandledBy.Name,
-
+                    TotalUsedDays = 0,
                     UsedDays = 0,//Entity.TotalUsedDays,
                     RemainingDays = Entity.RemainingUsedDays,
                     CurrentLife = Entity.CurrentLife,
@@ -1548,6 +1551,65 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 return;
             }
         }
+
+        public U9KnifeLivesReturn GetKnifesLives_2(List<string> itemCodes)
+        {
+            var rr = new U9KnifeLivesReturn();
+            string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+            string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+            U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode,"0405", LoginUserInfo.Name);
+            var result = apiHelper.GetKnifeInfo(itemCodes);
+            rr.Success = result.Success;
+            rr.Message = result.Msg;
+            foreach(var t in result.Entity.MatchDatas)
+            {
+                rr.Data.Add(new U9KnifeLivesReturn_Line()
+                {
+                    ItemMaster = t.ItemCode,
+                    //CurrentLife = t.,
+                    FirstDepreciationLife = (int)t.FirstDepreciationLife,
+                    SecondDepreciationLife = (int)t.SecondDepreciationLife,
+                    ThirdDepreciationLife = (int)t.ThirdDepreciationLife,
+                    FourthDepreciationLife = (int)t.FourthDepreciationLife,
+                    FifthDepreciationLife = (int)t.FifthDepreciationLife,
+                    IsAutoSync = t.IsAutoSync,
+                    IsActive = t.IsAutoSync,
+                    LedgerIncluded = t.LedgerIncluded,
+                    Remark = t.Remark,
+                });
+            }
+            try
+            {
+                if (!rr.Success)
+                {
+                    if (rr.Data == null || (rr.Data != null && rr.Data.Count == 0))
+                    {
+                        rr.Message = $"料号[{string.Join(",", itemCodes)}]在U9刀具寿命表未配置 无法获取信息";
+                    }
+                    else if (rr.Data != null && rr.Data.Count != 0)
+                    {
+                        var missingItems = itemCodes
+                            .Except(rr.Data.Select(x => x.ItemMaster))
+                            .ToList();
+                        rr.Message = $"料号[{string.Join(",", missingItems)}]在U9刀具寿命表未配置 无法获取信息";
+                    }
+                }
+                if (rr.Success && rr.Data == null || rr.Success && rr.Data != null && rr.Data.Count == 0)
+                {
+                    rr.Success = false;
+                    rr.Message = $"未查询到刀具寿命";
+                }
+            }
+            catch (Exception e)
+            {
+                rr.Success = false;
+                rr.Message = "转换实体类型时失败。错误信息：" + e.Message;
+            }
+           
+
+            return rr;
+        }
+
     }
 }
 
