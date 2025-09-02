@@ -41,9 +41,11 @@ namespace WMS.Model.BaseData
         public Guid? TargetInventoryId { get; set; }
         [Display(Name = "来源数量变化")]
         [Comment("来源数量变化")]
+        [Precision(18, 5)]
         public decimal? SourceDiffQty { get; set; }
         [Display(Name = "目标数量变化")]
         [Comment("目标数量变化")]
+        [Precision(18, 5)]
         public decimal? TargetDiffQty { get; set; }
         [Display(Name = "_Model._BaseInventoryLog._Memo")]
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]

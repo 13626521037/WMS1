@@ -33,6 +33,7 @@ namespace WMS.Model.InventoryManagement
         public Guid? NewInvId { get; set; }
         [Display(Name = "_Model._InventorySplitSingleLine._Qty")]
         [Comment("数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._InventorySplitSingleLine._Memo")]

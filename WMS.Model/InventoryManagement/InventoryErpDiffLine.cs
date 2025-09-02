@@ -34,6 +34,7 @@ namespace WMS.Model.InventoryManagement
         public Guid? InventoryId { get; set; }
         [Display(Name = "_Model._InventoryErpDiffLine._Qty")]
         [Comment("数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? Qty { get; set; }
 

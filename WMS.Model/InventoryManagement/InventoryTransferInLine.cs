@@ -47,6 +47,7 @@ namespace WMS.Model.InventoryManagement
         public string SerialNumber { get; set; }
         [Display(Name = "_Model._InventoryTransferInLine._Qty")]
         [Comment("数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._InventoryTransferInLine._TransferOutLine")]

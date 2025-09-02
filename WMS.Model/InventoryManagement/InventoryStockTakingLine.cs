@@ -66,6 +66,7 @@ namespace WMS.Model.InventoryManagement
         public string ScanBarCode { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._Qty")]
         [Comment("库存数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._Location")]
@@ -76,10 +77,12 @@ namespace WMS.Model.InventoryManagement
         public Guid? LocationId { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._StockTakingQty")]
         [Comment("已盘数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? StockTakingQty { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._DiffQty")]
         [Comment("盈亏数量")]
+        [Precision(18, 5)]
         public decimal? DiffQty { get; set; }
         [Display(Name = "_Model._InventoryStockTakingLine._GainLossStatus")]
         [Comment("盈亏状态")]

@@ -33,12 +33,15 @@ namespace WMS.Model.PrintManagement
         public Guid? ItemId { get; set; }
         [Display(Name = "_Model._PrintSupplier._Qty")]
         [Comment("数量")]
+        [Precision(18, 5)]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._PrintSupplier._ReceivedQty")]
         [Comment("已收数量")]
+        [Precision(18, 5)]
         public decimal? ReceivedQty { get; set; }
         [Display(Name = "_Model._PrintSupplier._ValidQty")]
         [Comment("可操作数")]
+        [Precision(18, 5)]
         public decimal? ValidQty { get; set; }
         [Display(Name = "_Model._PrintSupplier._BatchNumber")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
@@ -54,6 +57,7 @@ namespace WMS.Model.PrintManagement
         public string SeibanRandom { get; set; }
         [Display(Name = "_Model._PrintSupplier._Weight")]
         [Comment("重量")]
+        [Precision(18, 5)]
         public decimal? Weight { get; set; }
         [Display(Name = "_Model._PrintSupplier._Supplier")]
         [Comment("供应商")]

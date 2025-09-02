@@ -38,6 +38,7 @@ namespace WMS.Model.InventoryManagement
         public Guid? NewInvId { get; set; }
         [Display(Name = "_Model._InventoryAdjustDirect._DiffQty")]
         [Comment("差异数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? DiffQty { get; set; }
         [Display(Name = "_Model._InventoryAdjustDirect._Memo")]

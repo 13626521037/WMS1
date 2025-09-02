@@ -37,11 +37,13 @@ namespace WMS.Model.InventoryManagement
         public Guid? NewInvId { get; set; }
         [Display(Name = "_Model._InventorySplit._OrigQty")]
         [Comment("原库存数量")]
+        [Precision(18, 5)]
         [Range(1,999999999,ErrorMessage="Validate.{0}range{1}")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? OrigQty { get; set; }
         [Display(Name = "_Model._InventorySplit._SplitQty")]
         [Comment("拆分数量")]
+        [Precision(18, 5)]
         [Range(1,999999999,ErrorMessage="Validate.{0}range{1}")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? SplitQty { get; set; }

@@ -49,6 +49,7 @@ namespace WMS.Model.PrintManagement
         public string BatchNumber { get; set; }
         [Display(Name = "_Model._PrintMO._Qty")]
         [Comment("数量")]
+        [Precision(18, 5)]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._PrintMO._DocNo")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]

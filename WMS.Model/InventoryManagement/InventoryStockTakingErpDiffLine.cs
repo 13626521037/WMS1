@@ -38,10 +38,12 @@ namespace WMS.Model.InventoryManagement
         public string Seiban { get; set; }
         [Display(Name = "_Model._InventoryStockTakingErpDiffLine._WmsQty")]
         [Comment("本系统数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? WmsQty { get; set; }
         [Display(Name = "_Model._InventoryStockTakingErpDiffLine._ErpQty")]
         [Comment("ERP数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ErpQty { get; set; }
 

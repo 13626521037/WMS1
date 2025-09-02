@@ -40,46 +40,57 @@ namespace WMS.Model.PurchaseManagement
         public Guid? ItemMasterId { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._Qty")]
         [Comment("数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._QualifiedQty")]
         [Comment("合格数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? QualifiedQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._UnqualifiedRejectQty")]
         [Comment("不合格数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? UnqualifiedRejectQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._UnqualifiedAcceptQty")]
         [Comment("不合格接收数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? UnqualifiedAcceptQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._ConcessionAcceptQty")]
         [Comment("让步接收数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ConcessionAcceptQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._ToBeReceiveQty")]
         [Comment("待收货数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ToBeReceiveQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._ToBeInspectQty")]
         [Comment("待检验数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ToBeInspectQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._ToBeInWhQty")]
         [Comment("待入库数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ToBeInWhQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._InspectQty")]
         [Comment("已检验数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? InspectQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._ReceiveQty")]
         [Comment("已收货数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ReceiveQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._InWhQty")]
         [Comment("已入库数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? InWhQty { get; set; }
         [Display(Name = "_Model._PurchaseReceivementLine._UnqualifiedRejectDeal")]

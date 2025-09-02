@@ -47,26 +47,32 @@ namespace WMS.Model.InventoryManagement
         public string Seiban { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManualLine._Qty")]
         [Comment("数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManualLine._ToBeOffQty")]
         [Comment("待下架数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ToBeOffQty { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManualLine._ToBeShipQty")]
         [Comment("待出货数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ToBeShipQty { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManualLine._OffQty")]
         [Comment("已下架数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? OffQty { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManualLine._ShippedQty")]
         [Comment("已出货数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? ShippedQty { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManualLine._TransInQty")]
         [Comment("调入数量")]
+        [Precision(18, 5)]
         [Required(ErrorMessage = "Validate.{0}required")]
         public decimal? TransInQty { get; set; }
         [Display(Name = "_Model._InventoryTransferOutManualLine._Status")]

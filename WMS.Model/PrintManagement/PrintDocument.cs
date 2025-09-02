@@ -49,12 +49,15 @@ namespace WMS.Model.PrintManagement
         public string UnitName { get; set; }
         [Display(Name = "_Model._PrintDocument._Qty")]
         [Comment("数量")]
+        [Precision(18, 5)]
         public decimal? Qty { get; set; }
         [Display(Name = "_Model._PrintDocument._ReceivedQty")]
         [Comment("已收数量")]
+        [Precision(18, 5)]
         public decimal? ReceivedQty { get; set; }
         [Display(Name = "_Model._PrintDocument._ValidQty")]
         [Comment("可操作数")]
+        [Precision(18, 5)]
         public decimal? ValidQty { get; set; }
         [Display(Name = "_Model._PrintDocument._Seiban")]
         [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
