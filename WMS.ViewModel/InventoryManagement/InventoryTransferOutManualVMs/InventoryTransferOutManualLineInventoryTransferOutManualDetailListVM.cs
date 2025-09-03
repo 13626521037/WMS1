@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model;
 
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualLineVMs
@@ -63,12 +64,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualLineVMs
                      ItemMasterId = x.ItemMasterId,
                      ItemCode = x.ItemMaster.Code,
                      Seiban = x.Seiban,
-                     Qty = x.Qty,
-                     ToBeOffQty = x.ToBeOffQty,
-                     ToBeShipQty = x.ToBeShipQty,
-                     OffQty = x.OffQty,
-                     ShippedQty = x.ShippedQty,
-                     TransInQty = x.TransInQty,
+                     Qty = x.Qty.TrimZero(),
+                     ToBeOffQty = x.ToBeOffQty.TrimZero(),
+                     ToBeShipQty = x.ToBeShipQty.TrimZero(),
+                     OffQty = x.OffQty.TrimZero(),
+                     ShippedQty = x.ShippedQty.TrimZero(),
+                     TransInQty = x.TransInQty.TrimZero(),
                      Status = x.Status,
                 })
                 .OrderBy(x => x.ID);

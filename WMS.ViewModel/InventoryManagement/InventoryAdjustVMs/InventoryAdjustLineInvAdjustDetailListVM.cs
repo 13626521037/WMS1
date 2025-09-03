@@ -12,6 +12,7 @@ using WMS.Model;
 using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryAdjustLineVMs
@@ -66,9 +67,9 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustLineVMs
                      //StockTakingLineId = x.StockTakingLineId,
                      //InventoryId = x.InventoryId,
                      //LocationId = x.LocationId,
-                     Qty = x.Qty,
-                     StockTakingQty = x.StockTakingQty,
-                     DiffQty = x.DiffQty,
+                     Qty = x.Qty.TrimZero(),
+                     StockTakingQty = x.StockTakingQty.TrimZero(),
+                     DiffQty = x.DiffQty.TrimZero(),
                      GainLossStatus = x.GainLossStatus,
                      Memo = x.Memo
                 })

@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.BaseData.BaseDocInventoryRelationVMs
 {
@@ -68,7 +69,7 @@ namespace WMS.ViewModel.BaseData.BaseDocInventoryRelationVMs
                     BaseDocInventoryRelation_DocType = x.DocType,
                     BaseDocInventoryRelation_Inventory = x.Inventory.BatchNumber,
                     BaseDocInventoryRelation_BusinessId = x.BusinessId,
-                    BaseDocInventoryRelation_Qty = x.Qty,
+                    BaseDocInventoryRelation_Qty = x.Qty.TrimZero(),
                     BaseDocInventoryRelation_Memo = x.Memo,
                     BaseDocInventoryRelation_CreateTime = x.CreateTime,
                     BaseDocInventoryRelation_UpdateTime = x.UpdateTime,

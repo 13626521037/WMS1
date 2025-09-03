@@ -52,7 +52,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleLineVMs
                      ID = x.ID,
                      NewInvId = x.NewInvId,
                      SerialNumber = Common.AddInventoryDialog(x.NewInv),
-                     Qty = x.Qty,
+                     Qty = x.Qty.TrimZero(),
                      Memo = x.Memo,
                 })
                 .OrderBy(x => x.ID);

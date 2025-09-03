@@ -55,7 +55,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryFreezeLineVMs
                     BaseInventory_BatchNumber = x.BaseInventory.BatchNumber,
                     BaseInventory_SerialNumber = Common.AddInventoryDialog(x.BaseInventory),
                     BaseInventory_ItemMaster_Code = x.BaseInventory.ItemMaster.Code,
-                    Qty = x.Qty,
+                    Qty = x.Qty.TrimZero(),
                     Memo = x.Memo
                 })
                 .OrderBy(x => x.ID);

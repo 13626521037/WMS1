@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model;
 
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipLineVMs
@@ -58,8 +59,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherShipLineVMs
                     ErpID = x.ErpID,
                     DocLineNo = x.DocLineNo,
                     InventoryId = x.InventoryId,
-                    Qty = x.Qty,
-                    RcvQty = x.RcvQty,
+                    Qty = x.Qty.TrimZero(),
+                    RcvQty = x.RcvQty.TrimZero(),
                     Memo = x.Memo,
                     ItemCode = x.Inventory.ItemMaster.Code,
                     SerialNumber = x.Inventory.SerialNumber,

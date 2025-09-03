@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model;
 
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectLineVMs
@@ -56,8 +57,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectLineVMs
                      DocLineNo = x.DocLineNo,
                      ItemMasterId = x.ItemMasterId,
                      SerialNumber = x.SerialNumber,
-                     Qty = x.Qty,
-                     TransInQty = x.TransInQty,
+                     Qty = x.Qty.TrimZero(),
+                     TransInQty = x.TransInQty.TrimZero(),
                      Memo = x.Memo,
                      ItemCode = x.ItemMaster.Code
                 })

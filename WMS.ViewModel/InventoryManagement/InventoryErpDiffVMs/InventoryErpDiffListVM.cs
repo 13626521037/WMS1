@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.InventoryManagement;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.InventoryManagement.InventoryErpDiffVMs
 {
@@ -78,8 +79,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryErpDiffVMs
                     InventoryErpDiff_Wh = x.Wh.Code,
                     InventoryErpDiff_Item = x.Item == null ? "" :x.Item.Code,
                     InventoryErpDiff_Seiban = x.Seiban,
-                    InventoryErpDiff_WmsQty = x.WmsQty,
-                    InventoryErpDiff_ErpQty = x.ErpQty,
+                    InventoryErpDiff_WmsQty = x.WmsQty.TrimZero(),
+                    InventoryErpDiff_ErpQty = x.ErpQty.TrimZero(),
                     InventoryErpDiff_CreateTime = x.CreateTime,
                     InventoryErpDiff_UpdateTime = x.UpdateTime,
                     InventoryErpDiff_CreateBy = x.CreateBy,

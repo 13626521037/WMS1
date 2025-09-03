@@ -7,6 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.InventoryManagement;
 using WMS.Model;
+using WMS.Util;
 
 namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
 {
@@ -62,7 +63,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
                     
                     InventorySplitSingle_DocNo = x.DocNo,
                     InventorySplitSingle_OriginalInv = x.OriginalInv.BatchNumber,
-                    InventorySplitSingle_OriginalQty = x.OriginalQty,
+                    InventorySplitSingle_OriginalQty = x.OriginalQty.TrimZero(),
                     InventorySplitSingle_Memo = x.Memo,
                     InventorySplitSingle_CreateTime = x.CreateTime,
                     InventorySplitSingle_CreateBy = x.CreateBy,

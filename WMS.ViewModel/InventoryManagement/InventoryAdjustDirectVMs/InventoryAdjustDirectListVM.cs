@@ -74,7 +74,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryAdjustDirectVMs
                     InventoryAdjustDirect_NewInv = x.NewInvId.ToString(),
                     InventoryAdjustDirect_NewInv_SerialNumber = Common.AddInventoryDialog(x.NewInv),
                     InventoryAdjustDirect_NewInv_LocationCode = Common.AddLocationDialog(x.NewInv.WhLocation),
-                    InventoryAdjustDirect_DiffQty = x.DiffQty,
+                    InventoryAdjustDirect_DiffQty = x.DiffQty.TrimZero(),
                     InventoryAdjustDirect_Memo = x.Memo,
                     InventoryAdjustDirect_CreateTime = x.CreateTime,
                     InventoryAdjustDirect_CreateBy = x.CreateBy,

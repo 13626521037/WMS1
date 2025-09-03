@@ -10,6 +10,7 @@ using WMS.Model.PurchaseManagement;
 using WMS.Model;
 
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnLineVMs
@@ -57,11 +58,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnLineVMs
                      ItemCode = x.ItemMaster.Code,
                      WhCode = x.WareHouse.Code,
                      DocLineNo = x.DocLineNo,
-                     Qty = x.Qty,
-                     ToBeOffQty = x.ToBeOffQty,
-                     ToBeShipQty = x.ToBeShipQty,
-                     OffQty = x.OffQty,
-                     ShippedQty = x.ShippedQty,
+                     Qty = x.Qty.TrimZero(),
+                     ToBeOffQty = x.ToBeOffQty.TrimZero(),
+                     ToBeShipQty = x.ToBeShipQty.TrimZero(),
+                     OffQty = x.OffQty.TrimZero(),
+                     ShippedQty = x.ShippedQty.TrimZero(),
                      Status = x.Status
                  })
                 .OrderBy(x => x.ID);

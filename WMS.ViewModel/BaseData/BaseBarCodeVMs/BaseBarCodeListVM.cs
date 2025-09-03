@@ -100,7 +100,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                     BaseBarCode_Code = Common.AddBarCodeDialog(x.Code),
                     Sn = x.Sn,
                     BaseBarCode_Item = x.Item.Code,
-                    BaseBarCode_Qty = x.Qty,
+                    BaseBarCode_Qty = x.Qty.TrimZero(),
                     BaseBarCode_CustomerCode = x.CustomerCode,
                     BaseBarCode_CustomerName = x.CustomerName,
                     BaseBarCode_CustomerNameFirstLetter = x.CustomerNameFirstLetter,

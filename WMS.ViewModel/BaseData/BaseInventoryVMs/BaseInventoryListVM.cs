@@ -96,7 +96,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                     BaseInventory_SerialNumber = x.SerialNumber,
                     BaseInventory_Seiban = x.Seiban,
                     BaseInventory_SeibanRandom = x.SeibanRandom,
-                    BaseInventory_Qty = x.Qty,
+                    BaseInventory_Qty = x.Qty.TrimZero(),
                     BaseInventory_IsAbandoned = x.IsAbandoned,
                     BaseInventory_ItemSourceType = x.ItemSourceType,
                     BaseInventory_FrozenStatus = x.FrozenStatus,

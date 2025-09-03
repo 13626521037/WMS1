@@ -11,6 +11,7 @@ using WMS.Model;
 
 using WMS.Model.BaseData;
 using Microsoft.EntityFrameworkCore;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementLineVMs
@@ -73,17 +74,17 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementLineVMs
                      DocLineNo = x.DocLineNo,
                      ItemCode = x.ItemMaster.Code,
                      WhCode = x.WareHouse.Code,
-                     Qty = x.Qty,
-                     QualifiedQty = x.QualifiedQty,
-                     UnqualifiedRejectQty = x.UnqualifiedRejectQty,
-                     UnqualifiedAcceptQty = x.UnqualifiedAcceptQty,
-                     ConcessionAcceptQty = x.ConcessionAcceptQty,
-                     ToBeReceiveQty = x.ToBeReceiveQty,
-                     ToBeInspectQty = x.ToBeInspectQty,
-                     ToBeInWhQty = x.ToBeInWhQty,
-                     InspectQty = x.InspectQty,
-                     ReceiveQty = x.ReceiveQty,
-                     InWhQty = x.InWhQty,
+                     Qty = x.Qty.TrimZero(),
+                     QualifiedQty = x.QualifiedQty.TrimZero(),
+                     UnqualifiedRejectQty = x.UnqualifiedRejectQty.TrimZero(),
+                     UnqualifiedAcceptQty = x.UnqualifiedAcceptQty.TrimZero(),
+                     ConcessionAcceptQty = x.ConcessionAcceptQty.TrimZero(),
+                     ToBeReceiveQty = x.ToBeReceiveQty.TrimZero(),
+                     ToBeInspectQty = x.ToBeInspectQty.TrimZero(),
+                     ToBeInWhQty = x.ToBeInWhQty.TrimZero(),
+                     InspectQty = x.InspectQty.TrimZero(),
+                     ReceiveQty = x.ReceiveQty.TrimZero(),
+                     InWhQty = x.InWhQty.TrimZero(),
                      UnqualifiedRejectDeal = x.UnqualifiedRejectDeal,
                      UnqualifiedAcceptDeal = x.UnqualifiedAcceptDeal,
                      Status = x.Status,

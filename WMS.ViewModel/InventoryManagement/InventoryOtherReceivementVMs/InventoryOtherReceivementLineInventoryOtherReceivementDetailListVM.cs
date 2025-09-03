@@ -11,6 +11,7 @@ using WMS.Model;
 
 using WMS.Model.InventoryManagement;
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementLineVMs
@@ -57,7 +58,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryOtherReceivementLineVMs
                     DocLineNo = x.DocLineNo,
                     ItemMasterId = x.ItemMasterId,
                     SerialNumber = x.SerialNumber,
-                    Qty = x.Qty,
+                    Qty = x.Qty.TrimZero(),
                     Memo = x.Memo,
                     ItemCode = x.ItemMaster.Code
                 })

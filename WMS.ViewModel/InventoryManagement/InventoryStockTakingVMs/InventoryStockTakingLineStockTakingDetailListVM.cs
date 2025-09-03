@@ -10,6 +10,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model;
 
 using WMS.Model.BaseData;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
@@ -113,10 +114,10 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs
                      SerialNumber = x.SerialNumber,
                      ScanBarCode = x.ScanBarCode,
                      Seiban = x.Seiban,
-                     Qty = x.Qty,
+                     Qty = x.Qty.TrimZero(),
                      LocationCode = x.Inventory.WhLocation.Code ?? x.Knife.WhLocation.Code ?? x.Location.Code,
-                     StockTakingQty = x.StockTakingQty,
-                     DiffQty = x.DiffQty,
+                     StockTakingQty = x.StockTakingQty.TrimZero(),
+                     DiffQty = x.DiffQty.TrimZero(),
                      GainLossStatus = x.GainLossStatus,
                      IsNew = x.IsNew,
                      IsKnifeLedger = x.IsKnifeLedger,

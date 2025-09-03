@@ -52,7 +52,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryErpDiffLineVMs
                 {
                      ID = x.ID,
                      InventoryId = x.InventoryId,
-                     Qty = x.Qty,
+                     Qty = x.Qty.TrimZero(),
                      ItemCode = x.Inventory.ItemMaster.Code,
                      LocationCode = x.Inventory.WhLocation.Code,
                      AreaCode = x.Inventory.WhLocation.WhArea.Code,

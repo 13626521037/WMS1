@@ -12,6 +12,7 @@ using WMS.Model;
 using WMS.Model.BaseData;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json.Serialization;
+using WMS.Util;
 
 
 namespace WMS.ViewModel.InventoryManagement.InventoryMoveLocationLineVMs
@@ -61,7 +62,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryMoveLocationLineVMs
                     OutLocationName = x.OutWhLocation.Name,
                     OutLocationCode = x.OutWhLocation.Code,
                     ItemCode = x.BaseInventory.ItemMaster.Code,
-                    Qty = x.Qty,
+                    Qty = x.Qty.TrimZero(),
                     Memo = x.Memo
                 })
                 .OrderBy(x => x.ID);
