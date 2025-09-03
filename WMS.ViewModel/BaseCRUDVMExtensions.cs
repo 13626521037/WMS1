@@ -13,6 +13,7 @@ using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
+using WMS.Util;
 using WMS.ViewModel.BaseData.BaseBarCodeVMs;
 using WMS.ViewModel.BaseData.BaseDocInventoryRelationVMs;
 using WMS.ViewModel.BaseData.BaseInventoryLogVMs;
@@ -457,7 +458,7 @@ namespace WMS.ViewModel
                 {
                     ID = Guid.NewGuid(),
                     ItemId = item.ID,
-                    Code = $"{type}@{item.Code}@{(int)qty}@{serialNumber.Trim()}",
+                    Code = $"{type}@{item.Code}@{qty.TrimZero()}@{serialNumber.Trim()}",
                     Sn = serialNumber.Trim(),
                     Qty = qty,
                     DocNo = docNo,
@@ -473,7 +474,7 @@ namespace WMS.ViewModel
                     vm.MSD.AddModelError("", "条码表操作失败，已存在的条码与物料编码不匹配");
                     return null;
                 }
-                entity.Code = $"{entity.Code.Substring(0, 1)}@{item.Code}@{(int)qty}@{serialNumber.Trim()}";
+                entity.Code = $"{entity.Code.Substring(0, 1)}@{item.Code}@{qty.TrimZero()}@{serialNumber.Trim()}";
                 entity.Qty = qty;
                 entity.UpdateTime = DateTime.Now;
                 entity.UpdateBy = vm.LoginUserInfo.ITCode;

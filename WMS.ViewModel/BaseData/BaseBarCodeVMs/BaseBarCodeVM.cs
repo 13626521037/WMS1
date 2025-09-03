@@ -118,7 +118,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             Entity = new BaseBarCode
             {
                 DocNo = docNo,
-                Code = $"{sourceType}@{itemCode}@{(int)qty}@{barCode}",
+                Code = $"{sourceType}@{itemCode}@{qty.TrimZero()}@{barCode}",
                 Sn = barCode,
                 Qty = qty,
                 ItemId = itemMaster.ID,
