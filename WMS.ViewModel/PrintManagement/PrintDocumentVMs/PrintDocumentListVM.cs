@@ -49,15 +49,18 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                 this.MakeGridHeader(x => x.UnitName, width: 80).SetTitle(@Localizer["Page.单位"].Value),
                 this.MakeGridHeader(x => x.Qty, width: 90).SetTitle(@Localizer["Page.数量"].Value).SetFormat((a, b) =>
                 {
-                    return a.Qty?.ToString("0.####");
+                    return a.Qty.TrimZero();
+                    //return decimal.Parse(Common.FormatDecimal(a.Qty));//?.ToString("0.#####");
                 }),
                 this.MakeGridHeader(x => x.ReceivedQty, width: 90).SetTitle(@Localizer["Page.已收数量"].Value).SetFormat((a, b) =>
                 {
-                    return a.ReceivedQty?.ToString("0.####");
+                    return a.ReceivedQty.TrimZero();
+                    //return Common.FormatDecimal(a.ReceivedQty);
                 }),
                 this.MakeGridHeader(x => x.ValidQty, width: 90).SetTitle(@Localizer["Page.可操作数"].Value).SetFormat((a, b) =>
                 {
-                    return a.ValidQty?.ToString("0.####");
+                    return a.ValidQty.TrimZero();
+                    //return Common.FormatDecimal(a.ValidQty);
                 }),
                 this.MakeGridHeader(x => x.Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
                 this.MakeGridHeader(x => x.SeibanRandom, width: 110).SetTitle(@Localizer["Page.番号随机码"].Value),

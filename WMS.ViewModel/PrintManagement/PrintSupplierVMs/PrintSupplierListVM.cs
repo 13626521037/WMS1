@@ -48,20 +48,23 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
                 this.MakeGridHeader(x => x.UnitName, width: 80),
                 this.MakeGridHeader(x => x.Qty, width: 90).SetTitle(@Localizer["Page.数量"].Value).SetFormat((a, b) =>
                 {
-                    return a.Qty?.ToString("0.####");
+                    return a.Qty.TrimZero();//?.ToString("0.#####");
                 }),
                 this.MakeGridHeader(x => x.ReceivedQty, width: 90).SetTitle(@Localizer["Page.已收数量"].Value).SetFormat((a, b) =>
                 {
-                    return a.ReceivedQty?.ToString("0.####");
+                    return a.ReceivedQty.TrimZero();//?.ToString("0.#####");
                 }),
                 this.MakeGridHeader(x => x.ValidQty, width: 90).SetTitle(@Localizer["Page.可操作数"].Value).SetFormat((a, b) =>
                 {
-                    return a.ValidQty?.ToString("0.####");
+                    return a.ValidQty.TrimZero();//?.ToString("0.#####");
                 }),
                 this.MakeGridHeader(x => x.BatchNumber, width: 110).SetTitle(@Localizer["Page.批号"].Value),
                 this.MakeGridHeader(x => x.Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
                 this.MakeGridHeader(x => x.SeibanRandom, width: 110).SetTitle(@Localizer["Page.番号随机码"].Value),
-                this.MakeGridHeader(x => x.Weight, width: 90).SetTitle(@Localizer["Page.重量"].Value),
+                this.MakeGridHeader(x => x.Weight, width: 90).SetTitle(@Localizer["Page.重量"].Value).SetFormat((a, b) =>
+                {
+                    return a.Weight.TrimZero();//?.ToString("0.#####");
+                }),
                 this.MakeGridHeader(x => x.SupplierName, width: 110),
                 //this.MakeGridHeader(x => x.SyncSupplier).SetTitle(@Localizer["Page.供应商同步字段"].Value),
                 //this.MakeGridHeader(x => x.SyncItem).SetTitle(@Localizer["Page.料品同步字段"].Value),

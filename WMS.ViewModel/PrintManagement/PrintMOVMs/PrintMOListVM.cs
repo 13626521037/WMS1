@@ -40,7 +40,10 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
                 this.MakeGridHeader(x => x.PrintMO_DocNo, width: 130).SetTitle(@Localizer["Page.单号"].Value),
                 this.MakeGridHeader(x => x.PrintMO_ItemCode, width: 100),
                 this.MakeGridHeader(x => x.PrintMO_CustomerSPECS).SetTitle(@Localizer["Page.客户规格型号"].Value),
-                this.MakeGridHeader(x => x.PrintMO_Qty, width: 90).SetTitle(@Localizer["Page.数量"].Value),
+                this.MakeGridHeader(x => x.PrintMO_Qty, width: 90).SetTitle(@Localizer["Page.数量"].Value).SetFormat((a, b) =>
+                {
+                    return a.PrintMO_Qty.TrimZero();
+                }),
                 this.MakeGridHeader(x => x.PrintMO_CustomerCode, width: 80).SetTitle(@Localizer["Page.客户编码"].Value),
                 this.MakeGridHeader(x => x.PrintMO_Seiban, width: 110).SetTitle(@Localizer["Page.番号"].Value),
                 this.MakeGridHeader(x => x.PrintMO_SeibanRandom, width: 110).SetTitle(@Localizer["Page.番号随机码"].Value),
