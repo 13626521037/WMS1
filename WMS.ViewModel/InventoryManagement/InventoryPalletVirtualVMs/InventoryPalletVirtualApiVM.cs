@@ -185,6 +185,11 @@ namespace WMS.ViewModel.InventoryManagement.InventoryPalletVirtualVMs
                         MSD.AddModelError("", $"第{i}行，库区类型错误。组托操作只能在正常库区进行");
                         return;
                     }
+                    if (inventory.WhLocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"库位{inventory.WhLocation.Code}已被盘点锁定，不允许进行组托操作");
+                        return;
+                    }
                     if (inventory.Qty == 0)
                     {
                         MSD.AddModelError("", $"第{i}行，条码的库存数量为0，不允许进行组托操作");

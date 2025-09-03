@@ -745,6 +745,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                             MSD.AddModelError("", $"库位“{inventory.WhLocationId}”不存在，无法进行取消下架操作。请联系管理员");
                             return;
                         }
+                        if (location.Locked == true)
+                        {
+                            MSD.AddModelError("", $"库位“{location.Code}”已被盘点锁定，无法进行取消下架操作。请联系管理员");
+                            return;
+                        }
                     }
                     // 查找最近的库存流水，并获取来源库存信息
                     var invLog = DC.Set<BaseInventoryLog>().Where(x => x.TargetInventoryId == inventory.ID && x.SourceInventoryId != null)
