@@ -190,7 +190,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 new CreatePrintDataSubLinePara { FieldName = "品名", FieldValue = item.Name },
                 new CreatePrintDataSubLinePara { FieldName = "单位", FieldValue = item.StockUnit.Name },
                 new CreatePrintDataSubLinePara { FieldName = "序列号", FieldValue = Entity.SerialNumber },
-                new CreatePrintDataSubLinePara { FieldName = "条码", FieldValue = $"{Entity.ItemSourceType}@{item.Code}@{(int)qty}@{Entity.SerialNumber}" },
+                new CreatePrintDataSubLinePara { FieldName = "条码", FieldValue = $"{Entity.ItemSourceType}@{item.Code}@{qty.TrimZero()}@{Entity.SerialNumber}" },
                 new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = qty.ToString() },
                 new CreatePrintDataSubLinePara { FieldName = "日期", FieldValue = baseBarCode?.CreateTime?.ToString("yyyy-MM-dd") },
                 new CreatePrintDataSubLinePara { FieldName = "重量", FieldValue = "" },

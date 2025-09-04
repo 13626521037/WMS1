@@ -28,6 +28,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 //this.MakeAction("BaseBarCode","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("BaseBarCode","BaseBarCodeExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
                 this.MakeAction("BaseBarCode", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "BaseData", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
+                this.MakeAction("BaseBarCode", "BatchPrint", "批量打印", "批量打印", GridActionParameterTypesEnum.MultiIds, "BaseData", dialogHeight: 800, dialogWidth: 1400)
             };
         }
  

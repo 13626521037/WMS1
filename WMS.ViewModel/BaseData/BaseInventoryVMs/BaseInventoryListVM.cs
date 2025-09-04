@@ -29,6 +29,7 @@ namespace WMS.ViewModel.BaseData.BaseInventoryVMs
                 //this.MakeAction("BaseInventory", "QrCode", "二维码", "二维码", GridActionParameterTypesEnum.SingleId, "BaseData", 300).SetHideOnToolBar().SetShowInRow(),   // 统一显示在详情里了
                 this.MakeAction("BaseInventory", "Split", "库存拆分", "库存拆分", GridActionParameterTypesEnum.SingleId, "BaseData", 300).SetHideOnToolBar().SetShowInRow().SetBindVisiableColName("CanSplit"),
                 this.MakeAction("BaseInventory", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "BaseData", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
+                this.MakeAction("BaseInventory", "BatchPrint", "批量打印", "批量打印", GridActionParameterTypesEnum.MultiIds, "BaseData", dialogHeight: 800, dialogWidth: 1400)
             };
         }
  

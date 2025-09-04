@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
 using NPOI.SS.Formula.Functions;
+using WMS.Util;
 
 namespace WMS.BaseData.Controllers
 {
@@ -51,7 +52,7 @@ namespace WMS.BaseData.Controllers
         {
 
             var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseInventoryVMs.BaseInventoryVM>(id);
-            string code = $"{(int)vm.Entity.ItemSourceType}@{vm.Entity.ItemMaster.Code}@{(int)vm.Entity.Qty}@{vm.Entity.SerialNumber}";
+            string code = $"{(int)vm.Entity.ItemSourceType}@{vm.Entity.ItemMaster.Code}@{vm.Entity.Qty.TrimZero()}@{vm.Entity.SerialNumber}";
             ViewBag.code = code;
             return PartialView(vm);
         }
@@ -107,7 +108,7 @@ namespace WMS.BaseData.Controllers
             var vm = Wtm.CreateVM<WMS.ViewModel.BaseData.BaseInventoryVMs.BaseInventoryVM>(id);
             if (vm.Entity != null)
             {
-                string code = $"{(int)vm.Entity.ItemSourceType}@{vm.Entity.ItemMaster.Code}@{(int)vm.Entity.Qty}@{vm.Entity.SerialNumber}";
+                string code = $"{(int)vm.Entity.ItemSourceType}@{vm.Entity.ItemMaster.Code}@{vm.Entity.Qty.TrimZero()}@{vm.Entity.SerialNumber}";
                 ViewBag.code = code;
                 return PartialView();
             }
@@ -175,6 +176,50 @@ namespace WMS.BaseData.Controllers
             if (!ModelState.IsValid)
             {
                 vm.SetEntityById(vm.Entity.ID);
+                vm.InitPrintModules();
+                return PartialView(vm.FromView, vm);
+            }
+            // 按照返回的ID，访问打印服务的地址，进行页面展示
+            string url = Wtm.ConfigInfo.AppSettings["PrintServer"] + "/_Admin/CPrintModule/PrintByDataId?dataId=" + id;
+            string str = @"
+                <div style='text-align:center;margin: 30px;'>
+                    请在新窗口中查看。 如无新窗口弹出，请检查是否禁用了弹出窗口
+                </div>
+                <script>
+                    window.open('" + url + @"', '_blank');
+                    $(function(){layer.closeAll();});
+                </script>";
+            return Content(str, "text/html");
+        }
+
+
+        [ActionDescription("批量打印")]
+        public IActionResult BatchPrint(string[] IDs)
+        {
+            var vm = Wtm.CreateVM<BaseInventoryBatchVM>(Ids: IDs);
+            vm.InitPrintModules();
+            if (!ModelState.IsValid)
+            {
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            return PartialView(vm);
+        }
+
+        [ActionDescription("批量打印")]
+        [HttpPost]
+        public ActionResult DoBatchPrint(BaseInventoryBatchVM vm, IFormCollection nouse)
+        {
+            ModelState.Clear();
+            if (string.IsNullOrEmpty(vm.SelectedPrintModule))
+            {
+                vm.InitPrintModules();
+                ModelState.AddModelError("", "请选择打印模板");
+                return PartialView(vm.FromView, vm);
+            }
+            // 将数据写入打印服务的数据库（接口）
+            string id = vm.CreatePrintData();
+            if (!ModelState.IsValid)
+            {
                 vm.InitPrintModules();
                 return PartialView(vm.FromView, vm);
             }

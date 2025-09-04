@@ -743,7 +743,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             }
                             else if(inLedgerInventory.Qty > 1)//组合领用的情况再上面已经校验过了 出现大于1的必定是情况2 只有库存信息且必定大于1  此时可以直接生成组合单
                             {
-                                var tempCombineKnifeNo = $"{(int)inLedgerInventory.ItemSourceType}@{inLedgerInventory.ItemMaster.Code}@{(int)inLedgerInventory.Qty}@{inLedgerInventory.SerialNumber}";
+                                var tempCombineKnifeNo = $"{(int)inLedgerInventory.ItemSourceType}@{inLedgerInventory.ItemMaster.Code}@{inLedgerInventory.Qty.TrimZero()}@{inLedgerInventory.SerialNumber}";
                                 //拆分掉成数量为1的list 
                                 var tempSplitInventorys =inventorySplitSingleVM.Save(inLedgerInventory.ID,true,"");
                                 //加到一会要生成杂发单里的库存信息list里去
@@ -802,7 +802,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             {
                                 CreatedDate = currentTime,
                                 SerialNumber = line.SerialNumber,
-                                BarCode = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{(int)line.Qty}@{line.SerialNumber}",
+                                BarCode = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{line.Qty.TrimZero()}@{line.SerialNumber}",
                                 Status = KnifeStatusEnum.InStock,
                                 HandledBy = Entity.HandledBy,
                                 HandledById = Entity.HandledById,

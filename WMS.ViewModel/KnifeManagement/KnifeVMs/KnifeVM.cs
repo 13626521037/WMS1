@@ -471,7 +471,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         {
                             CreatedDate = currentTime,
                             SerialNumber = line.SerialNumber,
-                            BarCode = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{(int)line.Qty}@{line.SerialNumber}",
+                            BarCode = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{line.Qty.TrimZero()}@{line.SerialNumber}",
                             Status = KnifeStatusEnum.InStock,
                             HandledBy = handledBy,
                             HandledById = handledBy.ID.ToString(),
@@ -499,7 +499,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             IsKnife = true,
                             IsNew = true,
                             SerialNumber = line.SerialNumber,
-                            bar = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{(int)line.Qty}@{line.SerialNumber}",
+                            bar = $"{(int)line.ItemSourceType}@{line.ItemMaster.Code}@{line.Qty.TrimZero()}@{line.SerialNumber}",
                             ItemCode = line.ItemMaster.Code,
                             ItemName = line.ItemMaster.Name,
                             Specs = line.ItemMaster.SPECS,

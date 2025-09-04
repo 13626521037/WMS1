@@ -125,7 +125,7 @@ namespace WMS.Model.PurchaseManagement
                         line.SubLines.Add(new PurchaseReceivementReturnSubLine
                         {
                             InvID = match.Inventory.ID,
-                            BarCode = $"{(int)match.Inventory.ItemSourceType}@{line.ItemCode}@{(int)match.Inventory.Qty}@{match.Inventory.SerialNumber}",
+                            BarCode = $"{(int)match.Inventory.ItemSourceType}@{line.ItemCode}@{decimal.Parse(((decimal)match.Inventory.Qty).ToString("0.#############################"))}@{match.Inventory.SerialNumber}",
                             SN = match.Inventory.SerialNumber,
                             TotalQty = (decimal)match.Inventory.Qty,    // 待收库位的库存信息必定是全收的，所以这里直接用待收库存的数量
                             OccupyQty = (decimal)match.Qty
