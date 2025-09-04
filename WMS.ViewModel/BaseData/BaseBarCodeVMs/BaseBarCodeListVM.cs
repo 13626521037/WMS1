@@ -25,7 +25,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 //this.MakeStandardAction("BaseBarCode", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 //this.MakeStandardAction("BaseBarCode", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "BaseData", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 //this.MakeAction("BaseBarCode","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                //this.MakeAction("BaseBarCode","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                this.MakeAction("BaseBarCode","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"BaseData",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("BaseBarCode","BaseBarCodeExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"BaseData").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
                 this.MakeAction("BaseBarCode", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "BaseData", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
                 this.MakeAction("BaseBarCode", "BatchPrint", "批量打印", "批量打印", GridActionParameterTypesEnum.MultiIds, "BaseData", dialogHeight: 800, dialogWidth: 1400)
@@ -92,7 +92,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 .CheckEqual(Searcher.Sn, x=>x.Sn)
                 //.CheckBetween(Searcher.CreateTime?.GetStartTime(), Searcher.CreateTime?.GetEndTime(), x => x.CreateTime, includeMax: false)
                 //.CheckBetween(Searcher.UpdateTime?.GetStartTime(), Searcher.UpdateTime?.GetEndTime(), x => x.UpdateTime, includeMax: false)
-                //.CheckContain(Searcher.CreateBy, x=>x.CreateBy)
+                .CheckContain(Searcher.CreateBy, x => x.CreateBy)
                 //.CheckContain(Searcher.UpdateBy, x=>x.UpdateBy)
                 .Select(x => new BaseBarCode_View
                 {

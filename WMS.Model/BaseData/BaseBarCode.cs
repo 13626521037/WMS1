@@ -132,6 +132,20 @@ namespace WMS.Model.BaseData
         [Comment("扩展字段15")]
         public string ExtendedFields15 { get; set; }
 
+        [Display(Name = "料品")]
+        [Comment("料品")]
+        [NotMapped]
+        public string ItemMasterCode_Import { get; set; }
+
+        [Display(Name = "组织编码")]
+        [Comment("组织编码")]
+        [NotMapped]
+        public string OrgCode_Import { get; set; }
+
+        [Display(Name = "料品来源类型")]
+        [Comment("料品来源类型")]
+        [NotMapped]
+        public ItemSourceTypeEnum? ItemSourceType_Import { get; set; }
     }
 
 }

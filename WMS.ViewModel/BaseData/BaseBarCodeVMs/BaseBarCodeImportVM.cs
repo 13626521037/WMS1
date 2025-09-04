@@ -8,18 +8,25 @@ using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.ViewModel.BaseData.BaseInventoryVMs;
+using WMS.Util;
+using Esprima;
 
 namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
 {
     public partial class BaseBarCodeTemplateVM : BaseTemplateVM
     {
-        
+
         [Display(Name = "_Model._BaseBarCode._DocNo")]
         public ExcelPropety DocNo_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.DocNo);
-        [Display(Name = "_Model._BaseBarCode._Code")]
-        public ExcelPropety Code_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.Code);
+        //[Display(Name = "_Model._BaseBarCode._Code")]
+        //public ExcelPropety Code_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.Code);
         [Display(Name = "_Model._BaseBarCode._Item")]
-        public ExcelPropety Item_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.ItemId);
+        public ExcelPropety Item_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.ItemMasterCode_Import);
+        [Display(Name = "组织编码")]
+        public ExcelPropety OrgCode_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.OrgCode_Import);
+        [Display(Name = "料品来源类型")]
+        public ExcelPropety ItemSourceType_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.ItemSourceType_Import);
         [Display(Name = "_Model._BaseBarCode._Qty")]
         public ExcelPropety Qty_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.Qty);
         [Display(Name = "_Model._BaseBarCode._CustomerCode")]
@@ -30,6 +37,8 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         public ExcelPropety CustomerNameFirstLetter_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.CustomerNameFirstLetter);
         [Display(Name = "_Model._BaseBarCode._Seiban")]
         public ExcelPropety Seiban_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.Seiban);
+        [Display(Name = "_Model._BaseBarCode._SeibanRandom")]
+        public ExcelPropety SeibanRandom_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.SeibanRandom);
         [Display(Name = "_Model._BaseBarCode._ExtendedFields1")]
         public ExcelPropety ExtendedFields1_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.ExtendedFields1);
         [Display(Name = "_Model._BaseBarCode._ExtendedFields2")]
@@ -69,11 +78,11 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         [Display(Name = "_Model._BaseBarCode._UpdateBy")]
         public ExcelPropety UpdateBy_Excel = ExcelPropety.CreateProperty<BaseBarCode>(x => x.UpdateBy);
 
-	    protected override void InitVM()
+        protected override void InitVM()
         {
-            
-            Item_Excel.DataType = ColumnDataType.ComboBox;
-            Item_Excel.ListItems = DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
+
+            //Item_Excel.DataType = ColumnDataType.ComboBox;
+            //Item_Excel.ListItems = DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
 
         }
 
@@ -81,8 +90,70 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
 
     public class BaseBarCodeImportVM : BaseImportVM<BaseBarCodeTemplateVM, BaseBarCode>
     {
-            //import
+        //import
+        public override void SetEntityList()
+        {
+            base.SetEntityList();
+            List<BaseInventory_Import_Item> allItems = DC.Set<BaseItemMaster>().Select(x => new BaseInventory_Import_Item
+            {
+                ID = x.ID,
+                Code = x.Code,
+                OrganizationId = x.OrganizationId
+            }).ToList();
+            List<Base_Import> allOrgs = DC.Set<BaseOrganization>().Select(x => new Base_Import
+            {
+                ID = x.ID,
+                Code = x.Code,
+            }).ToList();
+            foreach (var entity in EntityList)
+            {
+                if(string.IsNullOrEmpty(entity.OrgCode_Import))
+                {
+                    MSD.AddModelError("", $"组织不能为空");
+                    break;
+                }
+                if(entity.ItemSourceType_Import == null)
+                {
+                    MSD.AddModelError("", $"请选择料品来源类型");
+                    break;
+                }
+                //var location = DC.Set<BaseWhLocation>().Include(x => x.WhArea.WareHouse).AsNoTracking().Where(x => x.Code == entity.LocationCode_Import).FirstOrDefault();
+                var org = allOrgs.Where(x => x.Code == entity.OrgCode_Import).FirstOrDefault();
+                if (org != null)
+                {
+                    var item = allItems.Where(x => x.OrganizationId == org.ID && x.Code.Equals(entity.ItemMasterCode_Import)).FirstOrDefault();
+                    if (item != null)
+                    {
+                        entity.ItemId = item.ID;
 
+                        // 创建序列号
+                        entity.Sn = Common.GetRandom13();
+                        while (DC.Set<BaseBarCode>().Any(x => x.Code == entity.Sn))   // 重复条码判定
+                        {
+                            entity.Sn = Common.GetRandom13();
+                        }
+                        // 构造条码
+                        entity.Code = $"{(int)entity.ItemSourceType_Import}@{item.Code}@{entity.Qty.TrimZero()}@{entity.Sn}";
+                    }
+                    else
+                    {
+                        MSD.AddModelError("", $"料号不存在:{entity.ItemMasterCode_Import} 请先同步");
+                    }
+                }
+                else
+                {
+                    MSD.AddModelError("", $"未找到组织:{entity.OrgCode_Import} 请先同步");
+                }
+            }
+        }
     }
 
+    public class Base_Import
+    {
+        public Guid ID { get; set; }
+
+        public string Code { get; set; }
+
+        public string Name { get; set; }
+    }
 }
