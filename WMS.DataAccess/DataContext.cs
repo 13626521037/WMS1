@@ -479,6 +479,18 @@ namespace WMS.DataAccess
                 .HasIndex(x => x.SourceSystemId)
                 .HasDatabaseName("IX_BaseItemMaster_SourceSystemId");
 
+            // 库存信息表的非作废的序列号唯一索引
+            modelBuilder.Entity<BaseInventory>()
+                .HasIndex(x => x.SerialNumber)
+                .IsUnique(true)
+                .HasFilter($"{nameof(BaseInventory.IsAbandoned)} = 0");
+
+            /*
+             * 有过滤条件的唯一键索引创建方法：
+             * CREATE UNIQUE INDEX IX_BaseInventory_SerialNumber 
+             * ON BaseInventory(SerialNumber) 
+             * WHERE IsAbandoned=0
+             * */
 
             base.OnModelCreating(modelBuilder);
         }
