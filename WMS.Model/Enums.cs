@@ -619,7 +619,9 @@ namespace WMS.Model
         [Display(Name = "终止关闭")]
         SuspendClose,
         [Display(Name = "强制修改")]
-        ForcedModify
+        ForcedModify,
+        [Display(Name = "盘盈")]
+        inventorySurplus
 
     }
     public enum KnifeCheckOutTypeEnum

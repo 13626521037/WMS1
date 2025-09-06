@@ -538,7 +538,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
 
 
-                            knife.UpdateBy = LoginUserInfo.ITCode;
+                            knife.UpdateBy = LoginUserInfo.Name;
                             knife.UpdateTime = currentTime;
                             //新增 操作记录-归还
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -559,7 +559,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 TotalUsedDays = knife.TotalUsedDays,
                                 CurrentLife = knife.CurrentLife,
                                 GrindNum = knife.GrindCount,
-                                CreateBy = LoginUserInfo.ITCode,
+                                CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
                             });
                         }
@@ -588,7 +588,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.WhLocation = checkInline.ToWhLocation;
                             knife.WhLocationId = checkInline.ToWhLocationId;
 
-                            knife.UpdateBy = LoginUserInfo.ITCode;
+                            knife.UpdateBy = LoginUserInfo.Name;
                             knife.UpdateTime = currentTime;
                             //新增 操作记录-归还
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -610,7 +610,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 CurrentLife = knife.CurrentLife,
                                 GrindNum = knife.GrindCount,
 
-                                CreateBy = LoginUserInfo.ITCode,
+                                CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
 
                                
@@ -647,7 +647,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
                            
 
-                            knife.UpdateBy = LoginUserInfo.ITCode;
+                            knife.UpdateBy = LoginUserInfo.Name;
                             knife.UpdateTime = currentTime;
                             //新增 操作记录-归还
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -667,7 +667,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 TotalUsedDays = knife.TotalUsedDays,
                                 CurrentLife = knife.CurrentLife,
                                 GrindNum = knife.GrindCount,
-                                CreateBy = LoginUserInfo.ITCode,
+                                CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
                             });
                         }
@@ -710,8 +710,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 .Where(x => knife.ID.Equals(x.KnifeId))
                                 .FirstOrDefault();//通常是领用操作
                             // 计算使用天数
-                            DateTime receiveDate = (DateTime)lastOperation.OperationTime;//归还日期
-                            var usedDays = (currentTime.Date - receiveDate.Date).Days + 1; // 使用天数包含当天
+                            DateTime checkOutDate = (DateTime)lastOperation.OperationTime;//领用日期
+                            var usedDays = (currentTime.Date - checkOutDate.Date).Days + 1; // 使用天数包含当天
                             //修改 刀具
                             knife.Status = KnifeStatusEnum.InStock;
                             knife.CurrentCheckOutBy = null;
@@ -725,7 +725,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             knife.LastOperationDate = currentTime;
                             knife.TotalUsedDays += usedDays;//累计使用天数
                             knife.RemainingUsedDays = Math.Max(0, (int)(knife.RemainingUsedDays - usedDays));//剩余使用天数
-                            knife.UpdateBy = LoginUserInfo.ITCode;
+                            knife.UpdateBy = LoginUserInfo.Name;
                             knife.UpdateTime = currentTime;
                             //新增 操作记录-归还
                             DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -747,7 +747,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                                 TotalUsedDays = knife.TotalUsedDays,
                                 CurrentLife = knife.CurrentLife,
                                 GrindNum = knife.GrindCount,
-                                CreateBy = LoginUserInfo.ITCode,
+                                CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime,
                             });
                         }
@@ -780,7 +780,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
 
 
 
-                        knife.UpdateBy = LoginUserInfo.ITCode;
+                        knife.UpdateBy = LoginUserInfo.Name;
                         knife.UpdateTime = currentTime;
                         //新增 操作记录-归还
                         DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -800,7 +800,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             TotalUsedDays = knife.TotalUsedDays,
                             CurrentLife = knife.CurrentLife,
                             GrindNum = knife.GrindCount,
-                            CreateBy = LoginUserInfo.ITCode,
+                            CreateBy = LoginUserInfo.Name,
                             CreateTime = currentTime,
                         });
                     }

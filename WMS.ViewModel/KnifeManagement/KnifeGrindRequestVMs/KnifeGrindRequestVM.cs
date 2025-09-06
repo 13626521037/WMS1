@@ -269,7 +269,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     knife.HandledByName = Entity.HandledBy.Name;
 
                     knife.LastOperationDate = currentTime;
-                    knife.UpdateBy = LoginUserInfo.ITCode;
+                    knife.UpdateBy = LoginUserInfo.Name;
                     knife.UpdateTime = currentTime;
                     //新增 操作记录-归还
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -293,7 +293,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                         GrindNum = line.Knife.GrindCount,
 
                         U9SourceLineID = u9Return.Entity.Lines.Where(x=>x.KnifeNO==knife.SerialNumber).Select(x=>x.PrlineId).First().ToString(),
-                        CreateBy = LoginUserInfo.ITCode,
+                        CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime,
                     });
                 }

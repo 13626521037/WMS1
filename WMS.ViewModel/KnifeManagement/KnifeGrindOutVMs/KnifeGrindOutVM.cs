@@ -303,7 +303,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                     knife.LastOperationDate = currentTime;
                     //刀具剩余天数归零
                     knife.RemainingUsedDays = 0;
-                    knife.UpdateBy = LoginUserInfo.ITCode;
+                    knife.UpdateBy = LoginUserInfo.Name;
                     knife.UpdateTime = currentTime;
                     //新增 操作记录-
                     DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -324,7 +324,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         WhLocationId = line.Knife.WhLocationId,
                         WhLocation = line.Knife.WhLocation,
                         GrindNum = line.Knife.GrindCount,
-                        CreateBy = LoginUserInfo.ITCode,
+                        CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime
 
                     });

@@ -174,7 +174,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 WhLocationId = line.Knife.WhLocationId,
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum = line.Knife.GrindCount,
-                                CreateBy = LoginUserInfo.ITCode,
+                                CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
                         }
@@ -238,7 +238,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 WhLocationId = line.Knife.WhLocationId,
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum = line.Knife.GrindCount,
-                                CreateBy = LoginUserInfo.ITCode,
+                                CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
                         }
@@ -298,7 +298,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         WhLocationId = line.Knife.WhLocationId,
                         WhLocation = line.Knife.WhLocation,
                         GrindNum = line.Knife.GrindCount,
-                        CreateBy = LoginUserInfo.ITCode,
+                        CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime
                     });
                 }

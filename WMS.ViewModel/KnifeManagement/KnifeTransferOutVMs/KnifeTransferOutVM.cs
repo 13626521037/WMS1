@@ -300,7 +300,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                         CurrentLife = knife.CurrentLife,
                         WhLocationId = knife.WhLocationId,
                         GrindNum = knife.GrindCount,
-                        CreateBy = LoginUserInfo.ITCode,
+                        CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime
                     });
                 }

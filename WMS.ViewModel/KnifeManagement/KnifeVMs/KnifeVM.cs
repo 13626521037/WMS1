@@ -31,6 +31,7 @@ using static NPOI.HSSF.Util.HSSFColor;
 using Nancy.Json;
 using Newtonsoft.Json;
 using RestSharp;
+using ICSharpCode.SharpZipLib.Zip;
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
     public partial class KnifeVM : BaseCRUDVM<Knife>
@@ -85,9 +86,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     OperationType = KnifeOperationTypeEnum.Created,
                     OperationTime = currentTime,
                     OperationById = handledBy_operator.ID,
-                    HandledBy = Entity.HandledBy,
-                    HandledById = Entity.HandledById,
-                    HandledByName = Entity.HandledBy.Name,
+                    HandledBy = handledBy,
+                    HandledById = handledBy.ID.ToString(),
+                    HandledByName = handledBy.Name,
                     TotalUsedDays = 0,
                     UsedDays = 0,//Entity.TotalUsedDays,
                     RemainingDays = Entity.RemainingUsedDays,
@@ -98,7 +99,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     U9SourceLineID = operationU9SourceLineID,
 
                     CreateTime = currentTime,
-                    CreateBy = LoginUserInfo.ITCode,
+                    CreateBy = LoginUserInfo.Name,
                 });
                 DC.SaveChanges();
             }
@@ -1539,7 +1540,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     GrindNum = knife.GrindCount,
                     BeforeStatus = beforeKnifeStatus,
                     AfterStatus = afterKnifeStatus,
-                    CreateBy = LoginUserInfo.ITCode,
+                    CreateBy = LoginUserInfo.Name,
                     CreateTime = currentTime,
                 });
 
@@ -1608,6 +1609,308 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
            
 
             return rr;
+        }
+
+
+        //库存调整_刀具部分  盘盈与盘亏
+        public void DoInventoryAdjust_Knifes(List<(List<Guid> knifeids_surplus, Guid whLocationId)> knifeInfos_surplus, List<Guid> knifeids_loss,string docNo)
+        {
+            try
+            {
+                var currentTime = DateTime.Now;
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
+                if(handledBy == null)
+                {
+                    MSD.AddModelError("", "未检测到登录人");
+                    return;
+                }
+                var handledBy_operator = DC.Set<BaseOperator>()
+                                   .Include(x => x.Department).ThenInclude(x => x.Organization)
+                                   .FirstOrDefault(x => x.Code== LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//操作人人_业务员类型
+                if (handledBy_operator == null)
+                {
+                    MSD.AddModelError("", "未检测到操作人 请在U9配置当前登录人的在刀具中心组织下的业务员后同步到G2 ");
+                    return;
+                }
+                #region 盘亏
+                var knifes_loss = DC.Set<Knife>()
+                    .Include(x => x.WhLocation)
+                    .Where(x => knifeids_loss.Contains(x.ID))
+                    .ToList();
+                if (knifes_loss.Count > 0)//盘亏只有一种 在库变成盘亏
+                {
+                    foreach (var k in knifes_loss)
+                    {
+                        var usedDays = k.RemainingUsedDays;
+                        //刀变状态
+                        k.Status = KnifeStatusEnum.inventoryLoss;
+                        k.RemainingUsedDays = 0;
+                        k.HandledByName = handledBy.Name;
+                        k.HandledBy = handledBy;
+                        k.HandledById = handledBy.ID.ToString();
+                        k.LastOperationDate = currentTime;
+
+                        k.UpdateBy = handledBy.Name;
+                        k.UpdateTime = currentTime;
+                        //操作记录
+                        DC.Set<KnifeOperation>().Add(new KnifeOperation()
+                        {
+                            Knife = k,
+                            KnifeId = k.ID,
+                            DocNo = docNo,
+                            OperationType = KnifeOperationTypeEnum.inventoryLoss,
+                            OperationTime = currentTime,
+                            OperationBy = handledBy_operator,
+                            OperationById = handledBy_operator.ID,
+                            HandledBy = handledBy,
+                            HandledById = handledBy.ID.ToString(),
+                            HandledByName = handledBy.Name,
+                            WhLocation = k.WhLocation,
+                            WhLocationId = k.WhLocationId,
+
+                            UsedDays = usedDays,
+                            TotalUsedDays = k.TotalUsedDays,
+                            RemainingDays =0,
+                            CurrentLife = k.CurrentLife,
+                            GrindNum =k.GrindCount,
+
+                            BeforeStatus = KnifeStatusEnum.InStock,
+                            AfterStatus = KnifeStatusEnum.inventoryLoss,
+
+                            CreateTime = currentTime,
+                            CreateBy = handledBy.Name,
+                        });
+                    }
+
+
+                }
+                #endregion
+                #region 盘盈
+                if (knifeInfos_surplus!=null&&knifeInfos_surplus.Count > 0)
+                {
+                    #region  G2系统内的操作
+                    foreach (var(knifeids_surplus, whLocationId) in knifeInfos_surplus)
+                    {
+                        var knifes_surplus = DC.Set<Knife>()
+                            .Include(x => x.WhLocation)
+                            .Where(x => knifeids_surplus.Contains(x.ID))
+                            .ToList();
+                        var whLocation = DC.Set<BaseWhLocation>()
+                            .Where(x => x.ID == whLocationId)
+                            .FirstOrDefault();
+                        if(whLocation == null)
+                        {
+                            MSD.AddModelError("", "未检测到有效的库位");
+                            return;
+                        }
+                        if (knifes_surplus.Count > 0)
+                        {
+                            foreach (var k in knifes_surplus)//变盘盈 不同状态不同的操作 
+                            {
+                                switch (k.Status)
+                                {
+                                    
+                                    case KnifeStatusEnum.inventoryLoss:
+                                        #region 盘亏的刀允许盘盈 
+                                        //刀变状态
+                                        k.Status = KnifeStatusEnum.InStock;
+                                        k.HandledByName = handledBy.Name;
+                                        k.HandledBy = handledBy;
+                                        k.HandledById = handledBy.ID.ToString();
+                                        k.LastOperationDate = currentTime;
+                                        k.UpdateBy = handledBy.Name;
+                                        k.UpdateTime = currentTime;
+                                        //操作记录
+                                        DC.Set<KnifeOperation>().Add(new KnifeOperation()
+                                        {
+                                            Knife = k,
+                                            KnifeId = k.ID,
+                                            DocNo = docNo,
+                                            OperationType = KnifeOperationTypeEnum.inventorySurplus,
+                                            OperationTime = currentTime,
+                                            OperationBy = handledBy_operator,
+                                            OperationById = handledBy_operator.ID,
+                                            HandledBy = handledBy,
+                                            HandledById = handledBy.ID.ToString(),
+                                            HandledByName = handledBy.Name,
+                                            WhLocation = k.WhLocation,
+                                            WhLocationId = k.WhLocationId,
+
+
+                                            UsedDays = 0,
+                                            TotalUsedDays = k.TotalUsedDays,
+                                            RemainingDays = k.RemainingUsedDays,
+                                            CurrentLife = k.CurrentLife,
+                                            GrindNum = k.GrindCount,
+
+                                            BeforeStatus = KnifeStatusEnum.inventoryLoss,
+                                            AfterStatus = KnifeStatusEnum.InStock,
+
+                                            CreateTime = currentTime,
+                                            CreateBy = handledBy.Name,
+                                        });
+                                        #endregion
+                                        break;
+                                    //领用的刀报错
+                                    case KnifeStatusEnum.CheckOut:
+                                        MSD.AddModelError("", $"{k.SerialNumber}状态为领用 不允许盘盈");
+                                        return;
+
+                                        /*#region 领用的刀变盘盈 相当于归还 写完在注释掉
+                                        //计算领用日期使用天数包含当天
+                                        DateTime checkOutDate = (DateTime)k.LastOperationDate;
+                                        var usedDays = (currentTime.Date - checkOutDate.Date).Days + 1; 
+                                        //修改 刀具
+                                        k.Status = KnifeStatusEnum.InStock;
+                                        k.CurrentCheckOutBy = null;
+                                        k.CurrentCheckOutById = null;
+                                        k.HandledBy = handledBy;
+                                        k.HandledById = handledBy.ID.ToString();
+                                        k.HandledByName = handledBy.Name;
+                                        k.WhLocation = whLocation;
+                                        k.WhLocationId = whLocation.ID;
+                                        k.LastOperationDate = currentTime;
+                                        k.TotalUsedDays += usedDays;//累计使用天数
+                                        k.RemainingUsedDays = Math.Max(0, (int)(k.RemainingUsedDays - usedDays));//剩余使用天数
+                                        k.UpdateBy = handledBy.Name;
+                                        k.UpdateTime = currentTime;
+                                        //新增 操作记录-盘盈
+                                        DC.Set<KnifeOperation>().Add(new KnifeOperation
+                                        {
+                                            KnifeId = k.ID,
+                                            DocNo = docNo,
+                                            OperationType = KnifeOperationTypeEnum.inventorySurplus,
+                                            OperationTime = currentTime,
+                                            HandledBy = handledBy,
+                                            HandledById = handledBy.ID.ToString(),
+                                            HandledByName = handledBy.Name,
+                                            OperationBy = handledBy_operator,//操作人=归还人
+                                            OperationById = handledBy_operator.ID,//操作人=归还人
+                                            WhLocation = whLocation,
+                                            WhLocationId = whLocation.ID,
+
+                                            UsedDays = usedDays,
+                                            RemainingDays = k.RemainingUsedDays,
+                                            TotalUsedDays = k.TotalUsedDays,
+                                            CurrentLife = k.CurrentLife,
+                                            GrindNum = k.GrindCount,
+                                            BeforeStatus = KnifeStatusEnum.CheckOut,
+                                            AfterStatus = KnifeStatusEnum.InStock,
+                                            CreateBy = handledBy.Name,
+                                            CreateTime = currentTime,
+                                        });
+                                        break;
+                                    #endregion*/
+
+                                    //调拨的刀报错
+                                    case KnifeStatusEnum.Transferring:
+                                        MSD.AddModelError("", $"{k.SerialNumber}状态为调拨 不允许盘盈");
+                                        return;
+
+                                        /*#region 调拨的刀盘盈
+
+                                //修改 刀具
+                                k.Status = KnifeStatusEnum.InStock;
+                                k.LastOperationDate = currentTime;
+
+                                k.HandledBy = handledBy;
+                                k.HandledById = handledBy.ID.ToString();
+                                k.HandledByName = handledBy.Name;
+                                k.WhLocation = whLocation;
+                                k.WhLocationId = whLocation.ID;
+
+                                k.UpdateBy = handledBy.Name;
+                                k.UpdateTime = currentTime;
+                                //新增 操作记录-盘盈
+                                DC.Set<KnifeOperation>().Add(new KnifeOperation
+                                {
+                                    KnifeId = k.ID,
+                                    DocNo = docNo,
+                                    OperationType = KnifeOperationTypeEnum.inventorySurplus,
+                                    OperationTime = currentTime,
+                                    HandledBy = handledBy,
+                                    HandledById = handledBy.ID.ToString(),
+                                    HandledByName = handledBy.Name,
+                                    OperationBy = handledBy_operator,//操作人=归还人
+                                    OperationById = handledBy_operator.ID,//操作人=归还人
+                                    WhLocation = whLocation,
+                                    WhLocationId = whLocation.ID,
+
+                                    UsedDays = 0,
+                                    RemainingDays = k.RemainingUsedDays,
+                                    TotalUsedDays = k.TotalUsedDays,
+                                    CurrentLife = k.CurrentLife,    
+                                    GrindNum = k.GrindCount,
+                                    BeforeStatus = KnifeStatusEnum.Transferring,
+                                    AfterStatus = KnifeStatusEnum.InStock,
+                                    CreateBy = handledBy.Name,
+                                    CreateTime = currentTime,
+                                });
+                                //对应的调出单的行关闭 以及可能的单关闭
+                                var knifeTranferOutLine = DC.Set<KnifeTransferOutLine>()
+                                    .Include(x => x.KnifeTransferOut).ThenInclude(x=>x.KnifeTransferOutLine_KnifeTransferOut)
+                                    .Where(x => x.KnifeTransferOut.Status == KnifeOrderStatusEnum.Approved)
+                                    .Where(x => x.KnifeId == k.ID &&x.Status == KnifeOrderStatusEnum.Approved)
+                                    .FirstOrDefault();
+                                if (knifeTranferOutLine == null)
+                                {
+                                    MSD.AddModelError("", $"{k.SerialNumber}对应的调出行已关闭/不存在 ");
+                                    return;
+                                }
+                                else
+                                {
+                                    knifeTranferOutLine.Status = KnifeOrderStatusEnum.SuspendClose;
+                                    if (knifeTranferOutLine.KnifeTransferOut.KnifeTransferOutLine_KnifeTransferOut.Where(x => x.Status == KnifeOrderStatusEnum.Approved).ToList().Count == 0)
+                                    {
+                                        knifeTranferOutLine.KnifeTransferOut.Status = KnifeOrderStatusEnum.SuspendClose;
+                                    }
+                                }
+                                break;
+                                #endregion*/
+
+                                    //不良退回的刀报错
+                                    case KnifeStatusEnum.DefectiveReturned:
+                                        MSD.AddModelError("", $"{k.SerialNumber}状态为不良退回 条码已失效");
+                                        return;
+                                    case KnifeStatusEnum.Scrapped:
+                                        MSD.AddModelError("", $"{k.SerialNumber}状态为报废 不允许盘盈");
+                                        return;
+                                    case KnifeStatusEnum.ScrapRequested:
+                                        MSD.AddModelError("", $"{k.SerialNumber}状态为报废申请 不允许盘盈");
+                                        return;
+                                    case KnifeStatusEnum.GrindRequested:
+                                        MSD.AddModelError("", $"{k.SerialNumber}状态为修磨申请 不允许盘盈");
+                                        return;
+                                    case KnifeStatusEnum.GrindingOut:
+                                        MSD.AddModelError("", $"{k.SerialNumber}状态为修磨出库 不允许盘盈");
+                                        return;
+                                    default:
+                                        MSD.AddModelError("", $"{k.SerialNumber}未检测到有效的状态");
+                                        return;
+                                }
+                            }
+                        }
+                    }
+                    #endregion
+
+                    #region  U9上的操作
+                    //修磨申请-关闭请购单,采购单 盘点了部分的话?
+                    //修磨出库-收货单删除(不一定有) 采购单/行 删除/关闭 请购行-短缺关闭  详细?
+                    //报废状态 不涉及U9 OA?部分盘盈?
+                    //报废申请状态  考虑一下?
+                    //先不提前做了 后期有需求提出后再考虑开发 太早改可能变动较大用不上
+                    #endregion
+                }
+                #endregion
+
+                DC.SaveChanges();
+
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", $"库存调整_刀具部分异常:" + e.Message);
+                return;
+            }
         }
 
     }

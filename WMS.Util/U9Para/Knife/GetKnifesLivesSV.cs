@@ -114,12 +114,12 @@ namespace WMS.Util.U9Para.Knife
     public class U9KnifeLivesReturn_Line
     {
         public string ItemMaster { get; set; }
-        public int CurrentLife { get; set; }
-        public int FirstDepreciationLife { get; set; }
-        public int SecondDepreciationLife { get; set; }
-        public int ThirdDepreciationLife { get; set; }
-        public int FourthDepreciationLife { get; set; }
-        public int FifthDepreciationLife { get; set; }
+        public decimal CurrentLife { get; set; }
+        public decimal FirstDepreciationLife { get; set; }
+        public decimal SecondDepreciationLife { get; set; }
+        public decimal ThirdDepreciationLife { get; set; }
+        public decimal FourthDepreciationLife { get; set; }
+        public decimal FifthDepreciationLife { get; set; }
         public bool IsAutoSync { get; set; }
         public bool IsActive { get; set; }
         public bool LedgerIncluded { get; set; }

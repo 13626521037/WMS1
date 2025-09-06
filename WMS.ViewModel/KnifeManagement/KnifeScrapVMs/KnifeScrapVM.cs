@@ -334,7 +334,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum = knife.GrindCount,
                                 IsAccident = line.IsAccident,
-                                CreateBy = LoginUserInfo.ITCode,
+                                CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
 
@@ -399,7 +399,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                                 WhLocation = line.Knife.WhLocation,
                                 GrindNum =knife.GrindCount,
                                 IsAccident = line.IsAccident,
-                                CreateBy = LoginUserInfo.ITCode,
+                                CreateBy = LoginUserInfo.Name,
                                 CreateTime = currentTime
                             });
                             //knife.RemainingUsedDays = 0;//剩余使用天数归零 为了操作记录里写入剩余使用天数所以后置
@@ -691,7 +691,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         WhLocation = line.Knife.WhLocation,
                         GrindNum = line.Knife.GrindCount,
 
-                        CreateBy = LoginUserInfo.ITCode,
+                        CreateBy = LoginUserInfo.Name,
                         CreateTime = currentTime
                     });
 
