@@ -229,9 +229,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                     .FirstOrDefault(x => x.ID == Entity.ID);
                 var currentTime = DateTime.Now;
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
+                if(handledBy is null)
+                {
+                    MSD.AddModelError("", $"未检测到有效的登录人");
+                    return;
+                }
                 var handledBy_operator = DC.Set<BaseOperator>()
                    .Include(x => x.Department)
                        .ThenInclude(x => x.Organization)
+                       .Where(x => x.IsValid == true)
                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode&&x.Department.Organization.Code=="0405");//领用人_业务员类型 必定属于刀具中心
                 if(handledBy_operator is null)
                 {

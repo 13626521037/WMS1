@@ -72,10 +72,21 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             {
                 DoAdd();
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
+                if (handledBy is null)
+                {
+                    MSD.AddModelError("", "未找到有效的仓管员");
+                    return;
+                }
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
+                    .Where(x => x.IsValid == true)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                if (handledBy_operator is null)
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
+                    return;
+                }
                 var currentTime = DateTime.Now;
                 //  新增刀具时 操作记录-建档
                 DC.Set<KnifeOperation>().Add(new KnifeOperation
@@ -320,11 +331,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 }
                 //3.4 组合刀具有效性校验 准备数据   
                 var currentTime = DateTime.Now;//当前时间
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
+                if (handledBy is null)
+                {
+                    MSD.AddModelError("", "未找到有效的仓管员");
+                    return;
+                }
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);//经办人_业务员类型
+                    .Where(x => x.IsValid == true)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                if (handledBy_operator is null)
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
+                    return;
+                }
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
 
                 var combineKnifeIds = knifeCombine.KnifeCombineLine_KnifeCombine.Select(line => (Guid)line.KnifeId).ToList();//组合单的所有行的刀id
@@ -711,11 +733,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
                 //校验通过 进行修改 给两个vm赋值
                 //先调出
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
+                if (handledBy is null)
+                {
+                    MSD.AddModelError("", "未找到有效的仓管员");
+                    return;
+                }
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode);//经办人_业务员类型
+                    .Where(x => x.IsValid == true)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                if (handledBy_operator is null)
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
+                    return;
+                }
                 var currentTime = DateTime.Now;//当前时间
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeTransferOutDocNo = DocNoVm.GetSequence("KnifeTransferOutRule", tran);//生成调出单单号

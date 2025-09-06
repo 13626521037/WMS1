@@ -281,18 +281,28 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         return;
                     }
                 }
-
-                //修改阶段
                 var currentTime = DateTime.Now;
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
+                if (handledBy is null)
+                {
+                    MSD.AddModelError("", "未找到有效的仓管员");
+                    return;
+                }
                 var handledBy_operator = DC.Set<BaseOperator>()
-                     .Include(x => x.Department)
+                    .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
+                    .Where(x => x.IsValid == true)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                if (handledBy_operator is null)
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
+                    return;
+                }
                 var knifes = Entity.KnifeScrapLine_KnifeScrap
                     .Select(x => x.Knife)
                     .ToList();
 
+                //修改阶段
                 switch (Entity.DocType)
                 {
                     case KnifeScrapTypeEnum.NormalScrap://正常报废
@@ -472,17 +482,24 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                     MSD.AddModelError("", $"报废单{Entity.DocNo}已关闭 ");
                     return;
                 }
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ID.ToString() == Entity.HandledById);
-                var handledBy_operator = DC.Set<BaseOperator>()
-                     .Include(x => x.Department)
-                        .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code == handledBy.ITCode && x.Department.Organization.Code == "0405");
-                if(handledBy_operator is null)
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
+                if (handledBy is null)
                 {
-                    MSD.AddModelError("", $"{handledBy.ITCode}在刀具中心的操作人未配置 请配置后同步到g2");
+                    MSD.AddModelError("", "未找到有效的仓管员");
                     return;
                 }
-                
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .Where(x => x.IsValid == true)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                if (handledBy_operator is null)
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
+                    return;
+                }
+
+
                 //校验阶段 :审核单单据状态正常  
                 if (string.IsNullOrEmpty(Entity.DocNo))
                 {
@@ -604,15 +621,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
                 var currentTime = DateTime.Now;
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);
-                var handledBy_operator = DC.Set<BaseOperator>()
-                     .Include(x => x.Department)
-                        .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");
-
-                if(handledBy is null)
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
+                if (handledBy is null)
                 {
-                    MSD.AddModelError("", "未检测到登录人");
+                    MSD.AddModelError("", "未找到有效的仓管员");
+                    return;
+                }
+                var handledBy_operator = DC.Set<BaseOperator>()
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .Where(x => x.IsValid == true)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                if (handledBy_operator is null)
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
                     return;
                 }
                 //重载entity

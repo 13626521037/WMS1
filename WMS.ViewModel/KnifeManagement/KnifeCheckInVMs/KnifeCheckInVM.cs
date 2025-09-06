@@ -144,7 +144,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                     return;
                 }
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
-
+                if (handledBy is null)
+                {
+                    MSD.AddModelError("", "未找到有效的仓管员");
+                    return;
+                }
                 //特化参数
                 var knifeCombines = new List<KnifeCombine>();//组合单
                 var knifes = new List<Knife>();//错领和普通的都用这个  刀具
@@ -301,6 +305,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                 Entity.CheckInBy = checkInBy;
                 Entity.CheckInById = checkInBy.ID;
                 Entity.HandledBy = handledBy;
+                Entity.HandledById = handledBy.ID.ToString();
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.Status = KnifeOrderStatusEnum.Open;
                 Entity.WareHouseId = whid;

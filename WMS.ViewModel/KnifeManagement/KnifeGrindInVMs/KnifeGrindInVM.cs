@@ -312,11 +312,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     .Include(x=>x.KnifeGrindInLine_KnifeGrindIn).ThenInclude(x=>x.Knife).ThenInclude(x => x.ItemMaster)
                     .Where(x => x.ID == Entity.ID).FirstOrDefault();
                 var currentTime = DateTime.Now;
-                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人
+                var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//仓管员
+                if (handledBy is null)
+                {
+                    MSD.AddModelError("", "未找到有效的仓管员");
+                    return;
+                }
                 var handledBy_operator = DC.Set<BaseOperator>()
-                                   .Include(x => x.Department)
-                                       .ThenInclude(x => x.Organization)
-                                   .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//操作人人_业务员类型
+                    .Include(x => x.Department)
+                        .ThenInclude(x => x.Organization)
+                    .Where(x => x.IsValid == true)
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                if (handledBy_operator is null)
+                {
+                    MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
+                    return;
+                }
                 Entity.Status = KnifeOrderStatusEnum.Approved;
                 Entity.HandledById = handledBy.ID.ToString();
                 Entity.ApprovedTime = currentTime;

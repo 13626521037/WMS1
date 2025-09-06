@@ -606,6 +606,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
+                    .Where(x => x.IsValid == true)
                     .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
                 if (handledBy_operator is null)
                 {
