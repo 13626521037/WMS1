@@ -127,6 +127,8 @@ namespace WMS.Model.PurchaseManagement
         [Display(Name = "跳过检验")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public bool? NoInspect { get; set; }
+        [Timestamp] // 使用Timestamp特性标记为并发令牌
+        public byte[] RowVersion { get; set; }
 
         [NotMapped]
         public string SyncWareHouse { get; set; }

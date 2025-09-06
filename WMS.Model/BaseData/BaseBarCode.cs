@@ -131,6 +131,8 @@ namespace WMS.Model.BaseData
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("扩展字段15")]
         public string ExtendedFields15 { get; set; }
+        [Timestamp] // 使用Timestamp特性标记为并发令牌
+        public byte[] RowVersion { get; set; }
 
         [Display(Name = "料品")]
         [Comment("料品")]

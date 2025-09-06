@@ -67,6 +67,8 @@ namespace WMS.Model.BaseData
         [Comment("冻结状态")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public FrozenStatusEnum? FrozenStatus { get; set; }
+        [Timestamp] // 使用Timestamp特性标记为并发令牌
+        public byte[] RowVersion { get; set; }
         [Display(Name = "_Model._InventoryPalletVirtualLine._BaseInventory")]
         [InverseProperty("BaseInventory")]
         public List<InventoryPalletVirtualLine> InventoryPalletVirtualLine_BaseInventory { get; set; }

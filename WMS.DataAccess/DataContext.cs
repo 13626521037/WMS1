@@ -492,6 +492,38 @@ namespace WMS.DataAccess
              * WHERE IsAbandoned=0
              * */
 
+            #region 并发令牌
+
+            modelBuilder.Entity<Knife>()
+                .Property(p => p.RowVersion)
+                .IsRowVersion();
+
+            modelBuilder.Entity<BaseInventory>()
+                .Property(p => p.RowVersion)
+                .IsRowVersion();
+
+            modelBuilder.Entity<BaseSequenceRecords>()
+                .Property(p => p.RowVersion)
+                .IsRowVersion();
+
+            modelBuilder.Entity<BaseBarCode>()
+                .Property(p => p.RowVersion)
+                .IsRowVersion();
+
+            modelBuilder.Entity<InventoryPalletVirtualLine>()
+                .Property(p => p.RowVersion)
+                .IsRowVersion();
+
+            modelBuilder.Entity<InventoryStockTakingLine>()
+                .Property(p => p.RowVersion)
+                .IsRowVersion();
+
+            modelBuilder.Entity<PurchaseReceivementLine>()
+                .Property(p => p.RowVersion)
+                .IsRowVersion();
+
+            #endregion
+
             base.OnModelCreating(modelBuilder);
         }
     }

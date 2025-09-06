@@ -41,7 +41,8 @@ namespace WMS.Model.InventoryManagement
         [StringLength(500, ErrorMessage = "Validate.{0}stringmax{1}")]
         [Comment("备注")]
         public string Memo { get; set; }
-
-	}
+        [Timestamp] // 使用Timestamp特性标记为并发令牌
+        public byte[] RowVersion { get; set; }
+    }
 
 }

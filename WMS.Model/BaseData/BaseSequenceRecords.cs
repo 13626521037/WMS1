@@ -34,6 +34,8 @@ namespace WMS.Model.BaseData
         [Comment("流水值")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public int? SerialValue { get; set; }
+        [Timestamp] // 使用Timestamp特性标记为并发令牌
+        public byte[] RowVersion { get; set; }
         [Display(Name = "_Model._BaseSequenceRecordsDetail._BaseSequenceRecords")]
         [InverseProperty("BaseSequenceRecords")]
         public List<BaseSequenceRecordsDetail> BaseSequenceRecordsDetail_BaseSequenceRecords { get; set; }

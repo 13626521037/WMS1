@@ -110,7 +110,8 @@ namespace WMS.Model.KnifeManagement
         [Display(Name = "经办人姓名")]
         [Comment("经办人姓名")]
         public string HandledByName { get; set; }
-        
+        [Timestamp] // 使用Timestamp特性标记为并发令牌
+        public byte[] RowVersion { get; set; }
 
         [Display(Name = "_Model._KnifeOperation._Knife")]
         [InverseProperty("Knife")]
