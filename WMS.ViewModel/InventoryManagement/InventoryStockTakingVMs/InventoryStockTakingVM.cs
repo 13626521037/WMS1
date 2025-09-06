@@ -536,6 +536,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                         .Include(x => x.InventoryStockTakingLocations_StockTaking).ThenInclude(x => x.Location)
                         .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.ItemMaster)
                         .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.Inventory)
+                        .Include(x => x.InventoryStockTakingLine_StockTaking).ThenInclude(x => x.Knife)
                         .FirstOrDefault(x => x.ID == docGuid);
                     if (stockTaking == null)
                     {
@@ -555,6 +556,13 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                         {
                             line.Seiban = "";
                         }
+                    }
+                    var errorGainKnife = stockTaking.InventoryStockTakingLine_StockTaking?.Find(x => x.GainLossStatus == GainLossStatusEnum.Gain
+                        && x.IsKnifeLedger == true && x.Knife != null && x.Knife.Status != KnifeStatusEnum.inventoryLoss);
+                    if (errorGainKnife != null)
+                    {
+                        MSD.AddModelError("", $"盘点单存在非盘亏状态的刀具盘盈，不允许进行审核。序列号：{errorGainKnife.SerialNumber}");
+                        return;
                     }
 
                     // 获取盘点单差异（按料品+番号统计汇总）
