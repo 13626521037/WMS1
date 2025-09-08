@@ -31,6 +31,7 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
                 //this.MakeAction("PrintSupplier","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PrintManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 //this.MakeAction("PrintSupplier","PrintSupplierExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PrintManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
                 this.MakeAction("PrintSupplier", "Print", "打印", "打印", GridActionParameterTypesEnum.SingleId, "PrintManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
+                this.MakeAction("PrintSupplier", "CustomPrint", "自定义打印", "自定义打印", GridActionParameterTypesEnum.SingleId, "PrintManagement", dialogHeight: 800, dialogWidth: 1000).SetShowInRow(true).SetHideOnToolBar(true),
             };
         }
 
@@ -73,7 +74,7 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
                 //this.MakeGridHeader(x => x.CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
                 //this.MakeGridHeader(x => x.UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
 
-                this.MakeGridHeaderAction(width: 100)
+                this.MakeGridHeaderAction(width: 170)
             };
         }
 

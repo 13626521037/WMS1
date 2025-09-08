@@ -81,6 +81,10 @@ namespace WMS.Model.PrintManagement
         [Display(Name = "装箱数")]
         [NotMapped]
         public decimal? PackingQty { get; set; }
+
+        [Display(Name = "自定义数量")]
+        [NotMapped]
+        public string CustomQty { get; set; }
     }
 
 }

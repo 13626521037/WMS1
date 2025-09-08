@@ -181,5 +181,72 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
                 return "";
             }
         }
+
+        /// <summary>
+        /// 生成自定义打印数据
+        /// </summary>
+        public string CreateCustomPrintData(List<decimal> qtys)
+        {
+            CreatePrintDataPara data = new CreatePrintDataPara();
+            data.ModuleId = SelectedPrintModule;
+            data.OperatorName = LoginUserInfo.Name;
+            data.Records = new List<CreatePrintDataLinePara>();
+            // 限制打印数量为50张
+            if (qtys.Count > 50)
+            {
+                MSD.AddModelError("", "单次打印数量不能超过50张");
+                return "";
+            }
+            BaseItemMaster item = DC.Set<BaseItemMaster>().Include(x => x.Organization).Include(x => x.StockUnit).Where(x => x.ID == Entity.ItemId).AsNoTracking().FirstOrDefault();
+            BaseSupplier supplier = DC.Set<BaseSupplier>().Where(x => x.ID == Entity.SupplierId).AsNoTracking().FirstOrDefault();
+            foreach (var qty in qtys)
+            {
+                // 对每一张标签生成条码记录
+                BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+                string barcode = barCodeVM.CreateBarCode(false, item.Code, qty, Entity.DocNo, Entity.DocLineNo ?? 0, item.Organization.Code, entity: new BaseBarCode { ExtendedFields1 = supplier.Code });
+                if (!MSD.IsValid)
+                {
+                    return "";
+                }
+                if (string.IsNullOrEmpty(barcode))
+                {
+                    MSD.AddModelError("", "生成条码失败");
+                    return "";
+                }
+                CreatePrintDataLinePara line = new CreatePrintDataLinePara();
+                line.Fields = [
+                    new CreatePrintDataSubLinePara { FieldName = "单号", FieldValue = Entity.DocNo },
+                    new CreatePrintDataSubLinePara { FieldName = "品名", FieldValue = item.Name },
+                    new CreatePrintDataSubLinePara { FieldName = "料号", FieldValue = item.Code },
+                    new CreatePrintDataSubLinePara { FieldName = "规格", FieldValue = item.SPECS },
+                    new CreatePrintDataSubLinePara { FieldName = "批号", FieldValue = Entity.BatchNumber },
+                    new CreatePrintDataSubLinePara { FieldName = "重量", FieldValue = Entity.Weight.ToString() },
+                    new CreatePrintDataSubLinePara { FieldName = "日期", FieldValue = DateTime.Now.Date.ToString("yyyy-MM-dd") },
+                    new CreatePrintDataSubLinePara { FieldName = "供应商编码", FieldValue = supplier.Code },
+                    new CreatePrintDataSubLinePara { FieldName = "番号", FieldValue = Entity.Seiban },
+                    new CreatePrintDataSubLinePara { FieldName = "番号随机码", FieldValue = Entity.SeibanRandom },
+                    new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = qty.ToString() },
+                    new CreatePrintDataSubLinePara { FieldName = "序列号", FieldValue = barcode }
+                ];
+                data.Records.Add(line);
+            }
+
+            string printServer = Wtm.ConfigInfo.AppSettings["PrintServer"];
+            PrintApiHelper apiHelper = new PrintApiHelper(printServer);
+            ReturnResult rr = apiHelper.CreatePrintData(data);
+            if (rr.Success)
+            {
+                if (string.IsNullOrEmpty(rr.Msg))
+                {
+                    MSD.AddModelError("", "生成打印数据失败");
+                }
+                return rr.Msg;
+            }
+            else
+            {
+                MSD.AddModelError("", rr.Msg);
+                return "";
+            }
+        }
     }
 }
