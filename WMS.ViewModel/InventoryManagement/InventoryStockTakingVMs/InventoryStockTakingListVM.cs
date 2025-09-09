@@ -38,6 +38,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         {
             return new List<GridColumn<InventoryStockTaking_View>>{
                 
+                this.MakeGridHeader(x => x.ID, width: 240).SetHide(),
                 this.MakeGridHeader(x => x.InventoryStockTaking_ErpID).SetTitle(@Localizer["Page.ERP单据ID"].Value).SetHide(),
                 this.MakeGridHeader(x => x.InventoryStockTaking_DocNo, width: 105).SetTitle(@Localizer["Page.单号"].Value).SetFixed(GridColumnFixedEnum.Left),
                 //this.MakeGridHeader(x => x.InventoryStockTaking_Dimension).SetTitle(@Localizer["Page.盘点维度"].Value),

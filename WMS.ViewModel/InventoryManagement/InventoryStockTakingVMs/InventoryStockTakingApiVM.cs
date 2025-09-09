@@ -761,6 +761,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     Qty = line.Qty,
                     StockTakingQty = line.StockTakingQty,
                     IsKnifeLedger = line.IsKnifeLedger,
+                    Status = (int)line.GainLossStatus,
+                    StatusName = line.GainLossStatus.GetEnumDisplayName(),
                 };
                 ret.Add(lineRet);
             }

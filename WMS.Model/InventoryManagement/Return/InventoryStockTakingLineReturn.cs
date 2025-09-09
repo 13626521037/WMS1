@@ -31,5 +31,9 @@ namespace WMS.Model.InventoryManagement
         public decimal? StockTakingQty { get; set; }
 
         public bool? IsKnifeLedger { get; set; }
+
+        public int Status { get; set; }
+
+        public string StatusName { get; set; }
     }
 }
