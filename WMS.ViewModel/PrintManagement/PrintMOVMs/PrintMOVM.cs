@@ -131,20 +131,22 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
                 return "";
             }
             BaseItemMaster item = DC.Set<BaseItemMaster>().Include(x => x.Organization).Include(x => x.StockUnit).Where(x => x.ID == Entity.ItemId).AsNoTracking().FirstOrDefault();
-            foreach (var qty in qtys)
+            
+            // 对每一张标签生成条码记录
+            BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+            //string barcode = barCodeVM.CreateBarCode(false, item.Code, qty, Entity.DocNo, 0, item.Organization.Code);
+            List<(string, decimal)> barcodes = barCodeVM.CreateBarCodes(item.Code, qtys, Entity.DocNo, 0, item.Organization.Code);
+            if (!MSD.IsValid)
             {
-                // 对每一张标签生成条码记录
-                BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
-                string barcode = barCodeVM.CreateBarCode(false, item.Code, qty, Entity.DocNo, 0, item.Organization.Code);
-                if (!MSD.IsValid)
-                {
-                    return "";
-                }
-                if (string.IsNullOrEmpty(barcode))
-                {
-                    MSD.AddModelError("", "生成条码失败");
-                    return "";
-                }
+                return "";
+            }
+            if (barcodes == null || barcodes.Count == 0)
+            {
+                MSD.AddModelError("", "生成条码失败");
+                return "";
+            }
+            foreach (var barcode in barcodes)
+            {
                 CreatePrintDataLinePara line = new CreatePrintDataLinePara();
                 line.Fields = [
                     new CreatePrintDataSubLinePara { FieldName = "客户编码", FieldValue = Entity.CustomerCode },
@@ -156,13 +158,13 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
                     new CreatePrintDataSubLinePara { FieldName = "番号", FieldValue = Entity.Seiban },
                     new CreatePrintDataSubLinePara { FieldName = "番号随机码", FieldValue = Entity.SeibanRandom },
                     new CreatePrintDataSubLinePara { FieldName = "批号", FieldValue = Entity.BatchNumber },
-                    new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = qty.ToString() },
+                    new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = barcode.Item2.ToString() },
                     new CreatePrintDataSubLinePara { FieldName = "单号", FieldValue = Entity.DocNo },
                     new CreatePrintDataSubLinePara { FieldName = "单号转换", FieldValue = Entity.DocNoChange },
                     new CreatePrintDataSubLinePara { FieldName = "地点", FieldValue = Entity.LocationName },
                     new CreatePrintDataSubLinePara { FieldName = "日期", FieldValue = DateTime.Now.Date.ToString("yyyy-MM-dd") },
                     new CreatePrintDataSubLinePara { FieldName = "序列号", FieldValue = barCodeVM.Entity.Sn },
-                    new CreatePrintDataSubLinePara { FieldName = "条码", FieldValue = barcode }
+                    new CreatePrintDataSubLinePara { FieldName = "条码", FieldValue = barcode.Item1 }
                 ];
                 data.Records.Add(line);
             }

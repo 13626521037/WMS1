@@ -9,6 +9,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using System.Collections.Generic;
 using WMS.Model;
 using WMS.ViewModel.PrintManagement.PrintSupplierVMs;
+using WMS.Util;
 
 namespace WMS.PrintManagement.Controllers
 {
@@ -108,8 +109,8 @@ namespace WMS.PrintManagement.Controllers
         public IActionResult Print(string ID)
         {
             PrintSupplierVM vm = Wtm.CreateVM<PrintSupplierVM>(ID);
-            vm.Entity.PrintQty = vm.Entity.ValidQty;
-            vm.Entity.PackingQty = vm.Entity.ValidQty;
+            vm.Entity.PrintQty = vm.Entity.ValidQty.TrimZero();
+            vm.Entity.PackingQty = vm.Entity.ValidQty.TrimZero();
             vm.InitPrintModules();
             if (!ModelState.IsValid)
             {

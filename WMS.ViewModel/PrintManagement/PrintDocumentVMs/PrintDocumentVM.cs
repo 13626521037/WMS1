@@ -1,17 +1,17 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Client;
+using NetTopologySuite.Index.HPRtree;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
-using Microsoft.EntityFrameworkCore;
-
-using WMS.Model.PrintManagement;
 using WMS.Model;
-using Microsoft.Identity.Client;
-using WMS.Util;
 using WMS.Model.BaseData;
+using WMS.Model.PrintManagement;
+using WMS.Util;
 using WMS.ViewModel.BaseData.BaseBarCodeVMs;
 namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
 {
@@ -135,28 +135,30 @@ namespace WMS.ViewModel.PrintManagement.PrintDocumentVMs
                 MSD.AddModelError("", "单次打印数量不能超过50张");
                 return "";
             }
-            foreach (var qty in qtys)
+            
+            // 对每一张标签生成条码记录
+            BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+            // string barcode = barCodeVM.CreateBarCode(false, doc.ItemCode, qty, doc.DocNo, doc.DocLineNo ?? 0, doc.OrgCode, entity: new BaseBarCode { ExtendedFields1 = doc.SupplierCode });
+            List<(string, decimal)> barcodes = barCodeVM.CreateBarCodes(doc.ItemCode, qtys, doc.DocNo, doc.DocLineNo ?? 0, doc.OrgCode, entity: new BaseBarCode { ExtendedFields1 = doc.SupplierCode });
+            if (!MSD.IsValid)
             {
-                // 对每一张标签生成条码记录
-                BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
-                string barcode = barCodeVM.CreateBarCode(false, doc.ItemCode, qty, doc.DocNo, doc.DocLineNo ?? 0, doc.OrgCode, entity: new BaseBarCode { ExtendedFields1 = doc.SupplierCode });
-                if (!MSD.IsValid)
-                {
-                    return "";
-                }
-                if (string.IsNullOrEmpty(barcode))
-                {
-                    MSD.AddModelError("", "生成条码失败");
-                    return "";
-                }
+                return "";
+            }
+            if (barcodes == null || barcodes.Count == 0)
+            {
+                MSD.AddModelError("", "生成条码失败");
+                return "";
+            }
+            foreach (var barcode in barcodes)
+            {
                 CreatePrintDataLinePara line = new CreatePrintDataLinePara();
                 line.Fields = [
                     new CreatePrintDataSubLinePara { FieldName = "品名", FieldValue = doc.ItemName },
                     new CreatePrintDataSubLinePara { FieldName = "料号", FieldValue = doc.ItemCode },
                     new CreatePrintDataSubLinePara { FieldName = "规格", FieldValue = doc.SPECS },
                     new CreatePrintDataSubLinePara { FieldName = "番号", FieldValue = doc.Seiban },
-                    new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = qty.ToString() },
-                    new CreatePrintDataSubLinePara { FieldName = "序列号", FieldValue = barcode }
+                    new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = barcode.Item2.ToString() },
+                    new CreatePrintDataSubLinePara { FieldName = "序列号", FieldValue = barcode.Item1 }
                 ];
                 data.Records.Add(line);
             }

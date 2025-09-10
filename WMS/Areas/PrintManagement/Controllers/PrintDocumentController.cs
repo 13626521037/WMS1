@@ -111,8 +111,8 @@ namespace WMS.PrintManagement.Controllers
         public IActionResult Print(string ID)
         {
             PrintDocumentVM vm = Wtm.CreateVM<PrintDocumentVM>(ID);
-            vm.Entity.PrintQty = vm.Entity.ValidQty;
-            vm.Entity.PackingQty = vm.Entity.ValidQty;
+            vm.Entity.PrintQty = vm.Entity.ValidQty.TrimZero();
+            vm.Entity.PackingQty = vm.Entity.ValidQty.TrimZero();
             vm.InitPrintModules();
             if (!ModelState.IsValid)
             {
