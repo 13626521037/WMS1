@@ -722,6 +722,12 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 .ThenInclude(x => x.ItemMaster)
                 .Include(x => x.InventoryStockTakingLine_StockTaking)
                 .ThenInclude(x => x.Location)
+                .Include(x => x.InventoryStockTakingLine_StockTaking)
+                .ThenInclude(x => x.Inventory)
+                .ThenInclude(x => x.WhLocation)
+                .Include(x => x.InventoryStockTakingLine_StockTaking)
+                .ThenInclude(x => x.Knife)
+                .ThenInclude(x => x.WhLocation)
                 .AsNoTracking()
                 .Where(x => x.ID == docId)
                 .FirstOrDefault();
@@ -736,7 +742,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
             }
 
             List<InventoryStockTakingLine> lines = doc.InventoryStockTakingLine_StockTaking
-                .FindAll(x => x.LocationId == locationId && (status == null || x.GainLossStatus == status))
+                .FindAll(x => (x.LocationId == locationId || x.Inventory.WhLocationId == locationId || x.Knife.WhLocationId == locationId) && (status == null || x.GainLossStatus == status))
                 .OrderByDescending(x => x.StockTakingTime).ThenBy(x => x.DocLineNo)
                 .Skip((pageNum - 1) * pageSize)
                 .Take(pageSize)
@@ -756,7 +762,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                     SerialNumber = line.SerialNumber,
                     BatchNumber = line.BatchNumber,
                     Seiban = line.Seiban,
-                    LocationCode = line.Location.Code,
+                    LocationCode = line.Location?.Code ?? line.Inventory?.WhLocation?.Code ?? line.Knife?.WhLocation?.Code,
                     IsNew = line.IsNew,
                     Qty = line.Qty,
                     StockTakingQty = line.StockTakingQty,
