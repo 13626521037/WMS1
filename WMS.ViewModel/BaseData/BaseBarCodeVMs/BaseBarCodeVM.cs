@@ -1,18 +1,19 @@
-﻿using System;
+﻿using EFCore.BulkExtensions;
+using Microsoft.EntityFrameworkCore;
+using NPOI.SS.Formula.Functions;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Net.Quic;
+using System.Threading.Tasks;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
-using Microsoft.EntityFrameworkCore;
-
-using WMS.ViewModel.BaseData.BaseItemMasterVMs;
-using WMS.Model.BaseData;
+using WMS.DataAccess;
 using WMS.Model;
+using WMS.Model.BaseData;
 using WMS.Util;
-using NPOI.SS.Formula.Functions;
-using System.Net.Quic;
+using WMS.ViewModel.BaseData.BaseItemMasterVMs;
 namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
 {
     public partial class BaseBarCodeVM : BaseCRUDVM<BaseBarCode>
@@ -145,6 +146,103 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
             else
             {
                 return "";
+            }
+        }
+
+        /// <summary>
+        /// 批量创建条码
+        /// </summary>
+        /// <param name="itemCode"></param>
+        /// <param name="qtys"></param>
+        /// <param name="docNo"></param>
+        /// <param name="docLineNo"></param>
+        /// <param name="orgCode"></param>
+        /// <param name="sourceType"></param>
+        /// <returns></returns>
+        public List<(string, decimal)> CreateBarCodes(string itemCode, List<decimal> qtys, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, BaseBarCode entity = null)
+        {
+            MSD.Clear();
+            if (sourceType != 3 && sourceType != 1)
+            {
+                MSD.AddModelError("", "来源类型参数错误");
+                return null;
+            }
+            if (string.IsNullOrEmpty(orgCode))
+            {
+                MSD.AddModelError("", "组织编码参数不能为空");
+                return null;
+            }
+            if (qtys == null || qtys.Count == 0)
+            {
+                MSD.AddModelError("", "数量不能为空");
+                return null;
+            }
+            foreach (var qty in qtys)
+            {
+                if (qty <= 0)
+                {
+                    MSD.AddModelError("", "数量必须大于0");
+                    return null;
+                }
+            }
+            if (string.IsNullOrEmpty(itemCode))
+            {
+                MSD.AddModelError("", "料号不能为空");
+                return null;
+            }
+
+            BaseItemMaster itemMaster = DC.Set<BaseItemMaster>().AsNoTracking().Where(x => x.Code == itemCode && x.Organization.Code == orgCode).FirstOrDefault();
+            if (itemMaster == null)
+            {
+                MSD.AddModelError("", $"未找到料号{itemCode}");
+                return null;
+            }
+
+            List<BaseBarCode> barCodes = new List<BaseBarCode>();
+            List<(string, decimal)> result = new List<(string, decimal)>();
+            foreach (var qty in qtys)
+            {
+                // 生成一个条码
+                string barCode = Common.GetRandom13();
+                while (DC.Set<BaseBarCode>().Any(x => x.Code == barCode))   // 重复条码判定
+                {
+                    barCode = Common.GetRandom13();
+                }
+                string code = $"{sourceType}@{itemCode}@{qty.TrimZero()}@{barCode}";
+                // 构建条码信息
+                barCodes.Add(new BaseBarCode
+                {
+                    ID = Guid.NewGuid(),
+                    DocNo = docNo,
+                    Code = code,
+                    Sn = barCode,
+                    Qty = qty,
+                    ItemId = itemMaster.ID,
+                    ExtendedFields1 = entity?.ExtendedFields1,
+                    ExtendedFields2 = entity?.ExtendedFields2,
+                    ExtendedFields3 = entity?.ExtendedFields3,
+                    ExtendedFields4 = entity?.ExtendedFields4,
+                    ExtendedFields5 = entity?.ExtendedFields5,
+                    ExtendedFields6 = entity?.ExtendedFields6,
+                    ExtendedFields7 = entity?.ExtendedFields7,
+                    ExtendedFields8 = entity?.ExtendedFields8,
+                    ExtendedFields9 = entity?.ExtendedFields9,
+                    ExtendedFields10 = entity?.ExtendedFields10,
+                    CreateBy = LoginUserInfo.ITCode,
+                    CreateTime = DateTime.Now,
+                });
+                result.Add((code, qty));
+            }
+            ((DataContext)DC).BulkInsert(barCodes);
+
+            // 返回条码
+            if (MSD.IsValid)
+            {
+                return result;
+            }
+            else
+            {
+                return null;
             }
         }
 

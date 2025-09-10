@@ -132,20 +132,22 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
             }
             BaseItemMaster item = DC.Set<BaseItemMaster>().Include(x => x.Organization).Include(x => x.StockUnit).Where(x => x.ID == Entity.ItemId).AsNoTracking().FirstOrDefault();
             BaseSupplier supplier = DC.Set<BaseSupplier>().Where(x => x.ID == Entity.SupplierId).AsNoTracking().FirstOrDefault();
-            foreach (var qty in qtys)
+            
+            // 对每一张标签生成条码记录
+            BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+            // string barcode = barCodeVM.CreateBarCode(false, item.Code, qty, Entity.DocNo, Entity.DocLineNo ?? 0, item.Organization.Code, entity: new BaseBarCode { ExtendedFields1 = supplier.Code });
+            List<(string, decimal)> barcodes = barCodeVM.CreateBarCodes(item.Code, qtys, Entity.DocNo, Entity.DocLineNo ?? 0, item.Organization.Code, entity: new BaseBarCode { ExtendedFields1 = supplier.Code });
+            if (!MSD.IsValid)
             {
-                // 对每一张标签生成条码记录
-                BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
-                string barcode = barCodeVM.CreateBarCode(false, item.Code, qty, Entity.DocNo, Entity.DocLineNo ?? 0, item.Organization.Code, entity: new BaseBarCode { ExtendedFields1 = supplier.Code });
-                if (!MSD.IsValid)
-                {
-                    return "";
-                }
-                if (string.IsNullOrEmpty(barcode))
-                {
-                    MSD.AddModelError("", "生成条码失败");
-                    return "";
-                }
+                return "";
+            }
+            if (barcodes == null || barcodes.Count == 0)
+            {
+                MSD.AddModelError("", "生成条码失败");
+                return "";
+            }
+            foreach (var barcode in barcodes)
+            {
                 CreatePrintDataLinePara line = new CreatePrintDataLinePara();
                 line.Fields = [
                     new CreatePrintDataSubLinePara { FieldName = "单号", FieldValue = Entity.DocNo },
@@ -158,8 +160,8 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
                     new CreatePrintDataSubLinePara { FieldName = "供应商编码", FieldValue = supplier.Code },
                     new CreatePrintDataSubLinePara { FieldName = "番号", FieldValue = Entity.Seiban },
                     new CreatePrintDataSubLinePara { FieldName = "番号随机码", FieldValue = Entity.SeibanRandom },
-                    new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = qty.ToString() },
-                    new CreatePrintDataSubLinePara { FieldName = "序列号", FieldValue = barcode }
+                    new CreatePrintDataSubLinePara { FieldName = "数量", FieldValue = barcode.Item2.ToString() },
+                    new CreatePrintDataSubLinePara { FieldName = "序列号", FieldValue = barcode.Item1 }
                 ];
                 data.Records.Add(line);
             }
