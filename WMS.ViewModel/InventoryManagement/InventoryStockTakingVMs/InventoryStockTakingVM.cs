@@ -94,7 +94,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 DC.UpdateProperty(Entity, x => x.UpdateTime);
                 // 只有超级管理员可以修改盘点模式。只有开立和审核中状态的单据才能修改盘点模式
                 if (Entity.Mode != null
-                    && LoginUserInfo != null && LoginUserInfo.Roles.Any(x => x.RoleName == "超级管理员" && x.RoleCode == "001")
+                    && LoginUserInfo != null && LoginUserInfo.Roles.Any(x => (x.RoleName == "超级管理员" || x.RoleName == "信息部管理员") && x.RoleCode == "001")
                     && Entity.Status == InventoryStockTakingStatusEnum.Opened || Entity.Status == InventoryStockTakingStatusEnum.Approving)
                 {
                     DC.UpdateProperty(Entity, x => x.Mode);

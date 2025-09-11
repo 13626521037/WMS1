@@ -22,7 +22,7 @@
         </wt:row>
         <wt:row items-per-row="ItemsPerRowEnum.Four">
             <wt:hidden field="Entity.Dimension" />
-            @if (Model.LoginUserInfo.Roles.Any(x => x.RoleName == "超级管理员"))
+            @if (Model.LoginUserInfo.Roles.Any(x => x.RoleName == "超级管理员" || x.RoleName == "信息部管理员"))
             {
                 <wt:combobox field="Entity.Mode" />
             }
