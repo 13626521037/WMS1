@@ -48,6 +48,7 @@ namespace WMS.Util
             { ("/api/Knife/KnifeGrindRequest", "刀具修磨申请") },
             { ("/api/Knife/KnifeGrindOut", "刀具修磨出库") },
             { ("/api/Knife/KnifeGrindIn", "刀具修磨入库") },
+            { ("/api/Knife/GetKnifeAndInventory", "查询刀具和库存信息") },
 
         };
 
