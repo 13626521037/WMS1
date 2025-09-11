@@ -23,6 +23,7 @@ namespace WMS.Model.InventoryManagement
         [Comment("库存拆零单")]
         public InventorySplitSingle SplitSingle { get; set; }
         [Display(Name = "_Model._InventorySplitSingleLine._SplitSingle")]
+        [Required(ErrorMessage = "Validate.{0}required")]
         [Comment("库存拆零单")]
         public Guid? SplitSingleId { get; set; }
         [Display(Name = "_Model._InventorySplitSingleLine._NewInv")]
