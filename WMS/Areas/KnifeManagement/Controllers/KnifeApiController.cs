@@ -452,6 +452,42 @@ namespace WMS.Controllers
                 return Ok(rr);
             }
         }
+
+        [ActionDescription("期初刀具领用")]
+        [HttpPost("BeginningOfPeriodKnifeCheckOut")]
+        [Public]
+        public ActionResult BeginningOfPeriodKnifeCheckOut(List<BeginningOfPeriodKnifeCheckOutInputInfo> info)
+        {
+            ReturnResult<List<BeginningOfPeriodKnifeCheckOutInputInfo>> rr = new ReturnResult<List<BeginningOfPeriodKnifeCheckOutInputInfo>>();
+            rr.Entity = new List<BeginningOfPeriodKnifeCheckOutInputInfo>();
+            var tran = DC.Database.BeginTransaction();
+            try
+            {
+                KnifeCheckOutVM vm = Wtm.CreateVM<KnifeCheckOutVM>();
+                vm.BeginningOfPeriodKnifeCheckOut(info,tran);//检验在初始化的时候一起进行
+                if (!ModelState.IsValid)
+                {
+                    tran.Rollback();
+                    rr.Entity = null;
+                    rr.SetFail($"期初刀具领用失败:{ModelState.GetErrorJson().GetFirstError()}");
+                    return Ok(rr);
+
+                }
+                rr.Entity = info;
+                rr.SetSuccess($"期初刀具领用成功");
+                tran.Commit();
+                return Ok(rr);
+            }
+            catch
+            {
+                tran.Rollback();
+                rr.Entity = null;
+                rr.SetFail($"期初刀具领用失败:{ModelState.GetErrorJson().GetFirstError()}");
+                return Ok(rr);
+            }
+        }
+
+
         #endregion
         #region 刀具归还
         [ActionDescription("[PDA] 刀具归还")]

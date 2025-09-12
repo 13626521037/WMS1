@@ -208,6 +208,22 @@ namespace WMS.Model.KnifeManagement
         public string WhLocationId { get; set; }
 
     }
+    //期初刀具领用传入参数
+    public class BeginningOfPeriodKnifeCheckOutInputInfo
+    {
+        public string HandledByName { get; set; }
+        public string CheckOutByName { get; set; }
+        public string BarCode { get; set; }
+    }
+    //期初刀具领用参数
+    public class BeginningOfPeriodKnifeCheckOutInfo
+    {
+        public FrameworkUser HandledBy{ get; set; }
+        public BaseOperator HandledBy_Operator { get; set; }
+        public BaseOperator CheckOutBy { get; set; }
+        public BaseInventory Inventory { get; set; }
+
+    }
     //刀具领用传入参数
     public class KnifeCheckOutInputInfo
     {

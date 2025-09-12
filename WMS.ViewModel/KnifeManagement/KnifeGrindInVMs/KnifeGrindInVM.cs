@@ -336,7 +336,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
 
                 //U9访问寿命接口 取寿命表 一会给刀具的修磨寿命赋值 一次访问所有料号
                 var itemCodes = Entity.KnifeGrindInLine_KnifeGrindIn.Select(x => x.Knife.ItemMaster.Code).Distinct().ToList();
-                var itemLives = GetKnifesLivesSV.GetKnifesLives(itemCodes);
+                //var itemLives = GetKnifesLivesSV.GetKnifesLives_1(itemCodes);
+                var itemLives = Wtm.CreateVM<KnifeVM>().GetKnifesLives_2(itemCodes);
                 if (itemLives is null)
                 {
                     MSD.AddModelError("", "获取U9刀具寿命失败");

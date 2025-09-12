@@ -23,7 +23,7 @@ namespace WMS.Util.U9Para.Knife
             pODocNo = DocNo;
 
         }
-        public static U9KnifeLivesReturn GetKnifesLives(List<string> itemCodes)
+        public static U9KnifeLivesReturn GetKnifesLives_1(List<string> itemCodes)
         {
             var rr = new U9KnifeLivesReturn();
             

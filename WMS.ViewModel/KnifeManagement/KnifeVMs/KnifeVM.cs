@@ -397,7 +397,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 //3.5 替换新刀的料号寿命表进台账的校验 低价值不能替换
                 var newKnifes_Inventory_ItemCodes = newKnifes_Inventory.Select(x => x.ItemMaster.Code).ToList();
                 //U9访问寿命接口  判断是否进台账
-                var newKnifes_Inventory_ItemLives_U9return = GetKnifesLivesSV.GetKnifesLives(newKnifes_Inventory_ItemCodes);
+                //var newKnifes_Inventory_ItemLives_U9return = GetKnifesLivesSV.GetKnifesLives_1(newKnifes_Inventory_ItemCodes);
+                var newKnifes_Inventory_ItemLives_U9return = Wtm.CreateVM<KnifeVM>().GetKnifesLives_2(newKnifes_Inventory_ItemCodes);
                 if(newKnifes_Inventory_ItemCodes.Count!=0)//&& newKnifes_Inventory_ItemLives_U9return.Data.Count!= newKnifes_Inventory_ItemCodes.Count
                 {
                     if (newKnifes_Inventory_ItemLives_U9return.Success != true)
@@ -1509,7 +1510,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 return null;
             }
         }
-
+        //修改刀具状态
         public void DoEditKnifeStatus()
         {
             try
@@ -1586,6 +1587,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
         }
 
+        //获取刀具寿命信息配置
         public U9KnifeLivesReturn GetKnifesLives_2(List<string> itemCodes)
         {
             var rr = new U9KnifeLivesReturn();
@@ -1595,17 +1597,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             var result = apiHelper.GetKnifeInfo(itemCodes);
             rr.Success = result.Success;
             rr.Message = result.Msg;
-            foreach(var t in result.Entity.MatchDatas)
+            rr.Data = new List<U9KnifeLivesReturn_Line>();
+            foreach (var t in result.Entity.MatchDatas)
             {
                 rr.Data.Add(new U9KnifeLivesReturn_Line()
                 {
                     ItemMaster = t.ItemCode,
-                    CurrentLife = (int)t.CurrentLife,
-                    FirstDepreciationLife = (int)t.FirstDepreciationLife,
-                    SecondDepreciationLife = (int)t.SecondDepreciationLife,
-                    ThirdDepreciationLife = (int)t.ThirdDepreciationLife,
-                    FourthDepreciationLife = (int)t.FourthDepreciationLife,
-                    FifthDepreciationLife = (int)t.FifthDepreciationLife,
+                    CurrentLife = t.CurrentLife,
+                    FirstDepreciationLife = t.FirstDepreciationLife,
+                    SecondDepreciationLife = t.SecondDepreciationLife,
+                    ThirdDepreciationLife = t.ThirdDepreciationLife,
+                    FourthDepreciationLife = t.FourthDepreciationLife,
+                    FifthDepreciationLife = t.FifthDepreciationLife,
                     IsAutoSync = t.IsAutoSync,
                     IsActive = t.IsAutoSync,
                     LedgerIncluded = t.LedgerIncluded,
@@ -1643,7 +1646,70 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
             return rr;
         }
+        //获取刀具寿命信息配置_期初的数据 导入的 经办人不登录 放参数里
+        public U9KnifeLivesReturn GetKnifesLives_2(List<string> itemCodes,string handledName)
+        {
+            var rr = new U9KnifeLivesReturn();
+            string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+            string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+            U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", "G2WMS");
+            var result = apiHelper.GetKnifeInfo(itemCodes);
+            if(result == null)
+            {
+                MSD.AddModelError("", "访问U9失败");
+                return null;
+            }
+            rr.Success = result.Success;
+            rr.Message = result.Msg;
+            rr.Data = new List<U9KnifeLivesReturn_Line>();
+            foreach (var t in result.Entity.MatchDatas)
+            {
+                rr.Data.Add(new U9KnifeLivesReturn_Line()
+                {
+                    ItemMaster = t.ItemCode,
+                    CurrentLife = t.CurrentLife,
+                    FirstDepreciationLife = t.FirstDepreciationLife,
+                    SecondDepreciationLife = t.SecondDepreciationLife,
+                    ThirdDepreciationLife = t.ThirdDepreciationLife,
+                    FourthDepreciationLife = t.FourthDepreciationLife,
+                    FifthDepreciationLife = t.FifthDepreciationLife,
+                    IsAutoSync = t.IsAutoSync,
+                    IsActive = t.IsAutoSync,
+                    LedgerIncluded = t.LedgerIncluded,
+                    Remark = t.Remark,
+                });
+            }
+            try
+            {
+                if (!rr.Success)
+                {
+                    if (rr.Data == null || (rr.Data != null && rr.Data.Count == 0))
+                    {
+                        rr.Message = $"料号[{string.Join(",", itemCodes)}]在U9刀具寿命表未配置 无法获取信息";
+                    }
+                    else if (rr.Data != null && rr.Data.Count != 0)
+                    {
+                        var missingItems = itemCodes
+                            .Except(rr.Data.Select(x => x.ItemMaster))
+                            .ToList();
+                        rr.Message = $"料号[{string.Join(",", missingItems)}]在U9刀具寿命表未配置 无法获取信息";
+                    }
+                }
+                if (rr.Success && rr.Data == null || rr.Success && rr.Data != null && rr.Data.Count == 0)
+                {
+                    rr.Success = false;
+                    rr.Message = $"未查询到刀具寿命";
+                }
+            }
+            catch (Exception e)
+            {
+                rr.Success = false;
+                rr.Message = "转换实体类型时失败。错误信息：" + e.Message;
+            }
 
+
+            return rr;
+        }
 
         //库存调整_刀具部分  盘盈与盘亏
         public void DoInventoryAdjust_Knifes(List<(List<Guid> knifeids_surplus, Guid whLocationId)> knifeInfos_surplus, List<Guid> knifeids_loss,string docNo)
