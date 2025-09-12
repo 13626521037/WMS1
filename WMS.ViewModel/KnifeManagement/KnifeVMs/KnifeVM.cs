@@ -1600,7 +1600,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 rr.Data.Add(new U9KnifeLivesReturn_Line()
                 {
                     ItemMaster = t.ItemCode,
-                    //CurrentLife = t.,
+                    CurrentLife = (int)t.CurrentLife,
                     FirstDepreciationLife = (int)t.FirstDepreciationLife,
                     SecondDepreciationLife = (int)t.SecondDepreciationLife,
                     ThirdDepreciationLife = (int)t.ThirdDepreciationLife,

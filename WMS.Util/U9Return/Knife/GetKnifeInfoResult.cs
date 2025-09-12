@@ -28,6 +28,8 @@ namespace WMS.Util
 
         public string ItemCode { get; set; }
 
+        public decimal CurrentLife { get; set; }
+
         public decimal FirstDepreciationLife { get; set; }
 
         public decimal SecondDepreciationLife { get; set; }
