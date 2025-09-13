@@ -1,30 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
-using WalkingTec.Mvvm.Core;
-using WalkingTec.Mvvm.Core.Extensions;
-using Microsoft.EntityFrameworkCore;
-
-using WMS.ViewModel.BaseData.BaseWareHouseVMs;
-using WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs;
-using WMS.ViewModel.InventoryManagement.InventoryStockTakingLocationsVMs;
-using WMS.ViewModel.InventoryManagement.InventoryStockTakingErpDiffLineVMs;
-using WMS.Model.InventoryManagement;
-using WMS.Model;
-using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
-using WMS.Model.InventoryManagement.Return;
-using WMS.Model.BaseData;
-using WMS.DataAccess;
+﻿using Aliyun.OSS;
 using EFCore.BulkExtensions;
-using Org.BouncyCastle.Crypto;
-using WMS.Model.KnifeManagement;
-using WMS.ViewModel.BaseData.BaseSysParaVMs;
-using WMS.Util;
-using Aliyun.OSS;
 using Elsa.Models;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.EntityFrameworkCore;
+using NetTopologySuite.Index.HPRtree;
+using Org.BouncyCastle.Crypto;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Threading.Tasks;
+using WalkingTec.Mvvm.Core;
+using WalkingTec.Mvvm.Core.Extensions;
+using WMS.DataAccess;
+using WMS.Model;
+using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
+using WMS.Model.InventoryManagement.Return;
+using WMS.Model.KnifeManagement;
+using WMS.Util;
+using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
+using WMS.ViewModel.BaseData.BaseSysParaVMs;
+using WMS.ViewModel.BaseData.BaseWareHouseVMs;
+using WMS.ViewModel.InventoryManagement.InventoryStockTakingErpDiffLineVMs;
+using WMS.ViewModel.InventoryManagement.InventoryStockTakingLineVMs;
+using WMS.ViewModel.InventoryManagement.InventoryStockTakingLocationsVMs;
+using WMS.ViewModel.KnifeManagement.KnifeVMs;
 namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
 {
     public partial class InventoryStockTakingVM : BaseCRUDVM<InventoryStockTaking>
@@ -605,7 +606,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         /// <summary>
         /// 获取盘点差异（构造U9盘点单参数）
         /// </summary>
-        /// <param name="stockTaking"></param>
+        /// <param name="stockTaking">盘点单实体</param>
         private CreateInventorySheetPara GetStockTakingDiff(InventoryStockTaking stockTaking)
         {
             CreateInventorySheetPara para = null;
@@ -691,7 +692,8 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
         /// <summary>
         /// 库存调账（生成库存调整单）
         /// </summary>
-        /// <param name="stockTaking"></param>
+        /// <param name="stockTaking">盘点单</param>
+        /// <param name="transaction">事务</param>
         public void Adjust(InventoryStockTaking stockTaking, Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = null)
         {
             var tran = transaction ?? DC.Database.BeginTransaction();
@@ -720,8 +722,45 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 DocNo = Wtm.CreateVM<BaseSequenceDefineVM>().GetSequence("InventoryAdjustDocNoRule", tran),
                 InventoryAdjustLine_InvAdjust = new List<InventoryAdjustLine>(),
             };
+            // 刀具盘盈盘亏集合
+            List<(List<Guid> knifeids_surplus, Guid whLocationId)> knifeInfos_surplus = new List<(List<Guid> knifeids, Guid whLocationId)>();
+            List<Guid> knifeids_loss = new List<Guid>();
+            // 循环盘点单行
             foreach (var line in stockTaking.InventoryStockTakingLine_StockTaking)
             {
+                // 刀具台账
+                if (line.IsKnifeLedger == true)
+                {
+                    if (line.KnifeId == null)
+                    {
+                        MSD.AddModelError("", $"数据异常。序列号：{line.SerialNumber}为刀具台账，但刀具ID为空");
+                        return;
+                    }
+                    
+                    if(line.GainLossStatus == GainLossStatusEnum.Gain)  // 盘盈
+                    {
+                        if (line.LocationId == null)
+                        {
+                            MSD.AddModelError("", $"数据异常。序列号：{line.SerialNumber}状态为盘盈，但库位为空");
+                            return;
+                        }
+                        if (knifeInfos_surplus.Any(x => x.whLocationId == line.LocationId)) // 盘盈库位在集合中已存在
+                        {
+                            (List<Guid> knifeids_surplus, Guid whLocationId) item = knifeInfos_surplus.Find(x => x.whLocationId == line.LocationId);
+                            item.knifeids_surplus.Add((Guid)line.KnifeId);
+                        }
+                        else    // 盘盈库位在集合中不存在
+                        {
+                            (List<Guid> knifeids_surplus, Guid whLocationId) item = (new List<Guid>() { (Guid)line.KnifeId }, (Guid)line.LocationId);
+                            knifeInfos_surplus.Add(item);
+                        }
+                    }
+                    else if(line.GainLossStatus == GainLossStatusEnum.Loss) // 盘亏
+                    {
+                        knifeids_loss.Add((Guid)line.KnifeId);
+                    }
+                }
+                // 库存账
                 if (line.DiffQty != 0 && line.IsKnifeLedger == false)   // 刀具台账不调账
                 {
                     var targetInv = line.Inventory;
@@ -795,8 +834,18 @@ namespace WMS.ViewModel.InventoryManagement.InventoryStockTakingVMs
                 }
             }
             invAdjustVM.DoAdd();
+            if (!MSD.IsValid)
+            {
+                return;
+            }
+            // 刀具台账调整
+            KnifeVM knifeVM = Wtm.CreateVM<KnifeVM>();
+            knifeVM.DoInventoryAdjust_Knifes(knifeInfos_surplus, knifeids_loss, stockTaking.DocNo);
+            if (!MSD.IsValid)
+            {
+                return;
+            }
 
-            
 
             if (MSD.IsValid && transaction == null)
             {
