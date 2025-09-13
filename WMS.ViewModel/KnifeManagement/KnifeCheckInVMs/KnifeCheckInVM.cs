@@ -102,7 +102,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
             base.DoDelete();
 
         }
-
+        /// <summary>
+        /// 刀具归还单预处理
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoInitByInfo(KnifeCheckInInputInfo info, IDbContextTransaction tran)
         {
             try
@@ -401,7 +405,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
             }
         }
 
-        //归还单审核操作  
+        /// <summary>
+        /// 归还单审核操作  
+        /// </summary>
+        /// <param name="tran"></param>
         public void DoApproved(IDbContextTransaction tran)
         {
 

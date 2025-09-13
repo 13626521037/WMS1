@@ -912,7 +912,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
         }
 
-        //获取刀具信息 三种:台账刀 库存信息  组合刀号(ZHDH开头或者已失效的且数量大于1的条码)
+        /// <summary>
+        /// 获取刀具信息 三种:台账刀 库存信息  组合刀号(ZHDH开头或者已失效的且数量大于1的条码)
+        /// </summary>
+        /// <param name="bar">条码</param>
+        /// <param name="type">当前使用场合</param>
+        /// <returns></returns>
         public List<KnifeItemMasterReturn> GeBarInfo(string bar, int type)//0领用  1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
         {
             List<KnifeItemMasterReturn> result = new List<KnifeItemMasterReturn>();
@@ -1436,7 +1441,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
         }
 
-        //查询库存/刀具
+        /// <summary>
+        /// 查询库存/刀具
+        /// </summary>
+        /// <param name="info"></param>
+        /// <returns></returns>
         public List<GetKnifeAndInventoryReturn> GetKnifeAndInventory(GetKnifeAndInventoryInputInfo info)
         {
             List<GetKnifeAndInventoryReturn> rr = new List<GetKnifeAndInventoryReturn>();
@@ -1510,7 +1519,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 return null;
             }
         }
-        //修改刀具状态
+        /// <summary>
+        /// 修改刀具状态
+        /// </summary>
         public void DoEditKnifeStatus()
         {
             try
@@ -1587,7 +1598,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
         }
 
-        //获取刀具寿命信息配置
+        /// <summary>
+        /// 
+        /// 获取刀具寿命信息配置
+        /// </summary>
+        /// <param name="itemCodes">料号list</param>
+        /// <returns></returns>
         public U9KnifeLivesReturn GetKnifesLives_2(List<string> itemCodes)
         {
             var rr = new U9KnifeLivesReturn();
@@ -1646,7 +1662,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 
             return rr;
         }
-        //获取刀具寿命信息配置_期初的数据 导入的 经办人不登录 放参数里
+
+        /// <summary>
+        /// 获取刀具寿命信息配置_期初的数据 导入的 经办人不登录 放参数里
+        /// </summary>
+        /// <param name="itemCodes">料品code的list</param>
+        /// <param name="handledName">无用参数 填个""吧 作区分用</param>
+        /// <returns></returns>
         public U9KnifeLivesReturn GetKnifesLives_2(List<string> itemCodes,string handledName)
         {
             var rr = new U9KnifeLivesReturn();
@@ -1711,7 +1733,13 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             return rr;
         }
 
-        //库存调整_刀具部分  盘盈与盘亏
+
+        /// <summary>
+        /// 库存调整_刀具部分  盘盈与盘亏
+        /// </summary>
+        /// <param name="knifeInfos_surplus">盘盈刀具信息 (盘盈刀id的list+库位)的list</param>
+        /// <param name="knifeids_loss">盘亏刀id的list</param>
+        /// <param name="docNo">盘点单号</param>
         public void DoInventoryAdjust_Knifes(List<(List<Guid> knifeids_surplus, Guid whLocationId)> knifeInfos_surplus, List<Guid> knifeids_loss,string docNo)
         {
             try
@@ -1850,6 +1878,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                                         });
                                         #endregion
                                         break;
+                                    //在库的刀报错
+                                    case KnifeStatusEnum.InStock:
+                                        MSD.AddModelError("", $"{k.SerialNumber}状态为在库 不允许盘盈");
+                                        return;
                                     //领用的刀报错
                                     case KnifeStatusEnum.CheckOut:
                                         MSD.AddModelError("", $"{k.SerialNumber}状态为领用 不允许盘盈");
@@ -1992,7 +2024,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     }
                     #endregion
 
-                    #region  U9上的操作
+                    #region  U9上的操作 暂无
                     //修磨申请-关闭请购单,采购单 盘点了部分的话?
                     //修磨出库-收货单删除(不一定有) 采购单/行 删除/关闭 请购行-短缺关闭  详细?
                     //报废状态 不涉及U9 OA?部分盘盈?

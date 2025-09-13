@@ -114,7 +114,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
             base.DoDelete();
 
         }
-
+        /// <summary>
+        /// 刀具组合单审核
+        /// </summary>
         internal void DoApproved()
         {
             if(Entity.Status != KnifeOrderStatusEnum.Open)
@@ -126,7 +128,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
             Entity.ApprovedTime = DateTime.Now;
             DC.SaveChanges();
         }
-        //通过组合归还进行的组合单关闭 是单张的 之后大概率不需要了  
+        /// <summary>
+        /// 通过组合归还进行的组合单关闭 是单张的 之后大概率不需要了  
+        /// </summary>
+        /// <param name="knifeCheckInLines"></param>
         internal void DoClose(List<KnifeCheckInLine> knifeCheckInLines)
         {
             if (Entity.Status != KnifeOrderStatusEnum.Approved)
@@ -143,7 +148,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
             }
             DC.SaveChanges();
         }
-
+        /// <summary>
+        /// 组合刀号获取刀具信息 不在这边用了  并到获取刀具信息里去了
+        /// </summary>
+        /// <param name="combineKnifeNo"></param>
+        /// <returns></returns>
         public List<KnifeItemMasterReturn> GetInfoByCombineknifeNo(string combineKnifeNo)
         {
             try

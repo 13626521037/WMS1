@@ -62,6 +62,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 
         }
 
+        /// <summary>
+        /// 获取刀具履历记录
+        /// </summary>
+        /// <param name="info"></param>
+        /// <returns></returns>
         public List<KnifeOperationsReturn> getKnifeOperations(GetKnifeOperationsInputInfo info)
         {
             var result = new List<KnifeOperationsReturn>();
@@ -244,6 +249,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
 
         }
 
+        /// <summary>
+        /// 根据当前履历信息计算所有料品的寿命信息
+        /// </summary>
+        /// <returns></returns>
         public List<KnifeItemLivesReturn> GetKnifeItemLives()
         {
             try
@@ -269,6 +278,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
             }
         }
 
+        /// <summary>
+        /// 计算料品的初始/一次修磨...五次修磨寿命
+        /// </summary>
+        /// <param name="itemCode"></param>
+        /// <param name="itemGroup"></param>
+        /// <returns></returns>
         private KnifeItemLivesReturn CalculateMaterialLife(string itemCode, IGrouping<string, KnifeOperation> itemGroup)
         {
             var knifeGroups = itemGroup.GroupBy(o => o.Knife.SerialNumber);
@@ -327,6 +342,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
             return result;
         }
 
+        /// <summary>
+        /// 月末自动处理领用状态刀具任务执行
+        /// </summary>
+        /// <returns></returns>
         public async Task MonthlyCheckInAndOutTask()
         {
 
@@ -371,6 +390,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeOperationVMs
             }
         }
 
+        /// <summary>
+        /// 月末自动处理领用状态刀具(新增归还和领用)
+        /// </summary>
+        /// <returns></returns>
         private async Task<(int Count, string Message)> MonthlyCheckOutAndInKnifes()
         {
             int processedCount = 0;

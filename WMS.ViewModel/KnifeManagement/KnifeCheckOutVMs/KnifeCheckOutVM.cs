@@ -100,7 +100,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
              base.DoDelete();
 
         }
-        //领用单审核操作  需要嵌套事务吗? 会被循环调用吗?  不需要 方法从控制器出发 事务都在控制器里 异常需要回滚呢?执行完vm操作都有校验 有异常已实现回滚 vm里不需要考虑事务相关.成立 不考虑事务
+        /// <summary>
+        /// 领用单审核操作  需要嵌套事务吗? 会被循环调用吗?  不需要 方法从控制器出发 事务都在控制器里 异常需要回滚呢?执行完vm操作都有校验 有异常已实现回滚 vm里不需要考虑事务相关.成立 不考虑事务
+        /// </summary>
+        /// <param name="tran"></param>
+        /// <param name="rr"></param>
         public void DoApproved(IDbContextTransaction tran, ReturnResult<List<BlueToothPrintDataLineReturn>> rr)
         {
             try
@@ -318,7 +322,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 
         }
 
-        //根据接口信息初始化领用单vm 要对新刀做领用入台账的操作
+        /// <summary>
+        /// 刀具领用预处理  根据接口信息初始化领用单vm 要对新刀做领用入台账的操作
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
+        /// <param name="rr"></param>
         public void DoInitByInfo(KnifeCheckOutInputInfo info, IDbContextTransaction tran, ReturnResult<List<BlueToothPrintDataLineReturn>> rr)//
         {
             try
@@ -971,7 +980,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 
 
         }
-
+        /// <summary>
+        /// 通过序列号获取对应的采购收货行的行id(如果存在) 否则返回""
+        /// </summary>
+        /// <param name="serialNumber"></param>
+        /// <returns></returns>
         public  string GetRcvLineIdBySerialNumber(string serialNumber)
         {
             //通过库存信息获取原来的采购收货行id
@@ -1040,7 +1053,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 
         }
 
-        //期初刀具导入
+        /// <summary>
+        /// 期初刀具信息导入  默认信息正确 不考虑报错  尽量少用
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void BeginningOfPeriodKnifeCheckOut(List<BeginningOfPeriodKnifeCheckOutInputInfo> info, IDbContextTransaction tran)
         {
             try

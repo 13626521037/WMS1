@@ -626,14 +626,14 @@ namespace WMS.Controllers
         [ActionDescription("U9采购单审核/弃审回写修磨申请单")]
         [HttpPost("UpdateKnifeGrindOutByU9")]
         [Public]//u9不登录就可以访问此接口
-        public ActionResult UpdateKnifeGrindOutByU9(List<UpdateKnifeGrindOutByU9Input> info)
+        public ActionResult UpdateKnifeGrindOutByU9(List<UpdateKnifeGrindRequestByU9Input> info)
         {
             ReturnResult<string> rr = new ReturnResult<string>();
             var tran = DC.Database.BeginTransaction();
             try
             {
                 KnifeGrindRequestVM vm = Wtm.CreateVM<KnifeGrindRequestVM>();
-                vm.UpdateKnifeGrindOutByU9(info);
+                vm.UpdateKnifeGrindRequestByU9(info);
                 if (!ModelState.IsValid)
                 {
                     tran.Rollback();

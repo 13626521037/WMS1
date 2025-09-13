@@ -100,7 +100,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
             base.DoDelete();
 
         }
-
+        /// <summary>
+        /// 刀具调入单新建初始化
+        /// </summary>
+        /// <param name="tran"></param>
         public void DoInitForAdd(IDbContextTransaction tran)//新建用的初始化
         {
             try
@@ -127,7 +130,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
             }
         }
 
-
+        /// <summary>
+        /// 刀具调入单获取列表
+        /// </summary>
+        /// <returns></returns>
         public List<KnifeTransferIn> GetList()
         {
             try
@@ -151,6 +157,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
             
         }
 
+        /// <summary>
+        /// 刀具调入单获取单个
+        /// </summary>
+        /// <param name="DocNo"></param>
+        /// <returns></returns>
         public KnifeTransferIn GetOne(string DocNo)
         {
             try
@@ -173,6 +184,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
             }
         }
 
+        /// <summary>
+        /// 刀具调入单更新初始化
+        /// </summary>
+        /// <param name="info"></param>
         public void DoInitForUpdate(KnifeTransferInInputInfoForUpdate info)
         {
             try
@@ -343,6 +358,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
             }
         }
 
+        /// <summary>
+        /// 刀具调出单审核
+        /// </summary>
         public void DoApproved()
         {
             try
@@ -484,7 +502,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 return;
             }
         }
-
+        /// <summary>
+        /// 刀具调出单预处理
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoInitByInfo(KnifeTransferInInputInfo info, IDbContextTransaction tran)
         {
             try

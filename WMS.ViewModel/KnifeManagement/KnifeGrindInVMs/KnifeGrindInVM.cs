@@ -123,6 +123,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
             base.DoDelete();
 
         }
+        /// <summary>
+        /// 修磨入库时通过收货单获取刀具信息
+        /// </summary>
+        /// <param name="RcvDocNo"></param>
+        /// <returns></returns>
         public List<KnifeGrindInLineReturn> GetKnifesByRcvDocNo(string RcvDocNo)
         {
             var result = new List<KnifeGrindInLineReturn>();
@@ -169,7 +174,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 return null;
             }
         }
-
+        /// <summary>
+        /// 修磨入库单预处理
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoInitByInfo(KnifeGrindInInputInfo info, IDbContextTransaction tran)
         {
             try
@@ -302,7 +311,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 return;
             }
         }
-
+        /// <summary>
+        /// 修磨入库单审核
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoApproved(KnifeGrindInInputInfo info,IDbContextTransaction tran)
         {
             //审核 该自己  改刀具  加操作(收货行)  审核收货单  更新刀具平均寿命表(并不)

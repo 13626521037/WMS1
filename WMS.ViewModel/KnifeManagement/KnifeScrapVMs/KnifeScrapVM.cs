@@ -113,7 +113,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
 
         }
         
-
+        /// <summary>
+        /// 刀具报废单初始化
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoInitByInfo(KnifeScrapInputInfo info, IDbContextTransaction tran)
         {
             try
@@ -218,7 +222,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 return;
             }
         }
-
+        /// <summary>
+        /// 刀具报废单审核
+        /// </summary>
         public void DoApproved()
         {
             try
@@ -449,7 +455,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
         }
 
 
-        //OA归档导致的报废单审核关闭 刀具变报废 报废操作
+        /// <summary>
+        /// OA归档导致的报废单审核关闭 
+        /// </summary>
+        /// <param name="info"></param>
         public void OADoApproved(OAKnifeScrapInputInfo info)
         {
             try
@@ -606,7 +615,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                 return;
             }
         }
-
+        /// <summary>
+        /// 单张刀具报废单手动关闭
+        /// </summary>
+        /// <param name="id"></param>
         public void DoClose(string id)
         {
             try

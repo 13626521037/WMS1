@@ -21,7 +21,7 @@ namespace WMS.Model.KnifeManagement
         public string? Bar { get; set; }
     }
     //U9审核/弃审回写修磨申请单 传入参数
-    public class UpdateKnifeGrindOutByU9Input
+    public class UpdateKnifeGrindRequestByU9Input
     {
         public string KnifeSerialNumber { set; get; }
         public string PRDocNo { set; get; }

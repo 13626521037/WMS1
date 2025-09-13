@@ -95,7 +95,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
             base.DoDelete();
 
         }
-
+        /// <summary>
+        /// 刀具调出预处理
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoInitByInfo(KnifeTransferOutInputInfo info, IDbContextTransaction tran)
         {
             try
@@ -206,7 +210,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 return;
             }
         }
-
+        /// <summary>
+        /// 刀具调出审核
+        /// </summary>
         public void DoApproved()
         {
             try
@@ -326,7 +332,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
             }
         }
 
-        public List<BaseWareHoustReturn> GetToWhList()//调出单获取调入存储地点
+        /// <summary>
+        /// 调出单界面获取调入存储地点列表
+        /// </summary>
+        /// <returns></returns>
+        public List<BaseWareHoustReturn> GetToWhList()
         {
             var result = new List<BaseWareHoustReturn>();
             try
@@ -362,7 +372,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 return null;
             }
         }
-
+        /// <summary>
+        /// 通过调出单获取刀具信息
+        /// </summary>
+        /// <param name="docNo">已审核的调出单单号</param>
+        /// <returns></returns>
         public List<KnifeTransferOutLineReturn> GetKnifesByTransferOutDocNo(string docNo)
         {
 

@@ -122,7 +122,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
             base.DoDelete();
 
         }
-        public List<KnifeGrindOutLineGetFromU9POReturn> GetKnifesByPODocNo(string PODocNo)//修磨出库时根据po单号获取刀具列表
+        /// <summary>
+        /// 修磨出库时根据po单号获取刀具列表
+        /// </summary>
+        /// <param name="PODocNo"></param>
+        /// <returns></returns>
+        public List<KnifeGrindOutLineGetFromU9POReturn> GetKnifesByPODocNo(string PODocNo)//
         {
             var result = new List<KnifeGrindOutLineGetFromU9POReturn>();
             try
@@ -175,7 +180,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 return null;
             }
         }
-
+        /// <summary>
+        /// 修磨出库单预处理
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoInitByInfo(KnifeGrindOutInputInfo info, IDbContextTransaction tran)
         {
             try
@@ -266,7 +275,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                 return ;
             }
         }
-
+        /// <summary>
+        /// 修磨出库单审核
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoApproved(KnifeGrindOutInputInfo info,IDbContextTransaction tran)
         {
             try

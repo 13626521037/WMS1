@@ -127,6 +127,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
             base.DoDelete();
 
         }
+        /// <summary>
+        /// 修磨申请单预处理
+        /// </summary>
+        /// <param name="info"></param>
+        /// <param name="tran"></param>
         public void DoInitByInfo(KnifeGrindRequestInputInfo info, IDbContextTransaction tran)
         {
             try
@@ -213,8 +218,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 MSD.AddModelError("", " " + e.Message);
             }
         }
-
-      public void DoApproved(IDbContextTransaction tran)
+        /// <summary>
+        /// 刀具修磨申请单审核
+        /// </summary>
+        /// <param name="tran"></param>
+         public void DoApproved(IDbContextTransaction tran)
         {
             try
             {
@@ -319,8 +327,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 return;
             }
         }
-        //U9采购单审核/弃审回写修磨申请单
-        public void UpdateKnifeGrindOutByU9(List<UpdateKnifeGrindOutByU9Input> info)
+        /// <summary>
+        /// U9采购单审核/弃审回写修磨申请单
+        /// </summary>
+        /// <param name="info"></param>
+        public void UpdateKnifeGrindRequestByU9(List<UpdateKnifeGrindRequestByU9Input> info)
         {
             try
             {
