@@ -26,7 +26,7 @@ namespace WMS.Util.U9Para.Knife
         {
             string currentTime = DateTime.Now.ToString("yyyy-MM-dd");
 
-            docType = "PR02";//刀具修磨请购
+            docType = "PR14";//刀具修磨请购  在接口里通过客开参数写死了 这里写啥都没用 
             demander = handledBy_operator.Code;
             demandDept = handledBy_operator.Department.Code;
             demandOrg = handledBy_operator.Department.Organization.Code;

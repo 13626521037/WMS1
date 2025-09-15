@@ -27,7 +27,7 @@ namespace WMS.Util.U9Para.Knife
         {
             //不良退回的杂收单 固定值
             org = "0405";
-            miscShipDocType = "MiscRcv002";//不良杂收单
+            miscShipDocType = "MiscRcv009";//不良杂收单
             memo = "不良退回杂收";
             businessDate = DateTime.Now.ToString("yyyy-MM-dd");
             BenefitOrg = handledBy_operator.Department.Organization.Code;
