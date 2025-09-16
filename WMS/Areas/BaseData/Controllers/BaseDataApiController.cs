@@ -286,6 +286,15 @@ namespace WMS.Areas.BaseData.Controllers
                 deptrs.Add(deptr);
             }
             rr.Entity = deptrs;
+            // 过滤筛选：只保留末级部门
+            if (rr.Entity != null && rr.Entity.Count > 0)   // 2025-09-16 zhouxin 增加过滤，只显示末级的部门
+            {
+                rr.Entity = rr.Entity.Where(
+                    x => !rr.Entity.Any(y => y.Code != x.Code
+                    && y.Code.StartsWith(x.Code)
+                    && y.Code.Length == x.Code.Length + 2)).ToList();
+            }
+            
             return Ok(rr);
         }
 
