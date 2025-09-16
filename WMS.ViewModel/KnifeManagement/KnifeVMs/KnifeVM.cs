@@ -1611,8 +1611,20 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
             U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode,"0405", LoginUserInfo.Name);
             var result = apiHelper.GetKnifeInfo(itemCodes);
+            if(result == null)
+            {
+                rr.Success = false;
+                rr.Message = $"访问U9刀具寿命表失败 未获取到信息";
+                rr.Data = null;
+                return rr;
+            }
             rr.Success = result.Success;
             rr.Message = result.Msg;
+            if (!rr.Success)
+            {
+                rr.Data = null;
+                return rr;
+            }
             rr.Data = new List<U9KnifeLivesReturn_Line>();
             foreach (var t in result.Entity.MatchDatas)
             {

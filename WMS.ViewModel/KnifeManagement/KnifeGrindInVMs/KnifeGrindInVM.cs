@@ -350,15 +350,15 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //U9访问寿命接口 取寿命表 一会给刀具的修磨寿命赋值 一次访问所有料号
                 var itemCodes = Entity.KnifeGrindInLine_KnifeGrindIn.Select(x => x.Knife.ItemMaster.Code).Distinct().ToList();
                 //var itemLives = GetKnifesLivesSV.GetKnifesLives_1(itemCodes);
-                var itemLives = Wtm.CreateVM<KnifeVM>().GetKnifesLives_2(itemCodes);
-                if (itemLives is null)
+                var itemLivesReturn = Wtm.CreateVM<KnifeVM>().GetKnifesLives_2(itemCodes);
+                if (itemLivesReturn is null)
                 {
                     MSD.AddModelError("", "获取U9刀具寿命失败");
                     return;
                 }
-                if (itemLives.Success == false)
+                if (itemLivesReturn.Success == false)
                 {
-                    MSD.AddModelError("", "" + itemLives.Message);
+                    MSD.AddModelError("", "" + itemLivesReturn.Message);
                     return;
                 }
 
@@ -378,22 +378,22 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     switch (knife.GrindCount)
                     {
                         case 1:
-                            currentLife = (int)itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FirstDepreciationLife).First();
+                            currentLife = (int)itemLivesReturn.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FirstDepreciationLife).First();
                             break;
                         case 2:
-                            currentLife = (int)itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.SecondDepreciationLife).First();
+                            currentLife = (int)itemLivesReturn.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.SecondDepreciationLife).First();
                             break;
                         case 3:
-                            currentLife = (int)itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.ThirdDepreciationLife).First();
+                            currentLife = (int)itemLivesReturn.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.ThirdDepreciationLife).First();
                             break;
                         case 4:
-                            currentLife = (int)itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FourthDepreciationLife).First();
+                            currentLife = (int)itemLivesReturn.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FourthDepreciationLife).First();
                             break;
                         case 5:
-                            currentLife = (int)itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FifthDepreciationLife).First();
+                            currentLife = (int)itemLivesReturn.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FifthDepreciationLife).First();
                             break;
                         default://5次以及之后都使用第五次的数据
-                            currentLife = (int)itemLives.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FifthDepreciationLife).First();
+                            currentLife = (int)itemLivesReturn.Data.Where(x => x.ItemMaster == line.Knife.ItemMaster.Code).Select(x => x.FifthDepreciationLife).First();
                             break;
                     }
  
