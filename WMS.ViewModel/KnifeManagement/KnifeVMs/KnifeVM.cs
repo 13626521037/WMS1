@@ -1607,63 +1607,60 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
         public U9KnifeLivesReturn GetKnifesLives_2(List<string> itemCodes)
         {
             var rr = new U9KnifeLivesReturn();
-            string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
-            string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-            U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode,"0405", LoginUserInfo.Name);
-            var result = apiHelper.GetKnifeInfo(itemCodes);
-            if(result == null)
-            {
-                rr.Success = false;
-                rr.Message = $"访问U9刀具寿命表失败 未获取到信息";
-                rr.Data = null;
-                return rr;
-            }
-            rr.Success = result.Success;
-            rr.Message = result.Msg;
-            if (!rr.Success)
-            {
-                rr.Data = null;
-                return rr;
-            }
-            rr.Data = new List<U9KnifeLivesReturn_Line>();
-            foreach (var t in result.Entity.MatchDatas)
-            {
-                rr.Data.Add(new U9KnifeLivesReturn_Line()
-                {
-                    ItemMaster = t.ItemCode,
-                    CurrentLife = t.CurrentLife,
-                    FirstDepreciationLife = t.FirstDepreciationLife,
-                    SecondDepreciationLife = t.SecondDepreciationLife,
-                    ThirdDepreciationLife = t.ThirdDepreciationLife,
-                    FourthDepreciationLife = t.FourthDepreciationLife,
-                    FifthDepreciationLife = t.FifthDepreciationLife,
-                    IsAutoSync = t.IsAutoSync,
-                    IsActive = t.IsAutoSync,
-                    LedgerIncluded = t.LedgerIncluded,
-                    Remark = t.Remark,
-                });
-            }
             try
             {
+
+                
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode,"0405", LoginUserInfo.Name);
+                var result = apiHelper.GetKnifeInfo(itemCodes);
+                if(result == null)
+                {
+                    rr.Success = false;
+                    rr.Message = $"访问U9刀具寿命表失败 未获取到信息";
+                    rr.Data = null;
+                    return rr;
+                }
+                rr.Success = result.Success;
+                rr.Message = result.Msg;
                 if (!rr.Success)
                 {
-                    if (rr.Data == null || (rr.Data != null && rr.Data.Count == 0))
+                    if (result.Entity == null || (result.Entity != null && (result.Entity.MatchDatas.Count == 0)))
                     {
                         rr.Message = $"料号[{string.Join(",", itemCodes)}]在U9刀具寿命表未配置 无法获取信息";
                     }
-                    else if (rr.Data != null && rr.Data.Count != 0)
+                    else if (result.Entity != null && result.Entity.MatchDatas.Count != 0)
                     {
                         var missingItems = itemCodes
-                            .Except(rr.Data.Select(x => x.ItemMaster))
+                            .Except(result.Entity.MatchDatas.Select(x => x.ItemCode))
                             .ToList();
                         rr.Message = $"料号[{string.Join(",", missingItems)}]在U9刀具寿命表未配置 无法获取信息";
                     }
+
+                    rr.Data = null;
+                    return rr;
                 }
-                if (rr.Success && rr.Data == null || rr.Success && rr.Data != null && rr.Data.Count == 0)
+                rr.Data = new List<U9KnifeLivesReturn_Line>();
+                foreach (var t in result.Entity.MatchDatas)
                 {
-                    rr.Success = false;
-                    rr.Message = $"未查询到刀具寿命";
+                    rr.Data.Add(new U9KnifeLivesReturn_Line()
+                    {
+                        ItemMaster = t.ItemCode,
+                        CurrentLife = t.CurrentLife,
+                        FirstDepreciationLife = t.FirstDepreciationLife,
+                        SecondDepreciationLife = t.SecondDepreciationLife,
+                        ThirdDepreciationLife = t.ThirdDepreciationLife,
+                        FourthDepreciationLife = t.FourthDepreciationLife,
+                        FifthDepreciationLife = t.FifthDepreciationLife,
+                        IsAutoSync = t.IsAutoSync,
+                        IsActive = t.IsAutoSync,
+                        LedgerIncluded = t.LedgerIncluded,
+                        Remark = t.Remark,
+                    });
                 }
+     
+                
             }
             catch (Exception e)
             {
@@ -1671,8 +1668,9 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 rr.Message = "转换实体类型时失败。错误信息：" + e.Message;
             }
            
-
             return rr;
+
+            
         }
 
         /// <summary>
