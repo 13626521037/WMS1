@@ -160,12 +160,21 @@ namespace WMS.Areas.BaseData.Controllers
         public ActionResult GetLocationByCode(string code)
         {
             ReturnResult<BaseReturn> rr = new ReturnResult<BaseReturn>();
+            if (!Wtm.LoginUserInfo.Attributes.HasKey("WarehouseId") || Wtm.LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                rr.SetFail("登录信息已过期，请重新登录");
+                return Ok(rr);
+            }
+            Guid whid;
+            Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+
             if (string.IsNullOrEmpty(code))
             {
                 rr.SetFail("库位编码不能为空");
                 return Ok(rr);
             }
             BaseWhLocation location = DC.Set<BaseWhLocation>()
+                .Include(x => x.WhArea.WareHouse)
                 .Where(x => x.Code.ToLower().Equals(code.ToLower()))
                 .AsNoTracking()
                 .FirstOrDefault();
@@ -177,6 +186,14 @@ namespace WMS.Areas.BaseData.Controllers
             if (location.IsEffective != Model.EffectiveEnum.Effective)
             {
                 rr.SetFail("库位已失效");
+            }
+            else if (location.WhArea.WareHouse.ID != whid)
+            {
+                rr.SetFail("库位不属于当前登录仓库");
+            }
+            else if (location.AreaType != Model.WhLocationEnum.Normal)
+            {
+                rr.SetFail("只允许扫描正式库位");
             }
             else
             {
