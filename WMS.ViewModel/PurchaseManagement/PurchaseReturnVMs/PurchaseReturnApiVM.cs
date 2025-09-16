@@ -630,6 +630,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 {
                     doc.Status = PurchaseReturnStatusEnum.PartOff;
                 }
+                DC.SaveChanges();   // 2025-09-16 必须这里先保存。否则会库存信息的序列号触发唯一性索引错误（原库存信息的IsAbandoned设为true要先生效）
 
                 ((DataContext)DC).BulkInsert(newInventoryList);
 
