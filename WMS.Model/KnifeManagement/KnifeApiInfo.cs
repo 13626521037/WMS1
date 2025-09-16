@@ -320,7 +320,7 @@ namespace WMS.Model.KnifeManagement
     {
         public string ID { get; set; }
         public string Name { get; set; }
-
+        public string Code { get; set; }
 
     }
     //刀具获取业务员返回参数

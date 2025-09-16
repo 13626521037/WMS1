@@ -273,12 +273,20 @@ namespace WMS.Controllers
             rr.Entity = DC.Set<BaseDepartment>().AsNoTracking()
                 .Include(x=>x.Organization)
                 .Where(x => x.IsEffective == EffectiveEnum.Effective && x.IsMFG == true&&x.Organization.Name.Contains("刀具"))
-                .Select(x => new KnifeDeptReturn{ ID=x.ID.ToString(), Name=x.Name })
+                .Select(x => new KnifeDeptReturn{ ID=x.ID.ToString(), Name=x.Name, Code = x.Code })
                 .ToList();
             if (!ModelState.IsValid)
             {
                 rr.Entity = null;
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+
+            if (rr.Entity != null && rr.Entity.Count > 0)   // 2025-09-16 zhouxin 增加过滤，只显示末级的部门
+            {
+                rr.Entity = rr.Entity.Where(
+                    x => !rr.Entity.Any(y => y.Code != x.Code 
+                    && y.Code.StartsWith(x.Code) 
+                    && y.Code.Length == x.Code.Length + 2)).ToList();
             }
             //return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));//json序列化时省去值为null的键值对
             return Ok(rr);//
