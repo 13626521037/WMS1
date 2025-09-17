@@ -1527,6 +1527,9 @@
 <data name="_Model._FrameworkUser._KnifeTransferOut_HandledBy" xml:space="preserve">
 <value>刀具调出单</value>
 </data>
+<data name="_Model._FrameworkUser._BaseShortcut_User" xml:space="preserve">
+<value>快捷操作配置</value>
+</data>
 <data name="_Model.BaseExternal" xml:space="preserve">
 <value>外部数据基类</value>
 </data>
@@ -3363,6 +3366,12 @@
 <data name="_Model._Knife._Field2" xml:space="preserve">
 <value>字段2</value>
 </data>
+<data name="_Model._Knife._GrindKnifeNO" xml:space="preserve">
+<value>修磨刀具号</value>
+</data>
+<data name="_Model._Knife._HandledByName" xml:space="preserve">
+<value>经办人姓名</value>
+</data>
 <data name="_Model._Knife._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -3854,6 +3863,15 @@
 </data>
 <data name="_Model._KnifeOperation._CurrentLife" xml:space="preserve">
 <value>当前寿命</value>
+</data>
+<data name="_Model._KnifeOperation._BeforeStatus" xml:space="preserve">
+<value>前状态</value>
+</data>
+<data name="_Model._KnifeOperation._AfterStatus" xml:space="preserve">
+<value>后状态</value>
+</data>
+<data name="_Model._KnifeOperation._HandledByName" xml:space="preserve">
+<value>经办人姓名</value>
 </data>
 <data name="_Model._KnifeOperation._ID" xml:space="preserve">
 <value>ID</value>
@@ -5373,6 +5391,9 @@
 <data name="_Model._InventoryStockTakingLine._BatchNumber" xml:space="preserve">
 <value>批号</value>
 </data>
+<data name="_Model._InventoryStockTakingLine._StockTakingTime" xml:space="preserve">
+<value>盘点时间</value>
+</data>
 <data name="_Model._InventoryStockTakingLine._ID" xml:space="preserve">
 <value>ID</value>
 </data>
@@ -5626,6 +5647,54 @@
 <value>创建人</value>
 </data>
 <data name="_Model._InventoryAdjustLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.BaseShortcut" xml:space="preserve">
+<value>快捷操作配置</value>
+</data>
+<data name="_Model._BaseShortcut._Menu" xml:space="preserve">
+<value>菜单</value>
+</data>
+<data name="_Model._BaseShortcut._User" xml:space="preserve">
+<value>用户</value>
+</data>
+<data name="_Model._BaseShortcut._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseShortcut._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseShortcut._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseShortcut._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseShortcut._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.BaseSysNotice" xml:space="preserve">
+<value>系统公告</value>
+</data>
+<data name="_Model._BaseSysNotice._Title" xml:space="preserve">
+<value>标题</value>
+</data>
+<data name="_Model._BaseSysNotice._Content" xml:space="preserve">
+<value>正文</value>
+</data>
+<data name="_Model._BaseSysNotice._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseSysNotice._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseSysNotice._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseSysNotice._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseSysNotice._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -6214,7 +6283,7 @@
 <value>审核关闭</value>
 </data>
 <data name="_Enum._KnifeOrderStatusEnum._SuspendClose" xml:space="preserve">
-<value>终止关闭</value>
+<value>中止关闭</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._Created" xml:space="preserve">
 <value>建档</value>
@@ -6256,7 +6325,13 @@
 <value>月初领用</value>
 </data>
 <data name="_Enum._KnifeOperationTypeEnum._SuspendClose" xml:space="preserve">
-<value>终止关闭</value>
+<value>中止关闭</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._ForcedModify" xml:space="preserve">
+<value>强制修改</value>
+</data>
+<data name="_Enum._KnifeOperationTypeEnum._inventorySurplus" xml:space="preserve">
+<value>盘盈</value>
 </data>
 <data name="_Enum._KnifeCheckOutTypeEnum._NormalCheckOut" xml:space="preserve">
 <value>普通领用</value>
@@ -7335,6 +7410,42 @@
 <data name="_Page.InventoryManagement.InventoryAdjust.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.BaseData.BaseShortcut.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseShortcut.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseShortcut.Index" xml:space="preserve">
+<value>快捷操作配置列表</value>
+</data>
+<data name="_Page.BaseData.BaseShortcut.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseShortcut.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseShortcut.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.BaseData.BaseSysNotice.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseSysNotice.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseSysNotice.Index" xml:space="preserve">
+<value>系统公告列表</value>
+</data>
+<data name="_Page.BaseData.BaseSysNotice.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseSysNotice.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseSysNotice.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -7977,6 +8088,12 @@
 <data name="Page.盘点数量" xml:space="preserve">
 <value>盘点数量</value>
 </data>
+<data name="Page.标题" xml:space="preserve">
+<value>标题</value>
+</data>
+<data name="Page.正文" xml:space="preserve">
+<value>正文</value>
+</data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>库存盘点地点_位置</value>
 </data>
@@ -8237,5 +8354,11 @@
 </data>
 <data name="_Group.InventoryAdjust" xml:space="preserve">
 <value>库存调整</value>
+</data>
+<data name="_Group.BaseShortcut" xml:space="preserve">
+<value>基础快捷方式</value>
+</data>
+<data name="_Group.BaseSysNotice" xml:space="preserve">
+<value>基本系统通知</value>
 </data>
 </root>

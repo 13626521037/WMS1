@@ -3,10 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
+using WalkingTec.Mvvm.Core;
 using WMS.Model;
 using WMS.Model.BaseData;
+using WMS.Model.KnifeManagement;
+using WMS.Model.PurchaseManagement;
 
 namespace WalkingTec.Mvvm.Core
 {
@@ -50,7 +52,72 @@ namespace WalkingTec.Mvvm.Core
         [NotMapped]
         [SoftFK(nameof(WMS.Model.BaseData.BaseUserWhRelation.UserId))]
         public List<BaseUserWhRelation> BaseUserWhRelation_User { get; set; }
+        [Display(Name = "_Model._PurchaseReceivementLine._Inspector")]
+        [InverseProperty("Inspector")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.PurchaseManagement.PurchaseReceivementLine.InspectorId))]
+        public List<PurchaseReceivementLine> PurchaseReceivementLine_Inspector { get; set; }
+        [Display(Name = "_Model._Knife._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.Knife.HandledById))]
+        public List<Knife> Knife_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeCheckOut._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeCheckOut.HandledById))]
+        public List<KnifeCheckOut> KnifeCheckOut_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeOperation._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeOperation.HandledById))]
+        public List<KnifeOperation> KnifeOperation_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeScrap._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeScrap.HandledById))]
+        public List<KnifeScrap> KnifeScrap_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeCheckIn._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeCheckIn.HandledById))]
+        public List<KnifeCheckIn> KnifeCheckIn_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeGrindRequest._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeGrindRequest.HandledById))]
+        public List<KnifeGrindRequest> KnifeGrindRequest_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeGrindOut._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeGrindOut.HandledById))]
+        public List<KnifeGrindOut> KnifeGrindOut_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeGrindIn._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeGrindIn.HandledById))]
+        public List<KnifeGrindIn> KnifeGrindIn_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeCombine._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeCombine.HandledById))]
+        public List<KnifeCombine> KnifeCombine_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeTransferIn._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeTransferIn.HandledById))]
+        public List<KnifeTransferIn> KnifeTransferIn_HandledBy { get; set; }
+        [Display(Name = "_Model._KnifeTransferOut._HandledBy")]
+        [InverseProperty("HandledBy")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.KnifeManagement.KnifeTransferOut.HandledById))]
+        public List<KnifeTransferOut> KnifeTransferOut_HandledBy { get; set; }
+        [Display(Name = "_Model._BaseShortcut._User")]
+        [InverseProperty("User")]
+        [NotMapped]
+        [SoftFK(nameof(WMS.Model.BaseData.BaseShortcut.UserId))]
+        public List<BaseShortcut> BaseShortcut_User { get; set; }
 
-	}
+    }
 
 }

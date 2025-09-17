@@ -47,6 +47,9 @@ namespace WMS.DataAccess
         public DbSet<BaseDocInventoryRelation> BaseDocInventoryRelations { get; set; }
         public DbSet<BaseOperator> BaseOperators { get; set; }
 
+        public DbSet<BaseShortcut> BaseShortcuts { get; set; }
+        public DbSet<BaseSysNotice> BaseSysNotices { get; set; }
+
         #region 库存管理
 
         // 组托
