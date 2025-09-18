@@ -202,67 +202,32 @@
                 <i class="fas fa-edit" id="edit-btn"></i>
             </div>
         </div>
-        <div class="quick-actions">
-           @*  <div class="action-btn">
-                <div class="action-icon">
-                    <i class="fas fa-dolly"></i>
-                </div>
-                <div>采购收货</div>
-            </div>
-            <div class="action-btn">
-                <div class="action-icon">
-                    <i class="fas fa-undo-alt"></i>
-                </div>
-                <div>采购退货</div>
-            </div>
-            <div class="action-btn">
-                <div class="action-icon">
-                    <i class="fas fa-exchange-alt"></i>
-                </div>
-                <div>库存移库</div>
-            </div>
-            <div class="action-btn">
-                <div class="action-icon">
-                    <i class="fas fa-sync-alt"></i>
-                </div>
-                <div>库存调拨</div>
-            </div>
-            <div class="action-btn">
-                <div class="action-icon">
-                    <i class="fas fa-clipboard-list"></i>
-                </div>
-                <div>创建盘点</div>
-            </div>
-            <div class="action-btn">
-                <div class="action-icon">
-                    <i class="fas fa-tools"></i>
-                </div>
-                <div>刀具领用</div>
-            </div> *@
-        </div>
+        <div class="quick-actions"></div>
     </div>
     <div class="dashboard-grid">
         <!-- 左侧内容 -->
         <div>
             <!-- 系统公告 -->
-            <div class="card">
+            <div class="card" style="min-height: 322px;">
                 <div class="section-title">
                     <i class="fas fa-bullhorn"></i> 系统公告
                 </div>
-                <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">
-                    <div style="font-weight: 500;">系统升级通知</div>
-                    <div style="font-size: 13px; color: var(--gray);">2023-07-15</div>
-                    <div style="font-size: 14px; margin-top: 5px;">系统将于本周六晚上10点进行升级维护，预计耗时2小时...</div>
-                </div>
-                <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">
-                    <div style="font-weight: 500;">库存盘点计划</div>
-                    <div style="font-size: 13px; color: var(--gray);">2023-07-10</div>
-                    <div style="font-size: 14px; margin-top: 5px;">本月库存盘点将于下周一开始，请各仓管员提前做好准备...</div>
-                </div>
-                <div>
-                    <div style="font-weight: 500;">新功能上线</div>
-                    <div style="font-size: 13px; color: var(--gray);">2023-07-05</div>
-                    <div style="font-size: 14px; margin-top: 5px;">刀具管理模块已升级，新增修模出库、修模入库功能...</div>
+                <div id="notice" style="overflow-y: auto; height: 283px;">
+                    <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">
+                        <div style="font-weight: 500;">系统升级通知</div>
+                        <div style="font-size: 13px; color: var(--gray);">2023-07-15</div>
+                        <div style="font-size: 14px; margin-top: 5px;">系统将于本周六晚上10点进行升级维护，预计耗时2小时...</div>
+                    </div>
+                    <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">
+                        <div style="font-weight: 500;">库存盘点计划</div>
+                        <div style="font-size: 13px; color: var(--gray);">2023-07-10</div>
+                        <div style="font-size: 14px; margin-top: 5px;">本月库存盘点将于下周一开始，请各仓管员提前做好准备...</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 500;">新功能上线</div>
+                        <div style="font-size: 13px; color: var(--gray);">2023-07-05</div>
+                        <div style="font-size: 14px; margin-top: 5px;">刀具管理模块已升级，新增修模出库、修模入库功能...</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -293,6 +258,8 @@
         load_nums();
 
         load_shortcuts();
+
+        load_notice();
 
         $("#edit-btn").on("click", function () {
             //ff.OpenDialog('/Home/ShortcutEdit','9d3d2612eb024a93bf785112e4165d4b','编辑快捷操作',1400,null, undefined,false);
@@ -335,6 +302,31 @@
                     html += '</div></a>';
                 }
                 $(".quick-actions").html(html);
+            }
+        });
+    }
+
+    // 加载公告
+    function load_notice() {
+        $.post("/Home/GetNotice", function (res) {
+            console.log(res);
+            if (!!res && res.Success == true) {
+                var notice = res.Entity;
+                var html = "";
+                for (var i = 0; i < notice.length; i++) {
+                    var n = notice[i];
+                    if (i == notice.length - 1) {
+                        html += '<div>';
+                    }
+                    else {
+                        html += '<div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee;">';
+                    }
+                    html += '<div style="font-weight: 500;">' + n.Title + '</div>';
+                    html += '<div style="font-size: 13px; color: var(--gray);">' + n.CreateTime + '</div>';
+                    html += '<div style="font-size: 14px; margin-top: 5px;">' + n.Content + '</div>';
+                    html += '</div>';
+                }
+                $("#notice").html(html);
             }
         });
     }

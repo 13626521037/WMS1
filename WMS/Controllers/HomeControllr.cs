@@ -337,6 +337,16 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
+        [AllRights]
+        [ActionDescription("获取公告")]
+        public IActionResult GetNotice()
+        {
+            ReturnResult<List<BaseSysNotice>> rr = new ReturnResult<List<BaseSysNotice>>();
+            List<BaseSysNotice> notices = DC.Set<BaseSysNotice>().AsNoTracking().OrderByDescending(x => x.CreateTime).ToList();
+            rr.Entity = notices;
+            return Ok(rr);
+        }
+
         public class github
         {
             public int stargazers_count { get; set; }
