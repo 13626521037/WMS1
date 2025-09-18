@@ -17,6 +17,10 @@
         /* padding: 0px; */
     }
 
+    .frontpage-icon {
+        font-size: 24px;
+    }
+
     /* 主内容区域样式 */
     .main-content {
         padding: 20px;
@@ -150,41 +154,41 @@
     <div class="stats-cards">
         <div class="card stat-card">
             <div class="stat-icon icon-blue">
-                <i class="fas fa-boxes"></i>
+                <i class="fas fa-arrow-down"></i>
             </div>
             <div class="stat-info">
-                <h3>5,248</h3>
-                <p>总库存数量</p>
+                <h3 id="num1">-</h3>
+                <p>今日下架数量</p>
             </div>
         </div>
 
         <div class="card stat-card">
             <div class="stat-icon icon-green">
-                <i class="fas fa-warehouse"></i>
+                <i class="fas fa-arrow-up"></i>
             </div>
             <div class="stat-info">
-                <h3>86</h3>
-                <p>正式库位使用数</p>
+                <h3 id="num2">-</h3>
+                <p>今日上架数量</p>
             </div>
         </div>
 
         <div class="card stat-card">
             <div class="stat-icon icon-orange">
-                <i class="fas fa-tasks"></i>
+                <i class="fas fa-warehouse"></i>
             </div>
             <div class="stat-info">
-                <h3>12</h3>
-                <p>待处理任务</p>
+                <h3 id="num3">-</h3>
+                <p>库存数量</p>
             </div>
         </div>
 
         <div class="card stat-card">
             <div class="stat-icon icon-red">
-                <i class="fas fa-tools"></i>
+                <i class="fas fa-utensils"></i>
             </div>
             <div class="stat-info">
-                <h3>348</h3>
-                <p>刀具库存数量</p>
+                <h3 id="num4">-</h3>
+                <p>刀具台账在库数量</p>
             </div>
         </div>
     </div>
@@ -195,11 +199,11 @@
                 <i class="fas fa-bolt"></i> 快捷操作
             </div>
             <div class="action-edit-btn">
-                <i class="fas fa-edit"></i>
+                <i class="fas fa-edit" id="edit-btn"></i>
             </div>
         </div>
         <div class="quick-actions">
-            <div class="action-btn">
+           @*  <div class="action-btn">
                 <div class="action-icon">
                     <i class="fas fa-dolly"></i>
                 </div>
@@ -234,7 +238,7 @@
                     <i class="fas fa-tools"></i>
                 </div>
                 <div>刀具领用</div>
-            </div>
+            </div> *@
         </div>
     </div>
     <div class="dashboard-grid">
@@ -282,6 +286,59 @@
         </div>
     </div>
 </div>
+<!-- 数据载入脚本 -->
+<script>
+    var index;
+    $(function(){
+        load_nums();
+
+        load_shortcuts();
+
+        $("#edit-btn").on("click", function () {
+            //ff.OpenDialog('/Home/ShortcutEdit','9d3d2612eb024a93bf785112e4165d4b','编辑快捷操作',1400,null, undefined,false);
+            index = layer.open({
+                type: 2,
+                title: "编辑快捷操作",
+                area: ['800px', '500px'],
+                content: '/Home/ShortcutEdit'
+            });
+        });
+    });
+
+    // 加载数字
+    function load_nums() {
+        $.post("/Home/GetNums", function (res) {
+            console.log(res);
+            if (!!res && res.Success == true) {
+                $("#num1").html(Number(res.Entity[0]).toLocaleString('en-US'));
+                $("#num2").html(Number(res.Entity[1]).toLocaleString('en-US'));
+                $("#num3").html(Number(res.Entity[2]).toLocaleString('en-US'));
+                $("#num4").html(Number(res.Entity[3]).toLocaleString('en-US'));
+            }
+        });
+    }
+
+    // 加载快捷操作
+    function load_shortcuts() {
+        $.post("/Home/GetShortcuts", function (res) {
+            console.log(res);
+            if (!!res && res.Success == true) {
+                var shortcuts = res.Entity;
+                var html = "";
+                for (var i = 0; i < shortcuts.length; i++) {
+                    var shortcut = shortcuts[i];
+                    html += '<a lay-href="' + shortcut.Url +'"><div class="action-btn">';
+                    html += '<div class="action-icon">';
+                    html += '<i class="' + (!!shortcut.Icon.trim() ? shortcut.Icon : 'layui-icon layui-icon-star') + ' frontpage-icon"></i>';
+                    html += '</div>';
+                    html += '<div>' + shortcut.Name + '</div>';
+                    html += '</div></a>';
+                }
+                $(".quick-actions").html(html);
+            }
+        });
+    }
+</script>
 <!-- 画图脚本 -->
 <script>
     var myChart1 = echarts.init(document.getElementById('chart1'));
