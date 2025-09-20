@@ -22,10 +22,10 @@ namespace WMS.Util.U9Para.Knife
 
         public List<CreateAndApprovedPRDataLine> lines { get; set; }
 
-        public CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes , string docNo)
+        public CreateAndApprovedPR(BaseOperator handledBy_operator, List<(WMS.Model.KnifeManagement.Knife knife, BaseItemMaster itemMaster)> knifes_actualItem , string docNo)
         {
             string currentTime = DateTime.Now.ToString("yyyy-MM-dd");
-
+            
             docType = "PR14";//刀具修磨请购  在接口里通过客开参数写死了 这里写啥都没用 
             demander = handledBy_operator.Code;
             demandDept = handledBy_operator.Department.Code;
@@ -34,7 +34,7 @@ namespace WMS.Util.U9Para.Knife
             businessType = "0";
             grindRequestDocNo = docNo;
             lines = new List<CreateAndApprovedPRDataLine>();
-            foreach (var k in knifes)
+            foreach (var (k,i) in knifes_actualItem)
             {
                 lines.Add(new CreateAndApprovedPRDataLine
                 {
@@ -50,13 +50,13 @@ namespace WMS.Util.U9Para.Knife
                     RegOrg= handledBy_operator.Department.Organization.Code,
                     RcvOrg= handledBy_operator.Department.Organization.Code,
                     KnifeNo=k.SerialNumber,
-                    KnifeItemCode = k.ItemMaster.Code,
+                    KnifeItemCode = i.Code,
                     /* KnifeName=k.ItemMaster.Code,
                      KnifeSPECS= k.ItemMaster.Code,
                      KnifeDescription= k.ItemMaster.Code,*/
-                    KnifeName = k.ItemMaster.Name,
-                    KnifeSPECS = k.ItemMaster.SPECS,
-                    KnifeDescription = k.ItemMaster.Description,
+                    KnifeName = i.Name,
+                    KnifeSPECS = i.SPECS,
+                    KnifeDescription = i.Description,
                     KnifeBarCode = k.BarCode,
                     KnifeGrindKnifeNO = k.GrindKnifeNO,
                     KnifeActualItemCode = k.ActualItemCode,

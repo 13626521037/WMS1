@@ -273,7 +273,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
                     .Where(x => x.IsValid == true)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0410");//仓管员_业务员类型
                 if (handledBy_operator is null)
                 {
                     MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
@@ -346,7 +346,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                 var Whs = DC.Set<BaseWareHouse>()
                     
                     .Where(x => x.IsEffective == EffectiveEnum.Effective
-                                && x.Code.StartsWith("D") && x.Name.Contains("刀具")&&x.Organization.Code=="0405"
+                                && x.Code.StartsWith("D") && x.Name.Contains("刀具")&&x.Organization.Code=="0410"
                                 && !x.Name.Contains("失效") && !x.Name.Contains("报废") && !x.Name.Contains("维修") && !x.Name.Contains("事业")
                                 && x.ID!= whid//不要当前仓库
                                 )

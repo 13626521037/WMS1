@@ -68,7 +68,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 .Include(x => x.ItemCategory)
                 .Include(x=>x.Organization)
                 
-                .Where(x=>x.ItemCategory.Code.StartsWith("17")&&x.Organization.Code=="0405")
+                .Where(x=>x.ItemCategory.Code.StartsWith("17")&&x.Organization.Code=="0410")
                 .GetSelectListItems(Wtm, y =>  y.Code.ToString());*/
             //ItemMaster_Excel.ListItems = DC.Set<BaseItemMaster>().GetSelectListItems(Wtm, y => y.SourceSystemId.ToString());
 
@@ -92,14 +92,14 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 var item = DC.Set<BaseItemMaster>()
                     .Include(x => x.Organization)
                     .Include(x=>x.ItemCategory)
-                    .Where(x => x.Organization.Code == "0405" && x.Code.Equals(entity.ItemMasterCode_Import)&& x.ItemCategory.Code.StartsWith("17")).FirstOrDefault();
+                    .Where(x => x.Organization.Code == "0410" && x.Code.Equals(entity.ItemMasterCode_Import)&& x.ItemCategory.Code.StartsWith("17")).FirstOrDefault();
                 if (item != null)
                 {
                     entity.ItemMasterId = item.ID;
                 }
                 else
                 {
-                    MSD.AddModelError("", $"未找到组织[0405]下的刀具料号:{entity.ItemMasterCode_Import} 请先同步");
+                    MSD.AddModelError("", $"未找到组织[0410]下的刀具料号:{entity.ItemMasterCode_Import} 请先同步");
                 }
             }
         }

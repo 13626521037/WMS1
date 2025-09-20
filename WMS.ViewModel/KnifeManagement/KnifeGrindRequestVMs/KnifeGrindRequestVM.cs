@@ -246,13 +246,30 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                    .Include(x => x.Department)
                        .ThenInclude(x => x.Organization)
                        .Where(x => x.IsValid == true)
-                   .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode&&x.Department.Organization.Code=="0405");//领用人_业务员类型 必定属于刀具中心
+                   .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode&&x.Department.Organization.Code=="0200");//领用人_业务员类型 必定属于刀具中心 修磨请购要在营销中心
                 if(handledBy_operator is null)
                 {
-                    MSD.AddModelError("", $"仓管员的U9业务员未配置 操作失败");
+                    MSD.AddModelError("", $"仓管员的U9的台邦电机工业集团有限中业务员未配置 操作失败");
                     return;
                 }
                 var knifes = Entity.KnifeGrindRequestLine_KnifeGrindRequest.Select(x => x.Knife).ToList();
+                var knifes_actualItem = new List<(Knife knife, BaseItemMaster itemMaster)>();
+                foreach(var k in knifes)
+                {
+                    BaseItemMaster i = k.ItemMaster;
+                    if (k.ActualItemCode != k.ItemMaster.Code)
+                    {
+                        i = DC.Set<BaseItemMaster>()
+                            .Where(x => x.Code == k.ActualItemCode && x.Organization.Code == "0200")
+                            .FirstOrDefault();
+                        if (i == null)
+                        {
+                            MSD.AddModelError("", $"{k.SerialNumber}的实际料号{k.ActualItemCode}在台邦电机工业集团有限公司[0200]中不存在 无法生成请购单");
+                            return;
+                        }
+                    }
+                    knifes_actualItem.Add((k,i));
+                }
                 //审核修改对象:   修磨申请  刀具的详细信息  操作记录-修磨申请(U9请购)
                 //修磨申请单变化 状态 审核时间 经办人  修改时间 修改人 
                 Entity.Status = KnifeOrderStatusEnum.Approved;
@@ -264,8 +281,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                 //U9 创建并审核请购单
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//刀具修磨申请 固定组织
-                U9Return<PRInfoReturn> u9Return = apiHelper.CreateAndApprovedPR(handledBy_operator, knifes,Entity.DocNo);
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0200", LoginUserInfo.ITCode);//刀具修磨申请 固定组织 台邦电机工业集团
+                U9Return<PRInfoReturn> u9Return = apiHelper.CreateAndApprovedPR(handledBy_operator, knifes_actualItem, Entity.DocNo);
                 if (!u9Return.Success)
                 {
                     MSD.AddModelError("", "U9创建并审核请购单失败:" + u9Return.Msg);

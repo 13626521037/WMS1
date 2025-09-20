@@ -136,7 +136,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //调u9接口  根据单号 获取请购行list
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);// 固定组织
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0410", LoginUserInfo.ITCode);// 固定组织
                 U9Return<List<GetKnifeInfosByRcvDocNoResult>> u9Return = (U9Return<List<GetKnifeInfosByRcvDocNoResult>>)apiHelper.GetKnifeInfosByRcvDocNo(RcvDocNo);
                 if (!u9Return.Success)
                 {
@@ -335,7 +335,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
                     .Where(x => x.IsValid == true)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0410");//仓管员_业务员类型
                 if (handledBy_operator is null)
                 {
                     MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
@@ -460,7 +460,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                 //调用U9接口  审核收货单
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0410", LoginUserInfo.ITCode);
                 U9Return u9Return = apiHelper.ApproveRcv(info.RcvDocNo);
                 if (!u9Return.Success)
                 {

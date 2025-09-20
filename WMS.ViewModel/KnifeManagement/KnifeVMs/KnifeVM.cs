@@ -81,7 +81,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
                     .Where(x => x.IsValid == true)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0410");//仓管员_业务员类型
                 if (handledBy_operator is null)
                 {
                     MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
@@ -341,7 +341,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
                     .Where(x => x.IsValid == true)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0410");//仓管员_业务员类型
                 if (handledBy_operator is null)
                 {
                     MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
@@ -467,7 +467,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     //U9生成杂发单
                     string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                     string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//新刀领用固定组织
+                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0410", LoginUserInfo.ITCode);//新刀领用固定组织
                     U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, newKnifes_Inventory, knifeReplaceBy,false);//高价值
                     if (!u9Return.Success)
                     {
@@ -744,7 +744,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
                     .Where(x => x.IsValid == true)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0410");//仓管员_业务员类型
                 if (handledBy_operator is null)
                 {
                     MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
@@ -1554,7 +1554,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 var handledBy_operator = DC.Set<BaseOperator>()
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0410");//仓管员_业务员类型
                 if (handledBy_operator is null)
                 {
                     MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
@@ -1613,7 +1613,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 
                 string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                 string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode,"0405", LoginUserInfo.Name);
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode,"0410", LoginUserInfo.Name);
                 var result = apiHelper.GetKnifeInfo(itemCodes);
                 if(result == null)
                 {
@@ -1684,7 +1684,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             var rr = new U9KnifeLivesReturn();
             string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
             string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-            U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", "G2WMS");
+            U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0410", "G2WMS");
             var result = apiHelper.GetKnifeInfo(itemCodes);
             if(result == null)
             {
@@ -1763,7 +1763,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 }
                 var handledBy_operator = DC.Set<BaseOperator>()
                                    .Include(x => x.Department).ThenInclude(x => x.Organization)
-                                   .FirstOrDefault(x => x.Code== LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//操作人人_业务员类型
+                                   .FirstOrDefault(x => x.Code== LoginUserInfo.ITCode && x.Department.Organization.Code == "0410");//操作人人_业务员类型
                 if (handledBy_operator == null)
                 {
                     MSD.AddModelError("", "未检测到操作人 请在U9配置当前登录人的在刀具中心组织下的业务员后同步到G2 ");

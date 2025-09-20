@@ -21,10 +21,10 @@ namespace WMS.Util.U9Para.Knife
         public CreateAndApproveMiscShipmentData(BaseOperator handledBy_operator, List<BaseInventory> inventorys, BaseOperator checkOutBy,bool isLowValue)
         {
             //刀具引起的杂发领用 固定类型固定组织
-            org = "0405";//isLowValue ? checkOutBy.Department.Organization.SourceSystemId : "0405";//低值也是 刀具中心  受益人用领用人
+            org = "0410";//isLowValue ? checkOutBy.Department.Organization.SourceSystemId : "0410";//低值也是 刀具中心  受益人用领用人
             miscShipDocType = isLowValue? "MiscShip009":"MiscShip008";//009低值
             memo = "刀具台账领用";
-            stronghold_Org = "0405"; //isLowValue ? checkOutBy.Department.Organization.SourceSystemId : "0405";//货主组织都是刀具中心
+            stronghold_Org = "0410"; //isLowValue ? checkOutBy.Department.Organization.SourceSystemId : "0410";//货主组织都是刀具中心
             miscShipmentLine = new List<CreateAndApproveMiscShipmentDataLine>();
             foreach (var inventory in inventorys)
             {

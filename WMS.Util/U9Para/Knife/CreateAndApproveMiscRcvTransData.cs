@@ -26,7 +26,7 @@ namespace WMS.Util.U9Para.Knife
         public CreateAndApproveMiscRcvTransData(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes)
         {
             //不良退回的杂收单 固定值
-            org = "0405";
+            org = "0410";
             miscShipDocType = "MiscRcv009";//不良杂收单
             memo = "不良退回杂收";
             businessDate = DateTime.Now.ToString("yyyy-MM-dd");

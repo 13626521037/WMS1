@@ -620,7 +620,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .Include(x => x.Department)
                         .ThenInclude(x => x.Organization)
                     .Where(x => x.IsValid == true)
-                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0405");//仓管员_业务员类型
+                    .FirstOrDefault(x => x.Code.ToString() == LoginUserInfo.ITCode && x.Department.Organization.Code == "0410");//仓管员_业务员类型
                 if (handledBy_operator is null)
                 {
                     MSD.AddModelError("", "请先配置U9仓管员的业务员身份并同步到wms");
@@ -720,7 +720,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         // U9生成杂发单  低值刀具杂发
                         string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//刀具领用固定组织
+                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0410", LoginUserInfo.ITCode);//刀具领用固定组织
                         U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, notLedgerInventorys, checkOutBy, true);//低值刀具杂发
                         if (!u9Return.Success)
                         {
@@ -787,7 +787,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         // U9生成杂发单   台账刀具杂发
                         string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                         string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//刀具领用固定组织
+                        U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0410", LoginUserInfo.ITCode);//刀具领用固定组织
                         U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_operator, inLedgerTotalSplitInventorys, checkOutBy, false);//台账高价值刀具杂发
                         if (!u9Return.Success)
                         {
@@ -1074,7 +1074,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 var currentTime = DateTime.Now;//当前时间
                 var checkOutBys = DC.Set<BaseOperator>()
                     .Include(x => x.Department).ThenInclude(x => x.Organization)
-                    .Where(x => checkOutByNames.Contains(x.Name) && x.IsValid == true && x.Department.Organization.Code == "0405")//有效且刀具中心
+                    .Where(x => checkOutByNames.Contains(x.Name) && x.IsValid == true && x.Department.Organization.Code == "0410")//有效且刀具中心
                     .ToList();//领用人
                 if (checkOutBys.Count!= checkOutByNames.Count )
                 {
@@ -1091,7 +1091,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 }
                 var handledBy_operators = DC.Set<BaseOperator>()
                     .Include(x => x.Department).ThenInclude(x => x.Organization)
-                    .Where(x => handledByNames.Contains(x.Name) && x.IsValid == true && x.Department.Organization.Code == "0405")
+                    .Where(x => handledByNames.Contains(x.Name) && x.IsValid == true && x.Department.Organization.Code == "0410")
                     .ToList();//仓管员_业务员类型
                 if (handledBy_operators.Count != handledByNames.Count)
                 {
@@ -1212,7 +1212,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
 
                     string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
                     string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
-                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0405", LoginUserInfo.ITCode);//刀具领用固定组织
+                    U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, "0410", LoginUserInfo.ITCode);//刀具领用固定组织
                     U9Return<MiscShipmentData> u9Return = (U9Return<MiscShipmentData>)apiHelper.CreateAndApprovedMiscShipment(handledBy_Operator, baseInventorys, checkOutBy, false);//高值刀具杂发
                     if (!u9Return.Success)
                     {

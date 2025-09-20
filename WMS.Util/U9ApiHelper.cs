@@ -742,9 +742,9 @@ namespace WMS.Util
             return ret;
         }
         //创建并审核请购单
-        public U9Return<PRInfoReturn> CreateAndApprovedPR(BaseOperator handledBy_operator, List<WMS.Model.KnifeManagement.Knife> knifes,string grindRequestDocNo)
+        public U9Return<PRInfoReturn> CreateAndApprovedPR(BaseOperator handledBy_operator, List<(Knife knife, BaseItemMaster itemMaster)> knifes_actualItem, string grindRequestDocNo)
         {
-            CreateAndApprovedPR para = new CreateAndApprovedPR(handledBy_operator, knifes, grindRequestDocNo);
+            CreateAndApprovedPR para = new CreateAndApprovedPR(handledBy_operator, knifes_actualItem, grindRequestDocNo);
             para.context.EntCode = EntCode;
             para.context.OrgCode = OrgCode;
             para.wms_user = WmsUser;
