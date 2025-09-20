@@ -15,6 +15,7 @@ using System.Data;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Text.Json.Serialization;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Auth;
 using WalkingTec.Mvvm.Core.Extensions;
@@ -72,7 +73,7 @@ namespace WMS.Controllers
                 data.Add(new ChartData
                 {
                     Category = "Actions",
-                    Value = controllers.SelectMany(x=>x.Actions).Count(),
+                    Value = controllers.SelectMany(x => x.Actions).Count(),
                     Series = area?.AreaName ?? "Default"
                 });
             }
@@ -104,7 +105,7 @@ namespace WMS.Controllers
                     Value = m.GetProperties().Count(),
                     Category = m.GetPropertyDisplayName(),
                     Series = "Model"
-                }) ;
+                });
             }
             var rv = data.ToChartData();
             return Json(rv);
@@ -227,7 +228,91 @@ namespace WMS.Controllers
                     rr.SetFail("获取数据失败");
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
+            {
+                rr.SetFail("获取数据出错。" + ex.Message);
+            }
+            return Ok(rr);
+        }
+
+        [AllRights]
+        [ActionDescription("获取按日统计上下架数据")]
+        public IActionResult GetChartData1()
+        {
+            ReturnResult<IntChartData> rr = new ReturnResult<IntChartData>();
+            rr.Entity = new IntChartData();
+            rr.Entity.XAxis = new List<string>();
+            rr.Entity.Values1 = new List<int>();
+            rr.Entity.Values2 = new List<int>();
+            DateTime statDate = DateTime.Now.AddDays(-6).Date;
+            DateTime endDate = DateTime.Now.Date;
+            var paras = new SqlParameter[]
+            {
+                new SqlParameter("@startdate", statDate),
+                new SqlParameter("@enddate", endDate)
+            };
+#if DEBUG
+            paras =
+            [
+                new SqlParameter("@startdate", new DateTime(2025, 8, 23).Date),
+                new SqlParameter("@enddate", new DateTime(2025, 8, 30).Date)
+            ];
+#endif
+            try
+            {
+                DataTable dt = DC.RunSP("GetFrontPageChartDatas1", paras);
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    var datas = dt.AsEnumerable();
+                    rr.Entity.XAxis = datas.Select(x => Convert.ToDateTime(x[0]).ToString("MM-dd")).ToList();
+                    rr.Entity.Values1 = datas.Select(x => int.Parse(x[1].ToString())).ToList();
+                    rr.Entity.Values2 = datas.Select(x => int.Parse(x[2].ToString())).ToList();
+                }
+                else
+                {
+                    rr.SetFail("获取数据失败");
+                }
+            }
+            catch (Exception ex)
+            {
+                rr.SetFail("获取数据出错。" + ex.Message);
+            }
+            return Ok(rr);
+        }
+
+        [AllRights]
+        [ActionDescription("获取按日统计上下架数据")]
+        public IActionResult GetChartData2()
+        {
+            ReturnResult<DecimalChartData> rr = new ReturnResult<DecimalChartData>();
+            rr.Entity = new DecimalChartData();
+            rr.Entity.XAxis = new List<string>();
+            rr.Entity.Values1 = new List<decimal>();
+            rr.Entity.Values2 = new List<decimal>();
+            DateTime statDate = DateTime.Now.AddMonths(-5).Date;
+            DateTime endDate = DateTime.Now.Date;
+            var paras = new SqlParameter[]
+            {
+                new SqlParameter("@startdate", statDate),
+                new SqlParameter("@enddate", endDate)
+            };
+
+            try
+            {
+                DataTable dt = DC.RunSP("GetFrontPageChartDatas2", paras);
+                if (dt != null && dt.Rows.Count > 0)
+                {
+                    var datas = dt.AsEnumerable();
+                    rr.Entity.XAxis = datas.Select(x => Convert.ToDateTime(x[0]).ToString("yyyy-MM")).ToList();
+                    rr.Entity.Values1 = datas.Select(x => (decimal)Math.Round(int.Parse(x[1].ToString()) / 10000.0, 1)).ToList();
+                    rr.Entity.Values2 = datas.Select(x => (decimal)Math.Round(int.Parse(x[2].ToString()) / 10000.0, 1)).ToList();
+                }
+                else
+                {
+                    rr.SetFail("获取数据失败");
+                }
+            }
+            catch (Exception ex)
             {
                 rr.SetFail("获取数据出错。" + ex.Message);
             }
@@ -256,7 +341,7 @@ namespace WMS.Controllers
             List<FrameworkMenu> allmenus = DC.Set<FrameworkMenu>().Where(x => x.ShowOnMenu == true && x.Url != null && menuIds.Contains(x.ID)).ToList();    // 筛选前端显示的菜单
             menuIds = allmenus.Select(x => x.ID).ToList();
             List<BaseShortcut> shortcuts = DC.Set<BaseShortcut>().Where(x => x.UserId == Wtm.LoginUserInfo.ITCode && menuIds.Contains((Guid)x.MenuId)).ToList();    // 已配置的快捷操作菜单
-            rr.Entity = new ShortcutsReturn 
+            rr.Entity = new ShortcutsReturn
             {
                 AllMenus = allmenus.Select(x => new ShortcutsMenuReturn { value = x.ID.ToString(), title = x.ModuleName }).ToList(),
                 Shortcuts = shortcuts.OrderBy(x => x.CreateTime).Select(x => x.MenuId.ToString()).ToList()
@@ -266,7 +351,7 @@ namespace WMS.Controllers
             foreach (var item in rr.Entity.Shortcuts)
             {
                 var menu = allmenus.FirstOrDefault(x => x.ID == Guid.Parse(item));
-                if (menu!= null)
+                if (menu != null)
                 {
                     newAllMenus.Add(new ShortcutsMenuReturn { value = menu.ID.ToString(), title = menu.ModuleName });
                 }
@@ -370,11 +455,57 @@ namespace WMS.Controllers
 
         public class ShortcutDetail
         {
-            public string Icon {  get; set; }
+            public string Icon { get; set; }
 
-            public string Url {  get; set; }
+            public string Url { get; set; }
 
-            public string Name {  get; set; }
+            public string Name { get; set; }
+        }
+
+        /// <summary>
+        /// 标准的图表数据格式（整数）
+        /// </summary>
+        public class IntChartData
+        {
+            /// <summary>
+            /// X轴标签
+            /// </summary>
+            public List<string> XAxis { get; set; }
+
+            /// <summary>
+            /// 数据1
+            /// </summary>
+            [JsonNumberHandling(JsonNumberHandling.Strict)] // json序列化时，强制转为数字类型（否则会转为字符串）
+            public List<int> Values1 { get; set; }
+
+            /// <summary>
+            /// 数据2
+            /// </summary>
+            [JsonNumberHandling(JsonNumberHandling.Strict)]
+            public List<int> Values2 { get; set; }
+        }
+
+        /// <summary>
+        /// 标准的图表数据格式（小数）
+        /// </summary>
+        public class DecimalChartData
+        {
+            /// <summary>
+            /// X轴标签
+            /// </summary>
+            public List<string> XAxis { get; set; }
+
+            /// <summary>
+            /// 数据1
+            /// </summary>
+            [JsonNumberHandling(JsonNumberHandling.Strict)] // json序列化时，强制转为数字类型（否则会转为字符串）
+            public List<decimal> Values1 { get; set; }
+
+            /// <summary>
+            /// 数据2
+            /// </summary>
+            [JsonNumberHandling(JsonNumberHandling.Strict)]
+            public List<decimal> Values2 { get; set; }
         }
     }
 

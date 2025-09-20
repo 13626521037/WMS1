@@ -241,10 +241,10 @@
                 </div>
                 <div style="height: 283px;display:flex;justify-content:space-between">
                     <div id="chart1" style="height:100%;flex:1">
-                        123
+                        数据加载中...
                     </div>
                     <div id="chart2" style="flex:1">
-                        23
+                        数据加载中...
                     </div>
                 </div>
             </div>
@@ -260,6 +260,10 @@
         load_shortcuts();
 
         load_notice();
+
+        load_chart1();
+
+        load_chart2();
 
         $("#edit-btn").on("click", function () {
             //ff.OpenDialog('/Home/ShortcutEdit','9d3d2612eb024a93bf785112e4165d4b','编辑快捷操作',1400,null, undefined,false);
@@ -330,125 +334,116 @@
             }
         });
     }
-</script>
-<!-- 画图脚本 -->
-<script>
-    var myChart1 = echarts.init(document.getElementById('chart1'));
-    var myChart2 = echarts.init(document.getElementById('chart2'));
-    var option;
 
-    // option = {
-    //   tooltip: {
-    //     trigger: 'axis',
-    //     axisPointer: {
-    //       type: 'cross',
-    //       crossStyle: {
-    //         color: '#999'
-    //       }
-    //     }
-    //   },
-    //   toolbox: {
-    //     feature: {
-    //       dataView: { show: true, readOnly: false },
-    //       magicType: { show: true, type: ['line', 'bar'] },
-    //       restore: { show: true },
-    //       saveAsImage: { show: true }
-    //     }
-    //   },
-    //   legend: {
-    //     data: ['Evaporation', 'Precipitation', 'Temperature']
-    //   },
-    //   xAxis: [
-    //     {
-    //       type: 'category',
-    //       name: '日期',
-    //       data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
-    //       axisPointer: {
-    //         type: 'shadow'
-    //       }
-    //     }
-    //   ],
-    //   yAxis: [
-    //     {
-    //       type: 'value',
-    //       name: '数量',
-    //       min: 0,
-    //       max: 250,
-    //       interval: 50,
-    //       axisLabel: {
-    //         formatter: '{value} ml'
-    //       }
-    //     }
-    //   ],
-    //   series: [
-    //     {
-    //       name: 'Evaporation',
-    //       type: 'bar',
-    //       tooltip: {
-    //         valueFormatter: function (value) {
-    //           return value + ' ml';
-    //         }
-    //       },
-    //       data: [
-    //         2.0, 4.9, 7.0, 23.2, 25.6, 76.7, 135.6, 162.2, 32.6, 20.0, 6.4, 3.3
-    //       ]
-    //     },
-    //     {
-    //       name: 'Precipitation',
-    //       type: 'bar',
-    //       tooltip: {
-    //         valueFormatter: function (value) {
-    //           return value + ' ml';
-    //         }
-    //       },
-    //       data: [
-    //         2.6, 5.9, 9.0, 26.4, 28.7, 70.7, 175.6, 182.2, 48.7, 18.8, 6.0, 2.3
-    //       ]
-    //     },
-    //     {
-    //       name: 'Temperature',
-    //       type: 'line',
-    //       yAxisIndex: 1,
-    //       tooltip: {
-    //         valueFormatter: function (value) {
-    //           return value + ' °C';
-    //         }
-    //       },
-    //       data: [2.0, 2.2, 3.3, 4.5, 6.3, 10.2, 20.3, 23.4, 23.0, 16.5, 12.0, 6.2]
-    //     }
-    //   ]
-    // };
-    option = {
-        title: {
-            //text: '库存流动日看板',
-            //subtext: 'Fake Data'
-        },
-        legend: {
-            data: ['上架', '下架']
-        },
-        xAxis: {
-            type: 'category',
-            name: '日期',
-            data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-        },
-        yAxis: {
-            type: 'value',
-            name: '数量'
-        },
-        series: [
-            {
-                data: [120, 200, 150, 80, 70, 110, 130],
-                name: '上架',
-                type: 'bar'
-            },
-            {
-                data: [120, 200, 150, 80, 70, 110, 130],
-                name: '下架',
-                type: 'bar'
+    // 加载图表1（按日统计上下架数量）
+    function load_chart1() {
+        $.post("/Home/GetChartData1", function (res) {
+            console.log(res);
+            if (!!res && res.Success == true) {
+                var myChart1 = echarts.init(document.getElementById('chart1'));
+                var option = {
+                    title: {
+                        //text: '库存流动日看板',
+                        //subtext: 'Fake Data'
+                    },
+                    legend: {
+                        data: ['上架', '下架']
+                    },
+                    xAxis: {
+                        type: 'category',
+                        name: '日期',
+                        data: res.Entity.XAxis
+                    },
+                    yAxis: {
+                        type: 'value',
+                        name: '数量'
+                    },
+                    series: [
+                        {
+                            data: res.Entity.Values1,
+                            name: '上架',
+                            type: 'bar',
+                            // 显示标签
+                            label: {
+                                show: true,          // 显示标签
+                                position: 'top',     // 标签位置
+                                color: '#333',       // 标签颜色
+                                fontSize: 12         // 字体大小
+                            }
+                        },
+                        {
+                            data: res.Entity.Values2,
+                            name: '下架',
+                            type: 'bar',
+                            // 显示标签
+                            label: {
+                                show: true,          // 显示标签
+                                position: 'top',     // 标签位置
+                                color: '#333',       // 标签颜色
+                                fontSize: 12         // 字体大小
+                            }
+                        }
+                    ]
+                };
+
+                option && myChart1.setOption(option);
             }
-        ]
-    };
+        });
+    }
 
-    option && myChart1.setOption(option);
-    option && myChart2.setOption(option);
+    // 加载图表2（按月统计上下架数量）
+    function load_chart2() {
+        $.post("/Home/GetChartData2", function (res) {
+            console.log(res);
+            if (!!res && res.Success == true) {
+                var myChart2 = echarts.init(document.getElementById('chart2'));
+                var option = {
+                    title: {
+                        //text: '库存流动日看板',
+                        //subtext: 'Fake Data'
+                    },
+                    legend: {
+                        data: ['上架', '下架']
+                    },
+                    xAxis: {
+                        type: 'category',
+                        name: '日期',
+                        data: res.Entity.XAxis
+                    },
+                    yAxis: {
+                        type: 'value',
+                        name: '数量(万)'
+                    },
+                    series: [
+                        {
+                            data: res.Entity.Values1,
+                            name: '上架',
+                            type: 'bar',
+                            // 显示标签
+                            label: {
+                                show: true,          // 显示标签
+                                position: 'top',     // 标签位置
+                                color: '#333',       // 标签颜色
+                                fontSize: 12         // 字体大小
+                            }
+                        },
+                        {
+                            data: res.Entity.Values2,
+                            name: '下架',
+                            type: 'bar',
+                            // 显示标签
+                            label: {
+                                show: true,          // 显示标签
+                                position: 'top',     // 标签位置
+                                color: '#333',       // 标签颜色
+                                fontSize: 12         // 字体大小
+                            }
+                        }
+                    ]
+                };
+
+                option && myChart2.setOption(option);
+            }
+        });
+    }
 </script>
