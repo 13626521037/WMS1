@@ -25,7 +25,7 @@ namespace WMS.ViewModel._Admin.FrameworkUserVMs
                 this.MakeStandardAction("FrameworkUser", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "_Admin", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
                 this.MakeAction("FrameworkUser","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"_Admin",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 this.MakeAction("FrameworkUser","FrameworkUserExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"_Admin").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
-                this.MakeAction("FrameworkUser","Password",@Localizer["Login.ChangePassword"].Value,@Localizer["Login.ChangePassword"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"_Admin",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-unlock-alt").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("FrameworkUser","Password",@Localizer["Login.ChangePassword"].Value,@Localizer["Login.ChangePassword"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"_Admin",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-unlock-alt").SetButtonClass("layui-btn-warm").SetBindVisiableColName("Super"),
             };
         }
  
@@ -43,7 +43,15 @@ namespace WMS.ViewModel._Admin.FrameworkUserVMs
                 //this.MakeGridHeader(x => x.FrameworkUser_Group).SetTitle(@Localizer["_Admin.Group"].Value),
                 this.MakeGridHeader(x => x.FrameworkUser_IsValid, width: 80).SetTitle(@Localizer["_Admin.IsValid"].Value),
                 //this.MakeGridHeader(x => x.FrameworkUser_Photo).SetTitle(@Localizer["_Admin.Photo"].Value).SetFormat(FrameworkUser_PhotoFormat),
-
+                this.MakeGridHeader(x => "Super").SetHide().SetFormat((a, b) =>
+                {
+                    // 只有超级管理员才能修改拥有超级管理员权限的用户的密码
+                    if (a.FrameworkUser_Role.IndexOf("超级管理员") != -1 && !LoginUserInfo.FunctionPrivileges.Any(y => y.RoleCode == "001"))
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
                 this.MakeGridHeaderAction(width: 240)
             };
         }
