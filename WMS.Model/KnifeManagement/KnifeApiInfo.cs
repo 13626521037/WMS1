@@ -247,6 +247,21 @@ namespace WMS.Model.KnifeManagement
     #endregion
     #region 返回参数
 
+    //查询刀具/库存料号的在库数量信息 返回参数
+    public class GetKnifeAndInventoryInStockQtyReturn
+    {
+        public string 料品 { get; set; }
+        public decimal 在库数量 { get; set; }
+        public decimal 领用数量 { get; set; }
+        public decimal 调拨数量 { get; set; }
+        public decimal 报废数量 { get; set; }
+        public decimal 修磨申请数量 { get; set; }
+        public decimal 修磨出库数量 { get; set; }
+        public decimal 不良退回数量 { get; set; }
+        public decimal 盘亏数量 { get; set; }
+        public decimal 报废申请数量 { get; set; }
+    }
+
     //查询刀具/库存信息 返回参数
     public class GetKnifeAndInventoryReturn
     {

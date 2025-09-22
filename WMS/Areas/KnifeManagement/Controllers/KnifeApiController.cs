@@ -1399,7 +1399,32 @@ namespace WMS.Controllers
         #endregion
 
 
-
+        #region 刀具其他接口
+        [ActionDescription("查询库存/刀具在库数量")]
+        [HttpPost("GetKnifeAndInventoryInStockQty")]
+        [Public]
+        public ActionResult GetKnifeAndInventoryInStockQty()
+        {
+            ReturnResult<List<GetKnifeAndInventoryInStockQtyReturn>> rr = new ReturnResult<List<GetKnifeAndInventoryInStockQtyReturn>>();
+            try
+            {
+                var knifeVM = Wtm.CreateVM<KnifeVM>();
+                rr.Entity = knifeVM.GetKnifeAndInventoryInStockQty();
+                if (!ModelState.IsValid)
+                {
+                    rr.Entity = null;
+                    rr.SetFail("查询失败:" + ModelState.GetErrorJson().GetFirstError());
+                }
+                return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+            }
+            catch (Exception e)
+            {
+                rr.Entity = null;
+                rr.SetFail("捕获到异常:" + e.Message);
+                return Ok(rr);
+            }
+        }
+        #endregion
 
 
 

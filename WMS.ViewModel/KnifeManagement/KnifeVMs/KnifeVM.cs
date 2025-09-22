@@ -2054,6 +2054,57 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
         }
 
+        public List<GetKnifeAndInventoryInStockQtyReturn> GetKnifeAndInventoryInStockQty()
+        {
+            List<GetKnifeAndInventoryInStockQtyReturn> rr = new List<GetKnifeAndInventoryInStockQtyReturn>();
+            try
+            {
+                FormattableString sql = @$"
+                            select 
+		                    total.料品,
+		                    sum(CASE WHEN total.刀具状态 = '在库' THEN total.数量 ELSE 0 END) 在库数量, 
+		                    sum(CASE WHEN total.刀具状态 = '领用' THEN total.数量 ELSE 0 END) 领用数量, 
+		                    sum(CASE WHEN total.刀具状态 = '调拨' THEN total.数量 ELSE 0 END) 调拨数量, 
+		                    sum(CASE WHEN total.刀具状态 = '报废' THEN total.数量 ELSE 0 END) 报废数量, 
+		                    sum(CASE WHEN total.刀具状态 = '修磨申请' THEN total.数量 ELSE 0 END) 修磨申请数量, 
+		                    sum(CASE WHEN total.刀具状态 = '修磨出库' THEN total.数量 ELSE 0 END) 修磨出库数量, 
+		                    sum(CASE WHEN total.刀具状态 = '不良退回' THEN total.数量 ELSE 0 END) 不良退回数量, 
+		                    sum(CASE WHEN total.刀具状态 = '盘亏' THEN total.数量 ELSE 0 END) 盘亏数量, 
+		                    sum(CASE WHEN total.刀具状态 = '报废申请' THEN total.数量 ELSE 0 END) 报废申请数量
+		                    from (
+			                    select i.code 料品,
+				                    case k.Status when 0 then '在库'when 1 then '领用'when 2 then '调拨'when 3 then '报废'when 4 then '修磨申请'when 5 then '修磨出库'
+				                    when 6 then '不良退回'when 7 then '盘亏'when 8  then '报废申请' end 刀具状态
+				                    ,count(*) 数量
+			                    from knifes k
+			                    join BaseItemMaster i on k.ActualItemCode = i.code
+			                    -- --刀具料号类别字段
+			                    group by i.code,k.Status
+
+			                    union all
+
+			                    select 
+				                    i.code 料品, '在库' as 刀具状态,sum(inv.qty) 数量
+			                    from BaseInventory inv
+			                    join BaseItemMaster i on inv.ItemMasterId = i.ID
+			                    group by i.code
+		                    )  total
+		                    group by total.料品";
+
+                rr = DC.Database.SqlQuery<GetKnifeAndInventoryInStockQtyReturn>(sql).ToList();
+                if (rr == null)
+                {
+                    MSD.AddModelError("", "查询库存失败 请检查连接" );
+                    return null;
+                }
+                return rr;
+            }
+            catch (Exception e)
+            {
+                MSD.AddModelError("", "异常:" + e.Message);
+                return null;
+            }
+        }
     }
 }
 
