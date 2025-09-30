@@ -1403,13 +1403,13 @@ namespace WMS.Controllers
         [ActionDescription("查询库存/刀具在库数量")]
         [HttpPost("GetKnifeAndInventoryInStockQty")]
         [Public]
-        public ActionResult GetKnifeAndInventoryInStockQty()
+        public ActionResult GetKnifeAndInventoryInStockQty(GetKnifeAndInventoryInStockQtyInputInfo input)
         {
             ReturnResult<List<GetKnifeAndInventoryInStockQtyReturn>> rr = new ReturnResult<List<GetKnifeAndInventoryInStockQtyReturn>>();
             try
             {
                 var knifeVM = Wtm.CreateVM<KnifeVM>();
-                rr.Entity = knifeVM.GetKnifeAndInventoryInStockQty();
+                rr.Entity = knifeVM.GetKnifeAndInventoryInStockQty(input);
                 if (!ModelState.IsValid)
                 {
                     rr.Entity = null;
