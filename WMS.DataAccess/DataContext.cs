@@ -115,6 +115,12 @@ namespace WMS.DataAccess
         public DbSet<PurchaseReturn> PurchaseReturns { get; set; }
         public DbSet<PurchaseReturnLine> PurchaseReturnLines { get; set; }
 
+        public DbSet<PurchaseOutsourcingIssue> PurchaseOutsourcingIssues { get; set; }
+        public DbSet<PurchaseOutsourcingIssueLine> PurchaseOutsourcingIssueLines { get; set; }
+
+        public DbSet<PurchaseOutsourcingReturn> PurchaseOutsourcingReturns { get; set; }
+        public DbSet<PurchaseOutsourcingReturnLine> PurchaseOutsourcingReturnLines { get; set; }
+
         #endregion
 
         #region 刀具模块

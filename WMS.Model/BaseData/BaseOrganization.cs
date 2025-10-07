@@ -95,6 +95,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryOtherShip._OwnerOrganization")]
         [InverseProperty("OwnerOrganization")]
         public List<InventoryOtherShip> InventoryOtherShip_OwnerOrganization { get; set; }
+        [Display(Name = "_Model._PurchaseOutsourcingIssue._Organization")]
+        [InverseProperty("Organization")]
+        public List<PurchaseOutsourcingIssue> PurchaseOutsourcingIssue_Organization { get; set; }
+        [Display(Name = "_Model._PurchaseOutsourcingReturn._Organization")]
+        [InverseProperty("Organization")]
+        public List<PurchaseOutsourcingReturn> PurchaseOutsourcingReturn_Organization { get; set; }
     }
 
 }

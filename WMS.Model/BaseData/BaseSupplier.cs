@@ -60,6 +60,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PrintSupplier._Supplier")]
         [InverseProperty("Supplier")]
         public List<PrintSupplier> PrintSupplier_Supplier { get; set; }
+        [Display(Name = "_Model._PurchaseOutsourcingIssue._Supplier")]
+        [InverseProperty("Supplier")]
+        public List<PurchaseOutsourcingIssue> PurchaseOutsourcingIssue_Supplier { get; set; }
+        [Display(Name = "_Model._PurchaseOutsourcingReturn._Supplier")]
+        [InverseProperty("Supplier")]
+        public List<PurchaseOutsourcingReturn> PurchaseOutsourcingReturn_Supplier { get; set; }
     }
 
 }

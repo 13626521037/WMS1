@@ -533,6 +533,59 @@ namespace WMS.Model
         Wms = 1
     }
 
+    public enum PurchaseOutsourcingIssueStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueStatusEnum._InWh")]
+        InWh = 0,
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueStatusEnum._PartOff")]
+        PartOff = 1,
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueStatusEnum._AllOff")]
+        AllOff = 2,
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueStatusEnum._PartShipped")]
+        PartShipped = 3,
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueStatusEnum._AllShipped")]
+        AllShipped = 4
+    }
+    public enum PurchaseOutsourcingIssueLineStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueLineStatusEnum._InWh")]
+        InWh = 0,
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueLineStatusEnum._PartOff")]
+        PartOff = 1,
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueLineStatusEnum._AllOff")]
+        AllOff = 2,
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueLineStatusEnum._PartShipped")]
+        PartShipped = 3,
+        [Display(Name = "_Enum._PurchaseOutsourcingIssueLineStatusEnum._AllShipped")]
+        AllShipped = 4
+    }
+    public enum PurchaseOutsourcingReturnStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnStatusEnum._NotReceive")]
+        NotReceive = 0,
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnStatusEnum._PartReceive")]
+        PartReceive = 1,
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnStatusEnum._AllReceive")]
+        AllReceive = 2,
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnStatusEnum._PartInWh")]
+        PartInWh = 3,
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnStatusEnum._AllInWh")]
+        AllInWh = 4
+    }
+    public enum PurchaseOutsourcingReturnLineStatusEnum
+    {
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnLineStatusEnum._NotReceive")]
+        NotReceive = 0,
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnLineStatusEnum._PartReceive")]
+        PartReceive = 1,
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnLineStatusEnum._AllReceive")]
+        AllReceive = 2,
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnLineStatusEnum._PartInWh")]
+        PartInWh = 3,
+        [Display(Name = "_Enum._PurchaseOutsourcingReturnLineStatusEnum._AllInWh")]
+        AllInWh = 4
+    }
+
     public class RefDicNameAttribute : Attribute
     {
         public string Name { get; set; }
