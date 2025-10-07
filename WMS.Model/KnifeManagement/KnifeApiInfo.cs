@@ -12,7 +12,19 @@ using WMS.Model.KnifeManagement;
 namespace WMS.Model.KnifeManagement
 {
     #region  传入参数
-    //查询刀具/库存信息 传入参数
+    //查询G2在库数量信息[含台账] 传入参数
+    public class GetKnifeAndInventoryInStockQtyInputInfo
+    {
+        public string ItemCodePart { get; set; }
+
+        public List<string> ItemCodes { get; set; }
+
+        public GetKnifeAndInventoryInStockQtyInputInfo()
+        {
+            ItemCodes = new List<string>();
+        }
+    }
+    //查询刀具/库存信息[pda] 传入参数
     public class GetKnifeAndInventoryInputInfo
     {
         public string? ItemCode { get; set; }

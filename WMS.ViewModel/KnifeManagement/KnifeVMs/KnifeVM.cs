@@ -32,6 +32,7 @@ using Nancy.Json;
 using Newtonsoft.Json;
 using RestSharp;
 using ICSharpCode.SharpZipLib.Zip;
+using Microsoft.Data.SqlClient;
 namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 {
     public partial class KnifeVM : BaseCRUDVM<Knife>
@@ -1507,7 +1508,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         WhLocationCode = i.WhLocation.Code,
                         WhLocationName = i.WhLocation.Name,
                         Seiban = i.Seiban,
-                        Bar = $"{(int)i.ItemSourceType}@{i.ItemMaster.Code}@{i.Qty}@{i.SerialNumber}",
+                        Bar = $"{(int)i.ItemSourceType}@{i.ItemMaster.Code}@{(int)i.Qty}@{i.SerialNumber}",
                         BatchNumber = i.BatchNumber,
                     });
                 }
@@ -2054,12 +2055,35 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
             }
         }
 
-        public List<GetKnifeAndInventoryInStockQtyReturn> GetKnifeAndInventoryInStockQty()
+        public List<GetKnifeAndInventoryInStockQtyReturn> GetKnifeAndInventoryInStockQty(GetKnifeAndInventoryInStockQtyInputInfo input = null)
         {
             List<GetKnifeAndInventoryInStockQtyReturn> rr = new List<GetKnifeAndInventoryInStockQtyReturn>();
             try
             {
-                FormattableString sql = @$"
+                // 构建动态 WHERE 条件
+                var whereConditions = new List<string>();
+                // 如果 input 为 null，创建默认实例
+                input = input ?? new GetKnifeAndInventoryInStockQtyInputInfo();
+                // 左模糊匹配条件
+                if (!string.IsNullOrWhiteSpace(input.ItemCodePart))
+                {
+                    whereConditions.Add($"i.料品 LIKE '{input.ItemCodePart}%'");
+                }
+
+                // 精确 IN 匹配条件
+                if (input.ItemCodes != null && input.ItemCodes.Any())
+                {
+                    whereConditions.Add($"i.料品 IN ('{string.Join("','", input.ItemCodes)}')");
+                }
+
+                // 构建完整的 WHERE 子句
+                string whereClause = whereConditions.Any()
+                    ? $" WHERE 1=1 AND {string.Join(" AND ", whereConditions)}"
+                    : "";
+
+                String sql = @$"
+                            SET NOCOUNT ON;
+
                             select 
 		                    total.料品,
 		                    sum(CASE WHEN total.刀具状态 = '在库' THEN total.数量 ELSE 0 END) 在库数量, 
@@ -2071,6 +2095,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 		                    sum(CASE WHEN total.刀具状态 = '不良退回' THEN total.数量 ELSE 0 END) 不良退回数量, 
 		                    sum(CASE WHEN total.刀具状态 = '盘亏' THEN total.数量 ELSE 0 END) 盘亏数量, 
 		                    sum(CASE WHEN total.刀具状态 = '报废申请' THEN total.数量 ELSE 0 END) 报废申请数量
+                            into #tempResult
 		                    from (
 			                    select i.code 料品,
 				                    case k.Status when 0 then '在库'when 1 then '领用'when 2 then '调拨'when 3 then '报废'when 4 then '修磨申请'when 5 then '修磨出库'
@@ -2078,7 +2103,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 				                    ,count(*) 数量
 			                    from knifes k
 			                    join BaseItemMaster i on k.ActualItemCode = i.code
-			                    -- --刀具料号类别字段
+			                    -- --刀具料号类别字段 
+
 			                    group by i.code,k.Status
 
 			                    union all
@@ -2089,9 +2115,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
 			                    join BaseItemMaster i on inv.ItemMasterId = i.ID
 			                    group by i.code
 		                    )  total
-		                    group by total.料品";
+		                    group by total.料品
+                            select *from #tempResult i {whereClause}
+                            ";
 
-                rr = DC.Database.SqlQuery<GetKnifeAndInventoryInStockQtyReturn>(sql).ToList();
+            
+                rr = DC.Database.SqlQueryRaw<GetKnifeAndInventoryInStockQtyReturn>(sql).ToList();
                 if (rr == null)
                 {
                     MSD.AddModelError("", "查询库存失败 请检查连接" );
