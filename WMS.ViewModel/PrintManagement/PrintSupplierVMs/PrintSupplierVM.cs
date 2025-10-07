@@ -136,7 +136,7 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
             // 对每一张标签生成条码记录
             BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
             // string barcode = barCodeVM.CreateBarCode(false, item.Code, qty, Entity.DocNo, Entity.DocLineNo ?? 0, item.Organization.Code, entity: new BaseBarCode { ExtendedFields1 = supplier.Code });
-            List<(string, decimal)> barcodes = barCodeVM.CreateBarCodes(item.Code, qtys, Entity.DocNo, Entity.DocLineNo ?? 0, item.Organization.Code, entity: new BaseBarCode { ExtendedFields1 = supplier.Code });
+            List<(string, decimal)> barcodes = barCodeVM.CreateBarCodes(item.Code, qtys, Entity.DocNo, Entity.DocLineNo ?? 0, item.Organization.Code, sourceType: 1, entity: new BaseBarCode { ExtendedFields1 = supplier.Code });
             if (!MSD.IsValid)
             {
                 return "";
