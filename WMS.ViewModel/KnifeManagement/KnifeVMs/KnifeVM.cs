@@ -1508,7 +1508,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         WhLocationCode = i.WhLocation.Code,
                         WhLocationName = i.WhLocation.Name,
                         Seiban = i.Seiban,
-                        Bar = $"{(int)i.ItemSourceType}@{i.ItemMaster.Code}@{i.Qty}@{i.SerialNumber}",
+                        Bar = $"{(int)i.ItemSourceType}@{i.ItemMaster.Code}@{(int)i.Qty}@{i.SerialNumber}",
                         BatchNumber = i.BatchNumber,
                     });
                 }
