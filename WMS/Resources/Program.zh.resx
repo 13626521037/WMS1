@@ -1722,6 +1722,12 @@
 <data name="_Model._BaseOrganization._InventoryOtherShip_OwnerOrganization" xml:space="preserve">
 <value>其它出库单</value>
 </data>
+<data name="_Model._BaseOrganization._PurchaseOutsourcingIssue_Organization" xml:space="preserve">
+<value>委外发料单</value>
+</data>
+<data name="_Model._BaseOrganization._PurchaseOutsourcingReturn_Organization" xml:space="preserve">
+<value>委外退料单</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>单位</value>
 </data>
@@ -1892,6 +1898,12 @@
 </data>
 <data name="_Model._BaseWareHouse._InventoryErpDiff_Wh" xml:space="preserve">
 <value>ERP对账</value>
+</data>
+<data name="_Model._BaseWareHouse._PurchaseOutsourcingIssueLine_WareHouse" xml:space="preserve">
+<value>委外发料单行</value>
+</data>
+<data name="_Model._BaseWareHouse._PurchaseOutsourcingReturnLine_WareHouse" xml:space="preserve">
+<value>委外退料单行</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
@@ -2264,6 +2276,12 @@
 </data>
 <data name="_Model._BaseItemMaster._InventoryErpDiff_Item" xml:space="preserve">
 <value>ERP对账</value>
+</data>
+<data name="_Model._BaseItemMaster._PurchaseOutsourcingIssueLine_ItemMaster" xml:space="preserve">
+<value>委外发料单行</value>
+</data>
+<data name="_Model._BaseItemMaster._PurchaseOutsourcingReturnLine_ItemMaster" xml:space="preserve">
+<value>委外退料单行</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -2954,6 +2972,12 @@
 </data>
 <data name="_Model._BaseSupplier._PrintSupplier_Supplier" xml:space="preserve">
 <value>供应商标签打印</value>
+</data>
+<data name="_Model._BaseSupplier._PurchaseOutsourcingIssue_Supplier" xml:space="preserve">
+<value>委外发料单</value>
+</data>
+<data name="_Model._BaseSupplier._PurchaseOutsourcingReturn_Supplier" xml:space="preserve">
+<value>委外退料单</value>
 </data>
 <data name="_Model.PurchaseReceivementLine" xml:space="preserve">
 <value>采购收货单行</value>
@@ -5697,6 +5721,222 @@
 <data name="_Model._BaseSysNotice._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
+<data name="_Model.PurchaseOutsourcingIssue" xml:space="preserve">
+<value>委外发料单</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._CreatePerson" xml:space="preserve">
+<value>ERP系统提交人</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._SubmitDate" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._Supplier" xml:space="preserve">
+<value>供应商</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssue._PurchaseOutsourcingIssueLine_OutsourcingIssue" xml:space="preserve">
+<value>委外发料单行</value>
+</data>
+<data name="_Model.PurchaseOutsourcingIssueLine" xml:space="preserve">
+<value>委外发料单行</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._OutsourcingIssue" xml:space="preserve">
+<value>委外发料单</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._ToBeOffQty" xml:space="preserve">
+<value>待下架数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._ToBeShipQty" xml:space="preserve">
+<value>待出货数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._OffQty" xml:space="preserve">
+<value>已下架数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._ShippedQty" xml:space="preserve">
+<value>已出货数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._WareHouse" xml:space="preserve">
+<value>存储地点</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PurchaseOutsourcingIssueLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.PurchaseOutsourcingReturn" xml:space="preserve">
+<value>委外退料单</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._CreatePerson" xml:space="preserve">
+<value>ERP系统提交人</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._SubmitDate" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._Supplier" xml:space="preserve">
+<value>供应商</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._PurchaseOutsourcingReturnLine_OutsourcingReturn" xml:space="preserve">
+<value>委外退料单行</value>
+</data>
+<data name="_Model.PurchaseOutsourcingReturnLine" xml:space="preserve">
+<value>委外退料单行</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._OutsourcingReturn" xml:space="preserve">
+<value>委外退料单</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._ToBeReceiveQty" xml:space="preserve">
+<value>待收货数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._ToBeInWhQty" xml:space="preserve">
+<value>待入库数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._ReceiveQty" xml:space="preserve">
+<value>已收货数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._InWhQty" xml:space="preserve">
+<value>已入库数量</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._WareHouse" xml:space="preserve">
+<value>存储地点</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturnLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
 </data>
@@ -6479,6 +6719,66 @@
 </data>
 <data name="_Enum._InventoryStockTakingModeEnum._Wms" xml:space="preserve">
 <value>仅WMS</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueLineStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueLineStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueLineStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueLineStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingIssueLineStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnStatusEnum._NotReceive" xml:space="preserve">
+<value>未收货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnStatusEnum._PartReceive" xml:space="preserve">
+<value>部分收货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnStatusEnum._AllReceive" xml:space="preserve">
+<value>全部收货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnStatusEnum._PartInWh" xml:space="preserve">
+<value>部分入库</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnStatusEnum._AllInWh" xml:space="preserve">
+<value>全部入库</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._NotReceive" xml:space="preserve">
+<value>未收货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._PartReceive" xml:space="preserve">
+<value>部分收货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._AllReceive" xml:space="preserve">
+<value>全部收货</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._PartInWh" xml:space="preserve">
+<value>部分入库</value>
+</data>
+<data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._AllInWh" xml:space="preserve">
+<value>全部入库</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
@@ -7446,6 +7746,42 @@
 <data name="_Page.BaseData.BaseSysNotice.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingIssue.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingIssue.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingIssue.Index" xml:space="preserve">
+<value>委外发料单列表</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingIssue.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingIssue.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingIssue.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingReturn.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingReturn.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingReturn.Index" xml:space="preserve">
+<value>委外退料单列表</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingReturn.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingReturn.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.PurchaseManagement.PurchaseOutsourcingReturn.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -8196,6 +8532,12 @@
 <data name="_Model._InventoryAdjust._InvAdjust" xml:space="preserve">
 <value>invariable</value>
 </data>
+<data name="_Model._PurchaseOutsourcingIssue._OutsourcingIssue" xml:space="preserve">
+<value>外包问题</value>
+</data>
+<data name="_Model._PurchaseOutsourcingReturn._OutsourcingReturn" xml:space="preserve">
+<value>外包回报</value>
+</data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
 </data>
@@ -8360,5 +8702,11 @@
 </data>
 <data name="_Group.BaseSysNotice" xml:space="preserve">
 <value>基本系统通知</value>
+</data>
+<data name="_Group.PurchaseOutsourcingIssue" xml:space="preserve">
+<value>采购问题</value>
+</data>
+<data name="_Group.PurchaseOutsourcingReturn" xml:space="preserve">
+<value>购买退货</value>
 </data>
 </root>

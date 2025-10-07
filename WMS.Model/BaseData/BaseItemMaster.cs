@@ -158,6 +158,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._InventoryErpDiff._Item")]
         [InverseProperty("Item")]
         public List<InventoryErpDiff> InventoryErpDiff_Item { get; set; }
+        [Display(Name = "_Model._PurchaseOutsourcingIssueLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<PurchaseOutsourcingIssueLine> PurchaseOutsourcingIssueLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._PurchaseOutsourcingReturnLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<PurchaseOutsourcingReturnLine> PurchaseOutsourcingReturnLine_ItemMaster { get; set; }
 
         /// <summary>
         /// 组织ID
