@@ -67,6 +67,11 @@ namespace WMS.Model.PurchaseManagement
         [InverseProperty("OutsourcingIssue")]
         public List<PurchaseOutsourcingIssueLine> PurchaseOutsourcingIssueLine_OutsourcingIssue { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncOrganization { get; set; }
+
+        [NotMapped]
+        public string SyncSupplier { get; set; }
+    }
 
 }

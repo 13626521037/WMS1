@@ -16,13 +16,13 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs
 {
     public partial class PurchaseOutsourcingIssueVM : BaseCRUDVM<PurchaseOutsourcingIssue>
     {
-        
+
         public List<string> PurchaseManagementPurchaseOutsourcingIssueFTempSelected { get; set; }
         public PurchaseOutsourcingIssueLineOutsourcingIssueDetailListVM PurchaseOutsourcingIssueLineOutsourcingIssueList { get; set; }
 
         public PurchaseOutsourcingIssueVM()
         {
-            
+
             SetInclude(x => x.Organization);
             SetInclude(x => x.Supplier);
             PurchaseOutsourcingIssueLineOutsourcingIssueList = new PurchaseOutsourcingIssueLineOutsourcingIssueDetailListVM();
@@ -32,7 +32,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs
 
         protected override void InitVM()
         {
-            
+
             PurchaseOutsourcingIssueLineOutsourcingIssueList.CopyContext(this);
 
         }
@@ -43,18 +43,28 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs
 
         }
 
-        public override async Task DoAddAsync()        
+        public override async Task DoAddAsync()
         {
-            
+
             await base.DoAddAsync();
 
         }
 
         public override async Task DoEditAsync(bool updateAllFields = false)
         {
-            
+
             await base.DoEditAsync();
 
+        }
+
+        public override void DoDelete()
+        {
+            if (Entity.Status != PurchaseOutsourcingIssueStatusEnum.InWh)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许删除");
+                return;
+            }
+            base.DoDelete();
         }
 
         public override async Task DoDeleteAsync()

@@ -29,7 +29,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs
         [Display(Name = "_Model._PurchaseOutsourcingIssue._DocType")]
         public string DocType { get; set; }
         [Display(Name = "_Model._PurchaseOutsourcingIssue._Supplier")]
-        public Guid? SupplierId { get; set; }
+        //public Guid? SupplierId { get; set; }
+        public string Supplier { get; set; }
         public List<ComboSelectListItem> AllSuppliers { get; set; }
         [Display(Name = "_Model._PurchaseOutsourcingIssue._Status")]
         public PurchaseOutsourcingIssueStatusEnum? Status { get; set; }

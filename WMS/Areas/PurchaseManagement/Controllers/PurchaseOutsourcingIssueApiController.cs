@@ -9,6 +9,8 @@ using WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Util;
+using Newtonsoft.Json;
 
 
 namespace WMS.Controllers
@@ -18,165 +20,118 @@ namespace WMS.Controllers
     [ActionDescription("委外发料单Api")]
     [ApiController]
     [Route("api/PurchaseOutsourcingIssue")]
-	public partial class PurchaseOutsourcingIssueApiController : BaseApiController
+    public partial class PurchaseOutsourcingIssueApiController : BaseApiController
     {
-        [ActionDescription("Sys.Search")]
-        [HttpPost("Search")]
-		public IActionResult Search(PurchaseOutsourcingIssueApiSearcher searcher)
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList(int type)
         {
-            if (ModelState.IsValid)
-            {
-                var vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiListVM>(passInit: true);
-                vm.Searcher = searcher;
-                return Content(vm.GetJson());
-            }
-            else
-            {
-                return BadRequest(ModelState.GetErrorJson());
-            }
-        }
-
-        [ActionDescription("Sys.Get")]
-        [HttpGet("{id}")]
-        public PurchaseOutsourcingIssueApiVM Get(string id)
-        {
-            var vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>(id);
-            return vm;
-        }
-
-        [ActionDescription("Sys.Create")]
-        [HttpPost("Add")]
-        public IActionResult Add(PurchaseOutsourcingIssueApiVM vm)
-        {
+            ReturnResult<List<PurchaseOutsourcingIssueReturn>> rr = new ReturnResult<List<PurchaseOutsourcingIssueReturn>>();
             if (!ModelState.IsValid)
             {
-                return BadRequest(ModelState.GetErrorJson());
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
             }
-            else
-            {
-                vm.DoAdd();
-                if (!ModelState.IsValid)
-                {
-                    return BadRequest(ModelState.GetErrorJson());
-                }
-                else
-                {
-                    return Ok(vm.Entity);
-                }
-            }
-
-        }
-
-        [ActionDescription("Sys.Edit")]
-        [HttpPut("Edit")]
-        public IActionResult Edit(PurchaseOutsourcingIssueApiVM vm)
-        {
+            PurchaseOutsourcingIssueApiVM vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>();
+            rr.Entity = vm.GetList(type);
             if (!ModelState.IsValid)
             {
-                return BadRequest(ModelState.GetErrorJson());
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
+        [ActionDescription("创建单据（ERP调用）")]
+        [HttpPost("Create")]
+        public IActionResult Create(PurchaseOutsourcingIssue entity)
+        {
+            ReturnResult rr = new ReturnResult();
+            if (entity == null)
+            {
+                rr.SetFail("参数不能为空");
+                return Ok(rr);
+            }
+            PurchaseOutsourcingIssueApiVM vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>();
+            vm.Create(entity);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("扫码获取单据")]
+        [HttpPost("GetDoc")]
+        public IActionResult GetDoc(string docNo)
+        {
+            ReturnResult<PurchaseOutsourcingIssueReturn> rr = new ReturnResult<PurchaseOutsourcingIssueReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            PurchaseOutsourcingIssueApiVM vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>();
+            rr.Entity = vm.GetDoc(docNo);
+            if (rr.Entity != null)
+            {
+                vm.GetSuggestLocs(rr.Entity);   // 获取推荐库位
+                vm.GetOffDetails(rr.Entity);   // 获取下架明细
+            }
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            var ret = Ok(rr);
+            return ret;
+        }
+
+        [ActionDescription("扫码获取单据（审核）")]
+        [HttpPost("GetDocForApprove")]
+        public IActionResult GetDocForApprove(string docNo)
+        {
+            ReturnResult<PurchaseOutsourcingIssueReturn> rr = new ReturnResult<PurchaseOutsourcingIssueReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            PurchaseOutsourcingIssueApiVM vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>();
+            rr.Entity = vm.GetDocForApprove(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("单据是否存在")]
+        [HttpPost("IsDocExist")]
+        public IActionResult IsDocExist(string id)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseOutsourcingIssueApiVM vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>();
+            if (!vm.IsDocExist(id))
+            {
+                rr.SetFail("Doc not exist");
             }
             else
             {
-                vm.DoEdit(false);
-                if (!ModelState.IsValid)
-                {
-                    return BadRequest(ModelState.GetErrorJson());
-                }
-                else
-                {
-                    return Ok(vm.Entity);
-                }
+                rr.SetSuccess(ModelState.GetErrorJson().GetFirstError());
             }
+            return Ok(rr);
         }
-
-		[HttpPost("BatchDelete")]
-        [ActionDescription("Sys.Delete")]
-        public IActionResult BatchDelete(string[] ids)
-        {
-            var vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiBatchVM>();
-            if (ids != null && ids.Count() > 0)
-            {
-                vm.Ids = ids;
-            }
-            else
-            {
-                return Ok();
-            }
-            if (!ModelState.IsValid || !vm.DoBatchDelete())
-            {
-                return BadRequest(ModelState.GetErrorJson());
-            }
-            else
-            {
-                return Ok(ids.Count());
-            }
-        }
-
-
-        [ActionDescription("Sys.Export")]
-        [HttpPost("ExportExcel")]
-        public IActionResult ExportExcel(PurchaseOutsourcingIssueApiSearcher searcher)
-        {
-            var vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiListVM>();
-            vm.Searcher = searcher;
-            vm.SearcherMode = ListVMSearchModeEnum.Export;
-            return vm.GetExportData();
-        }
-
-        [ActionDescription("Sys.CheckExport")]
-        [HttpPost("ExportExcelByIds")]
-        public IActionResult ExportExcelByIds(string[] ids)
-        {
-            var vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiListVM>();
-            if (ids != null && ids.Count() > 0)
-            {
-                vm.Ids = new List<string>(ids);
-                vm.SearcherMode = ListVMSearchModeEnum.CheckExport;
-            }
-            return vm.GetExportData();
-        }
-
-        [ActionDescription("Sys.DownloadTemplate")]
-        [HttpGet("GetExcelTemplate")]
-        public IActionResult GetExcelTemplate()
-        {
-            var vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiImportVM>();
-            var qs = new Dictionary<string, string>();
-            foreach (var item in Request.Query.Keys)
-            {
-                qs.Add(item, Request.Query[item]);
-            }
-            vm.SetParms(qs);
-            var data = vm.GenerateTemplate(out string fileName);
-            return File(data, "application/vnd.ms-excel", fileName);
-        }
-
-        [ActionDescription("Sys.Import")]
-        [HttpPost("Import")]
-        public ActionResult Import(PurchaseOutsourcingIssueApiImportVM vm)
-        {
-            if (vm!=null && (vm.ErrorListVM.EntityList.Count > 0 || !vm.BatchSaveData()))
-            {
-                return BadRequest(vm.GetErrorJson());
-            }
-            else
-            {
-                return Ok(vm?.EntityList?.Count ?? 0);
-            }
-        }
-
-
-        [HttpGet("GetBaseOrganizations")]
-        public ActionResult GetBaseOrganizations()
-        {
-            return Ok(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.Name));
-        }
-
-        [HttpGet("GetBaseSuppliers")]
-        public ActionResult GetBaseSuppliers()
-        {
-            return Ok(DC.Set<BaseSupplier>().GetSelectListItems(Wtm, x => x.Name));
-        }
-
     }
 }
