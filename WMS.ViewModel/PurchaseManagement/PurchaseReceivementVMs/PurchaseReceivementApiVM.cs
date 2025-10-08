@@ -653,6 +653,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
             {
                 PurchaseReceivement doc = DC.Set<PurchaseReceivement>()             //.AsNoTracking()
                     .Include(x => x.PurchaseReceivementLine_PurchaseReceivement)
+                    .ThenInclude(x => x.ItemMaster)
                     .Where(x => x.ID == data.ID)
                     .FirstOrDefault();
                 if (doc == null)
@@ -722,13 +723,13 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                                             // 循环收货子行参数
                     foreach (var dataSubLine in dataLine.SubLines)
                     {
-                        var barcode = DC.Set<BaseBarCode>().Where(x => x.ID == dataSubLine.BarcodeID).AsNoTracking().FirstOrDefault();
+                        var barcode = DC.Set<BaseBarCode>().Include(x => x.Item).Where(x => x.ID == dataSubLine.BarcodeID).AsNoTracking().FirstOrDefault();
                         if (barcode == null)
                         {
                             MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{dataSubLine.BarcodeID}”条码不存在");
                             return;
                         }
-                        if (barcode.ItemId != line.ItemMasterId)
+                        if (barcode.Item.Code != line.ItemMaster.Code)
                         {
                             MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{barcode.Code}”条码与行物料不匹配");
                             return;
@@ -775,7 +776,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReceivementVMs
                             newInventoryList.Add(new BaseInventory
                             {
                                 ID = Guid.NewGuid(),
-                                ItemMasterId = barcode.ItemId,
+                                ItemMasterId = line.ItemMasterId,
                                 WhLocationId = location.ID,
                                 BatchNumber = doc.DocNo,
                                 SerialNumber = barcode.Sn,
