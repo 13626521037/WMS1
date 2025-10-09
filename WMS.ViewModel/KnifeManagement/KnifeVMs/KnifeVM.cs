@@ -1034,7 +1034,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             CurrentWhLocationId = knife.WhLocationId.ToString(),
                             CurrentWhLocationCode= knife.WhLocation.Code,
                             CurrentWhLocationName=knife.WhLocation.Name,
-                            GrindKnifeNO = knife.GrindKnifeNO.Trim(),
+                            GrindKnifeNO = knife.GrindKnifeNO,
                             /*CheckOutByName =
                             CheckOutByID
                             DeptName*///领用状态再加这三个
