@@ -472,268 +472,276 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
             }
             using (var trans = DC.BeginTransaction())
             {
-                InventoryTransferOutManual doc = DC.Set<InventoryTransferOutManual>()             //.AsNoTracking()
-                    .Include(x => x.InventoryTransferOutManualLine_InventoryTransferOutManual)
-                    .Where(x => x.ID == data.ID)
-                    .FirstOrDefault();
-                if (doc == null)
+                try
                 {
-                    MSD.AddModelError("", "单据不存在");
-                    return;
-                }
-                if (doc.TransOutWhId != whid)
-                {
-                    MSD.AddModelError("", "单据存储地点不匹配，可尝试重新选择登录存储地点");
-                    return;
-                }
-                if (doc.Status != InventoryTransferOutManualStatusEnum.InWh && doc.Status != InventoryTransferOutManualStatusEnum.PartOff)
-                {
-                    MSD.AddModelError("", "单据已完成下架业务，无法继续进行下架操作");
-                    return;
-                }
-                // 获取当前存储地点的待发库位
-                BaseWhLocation location = DC.Set<BaseWhLocation>()
-                    .Where(x => x.WhArea.WareHouseId == whid && x.AreaType == Model.WhLocationEnum.WaitForDeliver && x.IsEffective == EffectiveEnum.Effective)
-                    .AsNoTracking()
-                    .FirstOrDefault();
-                if (location == null)
-                {
-                    MSD.AddModelError("", "当前存储地点未配置待发库位，无法进行下架操作");
-                    return;
-                }
+                    InventoryTransferOutManual doc = DC.Set<InventoryTransferOutManual>()             //.AsNoTracking()
+                        .Include(x => x.InventoryTransferOutManualLine_InventoryTransferOutManual)
+                        .Where(x => x.ID == data.ID)
+                        .FirstOrDefault();
+                    if (doc == null)
+                    {
+                        MSD.AddModelError("", "单据不存在");
+                        return;
+                    }
+                    if (doc.TransOutWhId != whid)
+                    {
+                        MSD.AddModelError("", "单据存储地点不匹配，可尝试重新选择登录存储地点");
+                        return;
+                    }
+                    if (doc.Status != InventoryTransferOutManualStatusEnum.InWh && doc.Status != InventoryTransferOutManualStatusEnum.PartOff)
+                    {
+                        MSD.AddModelError("", "单据已完成下架业务，无法继续进行下架操作");
+                        return;
+                    }
+                    // 获取当前存储地点的待发库位
+                    BaseWhLocation location = DC.Set<BaseWhLocation>()
+                        .Where(x => x.WhArea.WareHouseId == whid && x.AreaType == Model.WhLocationEnum.WaitForDeliver && x.IsEffective == EffectiveEnum.Effective)
+                        .AsNoTracking()
+                        .FirstOrDefault();
+                    if (location == null)
+                    {
+                        MSD.AddModelError("", "当前存储地点未配置待发库位，无法进行下架操作");
+                        return;
+                    }
 
-                List<BaseInventory> newInventoryList = new List<BaseInventory>();   // 新增的库存信息集合（后面统一插入数据库）
-                List<Guid> sourceInvIds = new List<Guid>();  // 与newInventoryList变量一一对应，用来写库存流水时用
-                Dictionary<Guid, (decimal, decimal, string)> invOccupyQtyDict = new Dictionary<Guid, (decimal, decimal, string)>();  // 库存占用（第一个数字是库存数量，第二个数字是本次占用数量，第三个字符串是序列号）
-                List<(Guid, Guid, decimal)> lineIdToInvIdDict = new List<(Guid, Guid, decimal)>();  // 行ID与库存ID的对应关系（第一个Guid是行ID，第二个Guid是库存ID，第三个数字是本次下架数量）
-                List<BaseInventory> originalInvs = new List<BaseInventory>();   // 将操作过的库存信息缓存起来，避免重复跟踪报错
-                Dictionary<BaseInventory, decimal> invsQty = new Dictionary<BaseInventory, decimal>();  // 库存ID和数量的字典（创建条码时使用）
-                // 循环行参数
-                foreach (var dataLine in data.Lines)
-                {
-                    var docline = doc.InventoryTransferOutManualLine_InventoryTransferOutManual.Find(x => x.ID == dataLine.ID);
-                    if (docline == null)
+                    List<BaseInventory> newInventoryList = new List<BaseInventory>();   // 新增的库存信息集合（后面统一插入数据库）
+                    List<Guid> sourceInvIds = new List<Guid>();  // 与newInventoryList变量一一对应，用来写库存流水时用
+                    Dictionary<Guid, (decimal, decimal, string)> invOccupyQtyDict = new Dictionary<Guid, (decimal, decimal, string)>();  // 库存占用（第一个数字是库存数量，第二个数字是本次占用数量，第三个字符串是序列号）
+                    List<(Guid, Guid, decimal)> lineIdToInvIdDict = new List<(Guid, Guid, decimal)>();  // 行ID与库存ID的对应关系（第一个Guid是行ID，第二个Guid是库存ID，第三个数字是本次下架数量）
+                    List<BaseInventory> originalInvs = new List<BaseInventory>();   // 将操作过的库存信息缓存起来，避免重复跟踪报错
+                    Dictionary<BaseInventory, decimal> invsQty = new Dictionary<BaseInventory, decimal>();  // 库存ID和数量的字典（创建条码时使用）
+                                                                                                            // 循环行参数
+                    foreach (var dataLine in data.Lines)
                     {
-                        MSD.AddModelError("", $"行数据“{dataLine.ID}”不存在");
-                        return;
-                    }
-                    if (docline.Status != InventoryTransferOutManualLineStatusEnum.InWh && docline.Status != InventoryTransferOutManualLineStatusEnum.PartOff)
-                    {
-                        MSD.AddModelError("", $"行“{docline.DocLineNo}”已完成下架业务，无法进行下架操作");
-                        return;
-                    }
-                    if (docline.ToBeOffQty <= 0)
-                    {
-                        MSD.AddModelError("", $"行“{docline.DocLineNo}”待下架数量为0，无需下架");
-                        return;
-                    }
-                    if (dataLine.SubLines == null || dataLine.SubLines.Count == 0)
-                    {
-                        MSD.AddModelError("", $"行“{docline.DocLineNo}”下架子行数据不能为空");
-                        return;
-                    }
-                    decimal offQty = 0; // 行——本次下架数量
-                    // 循环子行参数
-                    foreach (var dataSubLine in dataLine.SubLines)
-                    {
-                        BaseInventory originalInv = originalInvs.Find(x => x.ID == dataSubLine.InvID);  // 先从已缓存的库存信息中查找
-                        if (originalInv == null)
+                        var docline = doc.InventoryTransferOutManualLine_InventoryTransferOutManual.Find(x => x.ID == dataLine.ID);
+                        if (docline == null)
                         {
-                            originalInv = DC.Set<BaseInventory>().Include(x => x.ItemMaster.StockUnit).Where(x => x.ID == dataSubLine.InvID && x.IsAbandoned == false).FirstOrDefault();
+                            MSD.AddModelError("", $"行数据“{dataLine.ID}”不存在");
+                            return;
+                        }
+                        if (docline.Status != InventoryTransferOutManualLineStatusEnum.InWh && docline.Status != InventoryTransferOutManualLineStatusEnum.PartOff)
+                        {
+                            MSD.AddModelError("", $"行“{docline.DocLineNo}”已完成下架业务，无法进行下架操作");
+                            return;
+                        }
+                        if (docline.ToBeOffQty <= 0)
+                        {
+                            MSD.AddModelError("", $"行“{docline.DocLineNo}”待下架数量为0，无需下架");
+                            return;
+                        }
+                        if (dataLine.SubLines == null || dataLine.SubLines.Count == 0)
+                        {
+                            MSD.AddModelError("", $"行“{docline.DocLineNo}”下架子行数据不能为空");
+                            return;
+                        }
+                        decimal offQty = 0; // 行——本次下架数量
+                                            // 循环子行参数
+                        foreach (var dataSubLine in dataLine.SubLines)
+                        {
+                            BaseInventory originalInv = originalInvs.Find(x => x.ID == dataSubLine.InvID);  // 先从已缓存的库存信息中查找
                             if (originalInv == null)
                             {
-                                MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{dataSubLine.InvID}”库存信息不存在");
+                                originalInv = DC.Set<BaseInventory>().Include(x => x.ItemMaster.StockUnit).Where(x => x.ID == dataSubLine.InvID && x.IsAbandoned == false).FirstOrDefault();
+                                if (originalInv == null)
+                                {
+                                    MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{dataSubLine.InvID}”库存信息不存在");
+                                    return;
+                                }
+                                if (originalInv.FrozenStatus == FrozenStatusEnum.Freezed)
+                                {
+                                    MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{originalInv.SerialNumber}”库存已冻结，无法进行下架操作");
+                                    return;
+                                }
+                                var originalLoc = DC.Set<BaseWhLocation>()
+                                    .Include(x => x.WhArea)
+                                    .Where(x => x.ID == originalInv.WhLocationId)
+                                    .AsNoTracking()
+                                    .FirstOrDefault();
+                                if (originalLoc != null)
+                                {
+                                    if (originalLoc.AreaType != WhLocationEnum.Normal)
+                                    {
+                                        MSD.AddModelError("", $"只允许从正常库位进行下架操作。行“{docline.DocLineNo}”，下架明细中“{originalInv.SerialNumber}”所在的库位类型为“{originalLoc.AreaType.GetEnumDisplayName()}”，无法进行下架操作");
+                                        return;
+                                    }
+                                    if (originalLoc.Locked == true)
+                                    {
+                                        MSD.AddModelError("", $"行“{docline.DocLineNo}”，下架明细中“{originalInv.SerialNumber}”所在的库位已被盘点锁定，无法进行下架操作");
+                                        return;
+                                    }
+                                    if (originalLoc.WhArea.WareHouseId != whid)
+                                    {
+                                        MSD.AddModelError("", $"下架明细中“{originalInv.SerialNumber}”所在的库位不属于当前登录的存储地点，无法进行下架操作");
+                                        return;
+                                    }
+                                }
+                                originalInvs.Add(originalInv);
+                                invsQty.Add(originalInv, (decimal)originalInv.Qty);
+                            }
+                            if (originalInv.ItemMasterId != docline.ItemMasterId)
+                            {
+                                MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{originalInv.SerialNumber}”条码对应物料与行物料不匹配");
                                 return;
                             }
-                            if (originalInv.FrozenStatus == FrozenStatusEnum.Freezed)
+                            //if (originalInv.DocNo != doc.DocNo)
+                            //{
+                            //    MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{originalInv.ID}”条码与单据不匹配");
+                            //    return;
+                            //}
+                            // 使用字典对条码库存占用进行累加
+                            if (invOccupyQtyDict.ContainsKey(originalInv.ID))
                             {
-                                MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{originalInv.SerialNumber}”库存已冻结，无法进行下架操作");
+                                if (invOccupyQtyDict.TryGetValue(originalInv.ID, out (decimal, decimal, string) v))
+                                {
+                                    invOccupyQtyDict[originalInv.ID] = (v.Item1, v.Item2 + dataSubLine.OffQty, v.Item3);
+                                }
+                            }
+                            else
+                            {
+                                invOccupyQtyDict.Add(originalInv.ID, ((decimal)originalInv.Qty, dataSubLine.OffQty, originalInv.SerialNumber));
+                            }
+                            if (invOccupyQtyDict[originalInv.ID].Item1 < invOccupyQtyDict[originalInv.ID].Item2)
+                            {
+                                MSD.AddModelError("", $"行“{docline.DocLineNo}”，“{originalInv.SerialNumber}”条码数量“{invOccupyQtyDict[originalInv.ID].Item1}”不能满足截止当前行{docline.DocLineNo}的总需求数量“{invOccupyQtyDict[originalInv.ID].Item2}”");
                                 return;
                             }
-                            var originalLoc = DC.Set<BaseWhLocation>()
-                                .Include(x => x.WhArea)
-                                .Where(x => x.ID == originalInv.WhLocationId)
-                                .AsNoTracking()
-                                .FirstOrDefault();
-                            if (originalLoc != null)
+                            offQty += dataSubLine.OffQty;
+                            originalInv.Qty -= dataSubLine.OffQty;
+                            originalInv.UpdateBy = LoginUserInfo.ITCode;
+                            originalInv.UpdateTime = DateTime.Now;
+                            // 待收库位增加库存
+                            if (newInventoryList.Any(x => x.SerialNumber == originalInv.SerialNumber))
                             {
-                                if (originalLoc.AreaType != WhLocationEnum.Normal)
-                                {
-                                    MSD.AddModelError("", $"只允许从正常库位进行下架操作。行“{docline.DocLineNo}”，下架明细中“{originalInv.SerialNumber}”所在的库位类型为“{originalLoc.AreaType.GetEnumDisplayName()}”，无法进行下架操作");
-                                    return;
-                                }
-                                if (originalLoc.Locked == true)
-                                {
-                                    MSD.AddModelError("", $"行“{docline.DocLineNo}”，下架明细中“{originalInv.SerialNumber}”所在的库位已被盘点锁定，无法进行下架操作");
-                                    return;
-                                }
-                                if (originalLoc.WhArea.WareHouseId != whid)
-                                {
-                                    MSD.AddModelError("", $"下架明细中“{originalInv.SerialNumber}”所在的库位不属于当前登录的存储地点，无法进行下架操作");
-                                    return;
-                                }
+                                var inventory = newInventoryList.Find(x => x.SerialNumber == originalInv.SerialNumber);
+                                inventory.Qty += dataSubLine.OffQty;
+                                lineIdToInvIdDict.Add((docline.ID, inventory.ID, dataSubLine.OffQty));
                             }
-                            originalInvs.Add(originalInv);
-                            invsQty.Add(originalInv, (decimal)originalInv.Qty);
-                        }
-                        if (originalInv.ItemMasterId != docline.ItemMasterId)
-                        {
-                            MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{originalInv.SerialNumber}”条码对应物料与行物料不匹配");
-                            return;
-                        }
-                        //if (originalInv.DocNo != doc.DocNo)
-                        //{
-                        //    MSD.AddModelError("", $"行“{docline.DocLineNo}”，子行“{originalInv.ID}”条码与单据不匹配");
-                        //    return;
-                        //}
-                        // 使用字典对条码库存占用进行累加
-                        if (invOccupyQtyDict.ContainsKey(originalInv.ID))
-                        {
-                            if (invOccupyQtyDict.TryGetValue(originalInv.ID, out (decimal, decimal, string) v))
+                            else
                             {
-                                invOccupyQtyDict[originalInv.ID] = (v.Item1, v.Item2 + dataSubLine.OffQty, v.Item3);
+                                newInventoryList.Add(new BaseInventory
+                                {
+                                    ID = Guid.NewGuid(),
+                                    ItemMasterId = originalInv.ItemMasterId,
+                                    WhLocationId = location.ID,
+                                    BatchNumber = originalInv.BatchNumber,
+                                    SerialNumber = originalInv.SerialNumber,
+                                    Seiban = originalInv.Seiban,
+                                    SeibanRandom = originalInv.SeibanRandom,
+                                    Qty = dataSubLine.OffQty,
+                                    IsAbandoned = false,
+                                    ItemSourceType = originalInv.ItemSourceType,
+                                    FrozenStatus = FrozenStatusEnum.Normal,
+                                    CreateBy = LoginUserInfo.ITCode,
+                                    CreateTime = DateTime.Now
+                                });
+                                sourceInvIds.Add(originalInv.ID);   // 必须与newInventoryList同时增加。以保证对应关系
+                                lineIdToInvIdDict.Add((docline.ID, newInventoryList.Last().ID, dataSubLine.OffQty));
                             }
+                        }
+
+                        // 更新行已下架数量和待下架数量
+                        if (offQty > docline.ToBeOffQty)   // 本次总下架数量大于待下架数量
+                        {
+                            MSD.AddModelError("", $"行“{docline.DocLineNo}”，总下架数量“{offQty}”大于待下架数量“{docline.ToBeOffQty}”");
                         }
                         else
                         {
-                            invOccupyQtyDict.Add(originalInv.ID, ((decimal)originalInv.Qty, dataSubLine.OffQty, originalInv.SerialNumber));
+                            docline.OffQty += offQty;
+                            docline.ToBeOffQty -= offQty;
+                            docline.ToBeShipQty = docline.OffQty - docline.ShippedQty;  // 待出货数量=已下架数量-已出货数量
                         }
-                        if (invOccupyQtyDict[originalInv.ID].Item1 < invOccupyQtyDict[originalInv.ID].Item2)
+                        // 设置行状态
+                        if (docline.ToBeOffQty == 0)
                         {
-                            MSD.AddModelError("", $"行“{docline.DocLineNo}”，“{originalInv.SerialNumber}”条码数量“{invOccupyQtyDict[originalInv.ID].Item1}”不能满足截止当前行{docline.DocLineNo}的总需求数量“{invOccupyQtyDict[originalInv.ID].Item2}”");
-                            return;
+                            docline.Status = InventoryTransferOutManualLineStatusEnum.AllOff;
                         }
-                        offQty += dataSubLine.OffQty;
-                        originalInv.Qty -= dataSubLine.OffQty;
-                        originalInv.UpdateBy = LoginUserInfo.ITCode;
-                        originalInv.UpdateTime = DateTime.Now;
-                        // 待收库位增加库存
-                        if (newInventoryList.Any(x => x.SerialNumber == originalInv.SerialNumber))
+                        else if (docline.OffQty == 0)
                         {
-                            var inventory = newInventoryList.Find(x => x.SerialNumber == originalInv.SerialNumber);
-                            inventory.Qty += dataSubLine.OffQty;
-                            lineIdToInvIdDict.Add((docline.ID, inventory.ID, dataSubLine.OffQty));
+                            docline.Status = InventoryTransferOutManualLineStatusEnum.InWh;
                         }
                         else
                         {
-                            newInventoryList.Add(new BaseInventory
-                            {
-                                ID = Guid.NewGuid(),
-                                ItemMasterId = originalInv.ItemMasterId,
-                                WhLocationId = location.ID,
-                                BatchNumber = originalInv.BatchNumber,
-                                SerialNumber = originalInv.SerialNumber,
-                                Seiban = originalInv.Seiban,
-                                SeibanRandom = originalInv.SeibanRandom,
-                                Qty = dataSubLine.OffQty,
-                                IsAbandoned = false,
-                                ItemSourceType = originalInv.ItemSourceType,
-                                FrozenStatus = FrozenStatusEnum.Normal,
-                                CreateBy = LoginUserInfo.ITCode,
-                                CreateTime = DateTime.Now
-                            });
-                            sourceInvIds.Add(originalInv.ID);   // 必须与newInventoryList同时增加。以保证对应关系
-                            lineIdToInvIdDict.Add((docline.ID, newInventoryList.Last().ID, dataSubLine.OffQty));
+                            docline.Status = InventoryTransferOutManualLineStatusEnum.PartOff;
                         }
                     }
 
-                    // 更新行已下架数量和待下架数量
-                    if (offQty > docline.ToBeOffQty)   // 本次总下架数量大于待下架数量
+                    // 判断所有库存信息是否都已下架完。下机操作不允许库存有剩余（所有下架动作都需要进行这个判定）
+                    foreach (var inv in originalInvs)
                     {
-                        MSD.AddModelError("", $"行“{docline.DocLineNo}”，总下架数量“{offQty}”大于待下架数量“{docline.ToBeOffQty}”");
+                        // 前端已做过校验。正常不会报这个错误
+                        if (inv.Qty > 0)
+                        {
+                            MSD.AddModelError("", $"序列号：{inv.SerialNumber}对应的条码数量未全部下架。请检查数据");
+                            return;
+                        }
+                        inv.IsAbandoned = true;
+                    }
+
+                    // 处理条码（做调入单时会用到）
+                    BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
+                    List<LsWmsBarCodePara> paras = new List<LsWmsBarCodePara>();
+                    foreach (var inv in originalInvs)
+                    {
+                        // 判断条码中是否存在此序列号，如果不存在，则新增。存在，则更新番号、批号
+                        BaseBarCode barCode = DC.Set<BaseBarCode>().Where(x => x.Sn == inv.SerialNumber).FirstOrDefault();
+                        if (barCode == null)
+                        {
+                            barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], orgCode: wh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber);
+                        }
+                        else
+                        {
+                            barCode.Seiban = inv.Seiban;
+                            barCode.SeibanRandom = inv.SeibanRandom;
+                            barCode.BatchNumber = inv.BatchNumber;
+                            barCode.Qty = invsQty[inv];
+                        }
+                        paras.Add(new LsWmsBarCodePara(doc.DocNo, inv.ItemMaster.Code, inv.ItemMaster.Name, inv.ItemMaster.SPECS, invsQty[inv], inv.SerialNumber
+                                , wh.Organization.Code, wh.Organization.Name, inv.ItemMaster.StockUnit.Name, wh.Code, wh.Name, inv.Seiban, inv.SeibanRandom));
+                    }
+                    // 将条码传链溯WMS系统
+                    LsWmsHelper.WriteBarCode(paras);
+
+                    // 设置单据状态
+                    if (doc.InventoryTransferOutManualLine_InventoryTransferOutManual.All(x => x.Status == InventoryTransferOutManualLineStatusEnum.AllOff))   // 全部行已下架
+                    {
+                        doc.Status = InventoryTransferOutManualStatusEnum.AllOff;
+                    }
+                    else if (doc.InventoryTransferOutManualLine_InventoryTransferOutManual.All(x => x.Status == InventoryTransferOutManualLineStatusEnum.InWh))  // 全部行未下架（下架动作不会出现这种情况）
+                    {
+                        doc.Status = InventoryTransferOutManualStatusEnum.InWh;
                     }
                     else
                     {
-                        docline.OffQty += offQty;
-                        docline.ToBeOffQty -= offQty;
-                        docline.ToBeShipQty = docline.OffQty - docline.ShippedQty;  // 待出货数量=已下架数量-已出货数量
+                        doc.Status = InventoryTransferOutManualStatusEnum.PartOff;
                     }
-                    // 设置行状态
-                    if (docline.ToBeOffQty == 0)
-                    {
-                        docline.Status = InventoryTransferOutManualLineStatusEnum.AllOff;
-                    }
-                    else if (docline.OffQty == 0)
-                    {
-                        docline.Status = InventoryTransferOutManualLineStatusEnum.InWh;
-                    }
-                    else
-                    {
-                        docline.Status = InventoryTransferOutManualLineStatusEnum.PartOff;
-                    }
-                }
+                    DC.SaveChanges();
+                    ((DataContext)DC).BulkInsert(newInventoryList);
 
-                // 判断所有库存信息是否都已下架完。下机操作不允许库存有剩余（所有下架动作都需要进行这个判定）
-                foreach (var inv in originalInvs)
-                {
-                    // 前端已做过校验。正常不会报这个错误
-                    if (inv.Qty > 0)
+                    for (int i = 0; i < newInventoryList.Count; i++)
                     {
-                        MSD.AddModelError("", $"序列号：{inv.SerialNumber}对应的条码数量未全部下架。请检查数据");
-                        return;
+                        // 创建库存流水
+                        if (!this.CreateInvLog(OperationTypeEnum.InventoryTransferOutManualOff, doc.DocNo, sourceInvIds[i], newInventoryList[i].ID, -newInventoryList[i].Qty, newInventoryList[i].Qty))
+                        {
+                            return;
+                        }
                     }
-                    inv.IsAbandoned = true;
-                }
-
-                // 处理条码（做调入单时会用到）
-                BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
-                List<LsWmsBarCodePara> paras = new List<LsWmsBarCodePara>();
-                foreach (var inv in originalInvs)
-                {
-                    // 判断条码中是否存在此序列号，如果不存在，则新增。存在，则更新番号、批号
-                    BaseBarCode barCode = DC.Set<BaseBarCode>().Where(x => x.Sn == inv.SerialNumber).FirstOrDefault();
-                    if (barCode == null)
+                    foreach (var item in lineIdToInvIdDict)
                     {
-                        barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], orgCode: wh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber);
+                        // 创建单据库存关联关系
+                        if (!this.CreateInvRelation(DocTypeEnum.InventoryTransferOutManual, item.Item2, doc.ID, item.Item1, item.Item3))
+                        {
+                            return;
+                        }
                     }
-                    else
-                    {
-                        barCode.Seiban = inv.Seiban;
-                        barCode.SeibanRandom = inv.SeibanRandom;
-                        barCode.BatchNumber = inv.BatchNumber;
-                        barCode.Qty = invsQty[inv];
-                    }
-                    paras.Add(new LsWmsBarCodePara(doc.DocNo, inv.ItemMaster.Code, inv.ItemMaster.Name, inv.ItemMaster.SPECS, invsQty[inv], inv.SerialNumber
-                            , wh.Organization.Code, wh.Organization.Name, inv.ItemMaster.StockUnit.Name, wh.Code, wh.Name, inv.Seiban, inv.SeibanRandom));
-                }
-                // 将条码传链溯WMS系统
-                LsWmsHelper.WriteBarCode(paras);
 
-                // 设置单据状态
-                if (doc.InventoryTransferOutManualLine_InventoryTransferOutManual.All(x => x.Status == InventoryTransferOutManualLineStatusEnum.AllOff))   // 全部行已下架
-                {
-                    doc.Status = InventoryTransferOutManualStatusEnum.AllOff;
+                    DC.SaveChanges();
+                    trans.Commit();
                 }
-                else if (doc.InventoryTransferOutManualLine_InventoryTransferOutManual.All(x => x.Status == InventoryTransferOutManualLineStatusEnum.InWh))  // 全部行未下架（下架动作不会出现这种情况）
+                catch (Exception ex)
                 {
-                    doc.Status = InventoryTransferOutManualStatusEnum.InWh;
+                    MSD.AddModelError("", $"保存出错，原因:{ex.Message}");
+                    return;
                 }
-                else
-                {
-                    doc.Status = InventoryTransferOutManualStatusEnum.PartOff;
-                }
-
-                ((DataContext)DC).BulkInsert(newInventoryList);
-
-                for (int i = 0; i < newInventoryList.Count; i++)
-                {
-                    // 创建库存流水
-                    if (!this.CreateInvLog(OperationTypeEnum.InventoryTransferOutManualOff, doc.DocNo, sourceInvIds[i], newInventoryList[i].ID, -newInventoryList[i].Qty, newInventoryList[i].Qty))
-                    {
-                        return;
-                    }
-                }
-                foreach (var item in lineIdToInvIdDict)
-                {
-                    // 创建单据库存关联关系
-                    if (!this.CreateInvRelation(DocTypeEnum.InventoryTransferOutManual, item.Item2, doc.ID, item.Item1, item.Item3))
-                    {
-                        return;
-                    }
-                }
-
-                DC.SaveChanges();
-                trans.Commit();
             }
         }
 
