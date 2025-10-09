@@ -202,14 +202,18 @@ namespace WMS.ViewModel.InventoryManagement.InventoryMoveLocationVMs
                         // 新建移库后的库存信息
                         var invVm = Wtm.CreateVM<BaseInventoryApiVM>();
                         invVm.Entity = this.CopyInventory(inv, moveInLoc.ID);
+
+                        // 原库存数量减少
+                        inv.Qty = 0;
+                        inv.IsAbandoned = true;
+                        DC.SaveChanges();
+
                         invVm.DoAdd();
                         if (!MSD.IsValid)
                         {
                             return;
                         }
-                        // 原库存数量减少
-                        inv.Qty = 0;
-                        inv.IsAbandoned = true;
+                        
                         
                         // 更新条码表（理论上讲无需更新。因为条码的数量等信息均未发生变化）
                         this.SetBarCodeQty(inv.ItemMaster, inv.SerialNumber, (decimal)invVm.Entity.Qty, (int)inv.ItemSourceType);

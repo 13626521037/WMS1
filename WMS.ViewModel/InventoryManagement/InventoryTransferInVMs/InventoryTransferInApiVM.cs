@@ -907,12 +907,16 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferInVMs
                     }
                     // 将待收库位的库存信息复制到正式库位中
                     var newInv = this.CopyInventory(oldInv, location.ID);
-                    DC.AddEntity(newInv);
+
                     // 待收库位库存信息清零、作废
                     oldInv.Qty = 0;
                     oldInv.IsAbandoned = true;
                     oldInv.UpdateBy = LoginUserInfo.ITCode;
                     oldInv.UpdateTime = DateTime.Now;
+                    DC.SaveChanges();
+
+                    DC.AddEntity(newInv);
+                    
 
                     // 创建库存流水
                     this.CreateInvLog(OperationTypeEnum.InventoryTransferInApprove, doc.DocNo, oldInv.ID, newInv.ID, -newInv.Qty, newInv.Qty);

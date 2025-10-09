@@ -667,123 +667,132 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 MSD.AddModelError("", "参数不能为空");
                 return;
             }
-            using (var trans = DC.BeginTransaction())
+            try
             {
-                var doc = DC.Set<PurchaseReturn>().Include(x => x.PurchaseReturnLine_PurchaseReturn).Where(x => x.ID == docId).FirstOrDefault();
-                if (doc == null)
+                using (var trans = DC.BeginTransaction())
                 {
-                    MSD.AddModelError("", "单据不存在");
-                    return;
-                }
-                if (doc.Status == PurchaseReturnStatusEnum.InWh)
-                {
-                    MSD.AddModelError("", "单据尚未进行下架业务，无法进行取消下架操作");
-                    return;
-                }
-                if (doc.Status == PurchaseReturnStatusEnum.PartShipped || doc.Status == PurchaseReturnStatusEnum.AllShipped)
-                {
-                    MSD.AddModelError("", "单据已出货，无法进行取消下架操作");
-                    return;
-                }
-                // 取消下架
-                foreach (var line in doc.PurchaseReturnLine_PurchaseReturn)
-                {
-                    if (line.Status == PurchaseReturnLineStatusEnum.InWh)
+                    var doc = DC.Set<PurchaseReturn>().Include(x => x.PurchaseReturnLine_PurchaseReturn).Where(x => x.ID == docId).FirstOrDefault();
+                    if (doc == null)
                     {
-                        continue;
-                    }
-                    if (line.OffQty <= 0)
-                    {
-                        continue;
-                    }
-                    else if (line.Status == PurchaseReturnLineStatusEnum.PartShipped || line.Status == PurchaseReturnLineStatusEnum.AllShipped) // 头部已过滤，不会出现这种情况
-                    {
-                        MSD.AddModelError("", $"行“{line.DocLineNo}”已出库，无法进行取消下架操作");
+                        MSD.AddModelError("", "单据不存在");
                         return;
                     }
-                    if (line.ShippedQty > 0)
+                    if (doc.Status == PurchaseReturnStatusEnum.InWh)
                     {
-                        MSD.AddModelError("", $"行“{line.DocLineNo}”已出库，无法进行取消下架操作2");
+                        MSD.AddModelError("", "单据尚未进行下架业务，无法进行取消下架操作");
                         return;
                     }
-                    line.ToBeOffQty = line.ToBeOffQty + line.ToBeShipQty;
-                    line.OffQty = line.OffQty - line.ToBeShipQty;
-                    line.ToBeShipQty = 0;
-                    line.Status = PurchaseReturnLineStatusEnum.InWh;
-                }
-                // 设置单据状态
-                if (doc.PurchaseReturnLine_PurchaseReturn.All(x => x.Status == PurchaseReturnLineStatusEnum.AllOff))   // 全部行已下架（取消下架动作不会出现这种情况）
-                {
-                    doc.Status = PurchaseReturnStatusEnum.AllOff;
-                }
-                else if (doc.PurchaseReturnLine_PurchaseReturn.All(x => x.Status == PurchaseReturnLineStatusEnum.InWh))  // 全部行未下架
-                {
-                    doc.Status = PurchaseReturnStatusEnum.InWh;
-                }
-                else
-                {
-                    doc.Status = PurchaseReturnStatusEnum.PartOff;
-                }
-                // 查询单据库存关联关系
-                var invRelations = DC.Set<BaseDocInventoryRelation>()
-                    .Where(x => x.BusinessId == doc.ID && x.DocType == DocTypeEnum.PurchaseReturn).ToList();
+                    if (doc.Status == PurchaseReturnStatusEnum.PartShipped || doc.Status == PurchaseReturnStatusEnum.AllShipped)
+                    {
+                        MSD.AddModelError("", "单据已出货，无法进行取消下架操作");
+                        return;
+                    }
+                    // 取消下架
+                    foreach (var line in doc.PurchaseReturnLine_PurchaseReturn)
+                    {
+                        if (line.Status == PurchaseReturnLineStatusEnum.InWh)
+                        {
+                            continue;
+                        }
+                        if (line.OffQty <= 0)
+                        {
+                            continue;
+                        }
+                        else if (line.Status == PurchaseReturnLineStatusEnum.PartShipped || line.Status == PurchaseReturnLineStatusEnum.AllShipped) // 头部已过滤，不会出现这种情况
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”已出库，无法进行取消下架操作");
+                            return;
+                        }
+                        if (line.ShippedQty > 0)
+                        {
+                            MSD.AddModelError("", $"行“{line.DocLineNo}”已出库，无法进行取消下架操作2");
+                            return;
+                        }
+                        line.ToBeOffQty = line.ToBeOffQty + line.ToBeShipQty;
+                        line.OffQty = line.OffQty - line.ToBeShipQty;
+                        line.ToBeShipQty = 0;
+                        line.Status = PurchaseReturnLineStatusEnum.InWh;
+                    }
+                    // 设置单据状态
+                    if (doc.PurchaseReturnLine_PurchaseReturn.All(x => x.Status == PurchaseReturnLineStatusEnum.AllOff))   // 全部行已下架（取消下架动作不会出现这种情况）
+                    {
+                        doc.Status = PurchaseReturnStatusEnum.AllOff;
+                    }
+                    else if (doc.PurchaseReturnLine_PurchaseReturn.All(x => x.Status == PurchaseReturnLineStatusEnum.InWh))  // 全部行未下架
+                    {
+                        doc.Status = PurchaseReturnStatusEnum.InWh;
+                    }
+                    else
+                    {
+                        doc.Status = PurchaseReturnStatusEnum.PartOff;
+                    }
+                    // 查询单据库存关联关系
+                    var invRelations = DC.Set<BaseDocInventoryRelation>()
+                        .Where(x => x.BusinessId == doc.ID && x.DocType == DocTypeEnum.PurchaseReturn).ToList();
 
-                BaseWhLocation location = null;
-                foreach (var relation in invRelations)
-                {
-                    var inventory = DC.Set<BaseInventory>().Where(y => y.ID == relation.InventoryId).FirstOrDefault();
-                    if (inventory == null || inventory.IsAbandoned == true)
+                    BaseWhLocation location = null;
+                    foreach (var relation in invRelations)
                     {
-                        // 删除单据库存关联关系
-                        DC.DeleteEntity(relation);
-                        continue;
-                    }
-                    if (location == null)
-                    {
-                        location = DC.Set<BaseWhLocation>().Include(x => x.WhArea.WareHouse).Where(x => x.ID == inventory.WhLocationId).AsNoTracking().FirstOrDefault();
+                        var inventory = DC.Set<BaseInventory>().Where(y => y.ID == relation.InventoryId).FirstOrDefault();
+                        if (inventory == null || inventory.IsAbandoned == true)
+                        {
+                            // 删除单据库存关联关系
+                            DC.DeleteEntity(relation);
+                            continue;
+                        }
                         if (location == null)
                         {
-                            MSD.AddModelError("", $"库位“{inventory.WhLocationId}”不存在，无法进行取消下架操作。请联系管理员");
-                            return;
+                            location = DC.Set<BaseWhLocation>().Include(x => x.WhArea.WareHouse).Where(x => x.ID == inventory.WhLocationId).AsNoTracking().FirstOrDefault();
+                            if (location == null)
+                            {
+                                MSD.AddModelError("", $"库位“{inventory.WhLocationId}”不存在，无法进行取消下架操作。请联系管理员");
+                                return;
+                            }
+                            if (location.Locked == true)
+                            {
+                                MSD.AddModelError("", $"库位“{location.Code}”已被盘点锁定，无法进行取消下架操作。请联系管理员");
+                                return;
+                            }
                         }
-                        if (location.Locked == true)
+                        // 查找最近的库存流水，并获取来源库存信息
+                        var invLog = DC.Set<BaseInventoryLog>().Where(x => x.TargetInventoryId == inventory.ID && x.SourceInventoryId != null)
+                            .Include(x => x.SourceInventory)
+                            .OrderByDescending(x => x.CreateTime).FirstOrDefault();
+                        if (invLog == null)
                         {
-                            MSD.AddModelError("", $"库位“{location.Code}”已被盘点锁定，无法进行取消下架操作。请联系管理员");
+                            MSD.AddModelError("", $"“{inventory.SerialNumber}”库存流水记录丢失，无法进行取消下架操作。请联系管理员"); // 正常不会出现
                             return;
                         }
+                        var originalInv = invLog.SourceInventory;
+
+                        // 创建库存流水
+                        if (!this.CreateInvLog(OperationTypeEnum.PurchaseReturnOffCancel, doc.DocNo, relation.InventoryId, originalInv.ID, -inventory.Qty, inventory.Qty))
+                        {
+                            return;
+                        }
+                        // 待发库位的库存信息清零
+                        inventory.Qty = 0;
+                        inventory.IsAbandoned = true;
+                        inventory.UpdateBy = LoginUserInfo.ITCode;
+                        inventory.UpdateTime = DateTime.Now;
+                        DC.SaveChanges();
+
+                        // 原库存数量增加
+                        originalInv.IsAbandoned = false;
+                        originalInv.Qty += inventory.Qty;
+                        originalInv.UpdateBy = LoginUserInfo.ITCode;
+                        originalInv.UpdateTime = DateTime.Now;
+
+                        // 删除单据库存关联关系
+                        DC.DeleteEntity(relation);
                     }
-                    // 查找最近的库存流水，并获取来源库存信息
-                    var invLog = DC.Set<BaseInventoryLog>().Where(x => x.TargetInventoryId == inventory.ID && x.SourceInventoryId != null)
-                        .Include(x => x.SourceInventory)
-                        .OrderByDescending(x => x.CreateTime).FirstOrDefault();
-                    if (invLog == null)
-                    {
-                        MSD.AddModelError("", $"“{inventory.SerialNumber}”库存流水记录丢失，无法进行取消下架操作。请联系管理员"); // 正常不会出现
-                        return;
-                    }
-                    var originalInv = invLog.SourceInventory;
-                    
-                    // 创建库存流水
-                    if (!this.CreateInvLog(OperationTypeEnum.PurchaseReturnOffCancel, doc.DocNo, relation.InventoryId, originalInv.ID, -inventory.Qty, inventory.Qty))
-                    {
-                        return;
-                    }
-                    // 原库存数量增加
-                    originalInv.IsAbandoned = false;
-                    originalInv.Qty += inventory.Qty;
-                    originalInv.UpdateBy = LoginUserInfo.ITCode;
-                    originalInv.UpdateTime = DateTime.Now;
-                    
-                    // 待发库位的库存信息清零
-                    inventory.Qty = 0;
-                    inventory.IsAbandoned = true;
-                    inventory.UpdateBy = LoginUserInfo.ITCode;
-                    inventory.UpdateTime = DateTime.Now;
-                    // 删除单据库存关联关系
-                    DC.DeleteEntity(relation);
+                    DC.SaveChanges();
+                    trans.Commit();
                 }
-                DC.SaveChanges();
-                trans.Commit();
+            }
+            catch (Exception ex)
+            {
+                MSD.AddModelError("", "操作失败，" + ex.Message);
             }
         }
 
