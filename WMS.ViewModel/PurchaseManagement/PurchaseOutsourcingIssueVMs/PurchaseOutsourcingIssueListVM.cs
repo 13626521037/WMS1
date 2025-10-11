@@ -26,6 +26,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs
                 //this.MakeAction("PurchaseOutsourcingIssue","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
                 //this.MakeAction("PurchaseOutsourcingIssue","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("PurchaseOutsourcingIssue","PurchaseOutsourcingIssueExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PurchaseManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                this.MakeAction("PurchaseOutsourcingIssue", "CancelOff", "取消下架", "取消下架", GridActionParameterTypesEnum.SingleId, "PurchaseManagement").SetPromptMessage("操作不可逆，确认取消下架吗？").SetBindVisiableColName("IsCancelable").SetShowInRow().SetHideOnToolBar(),
             };
         }
  
@@ -52,6 +53,15 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs
                         return "false";
                     }
                     return "true";
+                }),
+                this.MakeGridHeader(x => "IsCancelable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.PurchaseOutsourcingIssue_Status == PurchaseOutsourcingIssueStatusEnum.PartOff
+                        || a.PurchaseOutsourcingIssue_Status == PurchaseOutsourcingIssueStatusEnum.AllOff)
+                    {
+                        return "true";
+                    }
+                    return "false";
                 }),
                 this.MakeGridHeaderAction(width: 200)
             };

@@ -860,6 +860,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
                             return;
                         }
                         // 待发库位的库存信息清零
+                        decimal qty = (decimal)inventory.Qty;   // 备份数量
                         inventory.Qty = 0;
                         inventory.IsAbandoned = true;
                         inventory.UpdateBy = LoginUserInfo.ITCode;
@@ -868,7 +869,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutManualVMs
 
                         // 原库存数量增加
                         originalInv.IsAbandoned = false;
-                        originalInv.Qty += inventory.Qty;
+                        originalInv.Qty += qty;
                         originalInv.UpdateBy = LoginUserInfo.ITCode;
                         originalInv.UpdateTime = DateTime.Now;
 

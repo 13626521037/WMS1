@@ -133,5 +133,33 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("[PDA] 下架操作")]
+        [HttpPost("SaveOffDetails")]
+        public IActionResult SaveOffDetails(PurchaseOutsourcingIssueSaveOffPara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseOutsourcingIssueApiVM vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>();
+            vm.SaveOffDetails(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("[PDA] 审核单据")]
+        [HttpPost("Approve")]
+        public IActionResult Approve(Guid? id)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseOutsourcingIssueApiVM vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>();
+            vm.Approve(id);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }
