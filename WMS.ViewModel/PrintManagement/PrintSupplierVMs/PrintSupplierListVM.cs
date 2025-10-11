@@ -157,6 +157,7 @@ namespace WMS.ViewModel.PrintManagement.PrintSupplierVMs
                             x.ID = Guid.NewGuid();
                             x.CreateBy = LoginUserInfo.ITCode;
                             x.CreateTime = DateTime.Now;
+                            x.BatchNumber = x.DocNo;    // 批号=单号
                             string r = vm.SSIdAttrToId(x, x.Item, "Item");    // 料号
                             if (!string.IsNullOrEmpty(r)) { MSD.AddModelError("", r); return; }
                             r = vm.SSIdAttrToId(x, x.Supplier, "Supplier");    // 供应商
