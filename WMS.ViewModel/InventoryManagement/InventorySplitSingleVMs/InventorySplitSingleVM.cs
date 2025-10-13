@@ -71,8 +71,9 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
         /// <param name="originalInvId">拆前库存信息ID</param>
         /// <param name="ignoreWhCheck">是否忽略当前登录存储地点检测</param>
         /// <param name="memo">备注信息</param>
+        /// <param name="singleQty">每份拆零数量</param>
         /// <returns></returns>
-        public List<BaseInventory> Save(Guid originalInvId, bool ignoreWhCheck = false, string memo = "")
+        public List<BaseInventory> Save(Guid originalInvId, bool ignoreWhCheck = false, string memo = "", decimal singleQty = 1)
         {
             if (!MSD.IsValid)
             {
@@ -124,6 +125,11 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
                 MSD.AddModelError("", "库存数量不足，无法进行拆零（数量至少为2才可以进行拆零）");
                 return null;
             }
+            if (singleQty >= originalInv.Qty)
+            {
+                MSD.AddModelError("", "拆零数量必须小于库存数量");
+                return null;
+            }
             if (originalInv.Qty != (int)originalInv.Qty)
             {
                 MSD.AddModelError("", "库存拆零时，数量必须为整数");
@@ -150,7 +156,8 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
                     List<BaseInventory> newInvs = new List<BaseInventory>();
                     while (originalInv.Qty > 0) // 全部拆完（原条码失效）
                     {
-                        originalInv.Qty -= 1;
+                        decimal newQty = originalInv.Qty >= singleQty ? singleQty : (decimal)originalInv.Qty;
+                        originalInv.Qty -= newQty;
                         if (originalInv.Qty < 0)
                         {
                             MSD.AddModelError("", "系统错误:库存拆零逻辑错误");  // 不会出现的情况
@@ -166,7 +173,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
                             SerialNumber = invVm.GetSerialNumber(),
                             Seiban = originalInv.Seiban,
                             SeibanRandom = originalInv.SeibanRandom,
-                            Qty = 1,
+                            Qty = newQty,
                             IsAbandoned = false,
                             ItemSourceType = originalInv.ItemSourceType,
                             FrozenStatus = Model.FrozenStatusEnum.Normal,
@@ -198,7 +205,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
                     {
                         InventorySplitSingleLine line = new InventorySplitSingleLine();
                         line.NewInvId = inv.ID;
-                        line.Qty = 1;
+                        line.Qty = inv.Qty;
                         doc.InventorySplitSingleLine_SplitSingle.Add(line);
                     }
                     Entity = doc;
@@ -207,7 +214,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
                     var oldBarCode = this.SetBarCodeQty(itemMaster, originalInv.SerialNumber, (decimal)originalInv.Qty, (int)originalInv.ItemSourceType);
                     foreach (var inv in newInvs)
                     {
-                        var newBarCode = this.SetBarCodeQty(itemMaster, inv.SerialNumber, 1, (int)inv.ItemSourceType, docNo: oldBarCode.DocNo);
+                        var newBarCode = this.SetBarCodeQty(itemMaster, inv.SerialNumber, (decimal)inv.Qty, (int)inv.ItemSourceType, docNo: oldBarCode.DocNo);
                     }
                     if (!MSD.IsValid)
                     {
@@ -216,7 +223,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitSingleVMs
                     // 创建库存流水
                     foreach (var inv in newInvs)
                     {
-                        if (!this.CreateInvLog(OperationTypeEnum.InventorySplitSingleCreate, Entity.DocNo, Entity.OriginalInvId, inv.ID, -1, 1, Entity.Memo))
+                        if (!this.CreateInvLog(OperationTypeEnum.InventorySplitSingleCreate, Entity.DocNo, Entity.OriginalInvId, inv.ID, -inv.Qty, inv.Qty, Entity.Memo))
                         {
                             return null;
                         }
