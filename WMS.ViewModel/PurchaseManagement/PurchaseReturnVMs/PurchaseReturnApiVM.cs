@@ -1,22 +1,23 @@
-﻿using System;
+﻿using EFCore.BulkExtensions;
+using Elsa;
+using Microsoft.EntityFrameworkCore;
+using NPOI.SS.Formula;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading.Tasks;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
-using WMS.Model.PurchaseManagement;
-using WMS.Model.BaseData;
-using Elsa;
-using WMS.ViewModel.BaseData.BaseWareHouseVMs;
-using Microsoft.EntityFrameworkCore;
-using WMS.Util;
-using WMS.Model;
-using System.Linq.Expressions;
 using WMS.DataAccess;
-using EFCore.BulkExtensions;
+using WMS.Model;
+using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
+using WMS.Model.PurchaseManagement;
+using WMS.Util;
+using WMS.ViewModel.BaseData.BaseWareHouseVMs;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-using NPOI.SS.Formula;
 
 
 namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
@@ -394,7 +395,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
         /// 保存下架明细（根据前端传入的单据格式）
         /// </summary>
         /// <param name="doc"></param>
-        public void SaveOffDetails(PurchaseReturnDataPara data)
+        public void SaveOffDetails(PurchaseReturnDataPara data, bool autoSplit)
         {
             if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
             {
@@ -451,6 +452,61 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                 Dictionary<Guid, (decimal, decimal, string)> invOccupyQtyDict = new Dictionary<Guid, (decimal, decimal, string)>();  // 库存占用（第一个数字是库存数量，第二个数字是本次占用数量，第三个字符串是序列号）
                 List<(Guid, Guid, decimal)> lineIdToInvIdDict = new List<(Guid, Guid, decimal)>();  // 行ID与库存ID的对应关系（第一个Guid是行ID，第二个Guid是库存ID，第三个数字是本次下架数量）
                 List<BaseInventory> originalInvs = new List<BaseInventory>();   // 将操作过的库存信息缓存起来，避免重复跟踪报错
+                
+                #region 自动拆码
+                if (autoSplit)
+                {
+                    List<BasePickPara> paras = new List<BasePickPara>();
+                    // 按序列号汇总总需求数量
+                    foreach (var dataLine in data.Lines)
+                    {
+                        if (dataLine.SubLines != null && dataLine.SubLines.Count > 0)
+                        {
+                            foreach (var dataSubLine in dataLine.SubLines)
+                            {
+                                BasePickPara para = paras.Find(x => x.InvID == dataSubLine.InvID);
+                                if (para == null)
+                                {
+                                    para = new BasePickPara();
+                                    para.OffQty = dataSubLine.OffQty;
+                                    para.InvID = dataSubLine.InvID;
+                                    paras.Add(para);
+                                }
+                                else
+                                {
+                                    para.OffQty += dataSubLine.OffQty;
+                                }
+                            }
+                        }
+                    }
+                    List<InventorySplitSaveReturn> rets = this.InvSplit(paras, doc.DocNo + " 下架自动拆分", trans); // 所有条码全部添加进来。无需拆码的条码直接返回原库存信息
+                    if (!MSD.IsValid)
+                    {
+                        return;
+                    }
+                    if (rets != null && rets.Count > 0)
+                    {
+                        foreach(var ret in rets)
+                        {
+                            foreach (var dataLine in data.Lines)
+                            {
+                                if (dataLine.SubLines != null && dataLine.SubLines.Count > 0)
+                                {
+                                    foreach (var dataSubLine in dataLine.SubLines)
+                                    {
+                                        // 按拆分前库存信息查找对应的子行，并更新为拆分后新的库存信息
+                                        if (dataSubLine.InvID == ret.OldInvId)
+                                        {
+                                            dataSubLine.InvID = ret.NewInvId;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                #endregion
+
                 // 循环行参数
                 foreach (var dataLine in data.Lines)
                 {

@@ -11,5 +11,15 @@ namespace WMS.Model.InventoryManagement
         public string NewBarCode { get; set; }
 
         public string OldBarCode { get; set; }
+
+        /// <summary>
+        /// 新库存ID（给下架自动拆分功能使用）
+        /// </summary>
+        public Guid NewInvId { get; set; }
+
+        /// <summary>
+        /// 旧库存ID（给下架自动拆分功能使用）
+        /// </summary>
+        public Guid OldInvId { get; set; }
     }
 }

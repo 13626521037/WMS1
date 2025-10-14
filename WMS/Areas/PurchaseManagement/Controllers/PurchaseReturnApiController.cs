@@ -117,11 +117,11 @@ namespace WMS.Controllers
 
         [ActionDescription("[PDA] 下架操作")]
         [HttpPost("SaveOffDetails")]
-        public IActionResult SaveOffDetails(PurchaseReturnDataPara data)
+        public IActionResult SaveOffDetails(PurchaseReturnDataPara data, bool autoSplit)
         {
             ReturnResult rr = new ReturnResult();
             PurchaseReturnApiVM vm = Wtm.CreateVM<PurchaseReturnApiVM>();
-            vm.SaveOffDetails(data);
+            vm.SaveOffDetails(data, autoSplit);
             if (!ModelState.IsValid)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());

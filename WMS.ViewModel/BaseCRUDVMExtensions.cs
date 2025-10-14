@@ -1,6 +1,7 @@
 ﻿using Esprima.Ast;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.EntityFrameworkCore.Storage;
 using Namotion.Reflection;
 using NetBox.Extensions;
 using NPOI.SS.Formula.Functions;
@@ -18,6 +19,7 @@ using WMS.ViewModel.BaseData.BaseBarCodeVMs;
 using WMS.ViewModel.BaseData.BaseDocInventoryRelationVMs;
 using WMS.ViewModel.BaseData.BaseInventoryLogVMs;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
+using WMS.ViewModel.InventoryManagement.InventorySplitVMs;
 
 namespace WMS.ViewModel
 {
@@ -481,6 +483,37 @@ namespace WMS.ViewModel
                 vm.DC.Set<BaseBarCode>().Update(entity);
             }
             return entity;
+        }
+
+        /// <summary>
+        /// 下架库存拆分
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <typeparam name="PickType"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="pickParas"></param>
+        /// <returns></returns>
+        public static List<InventorySplitSaveReturn> InvSplit<T, PickType>(this BaseCRUDVM<T> vm, List<PickType> pickParas, string memo, IDbContextTransaction trans) where T : TopBasePoco, new() where PickType : BasePickPara
+        {
+            List<InventorySplitSaveReturn> ret = new List<InventorySplitSaveReturn>();
+            InventorySplitApiVM splitApiVM = vm.Wtm.CreateVM<InventorySplitApiVM>();
+            foreach (var para in pickParas)
+            {
+                splitApiVM.SplitBarcode = null;
+                splitApiVM.Save(new InventorySplit
+                {
+                    OldInvId = para.InvID,
+                    SplitQty = para.OffQty,
+                    Memo = memo,
+                }, transaction: trans);
+                if (!vm.MSD.IsValid)
+                {
+                    return null;
+                }
+                ret.Add(splitApiVM.SplitBarcode);
+            }
+
+            return ret;
         }
     }
 }

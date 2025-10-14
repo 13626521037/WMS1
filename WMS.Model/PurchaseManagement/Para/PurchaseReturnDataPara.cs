@@ -20,16 +20,7 @@ namespace WMS.Model.PurchaseManagement
         public List<PurchaseReturnDataSubLinePara> SubLines { get; set; }
     }
 
-    public class PurchaseReturnDataSubLinePara
+    public class PurchaseReturnDataSubLinePara: BasePickPara
     {
-        /// <summary>
-        /// 库存信息ID
-        /// </summary>
-        public Guid InvID { get; set; }
-
-        /// <summary>
-        /// 下架数量
-        /// </summary>
-        public decimal OffQty { get; set; }
     }
 }
