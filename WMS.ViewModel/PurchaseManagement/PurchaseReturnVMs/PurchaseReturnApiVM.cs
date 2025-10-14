@@ -24,6 +24,11 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
 {
     public partial class PurchaseReturnApiVM : BaseCRUDVM<PurchaseReturn>
     {
+        /// <summary>
+        /// 自动拆码结果
+        /// </summary>
+        public List<InventorySplitSaveReturn> AutoSplitResult { get; set; }
+
         #region 系统原生代码
 
         public PurchaseReturnApiVM()
@@ -397,6 +402,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
         /// <param name="doc"></param>
         public void SaveOffDetails(PurchaseReturnDataPara data, bool autoSplit)
         {
+            AutoSplitResult = null;
             if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
             {
                 MSD.AddModelError("", "登录信息已过期，请重新登录");
@@ -486,7 +492,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs
                     }
                     if (rets != null && rets.Count > 0)
                     {
-                        foreach(var ret in rets)
+                        AutoSplitResult = rets;
+                        foreach (var ret in rets)
                         {
                             foreach (var dataLine in data.Lines)
                             {

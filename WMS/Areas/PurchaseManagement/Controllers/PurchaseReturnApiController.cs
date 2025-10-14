@@ -1,16 +1,17 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Mvc;
-using WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs;
-using WMS.Model.PurchaseManagement;
-using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
+using WMS.Model.PurchaseManagement;
 using WMS.Util;
-using Newtonsoft.Json;
+using WMS.ViewModel.PurchaseManagement.PurchaseReturnVMs;
 
 
 namespace WMS.Controllers
@@ -119,12 +120,16 @@ namespace WMS.Controllers
         [HttpPost("SaveOffDetails")]
         public IActionResult SaveOffDetails(PurchaseReturnDataPara data, bool autoSplit)
         {
-            ReturnResult rr = new ReturnResult();
+            ReturnResult<List<InventorySplitSaveReturn>> rr = new ReturnResult<List<InventorySplitSaveReturn>>();
             PurchaseReturnApiVM vm = Wtm.CreateVM<PurchaseReturnApiVM>();
             vm.SaveOffDetails(data, autoSplit);
             if (!ModelState.IsValid)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            if (autoSplit)
+            {
+                rr.Entity = vm.AutoSplitResult;
             }
             return Ok(rr);
         }

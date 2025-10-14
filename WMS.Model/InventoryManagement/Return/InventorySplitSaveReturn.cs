@@ -21,5 +21,9 @@ namespace WMS.Model.InventoryManagement
         /// 旧库存ID（给下架自动拆分功能使用）
         /// </summary>
         public Guid OldInvId { get; set; }
+
+        public decimal OldQty { get; set; }
+
+        public decimal NewQty { get; set; }
     }
 }

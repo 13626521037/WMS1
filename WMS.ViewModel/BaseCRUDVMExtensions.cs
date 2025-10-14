@@ -510,7 +510,8 @@ namespace WMS.ViewModel
                 {
                     return null;
                 }
-                ret.Add(splitApiVM.SplitBarcode);
+                if (splitApiVM.SplitBarcode != null)
+                    ret.Add(splitApiVM.SplitBarcode);
             }
 
             return ret;

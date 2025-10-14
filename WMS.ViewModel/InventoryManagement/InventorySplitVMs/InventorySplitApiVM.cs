@@ -12,6 +12,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using WMS.Model;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
+using WMS.Util;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
 using WMS.ViewModel.BaseData.BaseSequenceDefineVMs;
 
@@ -74,17 +75,19 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
 
             // 获取原库存信息
             var oldInv = DC.Set<BaseInventory>()
-                .Include(x => x.ItemMaster)
-                .Include(x => x.WhLocation)
+                //.Include(x => x.ItemMaster)
+                //.Include(x => x.WhLocation)
                 .Where(x => x.ID == data.OldInvId && (ignoreWhCheck || x.WhLocation.WhArea.WareHouseId == whid) && x.IsAbandoned == false)
-                .AsNoTracking()
+                //.AsNoTracking()
                 .FirstOrDefault();
             if (oldInv == null)
             {
                 MSD.AddModelError("OldInvId", "库存信息不存在");
                 return;
             }
-            if (oldInv.WhLocation.AreaType != WhLocationEnum.Normal)
+            var location = DC.Set<BaseWhLocation>().Where(x => x.ID == oldInv.WhLocationId).AsNoTracking().FirstOrDefault();
+            var item = DC.Set<BaseItemMaster>().Where(x => x.ID == oldInv.ItemMasterId).AsNoTracking().FirstOrDefault();
+            if (location.AreaType != WhLocationEnum.Normal)
             {
                 MSD.AddModelError("OldInvId", "只允许拆分正常库位的库存");
                 return;
@@ -102,13 +105,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
             if (data.SplitQty == oldInv.Qty)
             {
                 // 不能报错（下架自动拆分时，跳过）
-                SplitBarcode = new InventorySplitSaveReturn
-                {
-                    OldBarCode = "",
-                    NewBarCode = "",
-                    OldInvId = oldInv.ID,
-                    NewInvId = oldInv.ID,
-                };
+                SplitBarcode = null;
                 return;
             }
             if (oldInv.Qty <= 1)
@@ -132,7 +129,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                 MSD.AddModelError("SplitQty", "拆分数量不能大于库存数量");
                 return;
             }
-            if (oldInv.WhLocation.Locked == true)
+            if (location.Locked == true)
             {
                 MSD.AddModelError("OldInvId", "库存信息所在库位已被盘点锁定，无法进行拆分");
                 return;
@@ -152,8 +149,8 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                 var invVm = Wtm.CreateVM<BaseInventoryApiVM>();
                 invVm.Entity = new BaseInventory
                 {
-                    ItemMasterId = oldInv.ItemMasterId,
-                    WhLocationId = oldInv.WhLocationId,
+                    ItemMasterId = item.ID,
+                    WhLocationId = location.ID,
                     BatchNumber = oldInv.BatchNumber,
                     SerialNumber = invVm.GetSerialNumber(),
                     Seiban = oldInv.Seiban,
@@ -170,7 +167,7 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                 }
                 // 原库存数量减少
                 oldInv.Qty = oldInv.Qty - data.SplitQty;
-                DC.UpdateProperty(oldInv, x => x.Qty);
+                //DC.UpdateProperty(oldInv, x => x.Qty);
                 DC.SaveChanges();
                 // 保存单据
                 data.DocNo = Wtm.CreateVM<BaseSequenceDefineVM>().GetSequence("InventorySplitDocNoRule", trans);    // 获取单据编号
@@ -182,14 +179,16 @@ namespace WMS.ViewModel.InventoryManagement.InventorySplitVMs
                 Entity = data;
                 DoAdd();
                 // 更新条码表
-                var oldBarCode = this.SetBarCodeQty(oldInv.ItemMaster, oldInv.SerialNumber, (decimal)oldInv.Qty, (int)oldInv.ItemSourceType);
-                var newBarCode = this.SetBarCodeQty(oldInv.ItemMaster, invVm.Entity.SerialNumber, (decimal)data.SplitQty, (int)invVm.Entity.ItemSourceType, docNo: oldBarCode.DocNo);
+                var oldBarCode = this.SetBarCodeQty(item, oldInv.SerialNumber, (decimal)oldInv.Qty, (int)oldInv.ItemSourceType);
+                var newBarCode = this.SetBarCodeQty(item, invVm.Entity.SerialNumber, (decimal)data.SplitQty, (int)invVm.Entity.ItemSourceType, docNo: oldBarCode.DocNo);
                 SplitBarcode = new InventorySplitSaveReturn
                 {
                     OldBarCode = oldBarCode.Code,
                     NewBarCode = newBarCode.Code,
                     OldInvId = oldInv.ID,
                     NewInvId = invVm.Entity.ID,
+                    OldQty = (decimal)oldInv.Qty.TrimZero(),
+                    NewQty = (decimal)data.SplitQty.TrimZero(),
                 };
                 if (!MSD.IsValid)
                 {
