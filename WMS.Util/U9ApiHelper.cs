@@ -492,6 +492,23 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 获取委外退料单
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public U9Return<PurchaseOutsourcingReturn> GetPurchaseOutsourcingReturn(string docNo)
+        {
+            GetPurchaseOutsourcingReturnPara para = new GetPurchaseOutsourcingReturnPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<PurchaseOutsourcingReturn> ret = GetData<PurchaseOutsourcingReturn>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetPurchaseOutsourcingReturn.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 库存管理
