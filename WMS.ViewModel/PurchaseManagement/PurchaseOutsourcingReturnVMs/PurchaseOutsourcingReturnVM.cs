@@ -57,6 +57,16 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
 
         }
 
+        public override void DoDelete()
+        {
+            if (Entity.Status != PurchaseOutsourcingReturnStatusEnum.NotReceive)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许删除");
+                return;
+            }
+            base.DoDelete();
+        }
+
         public override async Task DoDeleteAsync()
         {
             await base.DoDeleteAsync();

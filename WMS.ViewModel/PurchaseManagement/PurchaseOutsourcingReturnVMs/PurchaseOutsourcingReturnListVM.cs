@@ -1,12 +1,13 @@
-﻿using System;
+﻿using NPOI.SS.Formula.Functions;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
-using WMS.Model.PurchaseManagement;
 using WMS.Model;
+using WMS.Model.PurchaseManagement;
 
 namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
 {
@@ -17,13 +18,13 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("PurchaseOutsourcingReturn","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("PurchaseOutsourcingReturn","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
-                this.MakeAction("PurchaseOutsourcingReturn","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("PurchaseOutsourcingReturn", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "PurchaseManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("PurchaseOutsourcingReturn", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "PurchaseManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("PurchaseOutsourcingReturn","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                this.MakeAction("PurchaseOutsourcingReturn","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                //this.MakeAction("PurchaseOutsourcingReturn","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                //this.MakeAction("PurchaseOutsourcingReturn","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                this.MakeAction("PurchaseOutsourcingReturn","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",1400).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
+                this.MakeStandardAction("PurchaseOutsourcingReturn", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "PurchaseManagement", dialogWidth: 1400).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger").SetBindVisiableColName("IsDeleteable"),
+                //this.MakeStandardAction("PurchaseOutsourcingReturn", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "PurchaseManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("PurchaseOutsourcingReturn","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("PurchaseOutsourcingReturn","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"PurchaseManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("PurchaseOutsourcingReturn","PurchaseOutsourcingReturnExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"PurchaseManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
             };
         }
@@ -44,7 +45,23 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
                 this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
                 this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
                 this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
-
+                this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.PurchaseOutsourcingReturn_Status != PurchaseOutsourcingReturnStatusEnum.NotReceive)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
+                this.MakeGridHeader(x => "IsCancelable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.PurchaseOutsourcingReturn_Status == PurchaseOutsourcingReturnStatusEnum.PartReceive
+                        || a.PurchaseOutsourcingReturn_Status == PurchaseOutsourcingReturnStatusEnum.AllReceive)
+                    {
+                        return "true";
+                    }
+                    return "false";
+                }),
                 this.MakeGridHeaderAction(width: 200)
             };
         }
@@ -69,12 +86,12 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
 				    ID = x.ID,
                     
                     PurchaseOutsourcingReturn_CreatePerson = x.CreatePerson,
-                    PurchaseOutsourcingReturn_Organization = x.Organization.SourceSystemId,
+                    PurchaseOutsourcingReturn_Organization = x.Organization.Code.CodeCombinName(x.Organization.Name),
                     PurchaseOutsourcingReturn_BusinessDate = x.BusinessDate,
                     PurchaseOutsourcingReturn_SubmitDate = x.SubmitDate,
                     PurchaseOutsourcingReturn_DocNo = x.DocNo,
                     PurchaseOutsourcingReturn_DocType = x.DocType,
-                    PurchaseOutsourcingReturn_Supplier = x.Supplier.SourceSystemId,
+                    PurchaseOutsourcingReturn_Supplier = x.Supplier.Code.CodeCombinName(x.Supplier.Name),
                     PurchaseOutsourcingReturn_Status = x.Status,
                     PurchaseOutsourcingReturn_Memo = x.Memo,
                     PurchaseOutsourcingReturn_SourceSystemId = x.SourceSystemId,

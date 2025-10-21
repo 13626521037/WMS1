@@ -66,5 +66,41 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("创建单据（ERP调用）")]
+        [HttpPost("Create")]
+        public IActionResult Create(PurchaseOutsourcingReturn entity)
+        {
+            ReturnResult rr = new ReturnResult();
+            if (entity == null)
+            {
+                rr.SetFail("参数不能为空");
+                return Ok(rr);
+            }
+            PurchaseOutsourcingReturnApiVM vm = Wtm.CreateVM<PurchaseOutsourcingReturnApiVM>();
+            vm.Create(entity);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("单据是否存在")]
+        [HttpPost("IsDocExist")]
+        public IActionResult IsDocExist(string id)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseOutsourcingReturnApiVM vm = Wtm.CreateVM<PurchaseOutsourcingReturnApiVM>();
+            if (!vm.IsDocExist(id))
+            {
+                rr.SetFail("Doc not exist");
+            }
+            else
+            {
+                rr.SetSuccess(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }
