@@ -116,5 +116,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("[PDA] 审核单据")]
+        [HttpPost("ApproveAndPutaway")]
+        public IActionResult ApproveAndPutaway(PurchaseOutsourcingReturnApprovePara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseOutsourcingReturnApiVM vm = Wtm.CreateVM<PurchaseOutsourcingReturnApiVM>();
+            vm.ApproveAndPutaway(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }
