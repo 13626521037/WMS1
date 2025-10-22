@@ -102,5 +102,19 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("[PDA] 收货操作")]
+        [HttpPost("Receiving")]
+        public IActionResult Receiving(PurchaseOutsourcingReturnReceivingPara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            PurchaseOutsourcingReturnApiVM vm = Wtm.CreateVM<PurchaseOutsourcingReturnApiVM>();
+            vm.Receiving(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

@@ -105,7 +105,21 @@ namespace WMS.PurchaseManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
+        [ActionDescription("取消收货操作")]
+        public IActionResult CancelReceive(string id)
+        {
+            PurchaseOutsourcingReturnApiVM vm = Wtm.CreateVM<PurchaseOutsourcingReturnApiVM>();
+            vm.CancelReceive(Guid.Parse(id));
+            if (!ModelState.IsValid)
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().RefreshGridRow(CurrentWindowId);
+            }
+        }
     }
 }
 
