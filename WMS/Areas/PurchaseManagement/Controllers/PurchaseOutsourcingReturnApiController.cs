@@ -67,6 +67,31 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
+        [ActionDescription("扫码获取单据（审核）")]
+        [HttpPost("GetDocForApprove")]
+        public IActionResult GetDocForApprove(string docNo)
+        {
+            ReturnResult<PurchaseOutsourcingReturnReturn> rr = new ReturnResult<PurchaseOutsourcingReturnReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            PurchaseOutsourcingReturnApiVM vm = Wtm.CreateVM<PurchaseOutsourcingReturnApiVM>();
+            rr.Entity = vm.GetDocForApprove(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
         [ActionDescription("创建单据（ERP调用）")]
         [HttpPost("Create")]
         public IActionResult Create(PurchaseOutsourcingReturn entity)

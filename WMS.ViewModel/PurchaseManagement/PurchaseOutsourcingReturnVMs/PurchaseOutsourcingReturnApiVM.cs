@@ -222,6 +222,103 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
         }
 
         /// <summary>
+        /// 获取单据（审核）
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public PurchaseOutsourcingReturnReturn GetDocForApprove(string docNo)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            var whVm = Wtm.CreateVM<BaseWareHouseVM>();
+            BaseWareHouse loginWh = whVm.GetEntityById(whid);
+            if (loginWh == null)
+            {
+                MSD.AddModelError("", "存储地点信息无效，请尝试重新登录");
+                return null;
+            }
+
+            PurchaseOutsourcingReturn doc = DC.Set<PurchaseOutsourcingReturn>()
+                .Where(x => x.DocNo == docNo)
+                .Include(x => x.Organization)
+                .Include(x => x.Supplier)
+                .Include(x => x.PurchaseOutsourcingReturnLine_OutsourcingReturn)
+                .ThenInclude(x => x.WareHouse)
+                .Include(x => x.PurchaseOutsourcingReturnLine_OutsourcingReturn)
+                .ThenInclude(x => x.ItemMaster)
+                .AsNoTracking().FirstOrDefault();
+            if (doc != null)    // 单据在本系统中存在
+            {
+                // 判断行存储地点释放匹配当前登录用户的存储地点
+                PurchaseOutsourcingReturnLine line = doc.PurchaseOutsourcingReturnLine_OutsourcingReturn.Find(x => x.WareHouseId != whid);
+                if (line != null)
+                {
+                    // 存在行存储地点不匹配，返回错误信息
+                    MSD.AddModelError("", $"单据{docNo}的存储地点为{line.WareHouse.Code}，与当前登录用户的存储地点{loginWh.Code}不匹配");
+                    return null;
+                }
+                //if (doc.InspectStatus != PurchaseReceivementInspectStatusEnum.AllInspected)
+                //{
+                //    MSD.AddModelError("", $"单据{docNo}的检验状态为{doc.InspectStatus.GetEnumDisplayName()}，无法进行审核");
+                //    return null;
+                //}
+                if (doc.Status != PurchaseOutsourcingReturnStatusEnum.AllReceive)
+                {
+                    MSD.AddModelError("", $"单据{docNo}的状态为{doc.Status.GetEnumDisplayName()}，无法进行审核");
+                    return null;
+                }
+                PurchaseOutsourcingReturnReturn result = new PurchaseOutsourcingReturnReturn(doc);
+                // 获取单据库存关联关系数据
+                var relations = DC.Set<BaseDocInventoryRelation>()
+                    .AsNoTracking()
+                    .Include(x => x.Inventory)
+                    .Where(x => x.BusinessId == doc.ID)
+                    .ToList();
+                result.SetSubLines(relations);
+                GetSuggestLocs(result);
+                return result;
+            }
+            else
+            {
+                MSD.AddModelError("", "单据不存在");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// 获取推荐库位
+        /// </summary>
+        /// <param name="doc"></param>
+        public void GetSuggestLocs(PurchaseOutsourcingReturnReturn doc)
+        {
+            foreach (var line in doc.Lines)
+            {
+                line.SuggestLocs = new List<PurchaseOutsourcingReturnReturnLineSuggestLoc>();
+                List<BaseInventory> invs = this.GetItemInventory(line.ItemID, doc.WareHouseID);
+                if (invs.Count > 0)
+                {
+                    invs = invs.OrderByDescending(x => x.CreateTime).ToList(); // 降序
+                    foreach (var inv in invs)
+                    {
+                        if (!line.SuggestLocs.Exists(x => x.LocCode == inv.WhLocation.Code))
+                        {
+                            line.SuggestLocs.Add(new PurchaseOutsourcingReturnReturnLineSuggestLoc
+                            {
+                                AreaCode = inv.WhLocation.WhArea.Code,
+                                LocCode = inv.WhLocation.Code,
+                            });
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
         /// 判断单据是否存在
         /// </summary>
         /// <param name="sourceSystemId">来源系统单据ID</param>
