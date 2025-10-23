@@ -3,14 +3,15 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
+using WalkingTec.Mvvm.Core;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
-using WMS.Model.PurchaseManagement;
 using WMS.Model.InventoryManagement;
 using WMS.Model.KnifeManagement;
+using WMS.Model.PurchaseManagement;
+using WMS.Model.SalesManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -132,7 +133,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PurchaseOutsourcingReturnLine._WareHouse")]
         [InverseProperty("WareHouse")]
         public List<PurchaseOutsourcingReturnLine> PurchaseOutsourcingReturnLine_WareHouse { get; set; }
-
+        [Display(Name = "_Model._SalesShipLine._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<SalesShipLine> SalesShipLine_WareHouse { get; set; }
         /// <summary>
         /// U9同步时传递的组织ID
         /// </summary>

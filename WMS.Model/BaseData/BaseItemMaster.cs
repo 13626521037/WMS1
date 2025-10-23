@@ -12,6 +12,7 @@ using WMS.Model.PurchaseManagement;
 using WMS.Model.InventoryManagement;
 using WMS.Model.KnifeManagement;
 using WMS.Model.PrintManagement;
+using WMS.Model.SalesManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -164,7 +165,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PurchaseOutsourcingReturnLine._ItemMaster")]
         [InverseProperty("ItemMaster")]
         public List<PurchaseOutsourcingReturnLine> PurchaseOutsourcingReturnLine_ItemMaster { get; set; }
-
+        [Display(Name = "_Model._SalesShipLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<SalesShipLine> SalesShipLine_ItemMaster { get; set; }
         /// <summary>
         /// 组织ID
         /// </summary>

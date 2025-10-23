@@ -1728,6 +1728,12 @@
 <data name="_Model._BaseOrganization._PurchaseOutsourcingReturn_Organization" xml:space="preserve">
 <value>委外退料单</value>
 </data>
+<data name="_Model._BaseOrganization._SalesShip_Organization" xml:space="preserve">
+<value>出货单</value>
+</data>
+<data name="_Model._BaseOrganization._BaseCustomer_Organization" xml:space="preserve">
+<value>客户</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>单位</value>
 </data>
@@ -1904,6 +1910,9 @@
 </data>
 <data name="_Model._BaseWareHouse._PurchaseOutsourcingReturnLine_WareHouse" xml:space="preserve">
 <value>委外退料单行</value>
+</data>
+<data name="_Model._BaseWareHouse._SalesShipLine_WareHouse" xml:space="preserve">
+<value>出货单行</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
@@ -2282,6 +2291,9 @@
 </data>
 <data name="_Model._BaseItemMaster._PurchaseOutsourcingReturnLine_ItemMaster" xml:space="preserve">
 <value>委外退料单行</value>
+</data>
+<data name="_Model._BaseItemMaster._SalesShipLine_ItemMaster" xml:space="preserve">
+<value>出货单行</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -5937,6 +5949,171 @@
 <data name="_Model._PurchaseOutsourcingReturnLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
+<data name="_Model.SalesShip" xml:space="preserve">
+<value>出货单</value>
+</data>
+<data name="_Model._SalesShip._CreatePerson" xml:space="preserve">
+<value>ERP系统提交人</value>
+</data>
+<data name="_Model._SalesShip._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._SalesShip._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._SalesShip._SubmitDate" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._SalesShip._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._SalesShip._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._SalesShip._Operators" xml:space="preserve">
+<value>业务员</value>
+</data>
+<data name="_Model._SalesShip._Customer" xml:space="preserve">
+<value>客户</value>
+</data>
+<data name="_Model._SalesShip._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._SalesShip._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._SalesShip._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._SalesShip._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._SalesShip._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._SalesShip._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._SalesShip._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._SalesShip._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._SalesShip._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._SalesShip._SalesShipLine_Ship" xml:space="preserve">
+<value>出货单行</value>
+</data>
+<data name="_Model.BaseCustomer" xml:space="preserve">
+<value>客户</value>
+</data>
+<data name="_Model._BaseCustomer._ShortName" xml:space="preserve">
+<value>客户简称</value>
+</data>
+<data name="_Model._BaseCustomer._EnglishShortName" xml:space="preserve">
+<value>英文缩写</value>
+</data>
+<data name="_Model._BaseCustomer._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._BaseCustomer._IsEffective" xml:space="preserve">
+<value>是否生效</value>
+</data>
+<data name="_Model._BaseCustomer._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseCustomer._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._BaseCustomer._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._BaseCustomer._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseCustomer._Name" xml:space="preserve">
+<value>名称</value>
+</data>
+<data name="_Model._BaseCustomer._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseCustomer._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseCustomer._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseCustomer._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseCustomer._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._BaseCustomer._IsValid" xml:space="preserve">
+<value>是否有效</value>
+</data>
+<data name="_Model._BaseCustomer._SalesShip_Customer" xml:space="preserve">
+<value>出货单</value>
+</data>
+<data name="_Model.SalesShipLine" xml:space="preserve">
+<value>出货单行</value>
+</data>
+<data name="_Model._SalesShipLine._Ship" xml:space="preserve">
+<value>出货单</value>
+</data>
+<data name="_Model._SalesShipLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._SalesShipLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._SalesShipLine._Seiban" xml:space="preserve">
+<value>番号</value>
+</data>
+<data name="_Model._SalesShipLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._SalesShipLine._ToBeOffQty" xml:space="preserve">
+<value>待下架数量</value>
+</data>
+<data name="_Model._SalesShipLine._ToBeShipQty" xml:space="preserve">
+<value>待出货数量</value>
+</data>
+<data name="_Model._SalesShipLine._OffQty" xml:space="preserve">
+<value>已下架数量</value>
+</data>
+<data name="_Model._SalesShipLine._ShippedQty" xml:space="preserve">
+<value>已出货数量</value>
+</data>
+<data name="_Model._SalesShipLine._WareHouse" xml:space="preserve">
+<value>存储地点</value>
+</data>
+<data name="_Model._SalesShipLine._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._SalesShipLine._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._SalesShipLine._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._SalesShipLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._SalesShipLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._SalesShipLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._SalesShipLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._SalesShipLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
 </data>
@@ -6779,6 +6956,36 @@
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._AllInWh" xml:space="preserve">
 <value>全部入库</value>
+</data>
+<data name="_Enum._SalesShipStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._SalesShipStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._SalesShipStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._SalesShipStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._SalesShipStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
+</data>
+<data name="_Enum._SalesShipLineStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._SalesShipLineStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._SalesShipLineStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._SalesShipLineStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._SalesShipLineStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
@@ -7782,6 +7989,42 @@
 <data name="_Page.PurchaseManagement.PurchaseOutsourcingReturn.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.BaseData.BaseCustomer.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseCustomer.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseCustomer.Index" xml:space="preserve">
+<value>客户列表</value>
+</data>
+<data name="_Page.BaseData.BaseCustomer.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseCustomer.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseCustomer.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
+<data name="_Page.SalesManagement.SalesShip.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.SalesManagement.SalesShip.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.SalesManagement.SalesShip.Index" xml:space="preserve">
+<value>出货单列表</value>
+</data>
+<data name="_Page.SalesManagement.SalesShip.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.SalesManagement.SalesShip.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.SalesManagement.SalesShip.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -8430,6 +8673,18 @@
 <data name="Page.正文" xml:space="preserve">
 <value>正文</value>
 </data>
+<data name="Page.客户简称" xml:space="preserve">
+<value>客户简称</value>
+</data>
+<data name="Page.英文缩写" xml:space="preserve">
+<value>英文缩写</value>
+</data>
+<data name="Page.业务员" xml:space="preserve">
+<value>业务员</value>
+</data>
+<data name="Page.客户" xml:space="preserve">
+<value>客户</value>
+</data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>库存盘点地点_位置</value>
 </data>
@@ -8537,6 +8792,9 @@
 </data>
 <data name="_Model._PurchaseOutsourcingReturn._OutsourcingReturn" xml:space="preserve">
 <value>外包回报</value>
+</data>
+<data name="_Model._SalesShip._Ship" xml:space="preserve">
+<value>船</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -8708,5 +8966,11 @@
 </data>
 <data name="_Group.PurchaseOutsourcingReturn" xml:space="preserve">
 <value>购买退货</value>
+</data>
+<data name="_Group.BaseCustomer" xml:space="preserve">
+<value>基本客户</value>
+</data>
+<data name="_Group.SalesShip" xml:space="preserve">
+<value>销售</value>
 </data>
 </root>

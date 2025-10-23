@@ -16,6 +16,7 @@ using WMS.Model.InventoryManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.KnifeManagement;
 using WMS.Model.PrintManagement;
+using WMS.Model.SalesManagement;
 
 namespace WMS.DataAccess
 {
@@ -50,6 +51,7 @@ namespace WMS.DataAccess
         public DbSet<BaseShortcut> BaseShortcuts { get; set; }
         public DbSet<BaseSysNotice> BaseSysNotices { get; set; }
 
+        public DbSet<BaseCustomer> BaseCustomers { get; set; }
         #region 库存管理
 
         // 组托
@@ -104,6 +106,14 @@ namespace WMS.DataAccess
         // ERP对账
         public DbSet<InventoryErpDiff> InventoryErpDiffs { get; set; }
         public DbSet<InventoryErpDiffLine> InventoryErpDiffLines { get; set; }
+
+        #endregion
+
+        #region 销售管理
+
+        public DbSet<SalesShip> SalesShips { get; set; }
+        
+        public DbSet<SalesShipLine> SalesShipLines { get; set; }
 
         #endregion
 

@@ -11,6 +11,7 @@ using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.InventoryManagement;
 using WMS.Model.PrintManagement;
+using WMS.Model.SalesManagement;
 
 namespace WMS.Model.BaseData
 {
@@ -101,6 +102,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._PurchaseOutsourcingReturn._Organization")]
         [InverseProperty("Organization")]
         public List<PurchaseOutsourcingReturn> PurchaseOutsourcingReturn_Organization { get; set; }
+        [Display(Name = "_Model._SalesShip._Organization")]
+        [InverseProperty("Organization")]
+        public List<SalesShip> SalesShip_Organization { get; set; }
+        [Display(Name = "_Model._BaseCustomer._Organization")]
+        [InverseProperty("Organization")]
+        public List<BaseCustomer> BaseCustomer_Organization { get; set; }
     }
 
 }
