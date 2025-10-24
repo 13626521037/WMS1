@@ -90,7 +90,7 @@ namespace WMS.BaseData.Controllers
             }
             else
             {
-                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError().Replace("'", "\""));
             }
         }
 

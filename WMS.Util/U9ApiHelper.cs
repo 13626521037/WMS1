@@ -388,6 +388,23 @@ namespace WMS.Util
             return GetData<List<BaseOperator>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncOperator.svc"), paras);
         }
 
+        /// <summary>
+        /// 获取客户信息
+        /// </summary>
+        /// <param name="code">要获取的客户编码</param>
+        /// <returns></returns>
+        public U9Return<List<BaseCustomer>> GetCustomers(string code, DateTime? lastUpdateTime)
+        {
+            GetCustomersPara para = new GetCustomersPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            para.code = code;
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseCustomer>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncCustomer.svc"), paras);
+        }
+
         #endregion
 
         #region 采购管理
