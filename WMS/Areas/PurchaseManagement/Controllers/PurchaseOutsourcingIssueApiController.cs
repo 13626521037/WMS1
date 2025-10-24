@@ -1,16 +1,17 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Mvc;
-using WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs;
-using WMS.Model.PurchaseManagement;
-using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
+using WMS.Model.PurchaseManagement;
 using WMS.Util;
-using Newtonsoft.Json;
+using WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs;
 
 
 namespace WMS.Controllers
@@ -136,14 +137,18 @@ namespace WMS.Controllers
 
         [ActionDescription("[PDA] 下架操作")]
         [HttpPost("SaveOffDetails")]
-        public IActionResult SaveOffDetails(PurchaseOutsourcingIssueSaveOffPara data)
+        public IActionResult SaveOffDetails(PurchaseOutsourcingIssueSaveOffPara data, bool autoSplit)
         {
-            ReturnResult rr = new ReturnResult();
+            ReturnResult<List<InventorySplitSaveReturn>> rr = new ReturnResult<List<InventorySplitSaveReturn>>();
             PurchaseOutsourcingIssueApiVM vm = Wtm.CreateVM<PurchaseOutsourcingIssueApiVM>();
-            vm.SaveOffDetails(data);
+            vm.SaveOffDetails(data, autoSplit);
             if (!ModelState.IsValid)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            if (autoSplit)
+            {
+                rr.Entity = vm.AutoSplitResult;
             }
             return Ok(rr);
         }
