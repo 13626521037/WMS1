@@ -25,6 +25,8 @@ namespace WMS.ViewModel.SalesManagement.SalesShipVMs
         [Display(Name = "_Model._SalesShip._CreatePerson")]
         public string CreatePerson { get; set; }
         [Display(Name = "_Model._SalesShip._Customer")]
+        public string Customer {  get; set; }
+        [Display(Name = "_Model._SalesShip._Customer")]
         public Guid? CustomerId { get; set; }
         public List<ComboSelectListItem> AllCustomers { get; set; }
         [Display(Name = "_Model._SalesShip._Operators")]

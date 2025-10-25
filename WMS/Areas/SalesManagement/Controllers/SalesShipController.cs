@@ -14,7 +14,7 @@ namespace WMS.SalesManagement.Controllers
 {
     public partial class SalesShipController : BaseController
     {
-        
+
         [ActionDescription("_Page.SalesManagement.SalesShip.Create")]
         public ActionResult Create()
         {
@@ -23,7 +23,7 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.SalesManagement.SalesShip.Edit")]
         public ActionResult Edit(string id)
         {
@@ -32,7 +32,14 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+        [ActionDescription("Sys.Delete")]
+        public ActionResult Delete(string id)
+        {
+            var vm = Wtm.CreateVM<SalesShipVM>(id);
+            vm.SalesShipLineShipList.Searcher.ShipId = id;
+            return PartialView(vm);
+        }
+
         [ActionDescription("_Page.SalesManagement.SalesShip.Index", IsPage = true)]
         public ActionResult Index(string id)
         {
@@ -44,7 +51,7 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.SalesManagement.SalesShip.Details")]
         public ActionResult Details(string id)
         {
@@ -54,7 +61,7 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.SalesManagement.SalesShip.Import")]
         public ActionResult Import()
         {
@@ -63,7 +70,7 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.SalesManagement.SalesShip.BatchEdit")]
         [HttpPost]
         public ActionResult BatchEdit(string[] IDs)
@@ -98,7 +105,7 @@ namespace WMS.SalesManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
     }
 }
 

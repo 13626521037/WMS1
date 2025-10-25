@@ -72,6 +72,11 @@ namespace WMS.Model.SalesManagement
         [InverseProperty("Ship")]
         public List<SalesShipLine> SalesShipLine_Ship { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncOrganization { get; set; }
+
+        [NotMapped]
+        public string SyncCustomer { get; set; }
+    }
 
 }

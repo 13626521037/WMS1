@@ -12,6 +12,7 @@ using WMS.Model.BaseData;
 using WMS.Model.SalesManagement;
 using WMS.ViewModel.SalesManagement.SalesShipVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.SalesManagement.Controllers
 {
@@ -75,8 +76,27 @@ namespace WMS.SalesManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+        #region Delete
+
+        [ActionDescription("Sys.Delete")]
+        [HttpPost]
+        public ActionResult Delete(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<SalesShipVM>(id);
+            vm.DoDelete();
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid();
+            }
+        }
+
+        #endregion   
 
 
         #region BatchEdit
@@ -142,7 +162,7 @@ namespace WMS.SalesManagement.Controllers
         
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().Where(x => x.IsSale == true).GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {
