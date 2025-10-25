@@ -103,7 +103,7 @@ namespace WMS.Model.PurchaseManagement
 
         public decimal? ShippedQty { get; set; }
 
-        public decimal? TransInQty { get; set; }
+        //public decimal? TransInQty { get; set; }
 
         public string Status { get; set; }
 
