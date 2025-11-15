@@ -7,6 +7,7 @@ using WMS.Model.KnifeManagement;
 using WMS.Model.PrintManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.SalesManagement;
+using WMS.Util.U9Para;
 using WMS.Util.U9Para.Knife;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -545,6 +546,22 @@ namespace WMS.Util
 
             string paras = JsonConvert.SerializeObject(para);
             U9Return<SalesShip> ret = GetData<SalesShip>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetShip.svc"), paras);
+            return ret;
+        }
+
+        /// <summary>
+        /// 审核发货单
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public U9Return ApproveShip(ApproveShipPara para)
+        {
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+
+            string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
+            U9Return<PurchaseReceivement> ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IApproveShip.svc"), paras);
             return ret;
         }
 

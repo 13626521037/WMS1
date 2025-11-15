@@ -404,6 +404,54 @@ namespace WMS.ViewModel
         }
 
         /// <summary>
+        /// 获取指定物料的库存信息(考虑番号)（有效可使用，越早越靠前）
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="vm"></param>
+        /// <param name="itemMasterId"></param>
+        /// <returns></returns>
+        public static List<BaseInventory> GetItemInventory<T>(this BaseCRUDVM<T> vm, Guid? itemId, Guid? WhId, string seiban) where T : TopBasePoco, new()
+        {
+            if (itemId == null || WhId == null || itemId == Guid.Empty || WhId == Guid.Empty)
+            {
+                return new List<BaseInventory>();
+            }
+            // 取番号相同的库存信息
+            List<BaseInventory> invs1 = vm.DC.Set<BaseInventory>()
+                .Include(x => x.WhLocation.WhArea.WareHouse)
+                .AsNoTracking()
+                .Where(x => x.WhLocation.WhArea.WareHouseId == WhId
+                    && x.WhLocation.IsEffective == EffectiveEnum.Effective
+                    && x.WhLocation.WhArea.IsEffective == EffectiveEnum.Effective
+                    && x.WhLocation.WhArea.WareHouse.IsEffective == EffectiveEnum.Effective
+                    && x.IsAbandoned == false
+                    && x.Seiban == seiban
+                    && x.Qty > 0
+                    && x.FrozenStatus == FrozenStatusEnum.Normal
+                    && x.WhLocation.AreaType == WhLocationEnum.Normal   // 只看正常库位
+                    && x.ItemMasterId == itemId)
+                .OrderBy(x => x.CreateTime).ToList();
+            // 取番号不同、客户相同的库存信息..............................
+            List<BaseInventory> invs2 = new List<BaseInventory>();
+            // 取番号不同、客户不同的库存信息
+            List<BaseInventory> invs3 = vm.DC.Set<BaseInventory>()
+                .Include(x => x.WhLocation.WhArea.WareHouse)
+                .AsNoTracking()
+                .Where(x => x.WhLocation.WhArea.WareHouseId == WhId
+                    && x.WhLocation.IsEffective == EffectiveEnum.Effective
+                    && x.WhLocation.WhArea.IsEffective == EffectiveEnum.Effective
+                    && x.WhLocation.WhArea.WareHouse.IsEffective == EffectiveEnum.Effective
+                    && x.IsAbandoned == false
+                    && x.Seiban != seiban
+                    && x.Qty > 0
+                    && x.FrozenStatus == FrozenStatusEnum.Normal
+                    && x.WhLocation.AreaType == WhLocationEnum.Normal   // 只看正常库位
+                    && x.ItemMasterId == itemId)
+                .OrderBy(x => x.CreateTime).ToList();
+            return invs1.Union(invs2).Union(invs3).ToList();
+        }
+
+        /// <summary>
         /// 判断序列号是否为全新的序列号（如果仅存在已失效的库存信息也算使用过）
         /// </summary>
         /// <param name="vm"></param>

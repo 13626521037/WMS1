@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,6 +8,7 @@ using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Mvc;
 using WMS.Model;
 using WMS.Model.BaseData;
+using WMS.Model.InventoryManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.SalesManagement;
 using WMS.Util;
@@ -22,6 +24,26 @@ namespace WMS.Controllers
     [Route("api/SalesShip")]
     public partial class SalesShipApiController : BaseApiController
     {
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList(int type)
+        {
+            ReturnResult<List<SalesShipReturn>> rr = new ReturnResult<List<SalesShipReturn>>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            SalesShipApiVM vm = Wtm.CreateVM<SalesShipApiVM>();
+            rr.Entity = vm.GetList(type);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
         [ActionDescription("创建单据（ERP调用）")]
         [HttpPost("Create")]
         public IActionResult Create(SalesShip entity)
@@ -72,6 +94,31 @@ namespace WMS.Controllers
             return ret;
         }
 
+        [ActionDescription("扫码获取单据（审核）")]
+        [HttpPost("GetDocForApprove")]
+        public IActionResult GetDocForApprove(string docNo)
+        {
+            ReturnResult<SalesShipReturn> rr = new ReturnResult<SalesShipReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            SalesShipApiVM vm = Wtm.CreateVM<SalesShipApiVM>();
+            rr.Entity = vm.GetDocForApprove(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
         [ActionDescription("单据是否存在")]
         [HttpPost("IsDocExist")]
         public IActionResult IsDocExist(string id)
@@ -85,6 +132,38 @@ namespace WMS.Controllers
             else
             {
                 rr.SetSuccess(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("[PDA] 下架操作")]
+        [HttpPost("SaveOffDetails")]
+        public IActionResult SaveOffDetails(SalesShipDataPara data, bool autoSplit)
+        {
+            ReturnResult<List<InventorySplitSaveReturn>> rr = new ReturnResult<List<InventorySplitSaveReturn>>();
+            SalesShipApiVM vm = Wtm.CreateVM<SalesShipApiVM>();
+            vm.SaveOffDetails(data, autoSplit);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            if (autoSplit)
+            {
+                rr.Entity = vm.AutoSplitResult;
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("[PDA] 审核单据")]
+        [HttpPost("Approve")]
+        public IActionResult Approve(Guid? id)
+        {
+            ReturnResult rr = new ReturnResult();
+            SalesShipApiVM vm = Wtm.CreateVM<SalesShipApiVM>();
+            vm.Approve(id);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);
         }
