@@ -52,6 +52,9 @@ namespace WMS.DataAccess
         public DbSet<BaseSysNotice> BaseSysNotices { get; set; }
 
         public DbSet<BaseCustomer> BaseCustomers { get; set; }
+
+        public DbSet<BaseSeibanCustomerRelation> BaseSeibanCustomerRelations { get; set; }
+
         #region 库存管理
 
         // 组托

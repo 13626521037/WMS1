@@ -48,7 +48,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._SalesShip._Customer")]
         [InverseProperty("Customer")]
         public List<SalesShip> SalesShip_Customer { get; set; }
-
-	}
+        [Display(Name = "_Model._BaseSeibanCustomerRelation._Customer")]
+        [InverseProperty("Customer")]
+        public List<BaseSeibanCustomerRelation> BaseSeibanCustomerRelation_Customer { get; set; }
+    }
 
 }

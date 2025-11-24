@@ -19,6 +19,7 @@ using WMS.ViewModel.BaseData.BaseBarCodeVMs;
 using WMS.ViewModel.BaseData.BaseDocInventoryRelationVMs;
 using WMS.ViewModel.BaseData.BaseInventoryLogVMs;
 using WMS.ViewModel.BaseData.BaseInventoryVMs;
+using WMS.ViewModel.BaseData.BaseSeibanCustomerRelationVMs;
 using WMS.ViewModel.InventoryManagement.InventorySplitVMs;
 
 namespace WMS.ViewModel
@@ -46,7 +47,7 @@ namespace WMS.ViewModel
         /// </summary>
         /// <param name="vm"></param>
         /// <returns></returns>
-        public static Guid? GetIdBySourceSystemId<T, X>(this BaseCRUDVM<T> vm, string sourceSystemId) where X: BaseExternal, new() where T : TopBasePoco, new()
+        public static Guid? GetIdBySourceSystemId<T, X>(this BaseCRUDVM<T> vm, string sourceSystemId) where X : BaseExternal, new() where T : TopBasePoco, new()
         {
             X entity = vm.DC.Set<X>().AsNoTracking().Where(x => x.SourceSystemId == sourceSystemId && x.IsValid).FirstOrDefault();
             return entity?.ID;
@@ -431,8 +432,34 @@ namespace WMS.ViewModel
                     && x.WhLocation.AreaType == WhLocationEnum.Normal   // 只看正常库位
                     && x.ItemMasterId == itemId)
                 .OrderBy(x => x.CreateTime).ToList();
-            // 取番号不同、客户相同的库存信息..............................
-            List<BaseInventory> invs2 = new List<BaseInventory>();
+            // 取番号不同、客户相同的库存信息
+            List<BaseInventory> invs2;
+            var seibanVm = vm.Wtm.CreateVM<BaseSeibanCustomerRelationVM>();
+            var relation = seibanVm.GetSeibanInfo(seiban);
+            if (relation != null)
+            {
+                invs2 = vm.DC.Set<BaseInventory>()
+                .Include(x => x.WhLocation.WhArea.WareHouse)
+                .AsNoTracking()
+                .Where(x => x.WhLocation.WhArea.WareHouseId == WhId
+                    && x.WhLocation.IsEffective == EffectiveEnum.Effective
+                    && x.WhLocation.WhArea.IsEffective == EffectiveEnum.Effective
+                    && x.WhLocation.WhArea.WareHouse.IsEffective == EffectiveEnum.Effective
+                    && x.IsAbandoned == false
+                    && x.Seiban != seiban
+                    && vm.DC.Set<BaseSeibanCustomerRelation>().Where(y => y.Code == x.Seiban).FirstOrDefault() != null 
+                    && relation.CustomerId == vm.DC.Set<BaseSeibanCustomerRelation>().Where(y => y.Code == x.Seiban).FirstOrDefault().CustomerId    // 匹配客户
+                    && x.Qty > 0
+                    && x.FrozenStatus == FrozenStatusEnum.Normal
+                    && x.WhLocation.AreaType == WhLocationEnum.Normal   // 只看正常库位
+                    && x.ItemMasterId == itemId)
+                .OrderBy(x => x.CreateTime).ToList();
+            }
+            else
+            {
+                invs2 = new List<BaseInventory>();
+                vm.MSD.Clear(); // 获取番号客户对照关系时，可能会有错误提示信息，需要清除
+            }
             // 取番号不同、客户不同的库存信息
             List<BaseInventory> invs3 = vm.DC.Set<BaseInventory>()
                 .Include(x => x.WhLocation.WhArea.WareHouse)
@@ -443,6 +470,7 @@ namespace WMS.ViewModel
                     && x.WhLocation.WhArea.WareHouse.IsEffective == EffectiveEnum.Effective
                     && x.IsAbandoned == false
                     && x.Seiban != seiban
+                    && !invs2.Contains(x)   // 排除已经取过的库存信息
                     && x.Qty > 0
                     && x.FrozenStatus == FrozenStatusEnum.Normal
                     && x.WhLocation.AreaType == WhLocationEnum.Normal   // 只看正常库位

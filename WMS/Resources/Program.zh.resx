@@ -6057,6 +6057,9 @@
 <data name="_Model._BaseCustomer._SalesShip_Customer" xml:space="preserve">
 <value>出货单</value>
 </data>
+<data name="_Model._BaseCustomer._BaseSeibanCustomerRelation_Customer" xml:space="preserve">
+<value>番号客户对照关系</value>
+</data>
 <data name="_Model.SalesShipLine" xml:space="preserve">
 <value>出货单行</value>
 </data>
@@ -6113,6 +6116,48 @@
 </data>
 <data name="_Model._SalesShipLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
+</data>
+<data name="_Model.BaseSeibanCustomerRelation" xml:space="preserve">
+<value>番号客户对照关系</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._Customer" xml:space="preserve">
+<value>客户</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._RandomCode" xml:space="preserve">
+<value>随机码</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._Code" xml:space="preserve">
+<value>编码</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._Name" xml:space="preserve">
+<value>名称</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._IsValid" xml:space="preserve">
+<value>是否有效</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>普通</value>
@@ -8025,6 +8070,24 @@
 <data name="_Page.SalesManagement.SalesShip.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Index" xml:space="preserve">
+<value>番号客户对照关系列表</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -8685,6 +8748,12 @@
 <data name="Page.客户" xml:space="preserve">
 <value>客户</value>
 </data>
+<data name="Page.随机码" xml:space="preserve">
+<value>随机码</value>
+</data>
+<data name="Page.说明" xml:space="preserve">
+<value>说明</value>
+</data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>库存盘点地点_位置</value>
 </data>
@@ -8972,5 +9041,8 @@
 </data>
 <data name="_Group.SalesShip" xml:space="preserve">
 <value>销售</value>
+</data>
+<data name="_Group.BaseSeibanCustomerRelation" xml:space="preserve">
+<value>Baseseiban客户关系</value>
 </data>
 </root>

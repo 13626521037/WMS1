@@ -1612,7 +1612,7 @@
 <value>salesperson</value>
 </data>
 <data name="_Model._BaseDepartment._InventoryOtherShip_BenefitDepartment" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Model.BaseOrganization" xml:space="preserve">
 <value>organization</value>
@@ -1705,22 +1705,22 @@
 <value>Transfer in order</value>
 </data>
 <data name="_Model._BaseOrganization._PrintMO_Org" xml:space="preserve">
-<value>production printing</value>
+<value>Production printing</value>
 </data>
 <data name="_Model._BaseOrganization._InventoryOtherShipDocType_Organization" xml:space="preserve">
 <value>Other types of outbound documents</value>
 </data>
 <data name="_Model._BaseOrganization._InventoryOtherShip_BenefitOrganization" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Model._BaseOrganization._InventoryOtherShip_OwnerOrganization" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Model._BaseOrganization._PurchaseOutsourcingIssue_Organization" xml:space="preserve">
-<value>Outsourcing Material Issuance Form</value>
+<value>Outsourcing Material Issue Note</value>
 </data>
 <data name="_Model._BaseOrganization._PurchaseOutsourcingReturn_Organization" xml:space="preserve">
-<value>Outsourced Material Return Form</value>
+<value>Outsourced Return Material Note</value>
 </data>
 <data name="_Model._BaseOrganization._SalesShip_Organization" xml:space="preserve">
 <value>Delivery Note</value>
@@ -1891,7 +1891,7 @@
 <value>Tool retrieval form</value>
 </data>
 <data name="_Model._BaseWareHouse._InventoryOtherShip_Wh" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Model._BaseWareHouse._InventoryStockTaking_Wh" xml:space="preserve">
 <value>Inventory Count Sheet</value>
@@ -2242,7 +2242,7 @@
 <value>Purchase Receipt Line</value>
 </data>
 <data name="_Model._BaseItemMaster._BaseBarCode_Item" xml:space="preserve">
-<value>barcode table</value>
+<value>Barcode table</value>
 </data>
 <data name="_Model._BaseItemMaster._PurchaseReturnLine_ItemMaster" xml:space="preserve">
 <value>Purchase Return Material Line</value>
@@ -2266,7 +2266,7 @@
 <value>Supplier label printing</value>
 </data>
 <data name="_Model._BaseItemMaster._PrintMO_Item" xml:space="preserve">
-<value>production printing</value>
+<value>Production printing</value>
 </data>
 <data name="_Model._BaseItemMaster._InventoryOtherReceivementLine_ItemMaster" xml:space="preserve">
 <value>Other inbound single line</value>
@@ -2647,7 +2647,7 @@
 <value>Segment type</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._SegmentValue" xml:space="preserve">
-<value>segment value</value>
+<value>Segment value</value>
 </data>
 <data name="_Model._BaseSequenceDefineLine._SerialLength" xml:space="preserve">
 <value>number of digits in serial number</value>
@@ -2980,10 +2980,10 @@
 <value>Supplier label printing</value>
 </data>
 <data name="_Model._BaseSupplier._PurchaseOutsourcingIssue_Supplier" xml:space="preserve">
-<value>Outsourcing Material Issuance Form</value>
+<value>Outsourcing Material Issue Note</value>
 </data>
 <data name="_Model._BaseSupplier._PurchaseOutsourcingReturn_Supplier" xml:space="preserve">
-<value>Outsourced Material Return Form</value>
+<value>Outsourced Return Material Note</value>
 </data>
 <data name="_Model.PurchaseReceivementLine" xml:space="preserve">
 <value>Purchase Receipt Line</value>
@@ -3022,7 +3022,7 @@
 <value>Quantity to be warehoused</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._InspectQty" xml:space="preserve">
-<value>Quantity inspected</value>
+<value>Verified quantity</value>
 </data>
 <data name="_Model._PurchaseReceivementLine._ReceiveQty" xml:space="preserve">
 <value>Received quantity</value>
@@ -3100,7 +3100,7 @@
 <value>modifier</value>
 </data>
 <data name="_Model.BaseBarCode" xml:space="preserve">
-<value>barcode table</value>
+<value>Barcode table</value>
 </data>
 <data name="_Model._BaseBarCode._DocNo" xml:space="preserve">
 <value>Source Document Number</value>
@@ -3307,10 +3307,10 @@
 <value>Quantity to be shipped</value>
 </data>
 <data name="_Model._PurchaseReturnLine._OffQty" xml:space="preserve">
-<value>Number of items taken down</value>
+<value>Discontinued quantity</value>
 </data>
 <data name="_Model._PurchaseReturnLine._ShippedQty" xml:space="preserve">
-<value>Quantity already shipped</value>
+<value>Quantity Shipped</value>
 </data>
 <data name="_Model._PurchaseReturnLine._WareHouse" xml:space="preserve">
 <value>storage location</value>
@@ -3679,10 +3679,10 @@
 <value>Quantity to be shipped</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._OffQty" xml:space="preserve">
-<value>Number of items taken down</value>
+<value>Discontinued quantity</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._ShippedQty" xml:space="preserve">
-<value>Quantity already shipped</value>
+<value>Quantity Shipped</value>
 </data>
 <data name="_Model._InventoryTransferOutManualLine._TransInQty" xml:space="preserve">
 <value>Transfer quantity</value>
@@ -3733,7 +3733,7 @@
 <value>Transfer to storage location</value>
 </data>
 <data name="_Model._InventoryTransferIn._TransferOut" xml:space="preserve">
-<value>dispatch list</value>
+<value>Transfer out order</value>
 </data>
 <data name="_Model._InventoryTransferIn._TransferOutType" xml:space="preserve">
 <value>Retrieve order type</value>
@@ -3898,7 +3898,7 @@
 <value>Previous state</value>
 </data>
 <data name="_Model._KnifeOperation._AfterStatus" xml:space="preserve">
-<value>Post state</value>
+<value>post-state</value>
 </data>
 <data name="_Model._KnifeOperation._HandledByName" xml:space="preserve">
 <value>Name of handling person</value>
@@ -4147,7 +4147,7 @@
 <value>knife</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._Status" xml:space="preserve">
-<value>line status</value>
+<value>Line status</value>
 </data>
 <data name="_Model._KnifeGrindRequestLine._FromWhLocation" xml:space="preserve">
 <value>Apply for storage location</value>
@@ -4255,10 +4255,10 @@
 <value>knife</value>
 </data>
 <data name="_Model._KnifeGrindInLine._ToWhLocation" xml:space="preserve">
-<value>Storage location</value>
+<value>storage location</value>
 </data>
 <data name="_Model._KnifeGrindInLine._FromWhLocation" xml:space="preserve">
-<value>Outbound location</value>
+<value>Outbound warehouse location</value>
 </data>
 <data name="_Model._KnifeGrindInLine._ID" xml:space="preserve">
 <value>id</value>
@@ -4408,7 +4408,7 @@
 <value>knife</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._FromWhLocation" xml:space="preserve">
-<value>Outbound location</value>
+<value>Outbound warehouse location</value>
 </data>
 <data name="_Model._KnifeGrindOutLine._ID" xml:space="preserve">
 <value>id</value>
@@ -4510,7 +4510,7 @@
 <value>knife</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._Status" xml:space="preserve">
-<value>line status</value>
+<value>Line status</value>
 </data>
 <data name="_Model._KnifeTransferOutLine._FromWhLocation" xml:space="preserve">
 <value>Retrieve storage location</value>
@@ -4609,7 +4609,7 @@
 <value>Tool combination sheet</value>
 </data>
 <data name="_Model._BaseOperator._InventoryOtherShip_BenefitPerson" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Model.PrintDocument" xml:space="preserve">
 <value>Printing of document labels</value>
@@ -4876,7 +4876,7 @@
 <value>modifier</value>
 </data>
 <data name="_Model.PrintMO" xml:space="preserve">
-<value>production printing</value>
+<value>Production printing</value>
 </data>
 <data name="_Model._PrintMO._CustomerCode" xml:space="preserve">
 <value>Customer Code</value>
@@ -4966,7 +4966,7 @@
 <value>tracking number</value>
 </data>
 <data name="_Model._InventoryMoveLocation._InWhLocation" xml:space="preserve">
-<value>Storage location</value>
+<value>storage location</value>
 </data>
 <data name="_Model._InventoryMoveLocation._Memo" xml:space="preserve">
 <value>Remarks</value>
@@ -4999,10 +4999,10 @@
 <value>inventory information</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._OutWhLocation" xml:space="preserve">
-<value>Outbound location</value>
+<value>Outbound warehouse location</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._InWhLocation" xml:space="preserve">
-<value>Storage location</value>
+<value>storage location</value>
 </data>
 <data name="_Model._InventoryMoveLocationLine._Qty" xml:space="preserve">
 <value>quantity</value>
@@ -5071,10 +5071,10 @@
 <value>Is it effective</value>
 </data>
 <data name="_Model._InventoryOtherShipDocType._InventoryOtherShip_DocType" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Model.InventoryOtherShip" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Model._InventoryOtherShip._ErpID" xml:space="preserve">
 <value>ERP document ID</value>
@@ -5101,7 +5101,7 @@
 <value>storage location</value>
 </data>
 <data name="_Model._InventoryOtherShip._OwnerOrganization" xml:space="preserve">
-<value>Shipper organization</value>
+<value>cargo owner organization</value>
 </data>
 <data name="_Model._InventoryOtherShip._Memo" xml:space="preserve">
 <value>Remarks</value>
@@ -5128,7 +5128,7 @@
 <value>Other outbound single line</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._InventoryOtherShip" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Model._InventoryOtherShipLine._ErpID" xml:space="preserve">
 <value>ERP line ID</value>
@@ -5287,7 +5287,7 @@
 <value>Remarks</value>
 </data>
 <data name="_Model._InventoryStockTaking._Mode" xml:space="preserve">
-<value>Inventory mode</value>
+<value>inventory mode</value>
 </data>
 <data name="_Model._InventoryStockTaking._ID" xml:space="preserve">
 <value>id</value>
@@ -5398,7 +5398,7 @@
 <value>Profit and loss quantity</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._GainLossStatus" xml:space="preserve">
-<value>profit and loss status</value>
+<value>Profit and loss status</value>
 </data>
 <data name="_Model._InventoryStockTakingLine._IsNew" xml:space="preserve">
 <value>Is there a new barcode</value>
@@ -5659,7 +5659,7 @@
 <value>Profit and loss quantity</value>
 </data>
 <data name="_Model._InventoryAdjustLine._GainLossStatus" xml:space="preserve">
-<value>profit and loss status</value>
+<value>Profit and loss status</value>
 </data>
 <data name="_Model._InventoryAdjustLine._Memo" xml:space="preserve">
 <value>Remarks</value>
@@ -5710,7 +5710,7 @@
 <value>Title</value>
 </data>
 <data name="_Model._BaseSysNotice._Content" xml:space="preserve">
-<value>Main text</value>
+<value>text</value>
 </data>
 <data name="_Model._BaseSysNotice._ID" xml:space="preserve">
 <value>id</value>
@@ -5728,7 +5728,7 @@
 <value>modifier</value>
 </data>
 <data name="_Model.PurchaseOutsourcingIssue" xml:space="preserve">
-<value>Outsourcing Material Issuance Form</value>
+<value>Outsourcing Material Issue Note</value>
 </data>
 <data name="_Model._PurchaseOutsourcingIssue._CreatePerson" xml:space="preserve">
 <value>ERP system submitter</value>
@@ -5785,7 +5785,7 @@
 <value>Outsourced Material Issuance Line</value>
 </data>
 <data name="_Model._PurchaseOutsourcingIssueLine._OutsourcingIssue" xml:space="preserve">
-<value>Outsourcing Material Issuance Form</value>
+<value>Outsourcing Material Issue Note</value>
 </data>
 <data name="_Model._PurchaseOutsourcingIssueLine._DocLineNo" xml:space="preserve">
 <value>line number</value>
@@ -5803,10 +5803,10 @@
 <value>Quantity to be shipped</value>
 </data>
 <data name="_Model._PurchaseOutsourcingIssueLine._OffQty" xml:space="preserve">
-<value>Number of items taken down</value>
+<value>Discontinued quantity</value>
 </data>
 <data name="_Model._PurchaseOutsourcingIssueLine._ShippedQty" xml:space="preserve">
-<value>Quantity already shipped</value>
+<value>Quantity Shipped</value>
 </data>
 <data name="_Model._PurchaseOutsourcingIssueLine._WareHouse" xml:space="preserve">
 <value>storage location</value>
@@ -5836,7 +5836,7 @@
 <value>modifier</value>
 </data>
 <data name="_Model.PurchaseOutsourcingReturn" xml:space="preserve">
-<value>Outsourced Material Return Form</value>
+<value>Outsourced Return Material Note</value>
 </data>
 <data name="_Model._PurchaseOutsourcingReturn._CreatePerson" xml:space="preserve">
 <value>ERP system submitter</value>
@@ -5893,7 +5893,7 @@
 <value>Outsourced material return line</value>
 </data>
 <data name="_Model._PurchaseOutsourcingReturnLine._OutsourcingReturn" xml:space="preserve">
-<value>Outsourced Material Return Form</value>
+<value>Outsourced Return Material Note</value>
 </data>
 <data name="_Model._PurchaseOutsourcingReturnLine._DocLineNo" xml:space="preserve">
 <value>line number</value>
@@ -6051,6 +6051,9 @@
 <data name="_Model._BaseCustomer._SalesShip_Customer" xml:space="preserve">
 <value>Delivery Note</value>
 </data>
+<data name="_Model._BaseCustomer._BaseSeibanCustomerRelation_Customer" xml:space="preserve">
+<value>Number customer comparison relationship</value>
+</data>
 <data name="_Model.SalesShipLine" xml:space="preserve">
 <value>Shipping Line</value>
 </data>
@@ -6076,10 +6079,10 @@
 <value>Quantity to be shipped</value>
 </data>
 <data name="_Model._SalesShipLine._OffQty" xml:space="preserve">
-<value>Number of items taken down</value>
+<value>Discontinued quantity</value>
 </data>
 <data name="_Model._SalesShipLine._ShippedQty" xml:space="preserve">
-<value>Quantity already shipped</value>
+<value>Quantity Shipped</value>
 </data>
 <data name="_Model._SalesShipLine._WareHouse" xml:space="preserve">
 <value>storage location</value>
@@ -6107,6 +6110,48 @@
 </data>
 <data name="_Model._SalesShipLine._UpdateBy" xml:space="preserve">
 <value>modifier</value>
+</data>
+<data name="_Model.BaseSeibanCustomerRelation" xml:space="preserve">
+<value>Number customer comparison relationship</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._Customer" xml:space="preserve">
+<value>customer</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._RandomCode" xml:space="preserve">
+<value>random code</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._Memo" xml:space="preserve">
+<value>Remarks</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._SourceSystemId" xml:space="preserve">
+<value>Source system primary key</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._LastUpdateTime" xml:space="preserve">
+<value>Last modified time</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._Code" xml:space="preserve">
+<value>encoding</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._Name" xml:space="preserve">
+<value>name</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._ID" xml:space="preserve">
+<value>id</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._CreateTime" xml:space="preserve">
+<value>Creation Time</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._UpdateTime" xml:space="preserve">
+<value>modification time</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._CreateBy" xml:space="preserve">
+<value>Creator</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._UpdateBy" xml:space="preserve">
+<value>modifier</value>
+</data>
+<data name="_Model._BaseSeibanCustomerRelation._IsValid" xml:space="preserve">
+<value>Is it effective</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
 <value>ordinary</value>
@@ -6196,7 +6241,7 @@
 <value>Inspected</value>
 </data>
 <data name="_Enum._ItemFormAttributeEnum._MakePart" xml:space="preserve">
-<value>manufactured part</value>
+<value>Manufacturing parts</value>
 </data>
 <data name="_Enum._ItemFormAttributeEnum._PurchasePart" xml:space="preserve">
 <value>purchased parts</value>
@@ -6217,7 +6262,7 @@
 <value>Delivery Note</value>
 </data>
 <data name="_Enum._DocTypeEnum._RMA" xml:space="preserve">
-<value>Return for processing</value>
+<value>Return processing</value>
 </data>
 <data name="_Enum._DocTypeEnum._ReturnReceivement" xml:space="preserve">
 <value>Return received goods</value>
@@ -6238,7 +6283,7 @@
 <value>Outsourced material issuance</value>
 </data>
 <data name="_Enum._DocTypeEnum._OutsourcingReturn" xml:space="preserve">
-<value>Outsourced Return Material</value>
+<value>Outsourced Return Materials</value>
 </data>
 <data name="_Enum._DocTypeEnum._ProductionPreIssue" xml:space="preserve">
 <value>Production of pending materials</value>
@@ -6253,10 +6298,10 @@
 <value>Production Put-in Storage</value>
 </data>
 <data name="_Enum._DocTypeEnum._InventoryOtherShip" xml:space="preserve">
-<value>Other Outbound Orders</value>
+<value>Other outbound orders</value>
 </data>
 <data name="_Enum._DocTypeEnum._InventoryOtherReceivement" xml:space="preserve">
-<value>Other Inbound Orders</value>
+<value>Other Receiving Vouchers</value>
 </data>
 <data name="_Enum._DocTypeEnum._InventoryTransferOutDirect" xml:space="preserve">
 <value>Directly transfer out the order</value>
@@ -6298,7 +6343,7 @@
 <value>Inventory Manual Adjustment Form</value>
 </data>
 <data name="_Enum._DocTypeEnum._KnifeCheckOut" xml:space="preserve">
-<value>Tool Collection</value>
+<value>Tool requisition</value>
 </data>
 <data name="_Enum._DocTypeEnum._KnifeCheckIn" xml:space="preserve">
 <value>Tool return</value>
@@ -6325,7 +6370,7 @@
 <value>Tool transfer in</value>
 </data>
 <data name="_Enum._DocTypeEnum._KnifeNo" xml:space="preserve">
-<value>knife number</value>
+<value>Knife number</value>
 </data>
 <data name="_Enum._DocTypeEnum._InventorySplitSingle" xml:space="preserve">
 <value>Inventory dismantling</value>
@@ -6565,16 +6610,16 @@
 <value>Not received</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineStatusEnum._PartReceive" xml:space="preserve">
-<value>partial receipt</value>
+<value>Partial receipt of goods</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineStatusEnum._AllReceive" xml:space="preserve">
-<value>All received</value>
+<value>All received goods</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineStatusEnum._PartInWh" xml:space="preserve">
 <value>partial warehousing</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineStatusEnum._AllInWh" xml:space="preserve">
-<value>All stored</value>
+<value>All stored in the warehouse</value>
 </data>
 <data name="_Enum._PurchaseReceivementLineInspectStatusEnum._NotInspect" xml:space="preserve">
 <value>unverified</value>
@@ -6595,16 +6640,16 @@
 <value>Not received</value>
 </data>
 <data name="_Enum._PurchaseReceivementStatusEnum._PartReceive" xml:space="preserve">
-<value>partial receipt</value>
+<value>Partial receipt of goods</value>
 </data>
 <data name="_Enum._PurchaseReceivementStatusEnum._AllReceive" xml:space="preserve">
-<value>All received</value>
+<value>All received goods</value>
 </data>
 <data name="_Enum._PurchaseReceivementStatusEnum._PartInWh" xml:space="preserve">
 <value>partial warehousing</value>
 </data>
 <data name="_Enum._PurchaseReceivementStatusEnum._AllInWh" xml:space="preserve">
-<value>All stored</value>
+<value>All stored in the warehouse</value>
 </data>
 <data name="_Enum._QCRejectDealEnum._Rework" xml:space="preserve">
 <value>rework</value>
@@ -6691,7 +6736,7 @@
 <value>Reviewed</value>
 </data>
 <data name="_Enum._KnifeOrderStatusEnum._ApproveClose" xml:space="preserve">
-<value>Review closed</value>
+<value>Audit closed</value>
 </data>
 <data name="_Enum._KnifeOrderStatusEnum._SuspendClose" xml:space="preserve">
 <value>Suspend closure</value>
@@ -6811,31 +6856,31 @@
 <value>Not received</value>
 </data>
 <data name="_Enum._InventoryTransferInStatusEnum._PartReceive" xml:space="preserve">
-<value>partial receipt</value>
+<value>Partial receipt of goods</value>
 </data>
 <data name="_Enum._InventoryTransferInStatusEnum._AllReceive" xml:space="preserve">
-<value>All received</value>
+<value>All received goods</value>
 </data>
 <data name="_Enum._InventoryTransferInStatusEnum._PartInWh" xml:space="preserve">
 <value>partial warehousing</value>
 </data>
 <data name="_Enum._InventoryTransferInStatusEnum._AllInWh" xml:space="preserve">
-<value>All stored</value>
+<value>All stored in the warehouse</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._NotReceive" xml:space="preserve">
 <value>Not received</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._PartReceive" xml:space="preserve">
-<value>partial receipt</value>
+<value>Partial receipt of goods</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._AllReceive" xml:space="preserve">
-<value>All received</value>
+<value>All received goods</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._PartInWh" xml:space="preserve">
 <value>partial warehousing</value>
 </data>
 <data name="_Enum._InventoryTransferInLineStatusEnum._AllInWh" xml:space="preserve">
-<value>All stored</value>
+<value>All stored in the warehouse</value>
 </data>
 <data name="_Enum._InventoryStockTakingDimensionEnum._Warehouse" xml:space="preserve">
 <value>storage location</value>
@@ -6850,7 +6895,7 @@
 <value>open</value>
 </data>
 <data name="_Enum._InventoryStockTakingStatusEnum._Approving" xml:space="preserve">
-<value>Approved</value>
+<value>Under approval</value>
 </data>
 <data name="_Enum._InventoryStockTakingStatusEnum._Approved" xml:space="preserve">
 <value>Approved</value>
@@ -6925,31 +6970,31 @@
 <value>Not received</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnStatusEnum._PartReceive" xml:space="preserve">
-<value>partial receipt</value>
+<value>Partial receipt of goods</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnStatusEnum._AllReceive" xml:space="preserve">
-<value>All received</value>
+<value>All received goods</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnStatusEnum._PartInWh" xml:space="preserve">
 <value>partial warehousing</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnStatusEnum._AllInWh" xml:space="preserve">
-<value>All stored</value>
+<value>All stored in the warehouse</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._NotReceive" xml:space="preserve">
 <value>Not received</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._PartReceive" xml:space="preserve">
-<value>partial receipt</value>
+<value>Partial receipt of goods</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._AllReceive" xml:space="preserve">
-<value>All received</value>
+<value>All received goods</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._PartInWh" xml:space="preserve">
 <value>partial warehousing</value>
 </data>
 <data name="_Enum._PurchaseOutsourcingReturnLineStatusEnum._AllInWh" xml:space="preserve">
-<value>All stored</value>
+<value>All stored in the warehouse</value>
 </data>
 <data name="_Enum._SalesShipStatusEnum._InWh" xml:space="preserve">
 <value>in stock</value>
@@ -8019,6 +8064,24 @@
 <data name="_Page.SalesManagement.SalesShip.BatchEdit" xml:space="preserve">
 <value>Batch operation</value>
 </data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Create" xml:space="preserve">
+<value>add</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Edit" xml:space="preserve">
+<value>modify</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Index" xml:space="preserve">
+<value>Customer Comparison Relationship List with Number</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Details" xml:space="preserve">
+<value>Details</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.Import" xml:space="preserve">
+<value>import</value>
+</data>
+<data name="_Page.BaseData.BaseSeibanCustomerRelation.BatchEdit" xml:space="preserve">
+<value>Batch operation</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>Details</value>
 </data>
@@ -8194,7 +8257,7 @@
 <value>Segment type</value>
 </data>
 <data name="Page.段值" xml:space="preserve">
-<value>segment value</value>
+<value>Segment value</value>
 </data>
 <data name="Page.流水号位数" xml:space="preserve">
 <value>number of digits in serial number</value>
@@ -8287,7 +8350,7 @@
 <value>Quantity to be warehoused</value>
 </data>
 <data name="Page.已检验数量" xml:space="preserve">
-<value>Quantity inspected</value>
+<value>Verified quantity</value>
 </data>
 <data name="Page.已收货数量" xml:space="preserve">
 <value>Received quantity</value>
@@ -8380,10 +8443,10 @@
 <value>Quantity to be shipped</value>
 </data>
 <data name="Page.已下架数量" xml:space="preserve">
-<value>Number of items taken down</value>
+<value>Discontinued quantity</value>
 </data>
 <data name="Page.已出货数量" xml:space="preserve">
-<value>Quantity already shipped</value>
+<value>Quantity Shipped</value>
 </data>
 <data name="Page.ERP单据ID" xml:space="preserve">
 <value>ERP document ID</value>
@@ -8407,7 +8470,7 @@
 <value>Transfer quantity</value>
 </data>
 <data name="Page.调出单" xml:space="preserve">
-<value>dispatch list</value>
+<value>Transfer out order</value>
 </data>
 <data name="Page.调出单类型" xml:space="preserve">
 <value>Retrieve order type</value>
@@ -8449,7 +8512,7 @@
 <value>File creation time</value>
 </data>
 <data name="Page.刀号" xml:space="preserve">
-<value>knife number</value>
+<value>Knife number</value>
 </data>
 <data name="Page.刀具状态" xml:space="preserve">
 <value>Tool Condition</value>
@@ -8524,7 +8587,7 @@
 <value>Retrieve the order number</value>
 </data>
 <data name="Page.行状态" xml:space="preserve">
-<value>line status</value>
+<value>Line status</value>
 </data>
 <data name="Page.料品ID" xml:space="preserve">
 <value>Material ID</value>
@@ -8572,10 +8635,10 @@
 <value>beneficiary</value>
 </data>
 <data name="Page.货主组织" xml:space="preserve">
-<value>Shipper organization</value>
+<value>cargo owner organization</value>
 </data>
 <data name="Page.入库库位" xml:space="preserve">
-<value>Storage location</value>
+<value>storage location</value>
 </data>
 <data name="Page.是否报废" xml:space="preserve">
 <value>Is it scrapped</value>
@@ -8617,7 +8680,7 @@
 <value>Profit and loss quantity</value>
 </data>
 <data name="Page.盈亏状态" xml:space="preserve">
-<value>profit and loss status</value>
+<value>Profit and loss status</value>
 </data>
 <data name="Page.是否新条码" xml:space="preserve">
 <value>Is there a new barcode</value>
@@ -8635,7 +8698,7 @@
 <value>ERP quantity</value>
 </data>
 <data name="Page.盘点明细" xml:space="preserve">
-<value>Inventory details</value>
+<value>inventory details</value>
 </data>
 <data name="Page.盘点库位列表" xml:space="preserve">
 <value>Inventory location list</value>
@@ -8665,7 +8728,7 @@
 <value>Title</value>
 </data>
 <data name="Page.正文" xml:space="preserve">
-<value>Main text</value>
+<value>text</value>
 </data>
 <data name="Page.客户简称" xml:space="preserve">
 <value>Customer Abbreviation</value>
@@ -8678,6 +8741,12 @@
 </data>
 <data name="Page.客户" xml:space="preserve">
 <value>customer</value>
+</data>
+<data name="Page.随机码" xml:space="preserve">
+<value>random code</value>
+</data>
+<data name="Page.说明" xml:space="preserve">
+<value>Instructions</value>
 </data>
 <data name="_Model._BaseWhLocation._InventoryStockTakingLocations_Location" xml:space="preserve">
 <value>InventoryStockTakingLocations_Location</value>
@@ -8966,5 +9035,8 @@
 </data>
 <data name="_Group.SalesShip" xml:space="preserve">
 <value>SalesShip</value>
+</data>
+<data name="_Group.BaseSeibanCustomerRelation" xml:space="preserve">
+<value>BaseSeibanCustomerRelation</value>
 </data>
 </root>

@@ -407,6 +407,23 @@ namespace WMS.Util
             return GetData<List<BaseCustomer>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncCustomer.svc"), paras);
         }
 
+        /// <summary>
+        /// 获取番号信息
+        /// </summary>
+        /// <param name="code">要获取的番号</param>
+        /// <returns></returns>
+        public U9Return<List<BaseSeibanCustomerRelation>> GetSeibans(string code, DateTime? lastUpdateTime)
+        {
+            GetSeibansPara para = new GetSeibansPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.lastUpdateTime = lastUpdateTime?.ToString("yyyy-MM-dd HH:mm:ss.fff");
+            para.code = code;
+
+            string paras = JsonConvert.SerializeObject(para);
+            return GetData<List<BaseSeibanCustomerRelation>>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.ISyncSeiban.svc"), paras);
+        }
+
         #endregion
 
         #region 采购管理
