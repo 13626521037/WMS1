@@ -136,6 +136,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._SalesShipLine._WareHouse")]
         [InverseProperty("WareHouse")]
         public List<SalesShipLine> SalesShipLine_WareHouse { get; set; }
+        [Display(Name = "_Model._SalesRMALine._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<SalesRMALine> SalesRMALine_WareHouse { get; set; }
+        [Display(Name = "_Model._SalesReturnReceivementLine._WareHouse")]
+        [InverseProperty("WareHouse")]
+        public List<SalesReturnReceivementLine> SalesReturnReceivementLine_WareHouse { get; set; }
         /// <summary>
         /// U9同步时传递的组织ID
         /// </summary>

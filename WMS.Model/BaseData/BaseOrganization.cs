@@ -108,6 +108,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._BaseCustomer._Organization")]
         [InverseProperty("Organization")]
         public List<BaseCustomer> BaseCustomer_Organization { get; set; }
+        [Display(Name = "_Model._SalesRMA._Organization")]
+        [InverseProperty("Organization")]
+        public List<SalesRMA> SalesRMA_Organization { get; set; }
+        [Display(Name = "_Model._SalesReturnReceivement._Organization")]
+        [InverseProperty("Organization")]
+        public List<SalesReturnReceivement> SalesReturnReceivement_Organization { get; set; }
     }
 
 }

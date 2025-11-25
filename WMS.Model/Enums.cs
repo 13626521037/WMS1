@@ -589,28 +589,81 @@ namespace WMS.Model
     public enum SalesShipStatusEnum
     {
         [Display(Name = "_Enum._SalesShipStatusEnum._InWh")]
-        InWh,
+        InWh = 0,
         [Display(Name = "_Enum._SalesShipStatusEnum._PartOff")]
-        PartOff,
+        PartOff = 1,
         [Display(Name = "_Enum._SalesShipStatusEnum._AllOff")]
-        AllOff,
+        AllOff = 2,
         [Display(Name = "_Enum._SalesShipStatusEnum._PartShipped")]
-        PartShipped,
+        PartShipped = 3,
         [Display(Name = "_Enum._SalesShipStatusEnum._AllShipped")]
-        AllShipped
+        AllShipped = 4
     }
     public enum SalesShipLineStatusEnum
     {
         [Display(Name = "_Enum._SalesShipLineStatusEnum._InWh")]
-        InWh,
+        InWh = 0,
         [Display(Name = "_Enum._SalesShipLineStatusEnum._PartOff")]
-        PartOff,
+        PartOff = 1,
         [Display(Name = "_Enum._SalesShipLineStatusEnum._AllOff")]
-        AllOff,
+        AllOff = 2,
         [Display(Name = "_Enum._SalesShipLineStatusEnum._PartShipped")]
-        PartShipped,
+        PartShipped = 3,
         [Display(Name = "_Enum._SalesShipLineStatusEnum._AllShipped")]
-        AllShipped
+        AllShipped = 4
+    }
+
+    public enum SalesRMAStatusEnum
+    {
+        [Display(Name = "_Enum._SalesRMAStatusEnum._NotReceive")]
+        NotReceive = 0,
+        [Display(Name = "_Enum._SalesRMAStatusEnum._PartReceive")]
+        PartReceive = 1,
+        [Display(Name = "_Enum._SalesRMAStatusEnum._AllReceive")]
+        AllReceive = 2,
+        [Display(Name = "_Enum._SalesRMAStatusEnum._PartInWh")]
+        PartInWh = 3,
+        [Display(Name = "_Enum._SalesRMAStatusEnum._AllInWh")]
+        AllInWh = 4
+    }
+    public enum SalesRMALineStatusEnum
+    {
+        [Display(Name = "_Enum._SalesRMALineStatusEnum._NotReceive")]
+        NotReceive = 0,
+        [Display(Name = "_Enum._SalesRMALineStatusEnum._PartReceive")]
+        PartReceive = 1,
+        [Display(Name = "_Enum._SalesRMALineStatusEnum._AllReceive")]
+        AllReceive = 2,
+        [Display(Name = "_Enum._SalesRMALineStatusEnum._PartInWh")]
+        PartInWh = 3,
+        [Display(Name = "_Enum._SalesRMALineStatusEnum._AllInWh")]
+        AllInWh = 4
+    }
+    public enum SalesReturnReceivementStatusEnum
+    {
+        [Display(Name = "_Enum._SalesReturnReceivementStatusEnum._NotReceive")]
+        NotReceive = 0,
+        [Display(Name = "_Enum._SalesReturnReceivementStatusEnum._PartReceive")]
+        PartReceive = 1,
+        [Display(Name = "_Enum._SalesReturnReceivementStatusEnum._AllReceive")]
+        AllReceive = 2,
+        [Display(Name = "_Enum._SalesReturnReceivementStatusEnum._PartInWh")]
+        PartInWh = 3,
+        [Display(Name = "_Enum._SalesReturnReceivementStatusEnum._AllInWh")]
+        AllInWh = 4
+    }
+    public enum SalesReturnReceivementLineStatusEnum
+    {
+        [Display(Name = "_Enum._SalesReturnReceivementLineStatusEnum._NotReceive")]
+        NotReceive = 0,
+        [Display(Name = "_Enum._SalesReturnReceivementLineStatusEnum._PartReceive")]
+        PartReceive = 1,
+        [Display(Name = "_Enum._SalesReturnReceivementLineStatusEnum._AllReceive")]
+        AllReceive = 2,
+        [Display(Name = "_Enum._SalesReturnReceivementLineStatusEnum._PartInWh")]
+        PartInWh = 3,
+        [Display(Name = "_Enum._SalesReturnReceivementLineStatusEnum._AllInWh")]
+        AllInWh = 4
     }
 
     public class RefDicNameAttribute : Attribute

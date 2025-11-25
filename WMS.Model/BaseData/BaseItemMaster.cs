@@ -168,6 +168,12 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._SalesShipLine._ItemMaster")]
         [InverseProperty("ItemMaster")]
         public List<SalesShipLine> SalesShipLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._SalesRMALine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<SalesRMALine> SalesRMALine_ItemMaster { get; set; }
+        [Display(Name = "_Model._SalesReturnReceivementLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<SalesReturnReceivementLine> SalesReturnReceivementLine_ItemMaster { get; set; }
         /// <summary>
         /// 组织ID
         /// </summary>

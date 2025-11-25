@@ -118,6 +118,12 @@ namespace WMS.DataAccess
         
         public DbSet<SalesShipLine> SalesShipLines { get; set; }
 
+        public DbSet<SalesRMA> SalesRMAs { get; set; }
+        public DbSet<SalesRMALine> SalesRMALines { get; set; }
+
+        public DbSet<SalesReturnReceivement> SalesReturnReceivements { get; set; }
+        public DbSet<SalesReturnReceivementLine> SalesReturnReceivementLines { get; set; }
+
         #endregion
 
         #region 采购管理
