@@ -36,7 +36,7 @@ namespace WMS.SalesManagement.Controllers
         public ActionResult Delete(string id)
         {
             var vm = Wtm.CreateVM<SalesRMAVM>(id);
-            //vm.SalesShipLineShipList.Searcher.ShipId = id;
+            vm.SalesRMALineRMAIdList.Searcher.RMAIdId = id;
             return PartialView(vm);
         }
 
@@ -57,6 +57,7 @@ namespace WMS.SalesManagement.Controllers
         {
 
             var vm = Wtm.CreateVM<WMS.ViewModel.SalesManagement.SalesRMAVMs.SalesRMAVM>(id);
+            vm.SalesRMALineRMAIdList.Searcher.RMAIdId = id;
             return PartialView(vm);
         }
 

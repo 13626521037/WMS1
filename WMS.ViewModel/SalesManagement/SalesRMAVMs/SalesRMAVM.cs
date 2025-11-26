@@ -1,16 +1,16 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
-using Microsoft.EntityFrameworkCore;
-
-using WMS.ViewModel.BaseData.BaseOrganizationVMs;
-using WMS.ViewModel.BaseData.BaseCustomerVMs;
-using WMS.Model.SalesManagement;
 using WMS.Model;
+using WMS.Model.SalesManagement;
+using WMS.ViewModel.BaseData.BaseCustomerVMs;
+using WMS.ViewModel.BaseData.BaseOrganizationVMs;
+using WMS.ViewModel.SalesManagement.SalesRMALineVMs;
 namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
 {
     public partial class SalesRMAVM : BaseCRUDVM<SalesRMA>
@@ -18,17 +18,20 @@ namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
         
         public List<string> SalesManagementSalesRMAFTempSelected { get; set; }
 
+        public SalesRMALineRMAIdDetailListVM SalesRMALineRMAIdList { get; set; }
+
         public SalesRMAVM()
         {
             
             SetInclude(x => x.Organization);
             SetInclude(x => x.Customer);
-
+            SalesRMALineRMAIdList = new SalesRMALineRMAIdDetailListVM();
+            SalesRMALineRMAIdList.DetailGridPrix = "Entity.SalesRMALine_RMAId";
         }
 
         protected override void InitVM()
         {
-            
+            SalesRMALineRMAIdList.CopyContext(this);
 
         }
 

@@ -1,34 +1,36 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
-using Microsoft.EntityFrameworkCore;
-
-using WMS.ViewModel.BaseData.BaseOrganizationVMs;
-using WMS.ViewModel.BaseData.BaseCustomerVMs;
-using WMS.Model.SalesManagement;
 using WMS.Model;
+using WMS.Model.SalesManagement;
+using WMS.ViewModel.BaseData.BaseCustomerVMs;
+using WMS.ViewModel.BaseData.BaseOrganizationVMs;
+using WMS.ViewModel.SalesManagement.SalesReturnReceivementLineVMs;
 namespace WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs
 {
     public partial class SalesReturnReceivementVM : BaseCRUDVM<SalesReturnReceivement>
     {
         
         public List<string> SalesManagementSalesReturnReceivementFTempSelected { get; set; }
+        public SalesReturnReceivementLineReturnReceivementDetailListVM SalesReturnReceivementLineReturnReceivementList { get; set; }
 
         public SalesReturnReceivementVM()
         {
             
             SetInclude(x => x.Organization);
             SetInclude(x => x.Customer);
-
+            SalesReturnReceivementLineReturnReceivementList = new SalesReturnReceivementLineReturnReceivementDetailListVM();
+            SalesReturnReceivementLineReturnReceivementList.DetailGridPrix = "Entity.SalesReturnReceivementLine_ReturnReceivement";
         }
 
         protected override void InitVM()
         {
-            
+            SalesReturnReceivementLineReturnReceivementList.CopyContext(this);
 
         }
 

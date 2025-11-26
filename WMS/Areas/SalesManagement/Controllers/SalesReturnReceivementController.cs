@@ -50,6 +50,7 @@ namespace WMS.SalesManagement.Controllers
         {
 
             var vm = Wtm.CreateVM<WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs.SalesReturnReceivementVM>(id);
+            vm.SalesReturnReceivementLineReturnReceivementList.Searcher.ReturnReceivementId = id;
             return PartialView(vm);
         }
 
