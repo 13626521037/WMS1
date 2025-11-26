@@ -17,14 +17,15 @@ namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
         {
             return new List<GridAction>
             {
-                this.MakeAction("SalesRMA","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"SalesManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
-                this.MakeAction("SalesRMA","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"SalesManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
+                //this.MakeAction("SalesRMA","Create",@Localizer["Sys.Create"].Value,@Localizer["Sys.Create"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"SalesManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-plus"),
+                //this.MakeAction("SalesRMA","Edit",@Localizer["Sys.Edit"].Value,@Localizer["Sys.Edit"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"SalesManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-pencil-square").SetButtonClass("layui-btn-warm"),
                 this.MakeAction("SalesRMA","Details",@Localizer["Page.详情"].Value,@Localizer["Page.详情"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"SalesManagement",800).SetShowInRow(true).SetHideOnToolBar(true).SetIconCls("fa fa-info-circle").SetButtonClass("layui-btn-normal"),
-                this.MakeStandardAction("SalesRMA", GridActionStandardTypesEnum.SimpleDelete, @Localizer["Sys.Delete"].Value, "SalesManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeStandardAction("SalesRMA", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "SalesManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
-                this.MakeAction("SalesRMA","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"SalesManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
-                this.MakeAction("SalesRMA","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"SalesManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
+                this.MakeStandardAction("SalesRMA", GridActionStandardTypesEnum.Delete, @Localizer["Sys.Delete"].Value, "SalesManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger").SetBindVisiableColName("IsDeleteable"),
+                //this.MakeStandardAction("SalesRMA", GridActionStandardTypesEnum.SimpleBatchDelete, Localizer["Sys.BatchDelete"].Value, "SalesManagement", dialogWidth: 800).SetIconCls("fa fa-trash").SetButtonClass("layui-btn-danger"),
+                //this.MakeAction("SalesRMA","BatchEdit",@Localizer["Sys.BatchEdit"].Value,@Localizer["Sys.BatchEdit"].Value,GridActionParameterTypesEnum.MultiIds,"SalesManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-pencil-square"),
+                //this.MakeAction("SalesRMA","Import",@Localizer["Sys.Import"].Value,@Localizer["Sys.Import"].Value,GridActionParameterTypesEnum.SingleIdWithNull,"SalesManagement",800).SetShowInRow(false).SetHideOnToolBar(false).SetIconCls("fa fa-tasks"),
                 this.MakeAction("SalesRMA","SalesRMAExportExcel",@Localizer["Sys.Export"].Value,@Localizer["Sys.Export"].Value,GridActionParameterTypesEnum.MultiIdWithNull,"SalesManagement").SetShowInRow(false).SetShowDialog(false).SetHideOnToolBar(false).SetIsExport(true).SetIconCls("fa fa-arrow-circle-down"),
+                this.MakeAction("SalesRMA", "CancelReceive", "取消收货", "取消收货", GridActionParameterTypesEnum.SingleId, "SalesManagement").SetPromptMessage("操作不可逆，确认取消收货吗？").SetBindVisiableColName("IsCancelable").SetShowInRow().SetHideOnToolBar(),
             };
         }
  
@@ -33,22 +34,39 @@ namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
         {
             return new List<GridColumn<SalesRMA_View>>{
                 
-                this.MakeGridHeader(x => x.SalesRMA_CreatePerson).SetTitle(@Localizer["Page.ERP系统创建人"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_Organization).SetTitle(@Localizer["Page.组织"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_BusinessDate).SetTitle(@Localizer["Page.业务日期"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_ApproveDate).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_Operators).SetTitle(@Localizer["Page.业务员"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_Customer).SetTitle(@Localizer["Page.客户"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_Status).SetTitle(@Localizer["Page.状态"].Value),
+                this.MakeGridHeader(x => x.SalesRMA_DocNo, width: 100).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.SalesRMA_BusinessDate, width: 85).SetTitle(@Localizer["Page.业务日期"].Value),
+                this.MakeGridHeader(x => x.SalesRMA_DocType, width: 120).SetTitle(@Localizer["Page.单据类型"].Value),
+                this.MakeGridHeader(x => x.SalesRMA_Organization, width: 165).SetTitle(@Localizer["Page.组织"].Value),
+                this.MakeGridHeader(x => x.SalesRMA_Customer, width: 300).SetTitle(@Localizer["Page.客户"].Value),
+                this.MakeGridHeader(x => x.SalesRMA_Operators, width: 75).SetTitle(@Localizer["Page.业务员"].Value),
+                this.MakeGridHeader(x => x.SalesRMA_Status, width: 65).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.SalesRMA_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
-                this.MakeGridHeader(x => x.SalesRMA_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => x.SalesRMA_CreatePerson, width: 75).SetTitle("ERP提交人"),
+                this.MakeGridHeader(x => x.SalesRMA_ApproveDate, width: 130).SetTitle("审核时间"),
+                //this.MakeGridHeader(x => x.SalesRMA_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
+                //this.MakeGridHeader(x => x.SalesRMA_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
+                //this.MakeGridHeader(x => x.SalesRMA_CreateTime).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                //this.MakeGridHeader(x => x.SalesRMA_UpdateTime).SetTitle(@Localizer["_Admin.UpdateTime"].Value),
+                //this.MakeGridHeader(x => x.SalesRMA_CreateBy).SetTitle(@Localizer["_Admin.CreateBy"].Value),
+                //this.MakeGridHeader(x => x.SalesRMA_UpdateBy).SetTitle(@Localizer["_Admin.UpdateBy"].Value),
+                this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.SalesRMA_Status != SalesRMAStatusEnum.NotReceive)
+                    {
+                        return "false";
+                    }
+                    return "true";
+                }),
+                this.MakeGridHeader(x => "IsCancelable").SetHide().SetFormat((a, b) =>
+                {
+                    if (a.SalesRMA_Status == SalesRMAStatusEnum.PartReceive
+                        || a.SalesRMA_Status == SalesRMAStatusEnum.AllReceive)
+                    {
+                        return "true";
+                    }
+                    return "false";
+                }),
 
                 this.MakeGridHeaderAction(width: 200)
             };
@@ -67,7 +85,8 @@ namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
                 .CheckContain(Searcher.DocNo, x=>x.DocNo)
                 .CheckContain(Searcher.DocType, x=>x.DocType)
                 .CheckContain(Searcher.Operators, x=>x.Operators)
-                .CheckEqual(Searcher.CustomerId, x=>x.CustomerId)
+                .Where(x => x.Customer.Code.ToLower().Contains(Searcher.Customer.ToLower()) || x.Customer.Name.ToLower().Contains(Searcher.Customer.ToLower()))
+                //.CheckEqual(Searcher.CustomerId, x=>x.CustomerId)
                 .CheckEqual(Searcher.Status, x=>x.Status)
                 .CheckContain(Searcher.SourceSystemId, x=>x.SourceSystemId)
                 .CheckBetween(Searcher.LastUpdateTime?.GetStartTime(), Searcher.LastUpdateTime?.GetEndTime(), x => x.LastUpdateTime, includeMax: false)
@@ -80,13 +99,13 @@ namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
 				    ID = x.ID,
                     
                     SalesRMA_CreatePerson = x.CreatePerson,
-                    SalesRMA_Organization = x.Organization.SourceSystemId,
+                    SalesRMA_Organization = x.Organization.Code.CodeCombinName(x.Organization.Name),
                     SalesRMA_BusinessDate = x.BusinessDate,
                     SalesRMA_ApproveDate = x.ApproveDate,
                     SalesRMA_DocNo = x.DocNo,
                     SalesRMA_DocType = x.DocType,
                     SalesRMA_Operators = x.Operators,
-                    SalesRMA_Customer = x.Customer.SourceSystemId,
+                    SalesRMA_Customer = x.Customer.Code.CodeCombinName(x.Customer.Name),
                     SalesRMA_Status = x.Status,
                     SalesRMA_Memo = x.Memo,
                     SalesRMA_SourceSystemId = x.SourceSystemId,

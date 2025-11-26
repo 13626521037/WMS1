@@ -31,6 +31,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
         [Display(Name = "_Model._PurchaseOutsourcingReturn._Supplier")]
         public Guid? SupplierId { get; set; }
         public List<ComboSelectListItem> AllSuppliers { get; set; }
+        [Display(Name = "_Model._PurchaseOutsourcingReturn._Supplier")]
+        public string Supplier { get; set; }
         [Display(Name = "_Model._PurchaseOutsourcingReturn._Status")]
         public PurchaseOutsourcingReturnStatusEnum? Status { get; set; }
         [Display(Name = "_Model._PurchaseOutsourcingReturn._SourceSystemId")]

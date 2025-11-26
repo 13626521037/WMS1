@@ -35,17 +35,17 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
         {
             return new List<GridColumn<PurchaseOutsourcingReturn_View>>{
                 
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_CreatePerson).SetTitle(@Localizer["Page.ERP提交人"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_Organization).SetTitle(@Localizer["Page.组织"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_BusinessDate).SetTitle(@Localizer["Page.业务日期"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_SubmitDate).SetTitle(@Localizer["_Admin.CreateTime"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_DocNo).SetTitle(@Localizer["Page.单号"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_DocType).SetTitle(@Localizer["Page.单据类型"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_Supplier).SetTitle(@Localizer["Page.供应商"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_Status).SetTitle(@Localizer["Page.状态"].Value),
+                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_DocNo, width: 100).SetTitle(@Localizer["Page.单号"].Value),
+                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_BusinessDate, width: 85).SetTitle(@Localizer["Page.业务日期"].Value),
+                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_DocType, width: 120).SetTitle(@Localizer["Page.单据类型"].Value),
+                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_Organization, width: 165).SetTitle(@Localizer["Page.组织"].Value),
+                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_Supplier, width: 300).SetTitle(@Localizer["Page.供应商"].Value),
+                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_Status, width: 65).SetTitle(@Localizer["Page.状态"].Value),
                 this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_Memo).SetTitle(@Localizer["_Admin.Remark"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
-                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
+                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_CreatePerson, width: 75).SetTitle(@Localizer["Page.ERP提交人"].Value),
+                this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_SubmitDate, width: 130).SetTitle(@Localizer["_Admin.CreateTime"].Value),
+                //this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_SourceSystemId).SetTitle(@Localizer["Page.来源系统主键"].Value),
+                //this.MakeGridHeader(x => x.PurchaseOutsourcingReturn_LastUpdateTime).SetTitle(@Localizer["Page.最后修改时间"].Value),
                 this.MakeGridHeader(x => "IsDeleteable").SetHide().SetFormat((a, b) =>
                 {
                     if (a.PurchaseOutsourcingReturn_Status != PurchaseOutsourcingReturnStatusEnum.NotReceive)
@@ -79,7 +79,8 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
                 .CheckBetween(Searcher.SubmitDate?.GetStartTime(), Searcher.SubmitDate?.GetEndTime(), x => x.SubmitDate, includeMax: false)
                 .CheckContain(Searcher.DocNo, x=>x.DocNo)
                 .CheckContain(Searcher.DocType, x=>x.DocType)
-                .CheckEqual(Searcher.SupplierId, x=>x.SupplierId)
+                //.CheckEqual(Searcher.SupplierId, x=>x.SupplierId)
+                .Where(x => x.Supplier.Code.ToLower().Contains(Searcher.Supplier.ToLower()) || x.Supplier.Name.ToLower().Contains(Searcher.Supplier.ToLower()))
                 .CheckEqual(Searcher.Status, x=>x.Status)
                 .CheckContain(Searcher.SourceSystemId, x=>x.SourceSystemId)
                 .Select(x => new PurchaseOutsourcingReturn_View

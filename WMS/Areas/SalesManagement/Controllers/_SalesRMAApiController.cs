@@ -12,6 +12,7 @@ using WMS.Model.BaseData;
 using WMS.Model.SalesManagement;
 using WMS.ViewModel.SalesManagement.SalesRMAVMs;
 using WMS.Model;
+using WMS.ViewModel;
 
 namespace WMS.SalesManagement.Controllers
 {
@@ -142,7 +143,7 @@ namespace WMS.SalesManagement.Controllers
         
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().Where(x => x.IsSale == true).GetSelectListItems(Wtm, x => x.Code.CodeCombinName(x.Name)));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {

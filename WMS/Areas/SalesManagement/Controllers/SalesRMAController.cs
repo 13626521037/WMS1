@@ -14,7 +14,7 @@ namespace WMS.SalesManagement.Controllers
 {
     public partial class SalesRMAController : BaseController
     {
-        
+
         [ActionDescription("_Page.SalesManagement.SalesRMA.Create")]
         public ActionResult Create()
         {
@@ -23,7 +23,7 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.SalesManagement.SalesRMA.Edit")]
         public ActionResult Edit(string id)
         {
@@ -32,7 +32,14 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+        [ActionDescription("Sys.Delete")]
+        public ActionResult Delete(string id)
+        {
+            var vm = Wtm.CreateVM<SalesRMAVM>(id);
+            //vm.SalesShipLineShipList.Searcher.ShipId = id;
+            return PartialView(vm);
+        }
+
         [ActionDescription("_Page.SalesManagement.SalesRMA.Index", IsPage = true)]
         public ActionResult Index(string id)
         {
@@ -44,7 +51,7 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.SalesManagement.SalesRMA.Details")]
         public ActionResult Details(string id)
         {
@@ -53,7 +60,7 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.SalesManagement.SalesRMA.Import")]
         public ActionResult Import()
         {
@@ -62,7 +69,7 @@ namespace WMS.SalesManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.SalesManagement.SalesRMA.BatchEdit")]
         [HttpPost]
         public ActionResult BatchEdit(string[] IDs)
@@ -97,7 +104,7 @@ namespace WMS.SalesManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
     }
 }
 

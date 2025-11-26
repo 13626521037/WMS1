@@ -72,6 +72,11 @@ namespace WMS.Model.SalesManagement
         [InverseProperty("RMAId")]
         public List<SalesRMALine> SalesRMALine_RMAId { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncOrganization { get; set; }
+
+        [NotMapped]
+        public string SyncCustomer { get; set; }
+    }
 
 }

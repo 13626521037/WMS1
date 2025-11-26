@@ -33,6 +33,8 @@ namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
         [Display(Name = "_Model._SalesRMA._Customer")]
         public Guid? CustomerId { get; set; }
         public List<ComboSelectListItem> AllCustomers { get; set; }
+        [Display(Name = "_Model._SalesRMA._Customer")]
+        public string Customer { get; set; }
         [Display(Name = "_Model._SalesRMA._Status")]
         public SalesRMAStatusEnum? Status { get; set; }
         [Display(Name = "_Model._SalesRMA._SourceSystemId")]
