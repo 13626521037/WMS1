@@ -582,6 +582,23 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 获取退回处理单
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public U9Return<SalesRMA> GetRma(string docNo)
+        {
+            GetRmaPara para = new GetRmaPara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<SalesRMA> ret = GetData<SalesRMA>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetRma.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 库存管理

@@ -5,11 +5,12 @@ using System.Linq;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Mvc;
-using WMS.ViewModel.SalesManagement.SalesRMAVMs;
-using WMS.Model.SalesManagement;
-using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Model.BaseData;
+using WMS.Model.PurchaseManagement;
+using WMS.Model.SalesManagement;
 using WMS.Util;
+using WMS.ViewModel.SalesManagement.SalesRMAVMs;
 
 
 namespace WMS.Controllers
@@ -55,6 +56,32 @@ namespace WMS.Controllers
                 rr.SetSuccess(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);
+        }
+
+        [ActionDescription("扫码获取单据")]
+        [HttpPost("GetDoc")]
+        public IActionResult GetDoc(string docNo)
+        {
+            ReturnResult<SalesRMAReturn> rr = new ReturnResult<SalesRMAReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            SalesRMAApiVM vm = Wtm.CreateVM<SalesRMAApiVM>();
+            rr.Entity = vm.GetDoc(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            var ret = Ok(rr);
+            return ret;
         }
     }
 }
