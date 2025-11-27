@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
@@ -42,6 +43,65 @@ namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
         public override void DoDelete()
         {
             base.DoDelete();
+        }
+
+        /// <summary>
+        /// 获取单据列表
+        /// </summary>
+        /// <param name="type">0-待收货，1-待审核</param>
+        /// <returns></returns>
+        public List<SalesRMAReturn> GetList(int type = 0)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            if (whid == Guid.Empty)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录2");
+                return null;
+            }
+            if (type != 0 && type != 1)
+            {
+                MSD.AddModelError("", "参数错误");
+                return null;
+            }
+            List<SalesRMAReturn> list = new List<SalesRMAReturn>();
+            Expression<Func<SalesRMA, bool>> queryable;
+            if (type == 0)  // 待收货（未全部收货）。需匹配登录用户的存储地点
+            {
+                queryable = x => (x.Status == Model.SalesRMAStatusEnum.NotReceive
+                    || x.Status == Model.SalesRMAStatusEnum.PartReceive)
+                    && x.SalesRMALine_RMAId.Any(y => y.WareHouseId == whid);
+            }
+            else
+            {
+                queryable = x => x.Status == Model.SalesRMAStatusEnum.AllReceive
+                    && x.SalesRMALine_RMAId.Any(y => y.WareHouseId == whid);
+            }
+            list = DC.Set<SalesRMA>()
+               .Where(queryable)
+               .AsNoTracking()
+               .Select(x => new SalesRMAReturn
+               {
+                   ID = x.ID,
+                   DocNo = x.DocNo,
+                   DocType = x.DocType,
+                   Status = x.Status.GetEnumDisplayName(),
+                   BusinessDate = ((DateTime)x.BusinessDate).ToString("yyyy-MM-dd"),
+                   Customer = x.Customer.Name,
+                   SumQty = (int)(x.SalesRMALine_RMAId.Sum(y => y.Qty) ?? 0),
+                   CreateTime = x.CreateTime
+               }).OrderByDescending(x => x.CreateTime).ToList();
+            if (list.Count > 50)
+            {
+                // 只返回前50条
+                list = list.Take(50).ToList();
+            }
+            return list;
         }
 
         /// <summary>

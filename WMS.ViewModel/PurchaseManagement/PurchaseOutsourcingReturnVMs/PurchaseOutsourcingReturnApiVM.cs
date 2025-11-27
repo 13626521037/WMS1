@@ -69,7 +69,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
                 MSD.AddModelError("", "登录信息已过期，请重新登录2");
                 return null;
             }
-            if (type != 0 && type != 1 && type != 2)
+            if (type != 0 && type != 1)
             {
                 MSD.AddModelError("", "参数错误");
                 return null;

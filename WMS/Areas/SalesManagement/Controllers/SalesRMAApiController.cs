@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,6 +23,26 @@ namespace WMS.Controllers
     [Route("api/SalesRMA")]
     public partial class SalesRMAApiController : BaseApiController
     {
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList(int type)
+        {
+            ReturnResult<List<SalesRMAReturn>> rr = new ReturnResult<List<SalesRMAReturn>>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            SalesRMAApiVM vm = Wtm.CreateVM<SalesRMAApiVM>();
+            rr.Entity = vm.GetList(type);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
         [ActionDescription("创建单据（ERP调用）")]
         [HttpPost("Create")]
         public IActionResult Create(SalesRMA entity)
