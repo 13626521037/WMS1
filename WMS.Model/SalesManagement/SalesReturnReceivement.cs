@@ -67,6 +67,11 @@ namespace WMS.Model.SalesManagement
         [InverseProperty("ReturnReceivement")]
         public List<SalesReturnReceivementLine> SalesReturnReceivementLine_ReturnReceivement { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncOrganization { get; set; }
+
+        [NotMapped]
+        public string SyncCustomer { get; set; }
+    }
 
 }

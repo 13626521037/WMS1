@@ -72,6 +72,11 @@ namespace WMS.Model.SalesManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         public SalesReturnReceivementLineStatusEnum? Status { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncItemMaster { get; set; }
+
+        [NotMapped]
+        public string SyncWareHouse { get; set; }
+    }
 
 }
