@@ -10,6 +10,7 @@ using WMS.Model.SalesManagement;
 using WMS.Model.BaseData;
 using WMS.Model;
 using WMS.Util;
+using Newtonsoft.Json;
 
 
 namespace WMS.Controllers
@@ -80,6 +81,26 @@ namespace WMS.Controllers
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);
+        }
+
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList(int type)
+        {
+            ReturnResult<List<SalesReturnReceivementReturn>> rr = new ReturnResult<List<SalesReturnReceivementReturn>>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            SalesReturnReceivementApiVM vm = Wtm.CreateVM<SalesReturnReceivementApiVM>();
+            rr.Entity = vm.GetList(type);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
         }
     }
 }

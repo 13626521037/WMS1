@@ -53,7 +53,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
         /// <summary>
         /// 获取单据列表
         /// </summary>
-        /// <param name="type">0-待收货，1-待检验，2-待审核</param>
+        /// <param name="type">0-待收货，1-待审核</param>
         /// <returns></returns>
         public List<PurchaseOutsourcingReturnReturn> GetList(int type = 0)
         {
