@@ -1,16 +1,18 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Mvc;
-using WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs;
-using WMS.Model.SalesManagement;
-using WMS.Model.BaseData;
 using WMS.Model;
+using WMS.Model.BaseData;
+using WMS.Model.PurchaseManagement;
+using WMS.Model.SalesManagement;
 using WMS.Util;
-using Newtonsoft.Json;
+using WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs;
+using WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs;
 
 
 namespace WMS.Controllers
@@ -101,6 +103,20 @@ namespace WMS.Controllers
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
+        [ActionDescription("[PDA] 收货操作")]
+        [HttpPost("Receiving")]
+        public IActionResult Receiving(SalesReturnReceivementReceivingPara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            SalesReturnReceivementApiVM vm = Wtm.CreateVM<SalesReturnReceivementApiVM>();
+            vm.Receiving(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
         }
     }
 }

@@ -106,6 +106,20 @@ namespace WMS.SalesManagement.Controllers
             return vm.GetExportData();
         }
 
+        [ActionDescription("取消收货操作")]
+        public IActionResult CancelReceive(string id)
+        {
+            SalesReturnReceivementApiVM vm = Wtm.CreateVM<SalesReturnReceivementApiVM>();
+            vm.CancelReceive(Guid.Parse(id));
+            if (!ModelState.IsValid)
+            {
+                return FFResult().Alert(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().RefreshGridRow(CurrentWindowId);
+            }
+        }
     }
 }
 
