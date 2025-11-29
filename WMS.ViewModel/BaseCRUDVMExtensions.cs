@@ -413,6 +413,10 @@ namespace WMS.ViewModel
         /// <returns></returns>
         public static List<BaseInventory> GetItemInventory<T>(this BaseCRUDVM<T> vm, Guid? itemId, Guid? WhId, string seiban) where T : TopBasePoco, new()
         {
+            if (string.IsNullOrEmpty(seiban))
+            {
+                return GetItemInventory(vm, itemId, WhId);
+            }
             if (itemId == null || WhId == null || itemId == Guid.Empty || WhId == Guid.Empty)
             {
                 return new List<BaseInventory>();
