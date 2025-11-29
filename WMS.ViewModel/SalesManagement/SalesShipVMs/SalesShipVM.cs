@@ -30,6 +30,16 @@ namespace WMS.ViewModel.SalesManagement.SalesShipVMs
 
         }
 
+        public override void DoDelete()
+        {
+            if (Entity.Status != SalesShipStatusEnum.InWh)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许删除");
+                return;
+            }
+            base.DoDelete();
+        }
+
         protected override void InitVM()
         {
             

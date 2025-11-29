@@ -1,10 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using NPOI.SS.Formula.Functions;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
+using WalkingTec.Mvvm.Core;
 using WMS.Model;
 
 namespace WMS.Model._Admin
@@ -53,6 +54,21 @@ namespace WMS.Model._Admin
         /// </summary>
         [NotMapped]
         public object AllDatas { get; set; }
+
+        /// <summary>
+        /// 获取编码和名称
+        /// </summary>
+        /// <returns></returns>
+        public string CodeAndName
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(Name))
+                    return Code;
+                else
+                    return $"【{Code}】 {Name}";
+            }
+        }
 	}
 
 }

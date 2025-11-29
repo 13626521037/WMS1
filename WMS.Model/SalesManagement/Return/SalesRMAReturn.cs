@@ -7,7 +7,7 @@ using WalkingTec.Mvvm.Core;
 using WMS.Model.BaseData;
 using WMS.Model.SalesManagement;
 
-namespace WMS.Model.PurchaseManagement
+namespace WMS.Model.SalesManagement
 {
     public class SalesRMAReturn
     {

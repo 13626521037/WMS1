@@ -29,6 +29,15 @@ namespace WMS.ViewModel.SalesManagement.SalesRMAVMs
             SalesRMALineRMAIdList.DetailGridPrix = "Entity.SalesRMALine_RMAId";
         }
 
+        public override void DoDelete()
+        {
+            if (Entity.Status != SalesRMAStatusEnum.NotReceive)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许删除");
+                return;
+            }
+            base.DoDelete();
+        }
         protected override void InitVM()
         {
             SalesRMALineRMAIdList.CopyContext(this);

@@ -57,5 +57,29 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
+        [ActionDescription("扫码获取单据（收货）")]
+        [HttpPost("GetDoc")]
+        public IActionResult GetDoc(string docNo)
+        {
+            ReturnResult<SalesReturnReceivementReturn> rr = new ReturnResult<SalesReturnReceivementReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            SalesReturnReceivementApiVM vm = Wtm.CreateVM<SalesReturnReceivementApiVM>();
+            rr.Entity = vm.GetDoc(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
     }
 }

@@ -31,6 +31,8 @@ namespace WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs
         [Display(Name = "_Model._SalesReturnReceivement._Customer")]
         public Guid? CustomerId { get; set; }
         public List<ComboSelectListItem> AllCustomers { get; set; }
+        [Display(Name = "_Model._SalesReturnReceivement._Customer")]
+        public string Customer { get; set; }
         [Display(Name = "_Model._SalesReturnReceivement._Status")]
         public SalesReturnReceivementStatusEnum? Status { get; set; }
         [Display(Name = "_Model._SalesReturnReceivement._SourceSystemId")]

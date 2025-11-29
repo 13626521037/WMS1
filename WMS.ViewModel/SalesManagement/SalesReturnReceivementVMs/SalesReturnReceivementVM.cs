@@ -41,6 +41,16 @@ namespace WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs
 
         }
 
+        public override void DoDelete()
+        {
+            if (Entity.Status != SalesReturnReceivementStatusEnum.NotReceive)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许删除");
+                return;
+            }
+            base.DoDelete();
+        }
+
         public override async Task DoAddAsync()        
         {
             
