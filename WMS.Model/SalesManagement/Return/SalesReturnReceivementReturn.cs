@@ -82,6 +82,7 @@ namespace WMS.Model.SalesManagement
                             ToBeInWhQty = line.ToBeInWhQty,
                             ReceiveQty = line.ReceiveQty,
                             InWhQty = line.InWhQty,
+                            SrcDocNo = line.SrcDocNo,
                         });
                     }
                 }
@@ -150,6 +151,8 @@ namespace WMS.Model.SalesManagement
         public string Status { get; set; }
 
         public int? StatusValue { get; set; }
+
+        public string SrcDocNo { get; set; }
 
         public List<SalesReturnReceivementReturnSubLine> SubLines { get; set; }
 
