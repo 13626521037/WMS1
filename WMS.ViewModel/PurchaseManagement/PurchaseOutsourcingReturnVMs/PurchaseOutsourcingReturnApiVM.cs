@@ -488,7 +488,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs
                             MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{barcode.Code}”条码与行物料不匹配");
                             return;
                         }
-                        if (barcode.DocNo != doc.DocNo && barcode.DocNo != line.SrcDocNo)
+                        if (barcode.DocNo != doc.DocNo)
                         {
                             MSD.AddModelError("", $"行“{line.DocLineNo}”，子行“{barcode.Code}”条码与单据不匹配");
                             return;
