@@ -11,7 +11,6 @@ using WMS.Model.BaseData;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.SalesManagement;
 using WMS.Util;
-using WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingReturnVMs;
 using WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs;
 
 
@@ -85,6 +84,31 @@ namespace WMS.Controllers
             return Ok(rr);
         }
 
+        [ActionDescription("扫码获取单据（审核）")]
+        [HttpPost("GetDocForApprove")]
+        public IActionResult GetDocForApprove(string docNo)
+        {
+            ReturnResult<SalesReturnReceivementReturn> rr = new ReturnResult<SalesReturnReceivementReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            SalesReturnReceivementApiVM vm = Wtm.CreateVM<SalesReturnReceivementApiVM>();
+            rr.Entity = vm.GetDocForApprove(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
         [ActionDescription("获取单据列表")]
         [HttpPost("GetList")]
         public IActionResult GetList(int type)
@@ -112,6 +136,20 @@ namespace WMS.Controllers
             ReturnResult rr = new ReturnResult();
             SalesReturnReceivementApiVM vm = Wtm.CreateVM<SalesReturnReceivementApiVM>();
             vm.Receiving(data);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("[PDA] 审核单据")]
+        [HttpPost("ApproveAndPutaway")]
+        public IActionResult ApproveAndPutaway(SalesReturnReceivementApprovePara data)
+        {
+            ReturnResult rr = new ReturnResult();
+            SalesReturnReceivementApiVM vm = Wtm.CreateVM<SalesReturnReceivementApiVM>();
+            vm.ApproveAndPutaway(data);
             if (!ModelState.IsValid)
             {
                 rr.SetFail(ModelState.GetErrorJson().GetFirstError());

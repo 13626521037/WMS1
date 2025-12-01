@@ -72,6 +72,9 @@ namespace WMS.Model.PurchaseManagement
         [Comment("状态")]
         [Required(ErrorMessage = "Validate.{0}required")]
         public PurchaseOutsourcingReturnLineStatusEnum? Status { get; set; }
+        [Display(Name = "来源单据号")]
+        [Comment("来源单据号")]
+        public string SrcDocNo { get; set; }
 
         [NotMapped]
         public string SyncItemMaster { get; set; }
