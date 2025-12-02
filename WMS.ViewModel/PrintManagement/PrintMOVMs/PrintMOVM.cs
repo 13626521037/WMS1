@@ -135,7 +135,7 @@ namespace WMS.ViewModel.PrintManagement.PrintMOVMs
             // 对每一张标签生成条码记录
             BaseBarCodeVM barCodeVM = Wtm.CreateVM<BaseBarCodeVM>();
             //string barcode = barCodeVM.CreateBarCode(false, item.Code, qty, Entity.DocNo, 0, item.Organization.Code);
-            List<(string, decimal)> barcodes = barCodeVM.CreateBarCodes(item.Code, qtys, Entity.DocNo, 0, item.Organization.Code);
+            List<(string, decimal)> barcodes = barCodeVM.CreateBarCodes(item.Code, qtys, Entity.DocNo, 0, item.Organization.Code, seiban: Entity.Seiban);
             if (!MSD.IsValid)
             {
                 return "";

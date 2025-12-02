@@ -138,7 +138,7 @@ namespace WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs
             }
 
             SalesReturnReceivement doc = DC.Set<SalesReturnReceivement>()
-                .Where(x => x.DocNo == docNo)
+                .Where(x => x.DocNo == docNo || x.SalesReturnReceivementLine_ReturnReceivement.Any(y => y.SrcDocNo == docNo))
                 .Include(x => x.Organization)
                 .Include(x => x.Customer)
                 .Include(x => x.SalesReturnReceivementLine_ReturnReceivement)
@@ -206,7 +206,7 @@ namespace WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs
                     return null;
                 }
                 doc = DC.Set<SalesReturnReceivement>()
-                    .Where(x => x.DocNo == docNo)
+                    .Where(x => x.DocNo == docNo || x.SalesReturnReceivementLine_ReturnReceivement.Any(y => y.SrcDocNo == docNo))
                     .Include(x => x.Organization)
                     .Include(x => x.Customer)
                     .Include(x => x.SalesReturnReceivementLine_ReturnReceivement)
@@ -251,7 +251,7 @@ namespace WMS.ViewModel.SalesManagement.SalesReturnReceivementVMs
             }
 
             SalesReturnReceivement doc = DC.Set<SalesReturnReceivement>()
-                .Where(x => x.DocNo == docNo)
+                .Where(x => x.DocNo == docNo || x.SalesReturnReceivementLine_ReturnReceivement.Any(y => y.SrcDocNo == docNo))
                 .Include(x => x.Organization)
                 .Include(x => x.Customer)
                 .Include(x => x.SalesReturnReceivementLine_ReturnReceivement)

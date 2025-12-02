@@ -312,7 +312,7 @@ namespace WMS.ViewModel.InventoryManagement.InventoryTransferOutDirectVMs
                         BaseBarCode barCode = DC.Set<BaseBarCode>().Where(x => x.Sn == inv.SerialNumber).FirstOrDefault();
                         if (barCode == null)
                         {
-                            barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], docNo: entity.DocNo, orgCode: inWh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber);
+                            barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], docNo: entity.DocNo, orgCode: inWh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber, seiban: inv.Seiban);
                         }
                         else
                         {

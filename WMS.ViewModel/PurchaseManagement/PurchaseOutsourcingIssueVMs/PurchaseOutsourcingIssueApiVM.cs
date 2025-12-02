@@ -730,7 +730,7 @@ namespace WMS.ViewModel.PurchaseManagement.PurchaseOutsourcingIssueVMs
                         BaseBarCode barCode = DC.Set<BaseBarCode>().Where(x => x.Sn == inv.SerialNumber).FirstOrDefault();
                         if (barCode == null)
                         {
-                            barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], orgCode: wh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber);
+                            barCodeVM.CreateBarCode(true, inv.ItemMaster.Code, invsQty[inv], orgCode: wh.Organization.Code, sourceType: (int)inv.ItemSourceType, barCode: inv.SerialNumber, seiban: inv.Seiban);
                         }
                         else
                         {

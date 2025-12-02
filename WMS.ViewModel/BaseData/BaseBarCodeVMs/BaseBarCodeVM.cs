@@ -76,7 +76,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         /// <param name="orgCode"></param>
         /// <param name="sourceType"></param>
         /// <returns></returns>
-        public string CreateBarCode(bool onlyCode, string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, string barCode = "", BaseBarCode entity = null, string batchNumber = "")
+        public string CreateBarCode(bool onlyCode, string itemCode, decimal qty, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, string barCode = "", BaseBarCode entity = null, string batchNumber = "", string seiban = "")
         {
             MSD.Clear();
             if (sourceType != 3 && sourceType != 1)
@@ -125,6 +125,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                 Qty = qty,
                 ItemId = itemMaster.ID,
                 BatchNumber = batchNumber,
+                Seiban = seiban,
                 ExtendedFields1 = entity?.ExtendedFields1,
                 ExtendedFields2 = entity?.ExtendedFields2,
                 ExtendedFields3 = entity?.ExtendedFields3,
@@ -161,7 +162,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
         /// <param name="orgCode"></param>
         /// <param name="sourceType"></param>
         /// <returns></returns>
-        public List<(string, decimal)> CreateBarCodes(string itemCode, List<decimal> qtys, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, BaseBarCode entity = null, string batchNumber = "")
+        public List<(string, decimal)> CreateBarCodes(string itemCode, List<decimal> qtys, string docNo = "", int docLineNo = 0, string orgCode = "", int sourceType = 3, BaseBarCode entity = null, string batchNumber = "", string seiban = "")
         {
             MSD.Clear();
             if (sourceType != 3 && sourceType != 1)
@@ -221,6 +222,7 @@ namespace WMS.ViewModel.BaseData.BaseBarCodeVMs
                     Qty = qty,
                     ItemId = itemMaster.ID,
                     BatchNumber = batchNumber,
+                    Seiban = seiban,
                     ExtendedFields1 = entity?.ExtendedFields1,
                     ExtendedFields2 = entity?.ExtendedFields2,
                     ExtendedFields3 = entity?.ExtendedFields3,
