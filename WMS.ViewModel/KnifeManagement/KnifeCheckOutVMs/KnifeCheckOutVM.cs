@@ -760,6 +760,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 var tempCombineKnifeNo = $"{(int)inLedgerInventory.ItemSourceType}@{inLedgerInventory.ItemMaster.Code}@{inLedgerInventory.Qty.TrimZero()}@{inLedgerInventory.SerialNumber}";
                                 //拆分掉成数量为1的list 
                                 var tempSplitInventorys =inventorySplitSingleVM.Save(inLedgerInventory.ID,true,"");
+                                if (!MSD.IsValid)
+                                {
+                                    return ;
+                                }
                                 //加到一会要生成杂发单里的库存信息list里去
                                 inLedgerTotalSplitInventorys.AddRange(tempSplitInventorys);
                                 //加到一会要生成组合单的list里
@@ -1002,7 +1006,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                 {
                     MSD.AddModelError("", $"未找到{serialNumber}的库存日志信息");
                     return null;
-                }*///允许为空 不报错
+                }*/
+                
                 if (log_temp!= null)
                 {
                     //找来源的采购收货收货  不一定有
@@ -1010,7 +1015,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     {
                         if (log_temp.OperationType == OperationTypeEnum.InventorySplitCreate|| log_temp.OperationType == OperationTypeEnum.InventorySplitSingleCreate)//如果是拆行或者拆零拆出来的  找到上一层继续循环
                         {
-                            serialNumber_temp = log_temp.SourceInventory.SerialNumber;
+                            serialNumber_temp = log_temp.SourceInventory.SerialNumber;//可能会出问题 有目标库存信息未必有来源库存信息 会空指针异常 | 不会有问题  已经是判定为拆零/拆分单了 一定会有来源库存信息  
                             log_temp = DC.Set<BaseInventoryLog>()
                                 .Include(x => x.SourceInventory)
                                 .Include(x => x.TargetInventory)
@@ -1030,7 +1035,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                         U9RcvLineId = DC.Set<PurchaseReceivementLine>().Where(X => X.ID == RcvLineId).FirstOrDefault().SourceSystemId;//采购收货行id对应每张条码
                         return U9RcvLineId;
                     }//出了循环 为空 说明是没有采购收货
-                    else if (log_temp == null)
+                    else 
                     {
                         return "";
                     }
