@@ -1022,6 +1022,10 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                                 .Where(x => x.TargetInventory.SerialNumber == serialNumber_temp)
                                 .OrderBy(x => x.CreateTime)   //升序 取最早的记录
                                 .FirstOrDefault();
+                            if(log_temp == null)
+                            {
+                                break;
+                            }
                             continue;
                         }
                         //其他存储地点调入/重新打条码的杂收/重新打条码的盘盈  不能定位 没有采购收货行
