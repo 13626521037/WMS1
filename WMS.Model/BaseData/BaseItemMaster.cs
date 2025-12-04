@@ -3,15 +3,16 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
+using WalkingTec.Mvvm.Core;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
-using WMS.Model.PurchaseManagement;
 using WMS.Model.InventoryManagement;
 using WMS.Model.KnifeManagement;
 using WMS.Model.PrintManagement;
+using WMS.Model.ProductionManagement;
+using WMS.Model.PurchaseManagement;
 using WMS.Model.SalesManagement;
 
 namespace WMS.Model.BaseData
@@ -174,6 +175,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._SalesReturnReceivementLine._ItemMaster")]
         [InverseProperty("ItemMaster")]
         public List<SalesReturnReceivementLine> SalesReturnReceivementLine_ItemMaster { get; set; }
+        [Display(Name = "_Model._ProductionIssueLine._ItemMaster")]
+        [InverseProperty("ItemMaster")]
+        public List<ProductionIssueLine> ProductionIssueLine_ItemMaster { get; set; }
         /// <summary>
         /// 组织ID
         /// </summary>

@@ -1740,6 +1740,9 @@
 <data name="_Model._BaseOrganization._SalesReturnReceivement_Organization" xml:space="preserve">
 <value>退回收货单</value>
 </data>
+<data name="_Model._BaseOrganization._ProductionIssue_Organization" xml:space="preserve">
+<value>生产领料单</value>
+</data>
 <data name="_Model.BaseUnit" xml:space="preserve">
 <value>单位</value>
 </data>
@@ -1922,6 +1925,9 @@
 </data>
 <data name="_Model._BaseWareHouse._SalesReturnReceivementLine_WareHouse" xml:space="preserve">
 <value>退回收货单行</value>
+</data>
+<data name="_Model._BaseWareHouse._ProductionIssueLine_Wh" xml:space="preserve">
+<value>生产领料单行</value>
 </data>
 <data name="_Model.BaseWhArea" xml:space="preserve">
 <value>库区</value>
@@ -2306,6 +2312,9 @@
 </data>
 <data name="_Model._BaseItemMaster._SalesReturnReceivementLine_ItemMaster" xml:space="preserve">
 <value>退回收货单行</value>
+</data>
+<data name="_Model._BaseItemMaster._ProductionIssueLine_ItemMaster" xml:space="preserve">
+<value>生产领料单行</value>
 </data>
 <data name="_Model.BaseInventory" xml:space="preserve">
 <value>库存信息</value>
@@ -6375,6 +6384,9 @@
 <data name="_Model._SalesReturnReceivementLine._Status" xml:space="preserve">
 <value>状态</value>
 </data>
+<data name="_Model._SalesReturnReceivementLine._SrcDocNo" xml:space="preserve">
+<value>来源单据号</value>
+</data>
 <data name="_Model._SalesReturnReceivementLine._SourceSystemId" xml:space="preserve">
 <value>来源系统主键</value>
 </data>
@@ -6394,6 +6406,117 @@
 <value>创建人</value>
 </data>
 <data name="_Model._SalesReturnReceivementLine._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model.ProductionIssue" xml:space="preserve">
+<value>生产领料单</value>
+</data>
+<data name="_Model._ProductionIssue._CreatePerson" xml:space="preserve">
+<value>ERP系统提交人</value>
+</data>
+<data name="_Model._ProductionIssue._Organization" xml:space="preserve">
+<value>组织</value>
+</data>
+<data name="_Model._ProductionIssue._BusinessDate" xml:space="preserve">
+<value>业务日期</value>
+</data>
+<data name="_Model._ProductionIssue._SubmitDate" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._ProductionIssue._DocNo" xml:space="preserve">
+<value>单号</value>
+</data>
+<data name="_Model._ProductionIssue._DocType" xml:space="preserve">
+<value>单据类型</value>
+</data>
+<data name="_Model._ProductionIssue._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._ProductionIssue._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._ProductionIssue._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._ProductionIssue._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._ProductionIssue._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._ProductionIssue._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._ProductionIssue._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._ProductionIssue._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._ProductionIssue._UpdateBy" xml:space="preserve">
+<value>修改人</value>
+</data>
+<data name="_Model._ProductionIssue._ProductionIssueLine_ProductionIssue" xml:space="preserve">
+<value>生产领料单行</value>
+</data>
+<data name="_Model.ProductionIssueLine" xml:space="preserve">
+<value>生产领料单行</value>
+</data>
+<data name="_Model._ProductionIssueLine._ProductionIssue" xml:space="preserve">
+<value>生产领料单</value>
+</data>
+<data name="_Model._ProductionIssueLine._PickListLineNo" xml:space="preserve">
+<value>备料表行号</value>
+</data>
+<data name="_Model._ProductionIssueLine._DocLineNo" xml:space="preserve">
+<value>行号</value>
+</data>
+<data name="_Model._ProductionIssueLine._ItemMaster" xml:space="preserve">
+<value>料品</value>
+</data>
+<data name="_Model._ProductionIssueLine._Qty" xml:space="preserve">
+<value>数量</value>
+</data>
+<data name="_Model._ProductionIssueLine._ToBeOffQty" xml:space="preserve">
+<value>待下架数量</value>
+</data>
+<data name="_Model._ProductionIssueLine._ToBeShipQty" xml:space="preserve">
+<value>待出货数量</value>
+</data>
+<data name="_Model._ProductionIssueLine._OffQty" xml:space="preserve">
+<value>已下架数量</value>
+</data>
+<data name="_Model._ProductionIssueLine._ShippedQty" xml:space="preserve">
+<value>已出货数量</value>
+</data>
+<data name="_Model._ProductionIssueLine._Wh" xml:space="preserve">
+<value>存储地点</value>
+</data>
+<data name="_Model._ProductionIssueLine._Status" xml:space="preserve">
+<value>状态</value>
+</data>
+<data name="_Model._ProductionIssueLine._Memo" xml:space="preserve">
+<value>备注</value>
+</data>
+<data name="_Model._ProductionIssueLine._SourceSystemId" xml:space="preserve">
+<value>来源系统主键</value>
+</data>
+<data name="_Model._ProductionIssueLine._LastUpdateTime" xml:space="preserve">
+<value>最后修改时间</value>
+</data>
+<data name="_Model._ProductionIssueLine._ID" xml:space="preserve">
+<value>ID</value>
+</data>
+<data name="_Model._ProductionIssueLine._CreateTime" xml:space="preserve">
+<value>创建时间</value>
+</data>
+<data name="_Model._ProductionIssueLine._UpdateTime" xml:space="preserve">
+<value>修改时间</value>
+</data>
+<data name="_Model._ProductionIssueLine._CreateBy" xml:space="preserve">
+<value>创建人</value>
+</data>
+<data name="_Model._ProductionIssueLine._UpdateBy" xml:space="preserve">
 <value>修改人</value>
 </data>
 <data name="_Enum._ActionLogTypesEnum._Normal" xml:space="preserve">
@@ -7328,6 +7451,36 @@
 </data>
 <data name="_Enum._SalesReturnReceivementLineStatusEnum._AllInWh" xml:space="preserve">
 <value>全部入库</value>
+</data>
+<data name="_Enum._ProductionIssueStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._ProductionIssueStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._ProductionIssueStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._ProductionIssueStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._ProductionIssueStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
+</data>
+<data name="_Enum._ProductionIssueLineStatusEnum._InWh" xml:space="preserve">
+<value>在库</value>
+</data>
+<data name="_Enum._ProductionIssueLineStatusEnum._PartOff" xml:space="preserve">
+<value>部分下架</value>
+</data>
+<data name="_Enum._ProductionIssueLineStatusEnum._AllOff" xml:space="preserve">
+<value>全部下架</value>
+</data>
+<data name="_Enum._ProductionIssueLineStatusEnum._PartShipped" xml:space="preserve">
+<value>部分出货</value>
+</data>
+<data name="_Enum._ProductionIssueLineStatusEnum._AllShipped" xml:space="preserve">
+<value>全部出货</value>
 </data>
 <data name="_Page._Admin.FrameworkUser.Create" xml:space="preserve">
 <value>新增</value>
@@ -8421,6 +8574,24 @@
 <data name="_Page.SalesManagement.SalesReturnReceivement.BatchEdit" xml:space="preserve">
 <value>批量操作</value>
 </data>
+<data name="_Page.ProductionManagement.ProductionIssue.Create" xml:space="preserve">
+<value>新增</value>
+</data>
+<data name="_Page.ProductionManagement.ProductionIssue.Edit" xml:space="preserve">
+<value>修改</value>
+</data>
+<data name="_Page.ProductionManagement.ProductionIssue.Index" xml:space="preserve">
+<value>生产领料单列表</value>
+</data>
+<data name="_Page.ProductionManagement.ProductionIssue.Details" xml:space="preserve">
+<value>详情</value>
+</data>
+<data name="_Page.ProductionManagement.ProductionIssue.Import" xml:space="preserve">
+<value>导入</value>
+</data>
+<data name="_Page.ProductionManagement.ProductionIssue.BatchEdit" xml:space="preserve">
+<value>批量操作</value>
+</data>
 <data name="Page.详情" xml:space="preserve">
 <value>详情</value>
 </data>
@@ -9090,6 +9261,9 @@
 <data name="Page.ERP系统创建人" xml:space="preserve">
 <value>ERP系统创建人</value>
 </data>
+<data name="Page.备料表行号" xml:space="preserve">
+<value>备料表行号</value>
+</data>
 <data name="_Model._BaseWareHouse._SalesRMALine_WareHouse" xml:space="preserve">
 <value>销售热线_仓库</value>
 </data>
@@ -9210,8 +9384,17 @@
 <data name="_Model._SalesRMA._SalesRMALine_RMAId" xml:space="preserve">
 <value>女售货员</value>
 </data>
+<data name="_Model._SalesRMA._RMAId" xml:space="preserve">
+<value>rmaid</value>
+</data>
 <data name="_Model.SalesRMALine" xml:space="preserve">
 <value>售货员热线</value>
+</data>
+<data name="_Model._SalesReturnReceivement._ReturnReceivement" xml:space="preserve">
+<value>退货接收</value>
+</data>
+<data name="_Model._ProductionIssue._ProductionIssue" xml:space="preserve">
+<value>生产</value>
 </data>
 <data name="_Group.FrameworkUser" xml:space="preserve">
 <value>框架用户</value>
@@ -9398,5 +9581,8 @@
 </data>
 <data name="_Group.SalesReturnReceivement" xml:space="preserve">
 <value>销售退货接收</value>
+</data>
+<data name="_Group.ProductionIssue" xml:space="preserve">
+<value>生产</value>
 </data>
 </root>

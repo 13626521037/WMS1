@@ -1,21 +1,22 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Design;
 using WalkingTec.Mvvm.Core;
 using WalkingTec.Mvvm.Core.Attributes;
-using WMS.Model;
-using System.Collections.Generic;
 using WalkingTec.Mvvm.Core.Extensions;
 using WalkingTec.Mvvm.Core.Models;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
-using WMS.Model.PurchaseManagement;
 using WMS.Model.KnifeManagement;
 using WMS.Model.PrintManagement;
+using WMS.Model.ProductionManagement;
+using WMS.Model.PurchaseManagement;
 using WMS.Model.SalesManagement;
 
 namespace WMS.DataAccess
@@ -139,6 +140,14 @@ namespace WMS.DataAccess
 
         public DbSet<PurchaseOutsourcingReturn> PurchaseOutsourcingReturns { get; set; }
         public DbSet<PurchaseOutsourcingReturnLine> PurchaseOutsourcingReturnLines { get; set; }
+
+        #endregion
+
+        #region 生产管理
+
+        // 生产领料单
+        public DbSet<ProductionIssue> ProductionIssues { get; set; }
+        public DbSet<ProductionIssueLine> ProductionIssueLines { get; set; }
 
         #endregion
 

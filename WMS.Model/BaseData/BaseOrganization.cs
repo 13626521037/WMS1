@@ -3,14 +3,15 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using WalkingTec.Mvvm.Core;
 using System.Text.Json.Serialization;
+using WalkingTec.Mvvm.Core;
 using WMS.Model;
 using WMS.Model._Admin;
 using WMS.Model.BaseData;
-using WMS.Model.PurchaseManagement;
 using WMS.Model.InventoryManagement;
 using WMS.Model.PrintManagement;
+using WMS.Model.ProductionManagement;
+using WMS.Model.PurchaseManagement;
 using WMS.Model.SalesManagement;
 
 namespace WMS.Model.BaseData
@@ -114,6 +115,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._SalesReturnReceivement._Organization")]
         [InverseProperty("Organization")]
         public List<SalesReturnReceivement> SalesReturnReceivement_Organization { get; set; }
+        [Display(Name = "_Model._ProductionIssue._Organization")]
+        [InverseProperty("Organization")]
+        public List<ProductionIssue> ProductionIssue_Organization { get; set; }
     }
 
 }

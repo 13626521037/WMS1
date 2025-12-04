@@ -10,6 +10,7 @@ using WMS.Model._Admin;
 using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.Model.KnifeManagement;
+using WMS.Model.ProductionManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.SalesManagement;
 
@@ -142,6 +143,9 @@ namespace WMS.Model.BaseData
         [Display(Name = "_Model._SalesReturnReceivementLine._WareHouse")]
         [InverseProperty("WareHouse")]
         public List<SalesReturnReceivementLine> SalesReturnReceivementLine_WareHouse { get; set; }
+        [Display(Name = "_Model._ProductionIssueLine._Wh")]
+        [InverseProperty("Wh")]
+        public List<ProductionIssueLine> ProductionIssueLine_Wh { get; set; }
         /// <summary>
         /// U9同步时传递的组织ID
         /// </summary>

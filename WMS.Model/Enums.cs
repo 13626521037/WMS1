@@ -665,7 +665,32 @@ namespace WMS.Model
         [Display(Name = "_Enum._SalesReturnReceivementLineStatusEnum._AllInWh")]
         AllInWh = 4
     }
-
+    public enum ProductionIssueStatusEnum
+    {
+        [Display(Name = "_Enum._ProductionIssueStatusEnum._InWh")]
+        InWh = 0,
+        [Display(Name = "_Enum._ProductionIssueStatusEnum._PartOff")]
+        PartOff = 1,
+        [Display(Name = "_Enum._ProductionIssueStatusEnum._AllOff")]
+        AllOff = 2,
+        [Display(Name = "_Enum._ProductionIssueStatusEnum._PartShipped")]
+        PartShipped = 3,
+        [Display(Name = "_Enum._ProductionIssueStatusEnum._AllShipped")]
+        AllShipped = 4
+    }
+    public enum ProductionIssueLineStatusEnum
+    {
+        [Display(Name = "_Enum._ProductionIssueLineStatusEnum._InWh")]
+        InWh = 0,
+        [Display(Name = "_Enum._ProductionIssueLineStatusEnum._PartOff")]
+        PartOff = 1,
+        [Display(Name = "_Enum._ProductionIssueLineStatusEnum._AllOff")]
+        AllOff = 2,
+        [Display(Name = "_Enum._ProductionIssueLineStatusEnum._PartShipped")]
+        PartShipped = 3,
+        [Display(Name = "_Enum._ProductionIssueLineStatusEnum._AllShipped")]
+        AllShipped = 4
+    }
     public class RefDicNameAttribute : Attribute
     {
         public string Name { get; set; }
