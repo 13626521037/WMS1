@@ -241,11 +241,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                         MSD.AddModelError("", $"{k.SerialNumber}未修磨出库 无法进行修磨入库");
                         return;
                     }
-                    if (k.WhLocation.Locked == true)
+                    //修磨入库检查原来的库位?可以考虑不检查 只检查归还的库位  原库位没有意义
+                    /*if (k.WhLocation.Locked == true)
                     {
                         MSD.AddModelError("", $"{k.SerialNumber}所在的库位{k.WhLocation.Code}已锁定 不可用");
                         return;
                     }
+                    if (k.WhLocation.IsEffective == EffectiveEnum.Ineffective || k.WhLocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"刀具{k.SerialNumber}所在库位{k.WhLocation.Code}无效");
+                        return ;
+                    }*/
                 }
                 //校验:有效性 存储地点 
                 var whlocationIds = info.Lines.Select(x => Guid.Parse(x.WhLocationId)).ToList();
@@ -258,11 +264,18 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindInVMs
                     if (whlocation.WhArea.WareHouseId != whid)
                     {
                         MSD.AddModelError("", $"{whlocation.Name}不属于当前登录存储地点 无法进行操作");
-
                     }
-                   
+                    if (whlocation.Locked == true)
+                    {
+                        MSD.AddModelError("", $"库位{whlocation.Code}已锁定 不可用");
+                        return;
+                    }
+                    if (whlocation.IsEffective == EffectiveEnum.Ineffective || whlocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"库位{whlocation.Code}无效");
+                        return;
+                    }
                 }
-
                 //生成修磨入库单
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm
                 var KnifeGrindInDocNo = DocNoVm.GetSequence("KnifeGrindInRule", tran);//生成归还单单号

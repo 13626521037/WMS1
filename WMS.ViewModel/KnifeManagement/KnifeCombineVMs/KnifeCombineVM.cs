@@ -148,62 +148,6 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCombineVMs
             }
             DC.SaveChanges();
         }
-        /// <summary>
-        /// 组合刀号获取刀具信息 不在这边用了  并到获取刀具信息里去了
-        /// </summary>
-        /// <param name="combineKnifeNo"></param>
-        /// <returns></returns>
-        public List<KnifeItemMasterReturn> GetInfoByCombineknifeNo(string combineKnifeNo)
-        {
-            try
-            {
-                var knifeCombine = DC.Set<KnifeCombine>()
-                   .Include(x => x.KnifeCombineLine_KnifeCombine)
-                       .ThenInclude(x => x.Knife)
-                              .ThenInclude(x => x.ItemMaster)
-                   .Include(x => x.KnifeCombineLine_KnifeCombine)
-                        .ThenInclude(x => x.Knife)
-                               .ThenInclude(x => x.CurrentCheckOutBy)
-                                   .ThenInclude(x => x.Department)
-                   .FirstOrDefault(x => x.CombineKnifeNo == combineKnifeNo && x.Status == KnifeOrderStatusEnum.Approved);
-                if(knifeCombine is null)
-                {
-                    MSD.AddModelError("", "未检测到有效的组合刀号 检查是否已关闭");
-                    return null;
-                }
-                var knifes = knifeCombine
-                    .KnifeCombineLine_KnifeCombine
-                    .Select(x => x.Knife)
-                    .ToList();
-                var result = new List<KnifeItemMasterReturn>();
-                foreach (var knife in knifes)
-                {
-                    result.Add(new KnifeItemMasterReturn
-                    {
-                        IsNew = false,
-                        ItemID = knife.ItemMaster.ID.ToString(),
-                        ItemName = knife.ItemMaster.Name.ToString(),
-                        ItemCode = knife.ItemMaster.Code,
-                        SPECS = knife.ItemMaster.SPECS,
-                        Qty = 1,
-                        KnifeID = knife.ID.ToString(),
-                        SerialNumber = knife.SerialNumber,
-                        bar =  knife.BarCode   ,
-                        DeptName = knife.CurrentCheckOutBy.Department.Name,
-                        CheckOutByName = knife.CurrentCheckOutBy.Name,
-                        CheckOutByID = knife.CurrentCheckOutBy.ID.ToString(),
-                    });
-                }
-                return result;
-            }
-            catch (Exception e)
-            {
-                MSD.AddModelError("", $"获取组合刀具信息失败{e.Message}");
-                return null;
-            }
-           
-
-        }
 
 
 

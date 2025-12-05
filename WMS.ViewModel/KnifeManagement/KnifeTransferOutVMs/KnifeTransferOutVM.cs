@@ -160,6 +160,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferOutVMs
                         MSD.AddModelError("", $"{knife.SerialNumber}所在的库位{knife.WhLocation.Code}已锁定 不可用");
                         return;
                     }
+                    if (knife.WhLocation.IsEffective == EffectiveEnum.Ineffective || knife.WhLocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"刀具{knife.SerialNumber}所在库位{knife.WhLocation.Code}无效");
+                        return ;
+                    }
                 }
                 //给调出单vm赋值
                 var handledBy = DC.Set<FrameworkUser>().FirstOrDefault(x => x.ITCode == LoginUserInfo.ITCode);//经办人

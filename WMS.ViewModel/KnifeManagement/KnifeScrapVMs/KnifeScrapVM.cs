@@ -173,6 +173,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeScrapVMs
                         MSD.AddModelError("", $"{knife.SerialNumber}所在的库位{knife.WhLocation.Code}已锁定 不可用");
                         return;
                     }
+                    if (knife.WhLocation.IsEffective == EffectiveEnum.Ineffective || knife.WhLocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"刀具所在库位{knife.WhLocation.Code}无效");
+                        return ;
+                    }
                 }
                 //校验通过 初始化阶段
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm

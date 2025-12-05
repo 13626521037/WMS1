@@ -262,9 +262,19 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                    
                     foreach (var w in whLocations)
                     {
+                        if (w.WhArea.WareHouseId != whid)
+                        {
+                            MSD.AddModelError("", $"归还库位{w.Code}不属于当前存储地点 不可操作");
+                            return;
+                        }
                         if (w.Locked == true)
                         {
                             MSD.AddModelError("", $"库位{w.Code}已锁定 不可进行操作");
+                            return;
+                        }
+                        if (w.IsEffective == EffectiveEnum.Ineffective || w.AreaType != WhLocationEnum.Normal)
+                        {
+                            MSD.AddModelError("", $"库位{w.Code}无效");
                             return;
                         }
                         if (w.Code.Contains("A9999999"))//不良退回库位
@@ -272,11 +282,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckInVMs
                             MSD.AddModelError("", $"{w.Code}是不良退回库位 不可进行操作");
                             return;
                         }
-                        if (w.WhArea.WareHouseId != whid)
-                        {
-                            MSD.AddModelError("", $"{w.Code}不属于当前存储地点 不可");
-                            return;
-                        }
+                        
+                        
                     }
 
                 }

@@ -227,6 +227,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindOutVMs
                         MSD.AddModelError("", $"{k.SerialNumber}所在的库位{k.WhLocation.Code}已锁定 不可用");
                         return;
                     }
+                    if (k.WhLocation.IsEffective == EffectiveEnum.Ineffective || k.WhLocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"刀具{k.SerialNumber}所在库位{k.WhLocation.Code}无效");
+                        return ;
+                    }
                 }
                 //生成修磨出库单
                 var DocNoVm = Wtm.CreateVM<BaseSequenceDefineVM>();//单号vm

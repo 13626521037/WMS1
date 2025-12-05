@@ -265,7 +265,7 @@ namespace WMS.Controllers
 
 
 
-        [ActionDescription("获取所有生产部门")]
+        [ActionDescription("获取刀具中心下的所有生产部门")]
         [HttpPost("GetProductDept")]
         public ActionResult GetProductDept()
         {
@@ -308,7 +308,7 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
-        //2025-08-08 老的两个获取刀信息删除
+        //2025-08-08 删除老的两个分开的获取新老刀信息接口
         /*删除[ActionDescription("领用时通过条码获取新老刀刀具信息")]
         [HttpPost("GetNewAndOldKnifeInfoByBar")]
         public ActionResult GetNewAndOldKnifeInfoByBar(bool isNew, string bar)
@@ -352,7 +352,27 @@ namespace WMS.Controllers
 
             return Ok(rr);
         }*/
-        
+
+        //2025.12.4 删除此接口 组合刀号获取信息的方式已经合并了
+        /*[ActionDescription("通过组合刀号获取刀具信息列表")]//还有归还人信息
+        [HttpPost("GetInfoByCombineknifeNo")]
+        public ActionResult GetInfoByCombineknifeNo(string CombineKnifeNo)
+        {
+            ReturnResult<List<KnifeItemMasterReturn>> rr = new ReturnResult<List<KnifeItemMasterReturn>>();//扫描组合刀号返回信息 是多条刀的信息
+            var knifeCombineVM = Wtm.CreateVM<KnifeCombineVM>();
+
+            rr.Entity = knifeCombineVM.GetInfoByCombineknifeNo(CombineKnifeNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail("扫描组合刀号获取信息失败:" + ModelState.GetErrorJson().GetFirstError());
+            }
+
+            return Ok(rr);
+
+        }*/
+
+
         [ActionDescription("获取刀具信息")]
         [HttpPost("GetKnifeInfoByBar")]
         public ActionResult GetKnifeInfoByBar(string bar ,int type)//0领用  1归还 2报废 3替换 4调出 5调入 6移库 7修磨申请 8修磨出库 9修磨入库
@@ -379,23 +399,7 @@ namespace WMS.Controllers
             }
         }
         
-        [ActionDescription("通过组合刀号获取刀具信息列表")]//还有归还人信息
-        [HttpPost("GetInfoByCombineknifeNo")]
-        public ActionResult GetInfoByCombineknifeNo(string CombineKnifeNo)
-        {
-            ReturnResult<List<KnifeItemMasterReturn>> rr = new ReturnResult<List<KnifeItemMasterReturn>>();//扫描组合刀号返回信息 是多条刀的信息
-            var knifeCombineVM = Wtm.CreateVM<KnifeCombineVM>();
 
-            rr.Entity = knifeCombineVM.GetInfoByCombineknifeNo(CombineKnifeNo);
-            if (!ModelState.IsValid)
-            {
-                rr.Entity = null;
-                rr.SetFail("扫描组合刀号获取信息失败:" + ModelState.GetErrorJson().GetFirstError());
-            }
-
-            return Ok(rr);
-
-        }
 
 
 
@@ -423,7 +427,7 @@ namespace WMS.Controllers
                     return Ok(rr);
 
                 }
-                if (vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count != 0)//只领低价值刀具
+                if (vm.Entity.KnifeCheckOutLine_KnifeCheckOut.Count != 0)//只领低价值刀具就不生成领用单
                 {
                     vm.DoAdd();
                 }

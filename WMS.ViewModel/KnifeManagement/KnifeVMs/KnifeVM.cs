@@ -219,6 +219,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             MSD.AddModelError("", $"刀具{oldknife.SerialNumber}的库位{oldknife.WhLocation.Code}已锁定 不可用");
                             return;
                     }
+                    if (oldknife.WhLocation.IsEffective == EffectiveEnum.Ineffective || oldknife.WhLocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"刀具{oldknife.SerialNumber}所在库位{oldknife.WhLocation.Code}无效");
+                        return ;
+                    }
                     if (oldknife.WhLocation.Code.Contains("A9999999"))//不良退回库位
                     {
                         MSD.AddModelError("", $"此条码所在库位为不良退回库位 不可获取刀具信息");
@@ -264,6 +269,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             MSD.AddModelError("", "此条码所在存储地点与当前登录存储地点不同 不可用");
                             return;
                         }
+                        if (inventory.WhLocation.IsEffective == EffectiveEnum.Ineffective || inventory.WhLocation.AreaType != WhLocationEnum.Normal)
+                        {
+                            MSD.AddModelError("", $"库存{inventory.SerialNumber}所在库位{inventory.WhLocation.Code}无效");
+                            return ;
+                        }
                         if (inventory.WhLocation.Locked == true)
                         {
                             MSD.AddModelError("", $"条码{inventory.SerialNumber}的库位{inventory.WhLocation.Code}已锁定 不可用");
@@ -300,6 +310,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             MSD.AddModelError("", $"刀具{newknife.SerialNumber}的库位{newknife.WhLocation.Code}已锁定 不可用");
                             return;
                         }
+                        if (newknife.WhLocation.IsEffective == EffectiveEnum.Ineffective || newknife.WhLocation.AreaType != WhLocationEnum.Normal)
+                        {
+                            MSD.AddModelError("", $"刀具{newknife.SerialNumber}所在库位{newknife.WhLocation.Code}无效");
+                            return;
+                        }
                         if (newknife.WhLocation.Code.Contains("A9999999"))//不良退回库位
                         {
                             MSD.AddModelError("", $"此条码所在库位为不良退回库位 不可获取刀具信息");
@@ -321,6 +336,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     if (whlocation.Locked == true)
                     {
                         MSD.AddModelError("", $"库位{whlocation.Code}已锁定 不可用");
+                        return;
+                    }
+                    if (whlocation.IsEffective == EffectiveEnum.Ineffective || whlocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"归还库位{whlocation.Code}无效");
                         return;
                     }
                     if (whlocation.WhArea.WareHouseId != whid)
@@ -702,6 +722,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         MSD.AddModelError("", $"库位{whLocation.Code}已锁定 不可用");
                         return;
                     }
+                    if (whLocation.IsEffective == EffectiveEnum.Ineffective || whLocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"目标库位{whLocation.Code}无效");
+                        return ;
+                    }
                 }
                 
                 //3.2 刀具 库位都是当前的存储地点  状态都是在库
@@ -729,6 +754,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                     {
                         MSD.AddModelError("", $"{tempKnife.SerialNumber}所在的库位{tempKnife.WhLocation.Code}已锁定 不可用");
                         return;
+                    }
+                    if (tempKnife.WhLocation.IsEffective == EffectiveEnum.Ineffective || tempKnife.WhLocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"刀具{tempKnife.SerialNumber}所在库位{tempKnife.WhLocation.Code}无效");
+                        return ;
                     }
                 }
 
@@ -934,6 +964,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 }
                 Guid whid;//当前pda持有者(仓管员)的存储地点
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+                BaseWareHouse whid_WareHouse = DC.Set<BaseWareHouse>().FirstOrDefault(x => x.ID == whid);
                 #endregion
                 #region 校验输入参数非空
                 if (string.IsNullOrEmpty(bar))
@@ -979,7 +1010,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         inventory=DC.Set<BaseInventory>()
                             .Include(x => x.WhLocation).ThenInclude(x => x.WhArea).ThenInclude(x => x.WareHouse)
                             .Include(x => x.ItemMaster).ThenInclude(x => x.ItemCategory)
-                            .Where(x => x.IsAbandoned == false && x.Qty>0)//不失效 数量大于零  条码相等
+                            .Where(x => x.IsAbandoned == false && x.Qty>0 )//非作废 数量大于零  条码相等 
                             .Where(x=> (((int)x.ItemSourceType).ToString() + "@" + x.ItemMaster.Code + "@" + ((int)x.Qty).ToString() + "@" + x.SerialNumber)==bar)
                             .FirstOrDefault();
                         if (inventory != null)
@@ -1000,12 +1031,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         #region 校验
                         if (knife.WhLocation.WhArea.WareHouse.ID != whid)
                         {
-                            MSD.AddModelError("", $"刀具所在存储地点与当前登录存储地点不同");
+                            MSD.AddModelError("", $"刀具所在存储地点{knife.WhLocation.WhArea.WareHouse.Code}与当前登录存储地点{whid_WareHouse.Code}不同");
                             return null;
                         }
                         if (knife.WhLocation.Locked == true)
                         {
-                            MSD.AddModelError("", $"刀具所在库位已锁定");
+                            MSD.AddModelError("", $"刀具所在库位{knife.WhLocation.Code}已锁定");
+                            return null;
+                        }
+                        if (knife.WhLocation.IsEffective == EffectiveEnum.Ineffective||knife.WhLocation.AreaType!= WhLocationEnum.Normal)
+                        {
+                            MSD.AddModelError("", $"刀具所在库位{knife.WhLocation.Code}无效");
                             return null;
                         }
                         if (knife.WhLocation.Code .Contains( "A9999999"))//不良退回库位
@@ -1162,6 +1198,8 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         //库位锁定
                         //非当前登录存储地点
                         //非不良退回库位
+
+                        //非作废和数量大于0的要求 在搜索时已经做了 这里就不加了
                         if (inventory.FrozenStatus == FrozenStatusEnum.Freezed)
                         {
                             MSD.AddModelError("", $"此库存信息已被冻结");
@@ -1169,12 +1207,17 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                         }
                         if (inventory.WhLocation.Locked == true)
                         {
-                            MSD.AddModelError("", $"此库存信息所在库位已锁定");
+                            MSD.AddModelError("", $"此库存信息所在库位{inventory.WhLocation.Code}已锁定");
+                            return null;
+                        }
+                        if (inventory.WhLocation.IsEffective == EffectiveEnum.Ineffective || inventory.WhLocation.AreaType != WhLocationEnum.Normal)
+                        {
+                            MSD.AddModelError("", $"库存信息所在库位{inventory.WhLocation.Code}无效");
                             return null;
                         }
                         if (inventory.WhLocation.WhArea.WareHouse.ID != whid)
                         {
-                            MSD.AddModelError("", $"此库存信息所在存储地点与当前登录存储地点不同");
+                            MSD.AddModelError("", $"此库存信息所在存储地点{inventory.WhLocation.WhArea.WareHouse.Code}与当前登录存储地点{whid_WareHouse.Code}不同");
                             return null;
                         }
                         if (inventory.WhLocation.Code.Contains("A9999999"))//不良退回库位
@@ -1182,6 +1225,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             MSD.AddModelError("", $"此库存信息所在库位为不良退回库位 不可获取刀具信息");
                             return null;
                         }
+               
                         #endregion
                         #region 赋值
                         var inventory_KnifeItemMasterReturn = new KnifeItemMasterReturn()
@@ -1265,17 +1309,27 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                             var tempKnife = line.Knife;
                             if (tempKnife.WhLocation.WhArea.WareHouse.ID != whid)
                             {
-                                MSD.AddModelError("", $"刀具所在存储地点与当前登录存储地点不同");
+                                MSD.AddModelError("", $"刀具所在存储地点{tempKnife.WhLocation.WhArea.WareHouse.Code}与当前登录存储地点{whid_WareHouse.Code}不同");
                                 return null;
                             }
                             if (tempKnife.WhLocation.Locked == true)
                             {
-                                MSD.AddModelError("", $"刀具所在库位已锁定");
+                                MSD.AddModelError("", $"刀具所在库位{tempKnife.WhLocation.Code}已锁定");
+                                return null;
+                            }
+                            if (tempKnife.WhLocation.IsEffective == EffectiveEnum.Ineffective || tempKnife.WhLocation.AreaType != WhLocationEnum.Normal)
+                            {
+                                MSD.AddModelError("", $"刀具所在库位{tempKnife.WhLocation.Code}无效");
                                 return null;
                             }
                             if (tempKnife.WhLocation.Code.Contains("A9999999"))//不良退回库位
                             {
                                 MSD.AddModelError("", $"此条码所在库位为不良退回库位 不可获取刀具信息");
+                                return null;
+                            }
+                            if (tempKnife.Status == KnifeStatusEnum.DefectiveReturned)//
+                            {
+                                MSD.AddModelError("", $"此台账刀已不良退回 不可获取刀具信息");
                                 return null;
                             }
                         }

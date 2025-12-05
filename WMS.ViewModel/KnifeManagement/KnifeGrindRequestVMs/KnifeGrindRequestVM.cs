@@ -177,6 +177,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeGrindRequestVMs
                         MSD.AddModelError("", $"{k.SerialNumber}所在的库位{k.WhLocation.Code}已锁定 不可用");
                         return;
                     }
+                    if (k.WhLocation.IsEffective == EffectiveEnum.Ineffective || k.WhLocation.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"刀具{k.SerialNumber}所在库位{k.WhLocation.Code}无效");
+                        return ;
+                    }
                 }
                 //校验通过 进行vm的初始化
                 Entity.DocNo = KnifeGrindRequestDocNo;

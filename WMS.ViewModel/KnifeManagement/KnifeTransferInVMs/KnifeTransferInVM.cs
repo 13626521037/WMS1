@@ -517,7 +517,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                 Guid.TryParse(Wtm.LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);//当前pda持有者(仓管员)的存储地点
                 var transferOut = DC.Set<KnifeTransferOut>()
                     .Include(x => x.KnifeTransferOutLine_KnifeTransferOut)
-                        .ThenInclude(x => x.Knife)
+                        .ThenInclude(x => x.Knife).ThenInclude(x=>x.WhLocation).ThenInclude(x=>x.WhArea).ThenInclude(x=>x.WareHouse)
                     .FirstOrDefault(x => x.DocNo == info.TransferOutDocNo && x.Status == KnifeOrderStatusEnum.Approved && x.ToWhId == whid);
 
                 //1.仓管员当前登录状态
@@ -549,15 +549,16 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     var knife = unCloseKnifes.FirstOrDefault(x=>x.ID.ToString().ToUpper()==line.KnifeId.ToUpper());
                     if(knife is null)
                     {
-                        MSD.AddModelError("", "检测到无效的调出刀具 调入失败");
+                        MSD.AddModelError("", $"检测到无效的调出刀具 调入失败");
                         return;
                     }
                     //库位
                     if (!effectWhLocationIds.Contains(Guid.Parse(line.WhLocationId)))
                     {
-                        MSD.AddModelError("", "检测无效的库位 调入失败");
+                        MSD.AddModelError("", $"检测无效的库位 调入失败");
                         return;
                     }
+                    
                 }
                 //5.调入库位盘点锁定判断
                 var whLocationIds = info.Lines.Select(x => Guid.Parse(x.WhLocationId)).ToList();
@@ -567,6 +568,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeTransferInVMs
                     if (location.Locked == true)
                     {
                         MSD.AddModelError("", $"库位{location.Code}已锁定 不可用");
+                        return;
+                    }
+                    
+                    if (location.IsEffective == EffectiveEnum.Ineffective || location.AreaType != WhLocationEnum.Normal)
+                    {
+                        MSD.AddModelError("", $"库位{location.Code}无效");
                         return;
                     }
                 }

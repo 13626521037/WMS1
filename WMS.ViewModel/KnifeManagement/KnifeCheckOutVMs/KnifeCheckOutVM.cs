@@ -378,7 +378,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .ToList();
                 if(ledgerKnifes.Count!= ledgerKnifesIds.Count)
                 {
-                    MSD.AddModelError("", $"台账刀具信息有误 请检查");
+                    MSD.AddModelError("", $"台账刀具信息有变动 请刷新重试");
                     return;
                 }
                 var inventorySerialNumbers = info.Knifes.Where(x => x.IsNew).Select(x => x.SerialNumber).ToList();
@@ -390,7 +390,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                     .ToList();
                 if (inventorySerialNumbers.Count != inventorys.Count)
                 {
-                    MSD.AddModelError("", $"库存信息有误 请检查");
+                    MSD.AddModelError("", $"库存信息有变动 请刷新重试");
                     return;
                 }
                 var inventoryItemCodes = inventorys.Select(x => x.ItemMaster.Code).Distinct().ToList();//未必有值 可能是空
@@ -439,6 +439,11 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             MSD.AddModelError("", $"刀具{k.SerialNumber}所在库位{k.WhLocation.Code}已锁定 不可进行领用操作");
                             return;
                         }
+                        if (k.WhLocation.IsEffective == EffectiveEnum.Ineffective || k.WhLocation.AreaType != WhLocationEnum.Normal)
+                        {
+                            MSD.AddModelError("", $"刀具{k.SerialNumber}所在库位{k.WhLocation.Code}无效");
+                            return ;
+                        }
                         if (k.WhLocation.Code.Contains("A9999999"))//不良退回库位
                         {
                             MSD.AddModelError("", $"此条码所在库位为不良退回库位 不可操作");
@@ -478,6 +483,12 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
                             MSD.AddModelError("", $"库存信息{i.SerialNumber}所在库位{i.WhLocation.Code}已锁定 不可进行领用操作");
                             return;
                         }
+                        if (i.WhLocation.IsEffective == EffectiveEnum.Ineffective ||i.WhLocation.AreaType != WhLocationEnum.Normal)
+                        {
+                            MSD.AddModelError("", $"库存信息{i.SerialNumber}所在库位{i.WhLocation.Code}不可用");
+                            return;
+                        }
+                        
                         if (i.WhLocation.Code.Contains("A9999999"))//不良退回库位
                         {
                             MSD.AddModelError("", $"此库存信息所在库位为不良退回库位 不可获取刀具信息");
@@ -1063,7 +1074,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeCheckOutVMs
         }
 
         /// <summary>
-        /// 期初刀具信息导入  默认信息正确 不考虑报错  尽量少用
+        /// 期初刀具信息导入  默认信息正确 不完整考虑报错  尽量少用
         /// </summary>
         /// <param name="info"></param>
         /// <param name="tran"></param>
