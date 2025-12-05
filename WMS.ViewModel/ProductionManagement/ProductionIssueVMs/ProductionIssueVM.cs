@@ -15,13 +15,13 @@ namespace WMS.ViewModel.ProductionManagement.ProductionIssueVMs
 {
     public partial class ProductionIssueVM : BaseCRUDVM<ProductionIssue>
     {
-        
+
         public List<string> ProductionManagementProductionIssueFTempSelected { get; set; }
         public ProductionIssueLineProductionIssueDetailListVM ProductionIssueLineProductionIssueList { get; set; }
 
         public ProductionIssueVM()
         {
-            
+
             SetInclude(x => x.Organization);
             ProductionIssueLineProductionIssueList = new ProductionIssueLineProductionIssueDetailListVM();
             ProductionIssueLineProductionIssueList.DetailGridPrix = "Entity.ProductionIssueLine_ProductionIssue";
@@ -30,7 +30,7 @@ namespace WMS.ViewModel.ProductionManagement.ProductionIssueVMs
 
         protected override void InitVM()
         {
-            
+
             ProductionIssueLineProductionIssueList.CopyContext(this);
 
         }
@@ -42,16 +42,16 @@ namespace WMS.ViewModel.ProductionManagement.ProductionIssueVMs
 
         }
 
-        public override async Task DoAddAsync()        
+        public override async Task DoAddAsync()
         {
-            
+
             await base.DoAddAsync();
 
         }
 
         public override async Task DoEditAsync(bool updateAllFields = false)
         {
-            
+
             await base.DoEditAsync();
 
         }
@@ -60,6 +60,16 @@ namespace WMS.ViewModel.ProductionManagement.ProductionIssueVMs
         {
             await base.DoDeleteAsync();
 
+        }
+
+        public override void DoDelete()
+        {
+            if (Entity.Status != ProductionIssueStatusEnum.InWh)
+            {
+                MSD.AddModelError("", $"当前单据状态“{Entity.Status.GetEnumDisplayName()}”不允许删除");
+                return;
+            }
+            base.DoDelete();
         }
     }
 }
