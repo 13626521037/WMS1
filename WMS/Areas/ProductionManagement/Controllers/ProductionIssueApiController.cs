@@ -56,5 +56,36 @@ namespace WMS.Controllers
             }
             return Ok(rr);
         }
+
+        [ActionDescription("扫码获取单据")]
+        [HttpPost("GetDoc")]
+        public IActionResult GetDoc(string docNo)
+        {
+            ReturnResult<ProductionIssueReturn> rr = new ReturnResult<ProductionIssueReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            ProductionIssueApiVM vm = Wtm.CreateVM<ProductionIssueApiVM>();
+            rr.Entity = vm.GetDoc(docNo);
+            if (rr.Entity != null)
+            {
+                vm.GetSuggestLocs(rr.Entity);   // 获取推荐库位
+                vm.GetOffDetails(rr.Entity);   // 获取下架明细
+            }
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            var ret = Ok(rr);
+            return ret;
+        }
     }
 }

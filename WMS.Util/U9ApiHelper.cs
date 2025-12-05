@@ -5,6 +5,7 @@ using WMS.Model.BaseData;
 using WMS.Model.InventoryManagement;
 using WMS.Model.KnifeManagement;
 using WMS.Model.PrintManagement;
+using WMS.Model.ProductionManagement;
 using WMS.Model.PurchaseManagement;
 using WMS.Model.SalesManagement;
 using WMS.Util.U9Para;
@@ -613,6 +614,27 @@ namespace WMS.Util
 
             string paras = JsonConvert.SerializeObject(para);
             U9Return<SalesReturnReceivement> ret = GetData<SalesReturnReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetReturnRcv.svc"), paras);
+            return ret;
+        }
+
+        #endregion
+
+        #region 生产管理
+
+        /// <summary>
+        /// 获取生产发料单
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public U9Return<ProductionIssue> GetProductionIssue(string docNo)
+        {
+            GetPurchaseOutsourcingIssuePara para = new GetPurchaseOutsourcingIssuePara();
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.docNo = docNo;
+
+            string paras = JsonConvert.SerializeObject(para);
+            U9Return<ProductionIssue> ret = GetData<ProductionIssue>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IGetIssueDoc.svc"), paras);
             return ret;
         }
 
