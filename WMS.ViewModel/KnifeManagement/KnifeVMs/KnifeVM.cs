@@ -1029,7 +1029,7 @@ namespace WMS.ViewModel.KnifeManagement.KnifeVMs
                 switch (bartype){
                     case 1://台账刀
                         #region 校验
-                        if (knife.WhLocation.WhArea.WareHouse.ID != whid)
+                        if (type != 5 && knife.WhLocation.WhArea.WareHouse.ID != whid)
                         {
                             MSD.AddModelError("", $"刀具所在存储地点{knife.WhLocation.WhArea.WareHouse.Code}与当前登录存储地点{whid_WareHouse.Code}不同");
                             return null;
