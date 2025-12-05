@@ -14,7 +14,7 @@ namespace WMS.ProductionManagement.Controllers
 {
     public partial class ProductionIssueController : BaseController
     {
-        
+
         [ActionDescription("_Page.ProductionManagement.ProductionIssue.Create")]
         public ActionResult Create()
         {
@@ -23,7 +23,7 @@ namespace WMS.ProductionManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.ProductionManagement.ProductionIssue.Edit")]
         public ActionResult Edit(string id)
         {
@@ -32,7 +32,14 @@ namespace WMS.ProductionManagement.Controllers
             return PartialView(vm);
         }
 
-        
+        [ActionDescription("Sys.Delete")]
+        public ActionResult Delete(string id)
+        {
+            var vm = Wtm.CreateVM<ProductionIssueVM>(id);
+            vm.ProductionIssueLineProductionIssueList.Searcher.ProductionIssueId = id;
+            return PartialView(vm);
+        }
+
         [ActionDescription("_Page.ProductionManagement.ProductionIssue.Index", IsPage = true)]
         public ActionResult Index(string id)
         {
@@ -44,7 +51,7 @@ namespace WMS.ProductionManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.ProductionManagement.ProductionIssue.Details")]
         public ActionResult Details(string id)
         {
@@ -54,7 +61,7 @@ namespace WMS.ProductionManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.ProductionManagement.ProductionIssue.Import")]
         public ActionResult Import()
         {
@@ -63,7 +70,7 @@ namespace WMS.ProductionManagement.Controllers
             return PartialView(vm);
         }
 
-        
+
         [ActionDescription("_Page.ProductionManagement.ProductionIssue.BatchEdit")]
         [HttpPost]
         public ActionResult BatchEdit(string[] IDs)
@@ -98,7 +105,7 @@ namespace WMS.ProductionManagement.Controllers
         {
             return vm.GetExportData();
         }
-        
+
     }
 }
 

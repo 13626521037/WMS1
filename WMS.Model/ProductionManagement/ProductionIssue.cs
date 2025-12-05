@@ -61,6 +61,8 @@ namespace WMS.Model.ProductionManagement
         [InverseProperty("ProductionIssue")]
         public List<ProductionIssueLine> ProductionIssueLine_ProductionIssue { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncOrganization { get; set; }
+    }
 
 }

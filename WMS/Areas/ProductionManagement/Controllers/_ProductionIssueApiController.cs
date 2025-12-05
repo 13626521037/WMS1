@@ -75,8 +75,27 @@ namespace WMS.ProductionManagement.Controllers
             }
         }
         #endregion
-      
-                
+
+        #region Delete
+
+        [ActionDescription("Sys.Delete")]
+        [HttpPost]
+        public ActionResult Delete(string id, IFormCollection nouse)
+        {
+            var vm = Wtm.CreateVM<ProductionIssueVM>(id);
+            vm.DoDelete();
+            if (!ModelState.IsValid)
+            {
+                //return PartialView(vm);
+                return FFResult().Message(ModelState.GetErrorJson().GetFirstError());
+            }
+            else
+            {
+                return FFResult().CloseDialog().RefreshGrid();
+            }
+        }
+
+        #endregion   
 
 
         #region BatchEdit
@@ -142,7 +161,7 @@ namespace WMS.ProductionManagement.Controllers
         
         public ActionResult GetBaseOrganizations()
         {
-            return JsonMore(DC.Set<BaseOrganization>().GetSelectListItems(Wtm, x => x.SourceSystemId));
+            return JsonMore(DC.Set<BaseOrganization>().Where(x => x.IsProduction == true).GetSelectListItems(Wtm, x => x.CodeAndName));
         }
         public ActionResult Select_GetBaseOrganizationByBaseOrganizationId(List<string> id)
         {

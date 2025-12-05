@@ -27,6 +27,11 @@ namespace WMS.Model.ProductionManagement
         [Required(ErrorMessage = "Validate.{0}required")]
         [Comment("生产领料单")]
         public Guid? ProductionIssueId { get; set; }
+        [Display(Name = "生产订单")]
+        [Comment("生产订单")]
+        [StringLength(50, ErrorMessage = "Validate.{0}stringmax{1}")]
+        [Required(ErrorMessage = "Validate.{0}required")]
+        public string MODocNo { get; set; }
         [Display(Name = "_Model._ProductionIssueLine._PickListLineNo")]
         [Comment("备料表行号")]
         [Required(ErrorMessage = "Validate.{0}required")]
@@ -76,6 +81,11 @@ namespace WMS.Model.ProductionManagement
         [Comment("备注")]
         public string Memo { get; set; }
 
-	}
+        [NotMapped]
+        public string SyncItemMaster { get; set; }
+
+        [NotMapped]
+        public string SyncWh { get; set; }
+    }
 
 }
