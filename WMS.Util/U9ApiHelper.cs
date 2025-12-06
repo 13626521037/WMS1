@@ -638,6 +638,24 @@ namespace WMS.Util
             return ret;
         }
 
+        /// <summary>
+        /// 审核生产领料单
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public U9Return ApproveProductionIssue(string docNo)
+        {
+            ApprovePurchaseOutsourcingIssuePara para = new ApprovePurchaseOutsourcingIssuePara();   // 共用发料单的参数
+            para.context.EntCode = EntCode;
+            para.context.OrgCode = OrgCode;
+            para.wms_user = WmsUser;
+            para.docNo = docNo;
+
+            string paras = para.ToJson(); //JsonConvert.SerializeObject(para);
+            U9Return<PurchaseReceivement> ret = GetData<PurchaseReceivement>(GenerateUrl(U9Url, "UFIDA.U9.Cust.API.WMSSV.NewWmsSV.IApproveIssueDoc.svc"), paras);
+            return ret;
+        }
+
         #endregion
 
         #region 库存管理

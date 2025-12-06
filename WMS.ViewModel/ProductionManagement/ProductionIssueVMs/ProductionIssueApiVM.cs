@@ -284,6 +284,58 @@ namespace WMS.ViewModel.ProductionManagement.ProductionIssueVMs
         }
 
         /// <summary>
+        /// 获取单据（审核）
+        /// </summary>
+        /// <param name="docNo"></param>
+        /// <returns></returns>
+        public ProductionIssueReturn GetDocForApprove(string docNo)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return null;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            var whVm = Wtm.CreateVM<BaseWareHouseVM>();
+            BaseWareHouse loginWh = whVm.GetEntityById(whid);
+            if (loginWh == null)
+            {
+                MSD.AddModelError("", "存储地点信息无效，请尝试重新登录");
+                return null;
+            }
+
+            ProductionIssue doc = DC.Set<ProductionIssue>()
+                .Where(x => x.DocNo == docNo)
+                .Include(x => x.Organization)
+                .Include(x => x.ProductionIssueLine_ProductionIssue)
+                .ThenInclude(x => x.ItemMaster)
+                .AsNoTracking().FirstOrDefault();
+            if (doc != null)    // 单据在本系统中存在
+            {
+                // 判断存储地点是否匹配当前登录用户的存储地点
+                if (doc.ProductionIssueLine_ProductionIssue.Any(y => y.WhId != whid))
+                {
+                    MSD.AddModelError("", $"单据{docNo}的发料存储地点与当前登录用户的存储地点{loginWh.Code}不匹配");
+                    return null;
+                }
+                if (doc.Status != ProductionIssueStatusEnum.AllOff)
+                {
+                    MSD.AddModelError("", $"单据{docNo}的状态为{doc.Status.GetEnumDisplayName()}，无法进行审核");
+                    return null;
+                }
+                ProductionIssueReturn result = new ProductionIssueReturn(doc);
+                GetOffDetails(result);
+                return result;
+            }
+            else
+            {
+                MSD.AddModelError("", "单据不存在");
+                return null;
+            }
+        }
+
+        /// <summary>
         /// 获取已下架明细（根据返回前端的单据格式）
         /// </summary>
         /// <param name="doc"></param>
@@ -865,6 +917,128 @@ namespace WMS.ViewModel.ProductionManagement.ProductionIssueVMs
             {
                 MSD.AddModelError("", $"操作出错，原因:{ex.Message}");
                 return;
+            }
+        }
+
+        /// <summary>
+        /// 审核操作
+        /// </summary>
+        public void Approve(Guid? docId)
+        {
+            if (!LoginUserInfo.Attributes.HasKey("WarehouseId") || LoginUserInfo.Attributes["WarehouseId"] == null)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录");
+                return;
+            }
+            Guid whid;
+            Guid.TryParse(LoginUserInfo.Attributes["WarehouseId"].ToString(), out whid);
+            if (whid == Guid.Empty)
+            {
+                MSD.AddModelError("", "登录信息已过期，请重新登录2");
+                return;
+            }
+            if (docId == null || docId == Guid.Empty)
+            {
+                MSD.AddModelError("", "参数不能为空");
+                return;
+            }
+            using (var trans = DC.BeginTransaction())
+            {
+                var doc = DC.Set<ProductionIssue>().Include(x => x.ProductionIssueLine_ProductionIssue).ThenInclude(x => x.ItemMaster).Include(x => x.Organization).Where(x => x.ID == docId).FirstOrDefault();
+                if (doc == null)
+                {
+                    MSD.AddModelError("", "单据不存在");
+                    return;
+                }
+                if (doc.Status != ProductionIssueStatusEnum.AllOff)
+                {
+                    MSD.AddModelError("", $"单据当前状态“{doc.Status.GetEnumDisplayName()}”不允许进行审核操作");
+                    return;
+                }
+                if (doc.Status == ProductionIssueStatusEnum.PartShipped || doc.Status == ProductionIssueStatusEnum.AllShipped)
+                {
+                    MSD.AddModelError("", "单据已出货，无法进行审核操作");
+                    return;
+                }
+                // 传U9接口的参数
+                //ApprovePurchaseOutsourcingIssuePara para = new ApprovePurchaseOutsourcingIssuePara
+                //{
+                //    docNo = doc.DocNo,
+                //    businessId = doc.ID,
+                //};
+                string orgCode = doc.Organization.Code;
+                List<BaseDocInventoryRelation> invRelations = DC.Set<BaseDocInventoryRelation>()
+                    .Where(x => x.BusinessId == doc.ID && x.DocType == DocTypeEnum.ProductionIssue).ToList();
+                // 审核操作
+                // 此处需要进行拆行和合并操作（暂时只做拆行操作，否则新行的来源行号会有2个，不好生成新行号。已与林杰确认，所有下架审核的业务都只需要做拆行动作，无需合并 2025-06-25）
+                foreach (var line in doc.ProductionIssueLine_ProductionIssue)
+                {
+                    line.Status = ProductionIssueLineStatusEnum.AllShipped;
+                    line.ShippedQty = line.OffQty;
+                    line.ToBeShipQty = 0;
+                    line.UpdateBy = LoginUserInfo.ITCode;
+                    line.UpdateTime = DateTime.Now;
+                    // List<ApproveTransferOutLinePara> newLines = new List<ApproveTransferOutLinePara>();   // 根据番号进行汇总成新行的参数（新行只传U9，WMS仍保留原行）
+                    // int newLineNo = (int)line.DocLineNo * 100 + 1;  // 新行号（如：原行号为10，则新行号从1001开始）
+                    // 遍历单据库存关联关系表，找到对应行的库存信息
+                    var matchRelations = invRelations.FindAll(x => x.BusinessLineId == line.ID).ToList();
+                    foreach (var relation in matchRelations)
+                    {
+                        var inventory = DC.Set<BaseInventory>().Where(y => y.ID == relation.InventoryId).FirstOrDefault();
+                        if (inventory == null)  // 不要判断Abandoned，因为不同行可能会用到相同的库存信息。新行的创建仍需进行
+                        {
+                            continue;
+                        }
+                        // var existNewLine = newLines.Find(x => x.SeibanCode == inventory.Seiban);
+                        //if (existNewLine == null)
+                        //{
+                        //    newLines.Add(new ApproveTransferOutLinePara
+                        //    {
+                        //        DocLineNo = line.DocLineNo,
+                        //        SeibanCode = inventory.Seiban,
+                        //        StoreUOMQty = relation.Qty,
+                        //        ItemInfo_ItemCode = line.ItemMaster.Code,
+                        //        NewDocLineNo = newLineNo
+                        //    });
+                        //    newLineNo++;
+                        //}
+                        //else
+                        //{
+                        //    existNewLine.StoreUOMQty += relation.Qty;
+                        //}
+                        // 创建库存流水
+                        this.CreateInvLog(OperationTypeEnum.ProductionIssueApprove, doc.DocNo, inventory.ID, null, -relation.Qty, null);
+                        inventory.Qty -= relation.Qty;
+                        inventory.IsAbandoned = true;
+                        inventory.UpdateBy = LoginUserInfo.ITCode;
+                        inventory.UpdateTime = DateTime.Now;
+                    }
+                    //// 核对一下参数的总数量与行的总数量是否一致（不会出现。冗余校验）
+                    //if (newLines.Sum(x => x.StoreUOMQty) != line.Qty)
+                    //{
+                    //    MSD.AddModelError("", $"行“{line.DocLineNo}”的总下架数量“{line.Qty}”与实际下架数量“{newLines.Sum(x => x.StoreUOMQty)}”不一致");
+                    //    return;
+                    //}
+                    // para.transOutLineDTOList.AddRange(newLines);
+                }
+                doc.Status = ProductionIssueStatusEnum.AllShipped;
+                doc.UpdateBy = LoginUserInfo.ITCode;
+                doc.UpdateTime = DateTime.Now;
+                DC.SaveChanges();
+                // 调用U9接口
+                string u9Url = Wtm.ConfigInfo.AppSettings["U9Url"];
+                string entCode = Wtm.ConfigInfo.AppSettings["EntCode"];
+                U9ApiHelper apiHelper = new U9ApiHelper(u9Url, entCode, orgCode, LoginUserInfo.Name);
+                U9Return u9Return = apiHelper.ApproveProductionIssue(doc.DocNo);
+                if (u9Return.Success)
+                {
+                    trans.Commit();
+                }
+                else
+                {
+                    MSD.AddModelError("", u9Return.Msg);
+                    return;
+                }
             }
         }
     }

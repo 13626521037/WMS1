@@ -110,6 +110,31 @@ namespace WMS.Controllers
             return ret;
         }
 
+        [ActionDescription("扫码获取单据（审核）")]
+        [HttpPost("GetDocForApprove")]
+        public IActionResult GetDocForApprove(string docNo)
+        {
+            ReturnResult<ProductionIssueReturn> rr = new ReturnResult<ProductionIssueReturn>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            if (string.IsNullOrEmpty(docNo))
+            {
+                rr.SetFail("单据号不能为空");
+                return Ok(rr);
+            }
+            ProductionIssueApiVM vm = Wtm.CreateVM<ProductionIssueApiVM>();
+            rr.Entity = vm.GetDocForApprove(docNo);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(rr);
+        }
+
         [ActionDescription("[PDA] 下架操作")]
         [HttpPost("SaveOffDetails")]
         public IActionResult SaveOffDetails(ProductionIssueSaveOffPara data, bool autoSplit)
@@ -124,6 +149,20 @@ namespace WMS.Controllers
             if (autoSplit)
             {
                 rr.Entity = vm.AutoSplitResult;
+            }
+            return Ok(rr);
+        }
+
+        [ActionDescription("[PDA] 审核单据")]
+        [HttpPost("Approve")]
+        public IActionResult Approve(Guid? id)
+        {
+            ReturnResult rr = new ReturnResult();
+            ProductionIssueApiVM vm = Wtm.CreateVM<ProductionIssueApiVM>();
+            vm.Approve(id);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
             }
             return Ok(rr);
         }
