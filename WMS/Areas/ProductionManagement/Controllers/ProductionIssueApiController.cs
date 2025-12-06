@@ -10,6 +10,8 @@ using WMS.Model.ProductionManagement;
 using WMS.Model.BaseData;
 using WMS.Model;
 using WMS.Util;
+using Newtonsoft.Json;
+using WMS.Model.InventoryManagement;
 
 
 namespace WMS.Controllers
@@ -21,6 +23,26 @@ namespace WMS.Controllers
     [Route("api/ProductionIssue")]
     public partial class ProductionIssueApiController : BaseApiController
     {
+        [ActionDescription("获取单据列表")]
+        [HttpPost("GetList")]
+        public IActionResult GetList(int type)
+        {
+            ReturnResult<List<ProductionIssueReturn>> rr = new ReturnResult<List<ProductionIssueReturn>>();
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+                return Ok(rr);
+            }
+            ProductionIssueApiVM vm = Wtm.CreateVM<ProductionIssueApiVM>();
+            rr.Entity = vm.GetList(type);
+            if (!ModelState.IsValid)
+            {
+                rr.Entity = null;
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            return Ok(JsonConvert.SerializeObject(rr, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+        }
+
         [ActionDescription("创建单据（ERP调用）")]
         [HttpPost("Create")]
         public IActionResult Create(ProductionIssue entity)
@@ -86,6 +108,24 @@ namespace WMS.Controllers
             }
             var ret = Ok(rr);
             return ret;
+        }
+
+        [ActionDescription("[PDA] 下架操作")]
+        [HttpPost("SaveOffDetails")]
+        public IActionResult SaveOffDetails(ProductionIssueSaveOffPara data, bool autoSplit)
+        {
+            ReturnResult<List<InventorySplitSaveReturn>> rr = new ReturnResult<List<InventorySplitSaveReturn>>();
+            ProductionIssueApiVM vm = Wtm.CreateVM<ProductionIssueApiVM>();
+            vm.SaveOffDetails(data, autoSplit);
+            if (!ModelState.IsValid)
+            {
+                rr.SetFail(ModelState.GetErrorJson().GetFirstError());
+            }
+            if (autoSplit)
+            {
+                rr.Entity = vm.AutoSplitResult;
+            }
+            return Ok(rr);
         }
     }
 }
